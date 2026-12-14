@@ -38,6 +38,14 @@ textarea:focus{outline:none;border-color:var(--gold)}
 .gu.done .ok{background:var(--gold);color:#000;border-color:var(--gold)}
 .empty{color:var(--mute);text-align:center;padding:14px 0;font-size:14px}
 .err{text-align:center;padding:60px 20px;color:var(--mute)}
+.hide{display:none!important}
+.hero{border-color:#5a4a26;background:linear-gradient(160deg,#1d1910,#15130f)}
+.big{display:flex;gap:8px;margin:4px 0 12px}.big .b{flex:1;justify-content:center;padding:13px;font-size:16px}
+.tips{color:#cfc3a6;font-size:13px;padding-right:18px;display:grid;gap:4px}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+summary h2{margin-bottom:0!important}summary h2:after{content:'▾';margin-right:auto;color:var(--mute)}
+details[open] summary h2{margin-bottom:8px!important}details[open] summary h2:after{content:'▴'}
+.card h2 small{color:var(--mute);font-weight:400;font-size:12px}
 .foot{text-align:center;color:#6f6654;font-size:12px;margin-top:20px}
 .foot a{color:var(--gold);text-decoration:none}
 </style>
@@ -64,21 +72,29 @@ const parse=t=>t.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l
  const day=isNaN(when)?'':new Intl.DateTimeFormat('ar-JO-u-nu-latn',{weekday:'long',day:'numeric',month:'long'}).format(when);
  const DEF_MSG=`أهلاً {الاسم} 🌸\nيسعدنا دعوتكم لحضور ${o.k?o.k.replace(/^دعوة\s*/,''):'مناسبة'} ${W}${day?' يوم '+day:''}.\nتفاصيل الدعوة وتأكيد الحضور من هون:\n{الرابط}`;
  $('app').innerHTML=`
- <div class="top"><small>${esc(o.k||'دعوة')}</small><h1>${esc(W)}</h1><p>أرسل الدعوة لكل معزوم باسمه</p></div>
- <div class="card"><h2><i>1</i>اكتب أسماء المعازيم</h2>
-  <p class="h">كل اسم بسطر. إذا بتحط رقم الواتساب جنب الاسم، الزر بيفتح المحادثة معه مباشرة.<br>مثال: <b>أبو أحمد - 0791234567</b></p>
+ <div class="top"><small>${esc(o.k||'دعوة')}</small><h1>${esc(W)}</h1><p>ابعث دعوتك لمعازيمك</p></div>
+ <div class="card hero"><h2><i>1</i>رسالة وحدة للكل</h2>
+  <p class="h">أسهل طريقة: بتبعث نفس الرسالة لكل الناس، وكل واحد بيكتب اسمه لما يأكّد حضوره، والتأكيد بيوصلك على الواتساب.</p>
+  <div class="big"><button class="b g" id="share">📤 ابعث الدعوة</button><button class="b o" id="gen">انسخ الرسالة</button></div>
+  <ul class="tips">
+   <li>بالواتساب بتقدر تختار <b>كذا شخص مرة وحدة</b> وتبعثلهم سوا.</li>
+   <li>أو اعمل <b>قائمة بث</b> (Broadcast) فيها كل المعازيم: بتبعث مرة وحدة، وكل واحد بتوصله لحاله كأنها رسالة خاصة.</li>
+   <li>وبتقدر تحطها بجروبات الأقارب والأصحاب، أو على الستوري.</li>
+  </ul>
+ </div>
+ <details class="card" id="pers"><summary><h2><i>2</i>دعوة باسم الشخص <small>(اختياري: لكبار الضيوف)</small></h2></summary>
+  <p class="h">بتكتب الاسم، فبيطلع على الظرف <b>"إلى: أبو أحمد"</b>. كل اسم بسطر، وإذا حطيت رقمه جنبه، الزر بيفتح محادثته مباشرة.<br>مثال: <b>أبو أحمد - 0791234567</b></p>
+  <button class="b o s hide" id="pick" style="margin-bottom:8px">📇 اختار من جهات الاتصال</button>
   <textarea id="names" placeholder="أبو أحمد - 0791234567&#10;خالتو سعاد&#10;شباب الجامعة"></textarea>
- </div>
- <div class="card"><h2><i>2</i>نص الرسالة</h2>
-  <p class="h"><b>{الاسم}</b> بيتبدّل باسم المعزوم، و<b>{الرابط}</b> برابط دعوته.</p>
-  <textarea id="msg" rows="5"></textarea>
-  <div style="margin-top:8px"><button class="b o s" id="reset">رجّع النص الأصلي</button></div>
- </div>
- <div class="card"><h2><i>3</i>أرسل</h2>
-  <div class="stat"><span id="cnt"></span><button class="b o s" id="gen">رابط عام بدون اسم</button></div>
+  <div class="stat" style="margin-top:12px"><span id="cnt"></span></div>
   <div class="bar"><i id="bar"></i></div>
   <div id="list"></div>
- </div>
+ </details>
+ <details class="card"><summary><h2>✏️ عدّل نص الرسالة</h2></summary>
+  <p class="h"><b>{الاسم}</b> بيتبدّل باسم المعزوم (وبالرسالة العامة بينشال)، و<b>{الرابط}</b> برابط الدعوة.</p>
+  <textarea id="msg" rows="5"></textarea>
+  <div style="margin-top:8px"><button class="b o s" id="reset">رجّع النص الأصلي</button></div>
+ </details>
  <p class="foot">صُنعت بـ <a href="../">كرت</a> · دعوات إلكترونية فخمة</p>`;
  $('names').value=store.names||'';$('msg').value=store.msg||DEF_MSG;
  const sent=store.sent||(store.sent={});
@@ -94,7 +110,11 @@ const parse=t=>t.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l
  let t;const later=()=>{clearTimeout(t);t=setTimeout(()=>{store.names=$('names').value;store.msg=$('msg').value;save();draw()},250)};
  $('names').oninput=later;$('msg').oninput=later;
  $('reset').onclick=()=>{$('msg').value=DEF_MSG;later()};
- $('gen').onclick=e=>copy($('msg').value.replace(/\s*\{الاسم\}/g,'').replaceAll('{الرابط}',invite(S,I)),e.target);
+ const general=()=>$('msg').value.replace(/\s*\{الاسم\}/g,'').replaceAll('{الرابط}',invite(S,I));
+ $('gen').onclick=e=>copy(general(),e.target);
+ $('share').onclick=async()=>{const t=general();if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
+ if(store.names)$('pers').open=true;
+ if('contacts' in navigator&&navigator.contacts.select){$('pick').classList.remove('hide');$('pick').onclick=async()=>{try{const r=await navigator.contacts.select(['name','tel'],{multiple:true});const add=r.map(c=>(c.name&&c.name[0]||'')+(c.tel&&c.tel[0]?' - '+c.tel[0]:'')).filter(Boolean).join('\n');if(add){$('names').value=($('names').value.trim()+'\n'+add).trim();later()}}catch(_){}}}
  $('list').onclick=e=>{const el=e.target.closest('[data-a]');if(!el)return;const g=$('list').G[el.closest(".gu").dataset.ix];
   if(el.dataset.a==='ok')sent[g.n]=!sent[g.n];
   else{if(el.dataset.a==='cp')copy(msgFor(g),el);sent[g.n]=true}
