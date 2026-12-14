@@ -97,6 +97,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
   <p class="srv note hide" style="margin:0 0 10px">⚠️ لازم تركّب خادم كرت أول (الخطوات بملف المتابعة)، وتكتب كلمة السر تحت بـ "إعدادات كرت".</p>
   <label>صورة العرسان أو صاحب المناسبة <small>(اختياري)</small><input type="file" id="phF" accept="image/*"></label>
   <div class="upl"><span id="phS"></span><button class="b o s hide" type="button" id="phX">شيل الصورة</button></div>
+  <label class="capbox">عدد الأسماء بالدعوة باسم الشخص <small>(بالمميزة: 80، وبتقدر تزيده حسب الاتفاق)</small><input id="x" type="number" min="1" inputmode="numeric" value="80"></label>
   <label>الموسيقى<select id="mu"><option value="">بدون موسيقى</option><option value="box">لحن كرت الهادئ (علبة موسيقى)</option><option value="file">أغنية من الزبون (ملف MP3)</option></select></label>
   <label class="muf hide">ملف الأغنية <small>(MP3، أقل من 10 ميغا)</small><input type="file" id="muF" accept="audio/*"></label>
   <div class="upl"><span id="muS"></span></div>
@@ -149,7 +150,7 @@ $('pass').oninput=()=>{localStorage.setItem('kart-pass',$('pass').value);checkSr
 const ready=()=>!!(KART_API&&$('pass').value);
 const checkSrv=()=>{document.querySelector('.srv').classList.toggle('hide',ready());$('srvS').textContent=KART_API?'الخادم مركّب ✓':'الخادم مش مركّب لسا'};
 const ensureEvent=async()=>{if(ST.e)return ST.e;const r=await kartCall({a:'new',pass:$('pass').value});ST.e=r.e;EV[r.e]=r.k;localStorage.setItem('kart-events',JSON.stringify(EV));return ST.e};
-const planUI=()=>{const p=plan();document.querySelector('.prem').classList.toggle('hide',p<2);document.querySelector('.muf').classList.toggle('hide',$('mu').value!=='file');
+const planUI=()=>{const p=plan();document.querySelector('.prem').classList.toggle('hide',p<2);document.querySelector('.capbox').classList.toggle('hide',p!==2);document.querySelector('.muf').classList.toggle('hide',$('mu').value!=='file');
  if(p>=3&&!ST.e&&ready())ensureEvent().then(upd).catch(e=>alert('ما زبط تجهيز قائمة الردود: '+e.message))};
 $('pl').onchange=()=>{planUI();upd()};
 const showPh=()=>{$('phS').innerHTML=ST.ph?`<img src="${kartImg(ST.ph,200)}" referrerpolicy="no-referrer" alt=""> الصورة مرفوعة ✓`:'';$('phX').classList.toggle('hide',!ST.ph)};
@@ -164,14 +165,14 @@ $('muF').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>10*
 const data=()=>{const s=single(),o={k:$('k').value.trim(),p:$('p').value.trim(),f:$('f2').value.trim(),d:($('dt').value||'2027-06-25')+'T'+($('tm').value||'20:00'),v:$('v').value.trim(),a:$('a').value.trim(),m:$('m').value.trim(),q:$('q').value.trim(),r:$('r').value.trim(),w:phone($('w').value),c:$('c').value.trim()};
  if(s)o.n=$('n').value.trim()||'—';else{o.g=$('g').value.trim()||'—';o.b=$('b').value.trim()||'—'}
  if($('s').value==='birthday-gold')o.y=$('y').value.replace(/\D/g,'').slice(0,3);
- const p=plan();o.l=p;if(ST.e)o.e=ST.e;if(p>=2&&ST.ph)o.ph=ST.ph;if(p>=2&&ST.mu)o.mu=ST.mu;
+ const p=plan();o.l=p;if(p===2&&+$('x').value&&+$('x').value!==80)o.x=+$('x').value;if(ST.e)o.e=ST.e;if(p>=2&&ST.ph)o.ph=ST.ph;if(p>=2&&ST.mu)o.mu=ST.mu;
  for(const k of['m','w','y'])if(!o[k])delete o[k];
  return o};
 const fill=(s,o)=>{$('s').value=s;const occ=Object.keys(OCC).find(k=>OCC[k][1]===o.k&&!!OCC[k][4]===!!o.n)||DESIGNS.find(d=>d[0]===s)[2];$('occ').value=occ;
  const [d,t]=(o.d||'').split('T');$('dt').value=d||'';$('tm').value=t||'';
  for(const[id,k]of[['k','k'],['p','p'],['g','g'],['b','b'],['n','n'],['f2','f'],['v','v'],['a','a'],['m','m'],['q','q'],['r','r'],['c','c'],['y','y']])$(id).value=o[k]||'';
  $('w').value=o.w?('0'+o.w.replace(/^962/,'')):'';
- $('pl').value=o.l||1;ST.e=o.e||'';ST.ph=o.ph||'';ST.mu=o.mu||'';$('mu').value=!ST.mu?'':ST.mu==='box'?'box':'file';showPh();showMu();planUI();layout()};
+ $('pl').value=o.l||1;$('x').value=o.x||80;ST.e=o.e||'';ST.ph=o.ph||'';ST.mu=o.mu||'';$('mu').value=!ST.mu?'':ST.mu==='box'?'box':'file';showPh();showMu();planUI();layout()};
 
 let t,last='';
 const upd=()=>{clearTimeout(t);t=setTimeout(async()=>{const s=$('s').value,o=data(),i=await pack(o),L=invite(s,i),S=sendPage(s,i);

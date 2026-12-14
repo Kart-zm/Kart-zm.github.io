@@ -68,7 +68,7 @@ const parse=t=>t.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l
 
 (async()=>{
  let o;try{if(!I||!DESIGNS.some(d=>d[0]===S))throw 0;o=await unpack(I)}catch(_){$('app').innerHTML='<p class="err">الرابط ناقص أو غلط. اطلب الرابط من جديد من كرت.</p>';return}
- const W=who(o),when=new Date(o.d),PL=o.l||3,CAP=PL===2?30:Infinity;
+ const W=who(o),when=new Date(o.d),PL=o.l||3,CAP=PL===2?(+o.x||80):Infinity;
  const day=isNaN(when)?'':new Intl.DateTimeFormat('ar-JO-u-nu-latn',{weekday:'long',day:'numeric',month:'long'}).format(when);
  const DEF_MSG=`أهلاً {الاسم} 🌸\nيسعدنا دعوتكم لحضور ${o.k?o.k.replace(/^دعوة\s*/,''):'مناسبة'} ${W}${day?' يوم '+day:''}.\nتفاصيل الدعوة وتأكيد الحضور من هون:\n{الرابط}`;
  $('app').innerHTML=`
