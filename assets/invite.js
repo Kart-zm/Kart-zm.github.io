@@ -1,6 +1,10 @@
 /* كرت — محرّك الدعوة. كل صفحة دعوة بتعرّف window.INVITE وبعدين بتحمّل هاد الملف */
 {
- const C=window.INVITE||{};
+ /* معلومات الزبون بتيجي من الرابط (?i=...) وبتغطي على المعلومات التجريبية */
+ const KEYS={k:'type',p:'pre',g:'groom',b:'bride',n:'name',f:'families',d:'date',v:'venue',a:'address',m:'map',q:'quote',r:'quoteBy',w:'wa',c:'cdLabel',y:'age'};
+ const fromB64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+ const unpack=async s=>{let u=fromB64(s.slice(1));if(s[0]==='z')u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());return JSON.parse(new TextDecoder().decode(u))};
+ const run=C=>{
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const [dPart,tPart='19:00']=(C.date||'2027-06-25T19:30').split('T');
  const [Y,M,D]=dPart.split('-').map(Number),[h,mi]=tPart.split(':').map(Number);
@@ -103,4 +107,13 @@
    a.href='https://wa.me/'+C.wa+'?text='+encodeURIComponent((yes?'تأكيد حضور: ':'اعتذار: ')+name+(yes?' — عدد الأشخاص: '+n:''));
    a.textContent='أرسل الرد على واتساب';ok.append(a)}
   ok.classList.add('on');$('f').style.display='none'});
+ };
+
+ (async()=>{
+  const C=Object.assign({},window.INVITE||{});
+  const i=new URLSearchParams(location.search).get('i');
+  if(i){try{const o=await unpack(i);for(const[k,v]of Object.entries(KEYS))if(k in o)C[v]=o[k];C.demo=false;if(!C.name)delete C.name;if(!C.map)C.mapQuery=[C.venue,C.address].filter(Boolean).join(' ')}catch(e){console.warn('رابط الدعوة غير صالح',e)}}
+  if(typeof C.ornament==='function')C.ornament=C.ornament(C);
+  run(C);
+ })();
 }

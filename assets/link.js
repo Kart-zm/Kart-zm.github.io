@@ -1,0 +1,33 @@
+/* كرت — أدوات مشتركة لصفحة تجهيز الدعوة وصفحة الإرسال */
+window.KART=(()=>{
+ const DESIGNS=[
+  ['noir','الملكي','w'],['ivory','العاجي','w'],['olive','الزيتوني','w'],['midnight','الليلي','e'],['blush','الوردي','w'],
+  ['birthday-cake','الكيكة','bg'],['birthday','البالونات','bg'],['birthday-gold','الذهبي (رقم العمر)','bg'],['birthday-space','الفضاء','bb'],
+  ['grad-tawjihi','التوجيهي','t'],['graduation','العنابي','g'],['grad-rose','الذهب الوردي','g'],['grad-diploma','الشهادة','g']];
+ const GROUPS=[['أعراس وخطوبات',['noir','ivory','olive','midnight','blush']],['أعياد ميلاد',['birthday-cake','birthday','birthday-gold','birthday-space']],['تخرّج',['grad-tawjihi','graduation','grad-rose','grad-diploma']]];
+ // المناسبة: [الاسم، نوع الدعوة، الجملة الافتتاحية، نص العدّاد، شخص واحد؟]
+ const OCC={
+  w:['زفاف','دعوة زفاف','يتشرّفون بدعوتكم لحضور حفل الزفاف','باقي على الفرح',0],
+  e:['خطوبة','دعوة خطوبة','يسعدنا دعوتكم لمشاركتنا فرحة الخطوبة','باقي على الخطوبة',0],
+  kk:['كتب كتاب','دعوة كتب كتاب','يسعدنا دعوتكم لحضور عقد القران','باقي على كتب الكتاب',0],
+  h:['حنّة','دعوة حنّة','يسعدنا دعوتكم لحضور ليلة الحنّة','باقي على الحنّة',0],
+  bg:['عيد ميلاد بنت','دعوة عيد ميلاد','تدعوكم لمشاركتها فرحة عيد ميلادها','باقي على الحفلة',1],
+  bb:['عيد ميلاد ولد','دعوة عيد ميلاد','يدعوكم لمشاركته فرحة عيد ميلاده','باقي على الحفلة',1],
+  g:['تخرّج','دعوة حفل تخرّج','بكل فخر، ندعوكم لمشاركتنا فرحة تخرّج','باقي على الحفلة',1],
+  t:['نجاح التوجيهي','دعوة حفلة نجاح','الفرحة كبيرة، وبدنا نشارككم فيها','باقي على الحفلة',1],
+  aq:['عقيقة','دعوة عقيقة','يسعدنا دعوتكم لمشاركتنا فرحة قدوم','باقي على العقيقة',1]};
+ const b64=u=>{let s='';for(const c of u)s+=String.fromCharCode(c);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+ const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+ const pack=async o=>{const j=new TextEncoder().encode(JSON.stringify(o));
+  if(window.CompressionStream){const z=new Uint8Array(await new Response(new Blob([j]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());return 'z'+b64(z)}
+  return 'j'+b64(j)};
+ const unpack=async s=>{let u=unb64(s.slice(1));if(s[0]==='z')u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());return JSON.parse(new TextDecoder().decode(u))};
+ const phone=p=>{let d=String(p||'').replace(/[^0-9]/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.length===10&&d.startsWith('07'))d='962'+d.slice(1);if(d.length===9&&d.startsWith('7'))d='962'+d;return d};
+ const root=new URL('../',location.href).href;
+ const invite=(s,i,to)=>`${root}${s}/?i=${i}${to?'&to='+encodeURIComponent(to):''}`;
+ const sendPage=(s,i)=>`${root}send/?s=${encodeURIComponent(s)}&i=${i}`;
+ const who=o=>o.n?o.n:[o.g,o.b].filter(Boolean).join(' و ');
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const copy=async(t,btn)=>{try{await navigator.clipboard.writeText(t);if(btn){const o=btn.textContent;btn.textContent='انتسخ ✓';setTimeout(()=>btn.textContent=o,1500)}return true}catch(e){return false}};
+ return{DESIGNS,GROUPS,OCC,pack,unpack,phone,root,invite,sendPage,who,esc,copy};
+})();

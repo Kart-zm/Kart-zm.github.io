@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>كرت · أرسل دعواتك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#0c0b09;--card:#15130f;--line:#2c2719;--gold:#d8b46a;--ink:#efe6d2;--mute:#9a8f78}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 Tajawal,sans-serif;min-height:100vh}
+.wrap{max-width:640px;margin:auto;padding:24px 16px 60px}
+.top{text-align:center;margin-bottom:18px}
+.top small{color:var(--mute);letter-spacing:.1em}
+.top h1{font:700 32px 'Aref Ruqaa',serif;color:var(--gold);margin:4px 0}
+.top p{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;color:var(--gold);margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.card h2 i{font-style:normal;background:var(--gold);color:#000;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px}
+.card p.h{color:var(--mute);font-size:13px;margin-bottom:10px}
+textarea{display:block;width:100%;background:#0e0d0a;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit;resize:vertical}
+textarea:focus{outline:none;border-color:var(--gold)}
+#names{min-height:150px}
+.b{border:0;border-radius:10px;padding:9px 13px;font:700 14px Tajawal;cursor:pointer;background:var(--gold);color:#000;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.b.o{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.b.g{background:#25d366;color:#04230f}
+.b.s{padding:7px 10px;font-size:13px}
+.stat{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--mute);font-size:14px}
+.bar{height:6px;background:#0e0d0a;border-radius:6px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.gu{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.gu .nm{flex:1;min-width:0}
+.gu .nm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gu .nm small{color:var(--mute);direction:ltr;display:inline-block}
+.gu.done .nm b{color:var(--mute);text-decoration:line-through}
+.gu .ok{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--gold);cursor:pointer;font-size:14px;flex:none}
+.gu.done .ok{background:var(--gold);color:#000;border-color:var(--gold)}
+.empty{color:var(--mute);text-align:center;padding:14px 0;font-size:14px}
+.err{text-align:center;padding:60px 20px;color:var(--mute)}
+.foot{text-align:center;color:#6f6654;font-size:12px;margin-top:20px}
+.foot a{color:var(--gold);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="err">…</p></div>
+<script src="../assets/link.js"></script>
+<script>
+const {DESIGNS,unpack,phone,invite,who,esc,copy}=KART;
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search),S=q.get('s'),I=q.get('i');
+const KEY='kart-send-'+(S||'')+'-'+(I||'').slice(-24);
+const store=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(_){return{}}})();
+const save=()=>localStorage.setItem(KEY,JSON.stringify(store));
+
+// "أبو أحمد - 0791234567" أو "أبو أحمد 0791234567" أو اسم بس
+const parse=t=>t.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/(\+?[\d٠-٩][\d٠-٩\s-]{7,}[\d٠-٩])/);let p='',n=l;
+ if(m){p=phone(m[1].replace(/[٠-٩]/g,d=>d.charCodeAt(0)-0x660));n=l.replace(m[1],'')}
+ n=n.replace(/[-–—:،,|\t]+/g,' ').replace(/\s+/g,' ').trim();return{n,p}}).filter(g=>g.n);
+
+(async()=>{
+ let o;try{if(!I||!DESIGNS.some(d=>d[0]===S))throw 0;o=await unpack(I)}catch(_){$('app').innerHTML='<p class="err">الرابط ناقص أو غلط. اطلب الرابط من جديد من كرت.</p>';return}
+ const W=who(o),when=new Date(o.d);
+ const day=isNaN(when)?'':new Intl.DateTimeFormat('ar-JO-u-nu-latn',{weekday:'long',day:'numeric',month:'long'}).format(when);
+ const DEF_MSG=`أهلاً {الاسم} 🌸\nيسعدنا دعوتكم لحضور ${o.k?o.k.replace(/^دعوة\s*/,''):'مناسبة'} ${W}${day?' يوم '+day:''}.\nتفاصيل الدعوة وتأكيد الحضور من هون:\n{الرابط}`;
+ $('app').innerHTML=`
+ <div class="top"><small>${esc(o.k||'دعوة')}</small><h1>${esc(W)}</h1><p>أرسل الدعوة لكل معزوم باسمه</p></div>
+ <div class="card"><h2><i>1</i>اكتب أسماء المعازيم</h2>
+  <p class="h">كل اسم بسطر. إذا بتحط رقم الواتساب جنب الاسم، الزر بيفتح المحادثة معه مباشرة.<br>مثال: <b>أبو أحمد - 0791234567</b></p>
+  <textarea id="names" placeholder="أبو أحمد - 0791234567&#10;خالتو سعاد&#10;شباب الجامعة"></textarea>
+ </div>
+ <div class="card"><h2><i>2</i>نص الرسالة</h2>
+  <p class="h"><b>{الاسم}</b> بيتبدّل باسم المعزوم، و<b>{الرابط}</b> برابط دعوته.</p>
+  <textarea id="msg" rows="5"></textarea>
+  <div style="margin-top:8px"><button class="b o s" id="reset">رجّع النص الأصلي</button></div>
+ </div>
+ <div class="card"><h2><i>3</i>أرسل</h2>
+  <div class="stat"><span id="cnt"></span><button class="b o s" id="gen">رابط عام بدون اسم</button></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div id="list"></div>
+ </div>
+ <p class="foot">صُنعت بـ <a href="../">كرت</a> · دعوات إلكترونية فخمة</p>`;
+ $('names').value=store.names||'';$('msg').value=store.msg||DEF_MSG;
+ const sent=store.sent||(store.sent={});
+ const msgFor=g=>$('msg').value.replaceAll('{الاسم}',g.n).replaceAll('{الرابط}',invite(S,I,g.n));
+ const draw=()=>{const G=parse($('names').value);const done=G.filter(g=>sent[g.n]).length;
+  $('cnt').textContent=G.length?`انبعت ${done} من ${G.length}`:'';$('bar').style.width=G.length?(100*done/G.length)+'%':0;
+  $('list').innerHTML=G.length?G.map((g,ix)=>`<div class="gu${sent[g.n]?' done':''}" data-ix="${ix}">
+   <button class="ok" data-a="ok" title="علّمها انبعتت">✓</button>
+   <div class="nm"><b>${esc(g.n)}</b>${g.p?`<small>+${esc(g.p)}</small>`:''}</div>
+   <button class="b o s" data-a="cp">نسخ</button>
+   <a class="b g s" data-a="wa" target="_blank" rel="noopener" href="https://wa.me/${g.p}?text=${encodeURIComponent(msgFor(g))}">واتساب</a></div>`).join(''):'<p class="empty">اكتب الأسماء فوق وبتطلع هون</p>';
+  $('list').G=G};
+ let t;const later=()=>{clearTimeout(t);t=setTimeout(()=>{store.names=$('names').value;store.msg=$('msg').value;save();draw()},250)};
+ $('names').oninput=later;$('msg').oninput=later;
+ $('reset').onclick=()=>{$('msg').value=DEF_MSG;later()};
+ $('gen').onclick=e=>copy($('msg').value.replace(/\s*\{الاسم\}/g,'').replaceAll('{الرابط}',invite(S,I)),e.target);
+ $('list').onclick=e=>{const el=e.target.closest('[data-a]');if(!el)return;const g=$('list').G[el.closest(".gu").dataset.ix];
+  if(el.dataset.a==='ok')sent[g.n]=!sent[g.n];
+  else{if(el.dataset.a==='cp')copy(msgFor(g),el);sent[g.n]=true}
+  save();setTimeout(draw,el.dataset.a==='cp'?1500:0)};
+ draw();
+})();
+</script>
+</body>
+</html>

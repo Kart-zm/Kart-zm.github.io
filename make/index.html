@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>كرت · جهّز دعوة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#0c0b09;--card:#15130f;--line:#2c2719;--gold:#d8b46a;--ink:#efe6d2;--mute:#9a8f78}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 Tajawal,sans-serif;min-height:100vh}
+header{padding:22px 20px 8px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+header h1{font:700 30px 'Aref Ruqaa',serif;color:var(--gold)}
+header p{color:var(--mute)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:22px;padding:12px 20px 40px;max-width:1180px;margin:auto}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{order:-1;position:static}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.card h2{font-size:16px;color:var(--gold);margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.card h2 i{font-style:normal;background:var(--gold);color:#000;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+label{display:block;margin-bottom:12px;font-size:13px;color:var(--mute)}
+label small{color:#6f6654}
+input,select,textarea{display:block;width:100%;margin-top:5px;background:#0e0d0a;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+input[type=date],input[type=time],input[dir=ltr]{direction:ltr;text-align:right}
+textarea{min-height:64px;resize:vertical}
+.hide{display:none!important}
+.phone{width:300px;height:600px;margin:auto;border:10px solid #000;border-radius:38px;overflow:hidden;box-shadow:0 0 0 1px #3a3220,0 20px 60px #0008;background:#000}
+.phone iframe{width:390px;height:780px;border:0;transform:scale(.7179);transform-origin:top right}
+.side{position:sticky;top:12px;align-self:start}
+.out{word-break:break-all;direction:ltr;text-align:left;font-size:12px;background:#0e0d0a;border:1px dashed var(--line);border-radius:10px;padding:10px;color:#cfc3a6;max-height:90px;overflow:auto}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.b{border:0;border-radius:10px;padding:10px 14px;font:700 14px Tajawal;cursor:pointer;background:var(--gold);color:#000;text-decoration:none;display:inline-block}
+.b.o{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.b.g{background:#25d366;color:#04230f}
+.note{font-size:12px;color:var(--mute);margin-top:8px}
+.tip{background:#1d1a12;border-right:3px solid var(--gold);padding:10px 12px;border-radius:8px;font-size:13px;color:#cfc3a6;margin-bottom:16px}
+</style>
+</head>
+<body>
+<header><h1>جهّز دعوة</h1><p>عبّي معلومات الزبون، بتشوف الدعوة بتتغير قدامك، وبالآخر بتاخذ الرابط جاهز.</p></header>
+<div class="wrap">
+<form id="f" autocomplete="off" onsubmit="return false">
+ <div class="tip">عندك رابط دعوة قديم وبدك تعدّل عليه؟ الصقه هون:
+  <input id="load" dir="ltr" placeholder="https://zaidall89.github.io/Kart/noir/?i=...">
+ </div>
+
+ <div class="card"><h2><i>1</i>التصميم والمناسبة</h2>
+  <div class="row">
+   <label>التصميم<select id="s"></select></label>
+   <label>المناسبة<select id="occ"></select></label>
+  </div>
+  <label>عنوان الظرف (نوع الدعوة)<input id="k"></label>
+  <label>الجملة الافتتاحية<textarea id="p" rows="2"></textarea></label>
+ </div>
+
+ <div class="card"><h2><i>2</i>الأسماء</h2>
+  <div class="row couple"><label>اسم العريس<input id="g"></label><label>اسم العروس<input id="b"></label></div>
+  <div class="single"><label>اسم صاحب المناسبة<input id="n"></label></div>
+  <label>سطر تحت الأسماء <small>(اختياري: أسماء الأهل، التخصص، الجامعة…)</small><input id="f2"></label>
+  <label class="agebox">العمر <small>(الرقم الكبير بتصميم الذهبي)</small><input id="y" inputmode="numeric" maxlength="3"></label>
+ </div>
+
+ <div class="card"><h2><i>3</i>الموعد والمكان</h2>
+  <div class="row"><label>التاريخ<input id="dt" type="date"></label><label>الساعة<input id="tm" type="time"></label></div>
+  <div class="row"><label>اسم القاعة / المكان<input id="v"></label><label>المنطقة<input id="a" placeholder="عمّان، خلدا"></label></div>
+  <label>رابط الموقع من خرائط Google <small>(اختياري: إذا فاضي بندوّر على اسم المكان)</small><input id="m" dir="ltr" placeholder="https://maps.app.goo.gl/..."></label>
+  <label>نص العدّاد<input id="c"></label>
+ </div>
+
+ <div class="card"><h2><i>4</i>إضافات</h2>
+  <label>آية أو عبارة <small>(اختياري)</small><textarea id="q" rows="2"></textarea></label>
+  <label>مصدرها <small>(اختياري)</small><input id="r"></label>
+  <label>رقم واتساب الزبون <small>(ردود تأكيد الحضور بتوصله هو)</small><input id="w" dir="ltr" inputmode="tel" placeholder="07XXXXXXXX"></label>
+ </div>
+</form>
+
+<div class="side">
+ <div class="phone"><iframe id="pv" title="معاينة"></iframe></div>
+ <div class="card" style="margin-top:16px"><h2>رابط الدعوة</h2>
+  <div class="out" id="link">…</div>
+  <div class="btns"><button class="b" id="cp">انسخ</button><a class="b o" id="op" target="_blank">افتح</a></div>
+  <h2 style="margin-top:16px">صفحة الإرسال للزبون</h2>
+  <div class="out" id="slink">…</div>
+  <div class="btns"><button class="b o" id="cps">انسخ</button><a class="b g" id="toc" target="_blank">ابعثها للزبون واتساب</a></div>
+  <p class="note">الزبون بيفتح صفحة الإرسال، بيكتب أسماء معازيمه، وبتطلعله دعوة باسم كل واحد مع زر واتساب.</p>
+ </div>
+</div>
+</div>
+<script src="../assets/link.js"></script>
+<script>
+const {DESIGNS,GROUPS,OCC,pack,unpack,phone,invite,sendPage,who,copy}=KART;
+const $=id=>document.getElementById(id);
+// القوائم
+$('s').innerHTML=GROUPS.map(([t,ids])=>`<optgroup label="${t}">${ids.map(id=>`<option value="${id}">${DESIGNS.find(d=>d[0]===id)[1]}</option>`).join('')}</optgroup>`).join('');
+$('occ').innerHTML=Object.entries(OCC).map(([k,o])=>`<option value="${k}">${o[0]}</option>`).join('');
+const single=()=>!!OCC[$('occ').value][4];
+const setOcc=k=>{const o=OCC[k];$('occ').value=k;$('k').value=o[1];$('p').value=o[2];$('c').value=o[3];layout()};
+const layout=()=>{const s=single();document.querySelector('.couple').classList.toggle('hide',s);document.querySelector('.single').classList.toggle('hide',!s);document.querySelector('.agebox').classList.toggle('hide',$('s').value!=='birthday-gold')};
+$('s').onchange=()=>{setOcc(DESIGNS.find(d=>d[0]===$('s').value)[2]);upd()};
+$('occ').onchange=()=>{setOcc($('occ').value);upd()};
+
+const data=()=>{const s=single(),o={k:$('k').value.trim(),p:$('p').value.trim(),f:$('f2').value.trim(),d:($('dt').value||'2027-06-25')+'T'+($('tm').value||'20:00'),v:$('v').value.trim(),a:$('a').value.trim(),m:$('m').value.trim(),q:$('q').value.trim(),r:$('r').value.trim(),w:phone($('w').value),c:$('c').value.trim()};
+ if(s)o.n=$('n').value.trim()||'—';else{o.g=$('g').value.trim()||'—';o.b=$('b').value.trim()||'—'}
+ if($('s').value==='birthday-gold')o.y=$('y').value.replace(/\D/g,'').slice(0,3);
+ for(const k of['m','w','y'])if(!o[k])delete o[k];
+ return o};
+const fill=(s,o)=>{$('s').value=s;const occ=Object.keys(OCC).find(k=>OCC[k][1]===o.k&&!!OCC[k][4]===!!o.n)||DESIGNS.find(d=>d[0]===s)[2];$('occ').value=occ;
+ const [d,t]=(o.d||'').split('T');$('dt').value=d||'';$('tm').value=t||'';
+ for(const[id,k]of[['k','k'],['p','p'],['g','g'],['b','b'],['n','n'],['f2','f'],['v','v'],['a','a'],['m','m'],['q','q'],['r','r'],['c','c'],['y','y']])$(id).value=o[k]||'';
+ $('w').value=o.w?('0'+o.w.replace(/^962/,'')):'';layout()};
+
+let t,last='';
+const upd=()=>{clearTimeout(t);t=setTimeout(async()=>{const s=$('s').value,o=data(),i=await pack(o),L=invite(s,i),S=sendPage(s,i);
+ $('link').textContent=L;$('op').href=L;$('slink').textContent=S;
+ const msg=`أهلاً 🌸\nدعوتك جاهزة، هاي شكلها:\n${L}\n\nومن هاي الصفحة بتبعث الدعوة لكل معزوم باسمه:\n${S}`;
+ $('toc').href='https://wa.me/'+(o.w||'')+'?text='+encodeURIComponent(msg);
+ if(L!==last){last=L;$('pv').src=L+'#open'}
+ localStorage.setItem('kart-make',JSON.stringify({s,o}))},350)};
+$('f').addEventListener('input',upd);
+$('cp').onclick=e=>copy($('link').textContent,e.target);
+$('cps').onclick=e=>copy($('slink').textContent,e.target);
+$('load').addEventListener('input',async e=>{try{const u=new URL(e.target.value.trim()),i=u.searchParams.get('i');let s=u.searchParams.get('s')||u.pathname.split('/').filter(Boolean).pop();if(!i||!DESIGNS.some(d=>d[0]===s))return;fill(s,await unpack(i));e.target.value='';upd()}catch(_){}});
+
+// البداية: آخر مسودّة أو مثال
+(()=>{let saved;try{saved=JSON.parse(localStorage.getItem('kart-make'))}catch(_){}
+ if(saved&&saved.s){fill(saved.s,saved.o)}else{$('s').value='noir';setOcc('w');$('g').value='يوسف';$('b').value='ريم';$('v').value='قاعة القصر';$('a').value='عمّان، عبدون';$('dt').value='2027-06-25';$('tm').value='19:30'}
+ layout();upd()})();
+</script>
+</body>
+</html>
