@@ -1,0 +1,104 @@
+/* كرت — محرّك الدعوة. كل صفحة دعوة بتعرّف window.INVITE وبعدين بتحمّل هاد الملف */
+{
+ const C=window.INVITE||{};
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const [dPart,tPart='19:00']=(C.date||'2027-06-25T19:30').split('T');
+ const [Y,M,D]=dPart.split('-').map(Number),[h,mi]=tPart.split(':').map(Number);
+ const when=new Date(Y,M-1,D,h,mi);
+ const fmt=o=>new Intl.DateTimeFormat('ar-JO-u-nu-latn',o).format(when);
+ const hr=h%12||12,ampm=h<12?'صباحاً':'مساءً';
+ const time=`${hr}:${String(mi).padStart(2,'0')} ${ampm}`;
+ const to=new URLSearchParams(location.search).get('to');
+ const initials=C.initials||((C.groom||' ')[0]+'·'+(C.bride||' ')[0]);
+ const map=C.map||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.mapQuery||C.address||''));
+
+ const app=document.getElementById('app');
+ app.innerHTML=`
+ <div class="stage" id="stage">
+  ${to?`<p class="to">إلى<b>${esc(to)}</b></p>`:`<p class="to">${esc(C.type||'دعوة')}<b>${esc(C.groom)} و ${esc(C.bride)}</b></p>`}
+  <button class="env" id="env" aria-label="افتح الدعوة">
+   <span class="e-back"></span>
+   <span class="e-letter"><span class="foil">${esc(C.groom)} و ${esc(C.bride)}</span></span>
+   <span class="e-front"></span>
+   <span class="e-lines"><svg viewBox="0 0 142 100" preserveAspectRatio="none"><path d="M0 0 L71 54 L142 0" fill="none" stroke="var(--env-line,var(--accent))" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x=".5" y=".5" width="141" height="99" fill="none" stroke="var(--env-line,var(--accent))" stroke-opacity=".5" vector-effect="non-scaling-stroke"/></svg></span>
+   <span class="e-flap"></span>
+   <span class="e-seal"><span>${esc(C.seal||initials)}</span></span>
+  </button>
+  <p class="hint"><i></i>اضغط لفتح الدعوة</p>
+ </div>
+ <main id="inv">
+  <header>
+   ${C.ornament?`<div class="rv">${C.ornament}</div>`:''}
+   <p class="pre rv">${esc(C.pre||'يتشرّفون بدعوتكم لحضور حفل الزفاف')}</p>
+   <h1 class="rv"><span class="foil">${esc(C.groom)}</span><span class="and">و</span><span class="foil">${esc(C.bride)}</span></h1>
+   ${C.families?`<p class="fam rv">${esc(C.families)}</p>`:''}
+  </header>
+  <div class="date rv">
+   <p><b>${fmt({weekday:'long'})}</b>${fmt({month:'long'})}</p>
+   <div class="day foil">${D}</div>
+   <p><b>${Y}</b>${time}</p>
+  </div>
+  <section class="rv">
+   <p class="cd-t">${when>new Date()?'باقي على الفرح':'اليوم الموعود'}</p>
+   <div class="cd"><div><b id="dd">0</b><small>يوم</small></div><div><b id="hh">0</b><small>ساعة</small></div><div><b id="mm">0</b><small>دقيقة</small></div><div><b id="ss">0</b><small>ثانية</small></div></div>
+  </section>
+  ${C.quote?`<section class="rv"><blockquote>${esc(C.quote)}${C.quoteBy?`<small>${esc(C.quoteBy)}</small>`:''}</blockquote></section>`:''}
+  <section class="venue rv">
+   <h2 class="foil">المكان</h2>
+   <p class="v">${esc(C.venue)}</p>
+   <p class="a">${esc(C.address)}</p>
+   <a class="btn" href="${esc(map)}" target="_blank" rel="noopener">افتح الموقع على الخريطة</a>
+  </section>
+  <section class="rv">
+   <h2 class="foil">تأكيد الحضور</h2>
+   <form id="f">
+    <label for="nm">الاسم</label>
+    <input type="text" id="nm" placeholder="اكتب اسمك" required value="${esc(to||'')}">
+    <label>هل ستحضر؟</label>
+    <div class="opts"><label><input type="radio" name="a" id="yes" checked> سأحضر</label><label><input type="radio" name="a" id="no"> أعتذر</label></div>
+    <label>عدد الأشخاص</label>
+    <div class="cnt"><button type="button" id="minus" aria-label="أقل">−</button><output id="n">1</output><button type="button" id="plus" aria-label="أكثر">+</button></div>
+    <div style="height:18px"></div>
+    <button type="submit">أرسل التأكيد</button>
+   </form>
+   <div class="done" id="ok"></div>
+  </section>
+  <footer class="rv">صُمّمت بحب من <b class="foil">كرت</b>${C.demo?'<div class="demo">نموذج تجريبي: الأسماء والمكان والتاريخ وهمية.</div>':''}</footer>
+ </main>`;
+
+ const $=id=>document.getElementById(id);
+ document.querySelectorAll('.rv').forEach((e,i)=>e.style.transitionDelay=Math.min(i,6)*0.12+'s');
+ const reveal=()=>requestAnimationFrame(()=>document.body.classList.add('shown'));
+ const stage=$('stage'),env=$('env');
+ if(location.hash==='#open'){stage.remove();reveal()}
+ else{
+  document.body.classList.add('locked');
+  env.addEventListener('click',()=>{
+   if(env.classList.contains('open'))return;
+   env.classList.add('open');
+   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   setTimeout(()=>{stage.classList.add('gone');document.body.classList.remove('locked');scrollTo(0,0);reveal()},still?100:1900);
+   setTimeout(()=>stage.remove(),still?1000:2900);
+  });
+ }
+
+ const tick=()=>{let s=Math.max(0,Math.floor((when-new Date())/1000));
+  $('dd').textContent=Math.floor(s/86400);s%=86400;
+  $('hh').textContent=Math.floor(s/3600);s%=3600;
+  $('mm').textContent=Math.floor(s/60);$('ss').textContent=s%60};
+ tick();setInterval(tick,1000);
+
+ let n=1;
+ $('plus').onclick=()=>{if(n<15)$('n').textContent=++n};
+ $('minus').onclick=()=>{if(n>1)$('n').textContent=--n};
+ $('f').addEventListener('submit',e=>{e.preventDefault();
+  const name=$('nm').value.trim(),yes=$('yes').checked,ok=$('ok');ok.textContent='';
+  const t=document.createElement('strong');t.className='foil';t.textContent=yes?`شكراً ${name}، بانتظاركم`:`شكراً ${name}، نتمنى نشوفكم قريباً`;
+  const p=document.createElement('div');p.style.fontSize='14px';
+  p.textContent=yes?(n==1?'تم تسجيل حضور شخص واحد.':n==2?'تم تسجيل حضور شخصين.':`تم تسجيل حضور ${n} أشخاص.`):'تم تسجيل اعتذارك.';
+  ok.append(t,p);
+  if(C.wa){const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';
+   a.href='https://wa.me/'+C.wa+'?text='+encodeURIComponent((yes?'تأكيد حضور: ':'اعتذار: ')+name+(yes?' — عدد الأشخاص: '+n:''));
+   a.textContent='أرسل الرد على واتساب';ok.append(a)}
+  ok.classList.add('on');$('f').style.display='none'});
+}

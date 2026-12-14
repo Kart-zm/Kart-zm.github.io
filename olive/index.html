@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوة الزيتون</title>
+<meta name="claude:search" content="نموذج دعوة عرس إلكترونية فخمة بالأخضر الزيتوني والذهبي تبدأ بظرف زيتوني مختوم ينفتح عند الضغط، فيها غصن زيتون مرسوم، وأسماء العروسين بخط نسخ عربي وعدّاد تنازلي وبيت شعر وموقع القاعة وتأكيد حضور.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/invite.css">
+<style>
+:root{color-scheme:dark;--bg:#27301f;--ink:#f3eedc;--soft:#bcb79b;--accent:#d6b86a;--foil:linear-gradient(135deg,#f3dc9c,#c9a24f 55%,#9c7a32);--card:#2f3a25;--line:#46523a;--stage:radial-gradient(ellipse at 50% 40%,#3a4730,#1d2417 75%);--env:#3b4830;--env2:#33402a;--env3:#435238;--paper:#f4efdf;--seal:radial-gradient(circle at 40% 35%,#9a4a2c,#5c2414);--seal-ink:#f3dc9c;--f-title:"Scheherazade New",serif;--f-body:Tajawal,Tahoma,sans-serif;--w-body:300;--btn:linear-gradient(135deg,#f3dc9c,#c9a24f);--btn-ink:#1d2417;--r:10px;--f-num:Tajawal,sans-serif;--names:clamp(54px,15vw,80px);}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const OL=(()=>{let s='<svg class="orn" viewBox="0 0 300 130"><path d="M20 96 Q150 10 282 70" fill="none" stroke="#c9a24f" stroke-width="2" stroke-linecap="round"/>';const P=t=>[(1-t)**2*20+2*(1-t)*t*150+t*t*282,(1-t)**2*96+2*(1-t)*t*10+t*t*70];for(let i=1;i<14;i++){const t=i/14,[x,y]=P(t),[x2,y2]=P(t+.01),a=Math.atan2(y2-y,x2-x)*180/Math.PI,side=i%2?-1:1;s+=`<ellipse cx="${x}" cy="${y}" rx="16" ry="4.5" transform="rotate(${a+side*38} ${x} ${y}) translate(${14} 0)" fill="${i%3?'#8fa36a':'#b2c08a'}"/>`;if(i%4==2)s+=`<ellipse cx="${x}" cy="${y+side*10}" rx="5.5" ry="7" fill="#1d2417" stroke="#c9a24f" stroke-width="1"/>`}return s+'</svg>'})();
+window.INVITE={
+ "type": "دعوة زفاف",
+ "pre": "بفرحٍ يملأ القلوب، ندعوكم لحضور حفل زفاف",
+ "groom": "عمر",
+ "bride": "سلمى",
+ "families": "نجل السيد زياد العمري · كريمة السيد نبيل حدّاد",
+ "date": "2027-09-10T19:00",
+ "venue": "مزرعة الزيتونة للمناسبات",
+ "address": "جرش، الطريق السياحي",
+ "mapQuery": "جرش الأردن",
+ "quote": "على هذه الأرض ما يستحقّ الحياة",
+ "quoteBy": "محمود درويش",
+ "demo": true,
+ "wa": ""
+};
+window.INVITE.ornament=OL;
+</script>
+<script src="../assets/invite.js"></script>
+</body>
+</html>

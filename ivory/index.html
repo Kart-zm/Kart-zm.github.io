@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوة العاجي</title>
+<meta name="claude:search" content="نموذج دعوة عرس إلكترونية عصرية بالأبيض العاجي وذهبي الشمبانيا تبدأ بظرف فاتح مختوم ينفتح عند الضغط، فيها قوس بخطوط رفيعة وأغصان، وأسماء العروسين بخط عربي أنيق وعدّاد تنازلي وموقع القاعة وتأكيد حضور.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Alexandria:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/invite.css">
+<style>
+:root{color-scheme:light;--bg:#fbfaf7;--ink:#1f1d1a;--soft:#7b746a;--accent:#b0905a;--foil:linear-gradient(135deg,#8f7040,#c9ab72 50%,#8f7040);--card:#ffffff;--line:#e8e0d2;--stage:linear-gradient(#f3eee5,#e9e1d3);--env:#e4dac8;--env2:#efe8dc;--env3:#e9e0d0;--paper:#fff;--seal:radial-gradient(circle at 40% 35%,#d9be86,#9a7a45);--seal-ink:#fff;--env-line:#c9ab72;--f-title:Amiri,serif;--f-body:Alexandria,Tahoma,sans-serif;--w-body:300;--btn:#1f1d1a;--btn-ink:#fbfaf7;--r:4px;--r-btn:4px;--f-num:Alexandria,sans-serif;--names:clamp(54px,16vw,84px);}
+h1 .and{font-family:Alexandria,sans-serif;font-weight:300}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const sprig=(x,y,dir)=>{let s=`<path d="M${x} ${y} q${dir*14} -40 ${dir*4} -78" fill="none" stroke="#b0905a"/>`;for(let i=1;i<6;i++){const yy=y-i*13,xx=x+dir*(Math.sin(i/2)*8);s+=`<ellipse cx="${xx+dir*7}" cy="${yy}" rx="7" ry="2.6" transform="rotate(${dir*-30} ${xx+dir*7} ${yy})" fill="#c9ab72"/><ellipse cx="${xx-dir*6}" cy="${yy-5}" rx="6" ry="2.3" transform="rotate(${dir*30} ${xx-dir*6} ${yy-5})" fill="#d9c49b"/>`}return s};
+const ORN=`<svg class="orn" viewBox="0 0 240 190"><g fill="none" stroke="#b0905a" stroke-width="1.2"><path d="M62 190 V96 Q62 34 120 8 Q178 34 178 96 V190"/><path d="M74 190 V100 Q74 46 120 22 Q166 46 166 100 V190" stroke-width=".6"/></g><circle cx="120" cy="8" r="3" fill="#b0905a"/>${sprig(52,190,-1)}${sprig(188,190,1)}</svg>`;
+window.INVITE={
+ "type": "دعوة زفاف",
+ "pre": "بكل الحب، ندعوكم لمشاركتنا فرحة زفاف",
+ "groom": "أحمد",
+ "bride": "ليلى",
+ "families": "نجل السيد محمود الخطيب · كريمة السيد خالد النجار",
+ "date": "2027-07-16T20:00",
+ "venue": "فندق ومنتجع الياسمين، القاعة الكبرى",
+ "address": "عمّان، الدوار السابع",
+ "mapQuery": "الدوار السابع عمان",
+ "quote": "«وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً»",
+ "quoteBy": "سورة الروم",
+ "demo": true,
+ "wa": ""
+};
+window.INVITE.ornament=ORN;
+</script>
+<script src="../assets/invite.js"></script>
+</body>
+</html>
