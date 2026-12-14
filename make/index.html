@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>كرت · جهّز دعوة</title>
+<link rel="apple-touch-icon" href="../brand/kart-profile-gold.png">
+<link rel="icon" href="../brand/kart-profile-gold.png">
+<meta name="apple-mobile-web-app-title" content="جهّز دعوة">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -42,6 +45,7 @@ textarea{min-height:64px;resize:vertical}
 .upl img{width:54px;height:54px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .tagp{font-size:11px;color:#000;background:var(--gold);border-radius:20px;padding:1px 8px;font-weight:700}
 summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}summary h2{margin:0!important}details[open] summary h2{margin-bottom:12px!important}
+.newc{margin-right:auto}
 .tip{background:#1d1a12;border-right:3px solid var(--gold);padding:10px 12px;border-radius:8px;font-size:13px;color:#cfc3a6;margin-bottom:16px}
 .pvb,.pvx{display:none}
 @media(max-width:900px){
@@ -56,7 +60,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 </style>
 </head>
 <body>
-<header><h1>جهّز دعوة</h1><p>عبّي معلومات الزبون، بتشوف الدعوة بتتغير قدامك، وبالآخر بتاخذ الرابط جاهز.</p></header>
+<header><h1>جهّز دعوة</h1><p>عبّي معلومات الزبون، بتشوف الدعوة بتتغير قدامك، وبالآخر بتاخذ الرابط جاهز.</p><button class="b newc" type="button" id="newc">➕ زبون جديد</button></header>
 <div class="wrap">
 <form id="f" autocomplete="off" onsubmit="return false">
  <div class="tip">عندك رابط دعوة قديم وبدك تعدّل عليه؟ الصقه هون:
@@ -190,6 +194,7 @@ $('cpg').onclick=e=>copy($('glink').textContent,e.target);
 $('load').addEventListener('input',async e=>{try{const u=new URL(e.target.value.trim()),i=u.searchParams.get('i');let s=u.searchParams.get('s')||u.pathname.split('/').filter(Boolean).pop();if(!i||!DESIGNS.some(d=>d[0]===s))return;fill(s,await unpack(i));e.target.value='';upd()}catch(_){}});
 
 // البداية: آخر مسودّة أو مثال
+$('newc').onclick=()=>{if(confirm('بدك تبلش دعوة جديدة لزبون جديد؟ المعلومات الحالية بتنمسح من الصفحة (روابط الزبون القديم بتضل شغالة).')){localStorage.removeItem('kart-make');location.reload()}};
 (()=>{let saved;try{saved=JSON.parse(localStorage.getItem('kart-make'))}catch(_){}
  if(saved&&saved.s){fill(saved.s,saved.o)}else{$('s').value='noir';setOcc('w');$('g').value='يوسف';$('b').value='ريم';$('v').value='قاعة القصر';$('a').value='عمّان، عبدون';$('dt').value='2027-06-25';$('tm').value='19:30'}
  checkSrv();planUI();layout();upd()})();
