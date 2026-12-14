@@ -1,5 +1,7 @@
-import json, os
+import json, os, hashlib
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# رقم نسخة من محتوى الملفات المشتركة: لما يتغيروا، الجوالات بتجيب النسخة الجديدة بدل القديمة
+VER=hashlib.md5(b''.join(open(os.path.join(ROOT,'assets',f),'rb').read() for f in ('invite.css','invite.js'))).hexdigest()[:8]
 
 PAGE='''<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -10,7 +12,7 @@ PAGE='''<!DOCTYPE html>
 <meta name="claude:search" content="{search}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/invite.css">
+<link rel="stylesheet" href="../assets/invite.css?v={ver}">
 <style>
 :root{{color-scheme:{scheme};{vars}}}
 {extra}
@@ -23,7 +25,7 @@ PAGE='''<!DOCTYPE html>
 window.INVITE={cfg};
 {post}
 </script>
-<script src="../assets/invite.js"></script>
+<script src="../assets/invite.js?v={ver}"></script>
 </body>
 </html>
 '''
@@ -235,7 +237,7 @@ return `<svg class="orn" viewBox="0 0 280 190"><defs><linearGradient id="rg" x1=
 
 for k,t in themes.items():
     os.makedirs(f'{ROOT}/{k}',exist_ok=True)
-    html=PAGE.format(title=t['title'],search=t['search'],fonts=t['fonts'],scheme=t['scheme'],vars=t['vars'],extra=t['extra'],pre=t['pre'],
+    html=PAGE.format(ver=VER,title=t['title'],search=t['search'],fonts=t['fonts'],scheme=t['scheme'],vars=t['vars'],extra=t['extra'],pre=t['pre'],
         cfg=json.dumps(t['cfg'],ensure_ascii=False,indent=1),post=t['post'])
     open(f'{ROOT}/{k}/index.html','w',encoding='utf-8').write(html)
 print('written',list(themes))
