@@ -91,9 +91,10 @@ input[type=text]{width:100%;font:16px Alexandria,sans-serif;padding:12px 14px;bo
   const ready=()=>{c=paint(cv)};
   document.fonts.ready.then(ready);
   const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-  const check=()=>{const d=c.getImageData(0,0,cv.width,cv.height).data;let clear=0,tot=0;for(let k=3;k<d.length;k+=64){tot++;if(d[k]<40)clear++}if(clear/tot>.45)reveal(i)};
-  const scr=e=>{if(!down||!c)return;const[x,y]=pos(e);c.globalCompositeOperation='destination-out';c.beginPath();c.arc(x,y,Math.max(14,cv.clientWidth*.12),0,7);c.fill();if(++n%6==0)check()};
-  cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);scr(e)});
+  const check=()=>{const d=c.getImageData(0,0,cv.width,cv.height).data;let clear=0,tot=0;for(let k=3;k<d.length;k+=64){tot++;if(d[k]<40)clear++}if(clear/tot>.4)reveal(i)};
+  let last=null;
+  const scr=e=>{if(!down||!c)return;const[x,y]=pos(e),r=Math.max(14,cv.clientWidth*.12);c.globalCompositeOperation='destination-out';c.lineCap='round';c.lineWidth=r*2;c.beginPath();const[a,b]=last||[x,y];c.moveTo(a,b);c.lineTo(x+.01,y);c.stroke();last=[x,y];if(++n%5==0)check()};
+  cv.addEventListener('pointerdown',e=>{down=true;last=null;cv.setPointerCapture(e.pointerId);scr(e)});
   cv.addEventListener('pointermove',scr);
   cv.addEventListener('pointerup',()=>{down=false;c&&check()});
   cv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal(i)}});
