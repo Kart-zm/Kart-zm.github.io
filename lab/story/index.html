@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوة ستوري</title>
+<meta name="claude:search" content="دعوة عرس إلكترونية على شكل ستوري إنستغرام: شاشات ملوّنة متتالية بأشرطة تقدّم فوق، تحكي قصة العروسين من فنجان قهوة إلى الخاتم، ثم الأسماء والتاريخ والعدّاد والمكان وتأكيد الحضور. الضغط على الطرف ينقل للشاشة التالية أو السابقة، والضغط المطوّل يوقف.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:#111;color:#fff;font:400 17px/1.7 "Readex Pro",Tahoma,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+.story{position:relative;height:100%;max-width:480px;margin:0 auto;overflow:hidden;touch-action:manipulation}
+.bars{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;gap:4px;padding:12px 12px 0;direction:ltr;flex-direction:row-reverse}
+.bars i{flex:1;height:3px;border-radius:2px;background:#ffffff55;overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:#fff}
+.bars i.full b{width:100%}
+.brand{position:absolute;top:24px;right:14px;z-index:5;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.brand span{width:30px;height:30px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font:700 13px "Reem Kufi",sans-serif}
+.s{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 26px 70px;visibility:hidden}
+.s.on{visibility:visible}
+.s h2{font:700 clamp(38px,11vw,54px)/1.2 "Reem Kufi",sans-serif;margin:0}
+.s p{margin:10px 0 0;font-size:19px;opacity:.92;max-width:22em}
+.s svg{width:min(70%,260px);height:auto;margin-bottom:22px}
+@media(prefers-reduced-motion:no-preference){.s.on>*{animation:in .8s cubic-bezier(.2,.8,.2,1) both}.s.on>*:nth-child(2){animation-delay:.15s}.s.on>*:nth-child(3){animation-delay:.3s}.s.on>*:nth-child(4){animation-delay:.45s}.s.on>*:nth-child(5){animation-delay:.6s}}
+@keyframes in{from{opacity:0;transform:translateY(26px) scale(.97)}}
+.big{font:700 clamp(96px,30vw,150px)/1 "Reem Kufi",sans-serif}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:340px;margin-top:22px}
+.cd div{background:#00000022;border-radius:14px;padding:10px 2px}
+.cd b{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.cd small{font-size:13px;opacity:.85}
+.act{position:relative;z-index:6;width:100%;max-width:340px}
+.btn,button.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:16px;font:600 17px "Readex Pro",sans-serif;cursor:pointer;text-decoration:none;margin-top:12px}
+.btn{border:2px solid #fff;color:#fff}
+button.go{border:0;background:#fff;color:#264653}
+input[type=text]{width:100%;font:16px "Readex Pro",sans-serif;padding:13px 16px;border-radius:14px;border:0;margin-top:16px;color:#111;-webkit-user-select:text;user-select:text}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+.ok{font:700 22px "Reem Kufi",sans-serif;margin-top:16px}
+.tip{position:absolute;bottom:22px;left:0;right:0;z-index:5;text-align:center;font-size:13px;opacity:.75;pointer-events:none}
+.paused .tip::after{content:" · متوقف"}
+.demo{font-size:12px;opacity:.7}
+.nav{position:absolute;top:60px;bottom:0;width:35%;z-index:4;background:none;border:0;padding:0;cursor:pointer}
+.nav.n{left:0}.nav.p{right:0}
+.nav:focus-visible{outline:2px solid #fff;outline-offset:-6px}
+</style>
+</head>
+<body>
+<div class="story" id="st">
+ <div class="bars" id="bars"></div>
+ <div class="brand"><span>كرت</span>دعوة زفاف</div>
+ <button class="nav p" id="prev" aria-label="الشاشة السابقة"></button>
+ <button class="nav n" id="next" aria-label="الشاشة التالية"></button>
+
+ <section class="s" style="background:#ff5a5f">
+  <svg viewBox="0 0 200 120" aria-hidden="true"><g fill="#fff"><path d="M100 10 l8 22 22 8 -22 8 -8 22 -8 -22 -22 -8 22 -8z"/><path d="M40 60 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4z" opacity=".7"/><path d="M160 66 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z" opacity=".8"/></g></svg>
+  <h2>عندنا خبر حلو</h2>
+  <p>وبدنا نحكيلك الحكاية من أولها</p>
+ </section>
+
+ <section class="s" style="background:#1d3557">
+  <svg viewBox="0 0 220 150" aria-hidden="true"><path d="M40 70 h60 v34 a30 30 0 0 1 -30 30 a30 30 0 0 1 -30 -30z" fill="#f1faee"/><path d="M100 80 a12 12 0 0 1 0 24" fill="none" stroke="#f1faee" stroke-width="6"/><path d="M120 70 h60 v34 a30 30 0 0 1 -30 30 a30 30 0 0 1 -30 -30z" fill="#a8dadc"/><path d="M180 80 a12 12 0 0 1 0 24" fill="none" stroke="#a8dadc" stroke-width="6"/><path d="M110 52 c-14 -12 -20 -30 -4 -36 c8 -3 12 4 4 10 c8 -6 12 1 4 10z" fill="#ff5a5f"/><path d="M68 62 q-8 -12 0 -22 q8 -10 0 -20 M150 62 q-8 -12 0 -22 q8 -10 0 -20" fill="none" stroke="#f1faee" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>
+  <h2>بلّشت بفنجان قهوة</h2>
+  <p>بكافتيريا الجامعة، سنة 2019. هو طلب قهوة سادة، وهي طلبت حلوة… ومن يومها صاروا يطلبوها مضبوطة</p>
+ </section>
+
+ <section class="s" style="background:#f4a261;color:#2b1a10">
+  <svg viewBox="0 0 200 170" aria-hidden="true"><circle cx="100" cy="110" r="46" fill="none" stroke="#2b1a10" stroke-width="10"/><path d="M78 56 l22 -30 22 30 -22 14z" fill="#fff" stroke="#2b1a10" stroke-width="4" stroke-linejoin="round"/><path d="M78 56 h44 M100 26 v44" stroke="#2b1a10" stroke-width="2"/><g fill="#2b1a10"><path d="M40 40 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/><path d="M160 30 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/></g></svg>
+  <h2>وبعد 6 سنين… قالت نعم</h2>
+  <p>والحكاية بتكمل، وإنت جزء منها</p>
+ </section>
+
+ <section class="s" style="background:#2a9d8f">
+  <p style="margin:0 0 8px">يتشرّفون بدعوتكم لحضور حفل زفافهم</p>
+  <h2 style="font-size:clamp(56px,17vw,84px)">سامر</h2>
+  <p style="font:700 28px 'Reem Kufi',sans-serif;margin:0">و</p>
+  <h2 style="font-size:clamp(56px,17vw,84px)">جنى</h2>
+ </section>
+
+ <section class="s" style="background:#e9c46a;color:#2b2210">
+  <p style="margin:0;font-size:22px">الجمعة</p>
+  <div class="big">10</div>
+  <p style="margin:0;font:700 28px 'Reem Kufi',sans-serif">أيلول 2027</p>
+  <p style="margin:4px 0 0">الساعة 8:00 مساءً</p>
+  <div class="cd"><div><b id="dd">0</b><small>يوم</small></div><div><b id="hh">0</b><small>ساعة</small></div><div><b id="mm">0</b><small>دقيقة</small></div><div><b id="ss">0</b><small>ثانية</small></div></div>
+ </section>
+
+ <section class="s" style="background:#264653">
+  <h2 style="font-size:clamp(34px,10vw,46px)">بنستناك</h2>
+  <p>فندق الريم، القاعة الكبرى · عمّان، الشميساني</p>
+  <div class="act">
+   <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%B4%D9%85%D9%8A%D8%B3%D8%A7%D9%86%D9%8A" target="_blank" rel="noopener">افتح الموقع على الخريطة</a>
+   <form id="f"><input type="text" id="nm" required placeholder="اكتب اسمك"><button class="go" type="submit">أكيد جاي!</button></form>
+   <p class="ok" id="ok" hidden></p>
+   <button class="btn" type="button" id="again" style="background:none">شوف الستوري من الأول</button>
+  </div>
+  <p class="demo">نموذج تجريبي من مختبر كرت: الأسماء والقصة والمكان والتاريخ وهمية.</p>
+ </section>
+
+ <p class="tip" id="tip">اضغط على اليسار للتالي · اضغط مطوّلاً للإيقاف</p>
+</div>
+<script>
+{
+ const $=id=>document.getElementById(id);
+ const S=[...document.querySelectorAll('.s')],D=5500,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ $('bars').innerHTML=S.map(()=>'<i><b></b></i>').join('');
+ const B=[...document.querySelectorAll('.bars i')];
+ let cur=0,t0=0,el=0,paused=false,raf=0;
+ const show=i=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));B.forEach((b,k)=>{b.classList.toggle('full',k<cur);b.firstChild.style.width=k<cur?'100%':'0'});el=0;t0=performance.now();$('tip').hidden=cur===S.length-1};
+ const loop=t=>{if(!paused&&cur<S.length-1){el+=t-t0;const k=Math.min(1,el/D);B[cur].firstChild.style.width=k*100+'%';if(k>=1)show(cur+1)}t0=t;raf=requestAnimationFrame(loop)};
+ const go=d=>show(cur+d);
+ let hold=0,held=false;
+ const press=()=>{held=false;hold=setTimeout(()=>{held=true;paused=true;$('st').classList.add('paused')},350)};
+ const release=d=>{clearTimeout(hold);if(held){paused=false;$('st').classList.remove('paused')}else go(d)};
+ for(const [id,d] of [['next',1],['prev',-1]]){const b=$(id);b.addEventListener('pointerdown',press);b.addEventListener('pointerup',()=>release(d));b.addEventListener('pointerleave',()=>{clearTimeout(hold);if(held){paused=false;$('st').classList.remove('paused')}});b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(d)}})}
+ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft')go(1);if(e.key==='ArrowRight')go(-1)});
+ $('again').onclick=()=>show(0);
+ $('f').addEventListener('submit',e=>{e.preventDefault();$('ok').textContent=`يا هلا ${$('nm').value.trim()}، مكانك محجوز`;$('ok').hidden=false;$('f').hidden=true});
+ const when=new Date(2027,8,10,20,0);
+ const tick=()=>{let s=Math.max(0,Math.floor((when-new Date())/1000));$('dd').textContent=Math.floor(s/86400);s%=86400;$('hh').textContent=Math.floor(s/3600);s%=3600;$('mm').textContent=Math.floor(s/60);$('ss').textContent=s%60};
+ tick();setInterval(tick,1000);
+ show(location.hash==='#open'?3:0);
+ if(!still)raf=requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

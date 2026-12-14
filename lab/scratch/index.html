@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوة اكشط واكتشف</title>
+<meta name="claude:search" content="دعوة خطوبة إلكترونية تفاعلية بأسلوب بطاقة الكشط: يكشط الضيف بإصبعه ثلاث دوائر ذهبية لامعة ليكتشف اليوم والشهر والسنة، وعند كشفها تنطلق قصاصات احتفال وتظهر تفاصيل الحفل والعدّاد والمكان وتأكيد الحضور. ألوان وردية فاتحة وذهبية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Alexandria:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbf3ef;--ink:#2d1b22;--soft:#8a6d76;--rose:#d9798f;--gold:#c89b45;--line:#efd9d2}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.8 Alexandria,Tahoma,sans-serif;overflow-x:clip}
+main{max-width:520px;margin:0 auto;padding:28px 20px 40px;text-align:center}
+.pre{color:var(--soft);margin:0}
+h1{font:700 clamp(50px,15vw,76px)/1.2 "Aref Ruqaa",serif;margin:6px 0 4px;color:var(--rose)}
+h1 i{font-style:normal;color:var(--gold);font-size:.5em;margin:0 10px;vertical-align:middle}
+.lead{font-weight:600;font-size:19px;margin:18px 0 4px}
+.hint{color:var(--soft);font-size:14px;margin:0 0 18px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sc{position:relative;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 10px 24px #d9798f22,inset 0 0 0 2px var(--line);display:grid;place-items:center;overflow:hidden}
+.sc span{font:700 clamp(30px,10vw,46px)/1 Alexandria,sans-serif;color:var(--ink)}
+.sc small{position:absolute;bottom:14%;font-size:12px;color:var(--soft)}
+.sc canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .6s}
+.sc.clear canvas{opacity:0;pointer-events:none}
+.labels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px;color:var(--soft);font-size:14px}
+#more{display:none}
+#more.on{display:block}
+@media(prefers-reduced-motion:no-preference){#more.on>*{animation:up .8s both}#more.on>*:nth-child(2){animation-delay:.12s}#more.on>*:nth-child(3){animation-delay:.24s}#more.on>*:nth-child(4){animation-delay:.36s}}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+.big{font:700 26px/1.5 "Aref Ruqaa",serif;color:var(--rose);margin:28px 0 0}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.cd div{background:#fff;border-radius:16px;padding:12px 4px;box-shadow:inset 0 0 0 1px var(--line)}
+.cd b{display:block;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.cd small{color:var(--soft);font-size:13px}
+.card{background:#fff;border-radius:22px;padding:22px;box-shadow:inset 0 0 0 1px var(--line);margin-top:14px}
+.card h2{font:700 24px "Aref Ruqaa",serif;color:var(--rose);margin:0 0 4px}
+.card p{margin:0}.card .s{color:var(--soft);font-size:15px;margin-bottom:14px}
+.btn,button.go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font:600 16px Alexandria,sans-serif;text-decoration:none;cursor:pointer}
+.btn{border:1.5px solid var(--rose);color:var(--ink)}
+button.go{width:100%;border:0;background:var(--ink);color:#fff;margin-top:14px}
+.btn:focus-visible,button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+form{text-align:start}
+label{display:block;font-size:14px;color:var(--soft);margin:10px 0 4px}
+input[type=text]{width:100%;font:16px Alexandria,sans-serif;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.done{display:none;font:700 20px "Aref Ruqaa",serif;color:var(--rose)}.done.on{display:block}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+.skip{background:none;border:0;color:var(--soft);font:400 14px Alexandria,sans-serif;text-decoration:underline;margin-top:14px;cursor:pointer;min-height:44px}
+.demo{font-size:12px;color:var(--soft);margin-top:22px}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+ <p class="pre">عندنا خبر حلو، وبدنا تكونوا أول الناس</p>
+ <h1>كريم<i>و</i>هيا</h1>
+ <p class="lead">قرّرنا نخطب! بس إيمتى؟</p>
+ <p class="hint">اكشط الدوائر الذهبية بإصبعك واكتشف الموعد</p>
+ <div class="row" id="row"></div>
+ <div class="labels"><span>اليوم</span><span>الشهر</span><span>السنة</span></div>
+ <button class="skip" id="skip">اكشف الكل مرة وحدة</button>
+
+ <div id="more">
+  <p class="big">الجمعة 17 أيلول 2027 · الساعة 7 مساءً</p>
+  <div class="cd"><div><b id="dd">0</b><small>يوم</small></div><div><b id="hh">0</b><small>ساعة</small></div><div><b id="mm">0</b><small>دقيقة</small></div><div><b id="ss">0</b><small>ثانية</small></div></div>
+  <div class="card"><h2>المكان</h2><p><strong>حديقة البيت الأبيض</strong></p><p class="s">عمّان، دابوق</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%D8%AF%D8%A7%D8%A8%D9%88%D9%82" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></div>
+  <div class="card"><h2>رح تكون معنا؟</h2>
+   <form id="f"><label for="nm">الاسم</label><input type="text" id="nm" required placeholder="اكتب اسمك"><button class="go" type="submit">أكيد جاي!</button></form>
+   <p class="done" id="ok"></p>
+  </div>
+ </div>
+ <p class="demo">نموذج تجريبي من مختبر كرت: الأسماء والمكان والتاريخ وهمية.</p>
+</main>
+<script>
+{
+ const $=id=>document.getElementById(id);
+ const vals=[['17','أيلول'],['9','شهر'],['2027','']];
+ const row=$('row');
+ row.innerHTML=vals.map(([v],i)=>`<div class="sc" id="sc${i}"><span>${v}</span><canvas tabindex="0" aria-label="اكشط لكشف ${['اليوم','الشهر','السنة'][i]}"></canvas></div>`).join('');
+ let opened=0;const done=new Set();
+
+ const paint=(cv)=>{const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);cv.width=r.width*dpr;cv.height=r.height*dpr;const c=cv.getContext('2d');c.scale(dpr,dpr);
+  const g=c.createLinearGradient(0,0,r.width,r.height);g.addColorStop(0,'#f6e1a6');g.addColorStop(.45,'#c89b45');g.addColorStop(.6,'#f3d78e');g.addColorStop(1,'#9c7330');c.fillStyle=g;c.fillRect(0,0,r.width,r.height);
+  for(let i=0;i<70;i++){c.fillStyle=`rgba(255,255,255,${Math.random()*.5})`;c.beginPath();c.arc(Math.random()*r.width,Math.random()*r.height,Math.random()*1.6,0,7);c.fill()}
+  c.fillStyle='#fff8';c.font='600 13px Alexandria, sans-serif';c.textAlign='center';c.fillText('اكشط',r.width/2,r.height/2+5);return c};
+
+ const reveal=(i)=>{if(done.has(i))return;done.add(i);$('sc'+i).classList.add('clear');if(done.size===3)finish()};
+ document.querySelectorAll('.sc canvas').forEach((cv,i)=>{
+  let c=null,down=false,n=0;
+  const ready=()=>{c=paint(cv)};
+  document.fonts.ready.then(ready);
+  const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  const check=()=>{const d=c.getImageData(0,0,cv.width,cv.height).data;let clear=0,tot=0;for(let k=3;k<d.length;k+=64){tot++;if(d[k]<40)clear++}if(clear/tot>.45)reveal(i)};
+  const scr=e=>{if(!down||!c)return;const[x,y]=pos(e);c.globalCompositeOperation='destination-out';c.beginPath();c.arc(x,y,Math.max(14,cv.clientWidth*.12),0,7);c.fill();if(++n%6==0)check()};
+  cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);scr(e)});
+  cv.addEventListener('pointermove',scr);
+  cv.addEventListener('pointerup',()=>{down=false;c&&check()});
+  cv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal(i)}});
+ });
+ $('skip').onclick=()=>[0,1,2].forEach(reveal);
+
+ // قصاصات الاحتفال
+ const fx=$('fx'),x=fx.getContext('2d');
+ const confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;fx.width=innerWidth;fx.height=innerHeight;const cols=['#d9798f','#c89b45','#f3d78e','#8fc9c0','#2d1b22'];
+  const P=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:cols[Math.random()*5|0],a:Math.random()*6,s:(Math.random()-.5)*.3}));
+  let t=0;const step=()=>{x.clearRect(0,0,fx.width,fx.height);P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++t<200)requestAnimationFrame(step);else x.clearRect(0,0,fx.width,fx.height)};step()};
+ const finish=()=>{$('skip').style.display='none';$('more').classList.add('on');confetti();setTimeout(()=>$('more').scrollIntoView({behavior:'smooth',block:'start'}),900)};
+
+ const when=new Date(2027,8,17,19,0);
+ const tick=()=>{let s=Math.max(0,Math.floor((when-new Date())/1000));$('dd').textContent=Math.floor(s/86400);s%=86400;$('hh').textContent=Math.floor(s/3600);s%=3600;$('mm').textContent=Math.floor(s/60);$('ss').textContent=s%60};
+ tick();setInterval(tick,1000);
+ $('f').addEventListener('submit',e=>{e.preventDefault();$('ok').textContent=`يا هلا ${$('nm').value.trim()}، بنستناك!`;$('ok').classList.add('on');$('f').style.display='none'});
+ if(location.hash==='#open')[0,1,2].forEach(i=>{done.add(i);$('sc'+i).classList.add('clear')}),$('skip').style.display='none',$('more').classList.add('on');
+}
+</script>
+</body>
+</html>

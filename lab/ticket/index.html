@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوة رحلة العمر</title>
+<meta name="claude:search" content="دعوة عرس إلكترونية على شكل بطاقة صعود طائرة اسمها رحلة العمر: من مطار العزوبية إلى القفص الذهبي، فيها أسماء العروسين كركاب، والبوابة هي القاعة، والمقعد باسم الضيف، وطائرة تطير على مسار منقّط، وكود باركود، وعند قطع الكعب يظهر تأكيد الحجز والحضور. سماء زرقاء وغيوم.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#2f7fd8;--sky2:#9fd0ff;--ink:#0f1f3a;--soft:#61708a;--coral:#ff6a4d;--paper:#ffffff;--line:#dfe6f1}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:linear-gradient(180deg,var(--sky) 0,#62a8ef 45%,var(--sky2) 100%) fixed;color:var(--ink);font:400 16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;min-height:100vh;overflow-x:clip}
+.clouds{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.clouds svg{position:absolute}
+@media(prefers-reduced-motion:no-preference){.clouds svg{animation:drift linear infinite}}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+main{position:relative;max-width:460px;margin:0 auto;padding:26px 16px 40px}
+.top{color:#fff;text-align:center;margin-bottom:18px}
+.top p{margin:0;opacity:.9}
+.top h1{font:700 clamp(30px,8vw,40px)/1.3 "IBM Plex Sans Arabic",sans-serif;margin:4px 0 0}
+.pass{background:var(--paper);border-radius:22px;box-shadow:0 30px 60px #0b2a5a44;position:relative}
+.head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--ink);color:#fff;border-radius:22px 22px 0 0}
+.head b{font-weight:700;font-size:18px}
+.head span{font:600 13px "IBM Plex Mono",monospace;color:#9fc4ff}
+.route{display:grid;grid-template-columns:1fr minmax(0,1.4fr) 1fr;align-items:center;padding:22px 20px 8px;gap:6px}
+.city{text-align:center}
+.city b{display:block;font:600 34px/1 "IBM Plex Mono",monospace;letter-spacing:0}
+.city small{color:var(--soft);font-size:14px}
+.path{position:relative;height:60px}
+.path svg{width:100%;height:100%;overflow:visible}
+.path .plane{offset-rotate:auto;position:absolute;top:0;left:0;width:26px;height:26px;offset-anchor:50% 50%;offset-distance:0%;overflow:visible}
+@media(prefers-reduced-motion:no-preference){.plane{animation:fly 3.2s cubic-bezier(.45,0,.3,1) .4s forwards}}
+@media(prefers-reduced-motion:reduce){.plane{offset-distance:100%}}
+@keyframes fly{to{offset-distance:100%}}
+.who{padding:6px 20px 14px;text-align:center}
+.who small{color:var(--soft);font-size:13px}
+.who p{margin:0;font-weight:700;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;padding:16px 20px;border-top:1px dashed var(--line)}
+.grid div small{display:block;color:var(--soft);font-size:13px}
+.grid div b{font-weight:600;font-size:16px;line-height:1.4}
+.grid .w2{grid-column:span 2}
+.tear{position:relative;height:28px;display:flex;align-items:center;border-radius:0 0 22px 22px}
+.tear::before,.tear::after{content:"";position:absolute;width:28px;height:28px;border-radius:50%;background:#7fb7f4;top:0}
+.tear::before{right:-14px}.tear::after{left:-14px}
+.tear i{flex:1;margin:0 20px;border-top:2.5px dashed var(--line)}
+.stub{padding:14px 20px 22px;border-radius:0 0 22px 22px;background:var(--paper);transform-origin:90% 0;transition:transform 1.1s cubic-bezier(.5,0,.6,1),opacity 1.1s}
+.stub.gone{transform:translateY(60px) rotate(-14deg);opacity:0;pointer-events:none}
+.bar{display:flex;align-items:stretch;gap:2px;height:54px;direction:ltr}
+.bar i{background:var(--ink)}
+.code{font:600 13px "IBM Plex Mono",monospace;color:var(--soft);text-align:center;margin:6px 0 12px;direction:ltr}
+button{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:14px;font:700 17px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;background:var(--coral);color:#fff}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 0}
+.cd div{background:#ffffffd9;border-radius:14px;padding:10px 4px;text-align:center;backdrop-filter:none}
+.cd b{display:block;font:600 24px "IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+.cd small{color:var(--soft);font-size:13px}
+.cdt{color:#fff;text-align:center;margin:22px 0 0;font-weight:600}
+.conf{display:none;margin-top:16px;background:var(--paper);border-radius:22px;padding:22px;box-shadow:0 20px 40px #0b2a5a33}
+.conf.on{display:block}
+@media(prefers-reduced-motion:no-preference){.conf.on{animation:up .7s both .5s}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.conf h2{margin:0 0 4px;font-size:22px}
+.conf p{margin:0 0 10px;color:var(--soft)}
+label{display:block;font-size:14px;color:var(--soft);margin:10px 0 4px}
+input[type=text]{width:100%;font:16px "IBM Plex Sans Arabic",sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);color:var(--ink);background:#f6f9fd}
+.map{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;margin-top:10px}
+.ok{display:none;font-weight:700;font-size:19px;color:var(--ink);text-align:center}.ok.on{display:block}
+.demo{color:#0f1f3aaa;font-size:12px;text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="clouds" aria-hidden="true" id="clouds"></div>
+<main>
+ <div class="top"><p>تذكرتك جاهزة لأجمل رحلة</p><h1>رحلة العمر</h1></div>
+ <article class="pass">
+  <div class="head"><b>طيران كرت</b><span>BOARDING PASS</span></div>
+  <div class="route">
+   <div class="city"><b>SGL</b><small>العزوبية</small></div>
+   <div class="path" id="path"><svg id="ps" viewBox="0 0 160 60"><path id="pp" d="M8 46 Q 80 -6 152 46" fill="none" stroke="#c3cfe2" stroke-width="2" stroke-dasharray="4 5" vector-effect="non-scaling-stroke"/><circle cx="8" cy="46" r="4" fill="#0f1f3a"/><circle id="pe" cx="152" cy="46" r="4" fill="#ff6a4d"/></svg>
+    <svg class="plane" id="plane" viewBox="0 0 24 24"><g transform="translate(24 0) scale(-1 1)"><path d="M2 13l8-1 5-8h3l-3 8 5 0 2-3h2l-1 4 1 4h-2l-2-3h-5l3 8h-3l-5-8-8-1z" fill="#ff6a4d"/></g></svg></div>
+   <div class="city"><b>LUV</b><small>القفص الذهبي</small></div>
+  </div>
+  <div class="who"><small>الركّاب</small><p>زيد و ميرا</p></div>
+  <div class="grid">
+   <div><small>التاريخ</small><b>السبت 21/8/2027</b></div>
+   <div><small>الصعود</small><b>7:30 مساءً</b></div>
+   <div><small>الرحلة</small><b dir="ltr">KR 2108</b></div>
+   <div class="w2"><small>البوابة</small><b>قاعة السحاب، عمّان</b></div>
+   <div><small>المقعد</small><b id="seat">ضيف شرف</b></div>
+   <div class="w2"><small>المسافر</small><b id="pax">أنت</b></div>
+   <div><small>الدرجة</small><b>VIP</b></div>
+  </div>
+  <div class="tear"><i></i></div>
+  <div class="stub" id="stub">
+   <div class="bar" id="bar" aria-hidden="true"></div>
+   <p class="code">KART · ZM · 21082027</p>
+   <button id="board">اقطع التذكرة وأكّد حجزك</button>
+  </div>
+ </article>
+
+ <section class="conf" id="conf">
+  <h2>أكّد مقعدك على الرحلة</h2>
+  <p>اكتب اسمك وخلينا نحجزلك مكانك</p>
+  <form id="f"><label for="nm">الاسم</label><input type="text" id="nm" required placeholder="اكتب اسمك"><div style="height:12px"></div><button type="submit">تأكيد الصعود</button></form>
+  <p class="ok" id="ok"></p>
+  <a class="map" href="https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%85%D8%A7%D9%86" target="_blank" rel="noopener">موقع البوابة على الخريطة</a>
+ </section>
+
+ <p class="cdt">باقي على الإقلاع</p>
+ <div class="cd"><div><b id="dd">0</b><small>يوم</small></div><div><b id="hh">0</b><small>ساعة</small></div><div><b id="mm">0</b><small>دقيقة</small></div><div><b id="ss">0</b><small>ثانية</small></div></div>
+ <p class="demo">نموذج تجريبي من مختبر كرت: الأسماء والمكان والتاريخ وهمية.</p>
+</main>
+<script>
+{
+ const $=id=>document.getElementById(id);
+ const to=new URLSearchParams(location.search).get('to');
+ if(to){$('pax').textContent=to;$('nm').value=to}
+ $('bar').innerHTML=Array.from({length:46},(_,i)=>`<i style="flex:${[1,2,1,3,1,1,2][(i*7+3)%7]}"></i><span style="flex:${[1,1,2,1][(i*5)%4]}"></span>`).join('');
+ $('clouds').innerHTML=[[8,60,1,38],[30,140,.7,52],[62,90,.5,46],[80,180,.9,60]].map(([top,w,o,d],i)=>`<svg style="top:${top}%;width:${w}px;opacity:${o};animation-duration:${d}s;animation-delay:-${i*11}s" viewBox="0 0 120 50"><path d="M20 45 a16 16 0 0 1 4-31 a22 22 0 0 1 42-6 a18 18 0 0 1 32 10 a14 14 0 0 1 2 27z" fill="#fff"/></svg>`).join('');
+ const lay=()=>{const b=$('path'),w=b.clientWidth,h=b.clientHeight,d=`M${w-8} ${h-14} Q ${w/2} -6 8 ${h-14}`;$('ps').setAttribute('viewBox',`0 0 ${w} ${h}`);$('pp').setAttribute('d',d);$('pe').setAttribute('cx',8);$('pe').setAttribute('cy',h-14);const o=$('ps').querySelector('circle');o.setAttribute('cx',w-8);o.setAttribute('cy',h-14);$('plane').style.offsetPath=`path("${d}")`};
+ lay();const ro=new ResizeObserver(lay);ro.observe($('path'));
+ $('board').onclick=()=>{$('stub').classList.add('gone');setTimeout(()=>{$('stub').remove();document.querySelector('.tear').style.marginBottom='0'},1100);$('conf').classList.add('on');setTimeout(()=>$('conf').scrollIntoView({behavior:'smooth',block:'center'}),500)};
+ $('f').addEventListener('submit',e=>{e.preventDefault();const n=$('nm').value.trim();$('seat').textContent='محجوز ✓';$('pax').textContent=n;$('ok').textContent=`تم حجز مقعدك يا ${n}، نشوفك على متن الرحلة!`;$('ok').classList.add('on');$('f').style.display='none'});
+ const when=new Date(2027,7,21,19,30);
+ const tick=()=>{let s=Math.max(0,Math.floor((when-new Date())/1000));$('dd').textContent=Math.floor(s/86400);s%=86400;$('hh').textContent=Math.floor(s/3600);s%=3600;$('mm').textContent=Math.floor(s/60);$('ss').textContent=s%60};
+ tick();setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
