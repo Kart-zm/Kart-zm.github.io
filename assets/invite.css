@@ -4,6 +4,7 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:var(--w-body,400) 16px/1.8 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
 body.locked{overflow:hidden;height:100vh}
 .foil{background:var(--foil,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.foil{padding:.25em .12em;margin:-.25em -.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 /* ===== الظرف ===== */
 .stage{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;background:var(--stage,var(--bg));transition:opacity .9s ease,visibility .9s;padding:20px}
