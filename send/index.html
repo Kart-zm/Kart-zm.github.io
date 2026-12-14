@@ -68,7 +68,7 @@ const parse=t=>t.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l
 
 (async()=>{
  let o;try{if(!I||!DESIGNS.some(d=>d[0]===S))throw 0;o=await unpack(I)}catch(_){$('app').innerHTML='<p class="err">الرابط ناقص أو غلط. اطلب الرابط من جديد من كرت.</p>';return}
- const W=who(o),when=new Date(o.d);
+ const W=who(o),when=new Date(o.d),PL=o.l||3,CAP=PL===2?30:Infinity;
  const day=isNaN(when)?'':new Intl.DateTimeFormat('ar-JO-u-nu-latn',{weekday:'long',day:'numeric',month:'long'}).format(when);
  const DEF_MSG=`أهلاً {الاسم} 🌸\nيسعدنا دعوتكم لحضور ${o.k?o.k.replace(/^دعوة\s*/,''):'مناسبة'} ${W}${day?' يوم '+day:''}.\nتفاصيل الدعوة وتأكيد الحضور من هون:\n{الرابط}`;
  $('app').innerHTML=`
@@ -82,7 +82,8 @@ const parse=t=>t.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l
    <li>وبتقدر تحطها بجروبات الأقارب والأصحاب، أو على الستوري.</li>
   </ul>
  </div>
- <details class="card" id="pers"><summary><h2><i>2</i>دعوة باسم الشخص <small>(اختياري: لكبار الضيوف)</small></h2></summary>
+ ${PL<2?`<div class="card"><h2><i>2</i>دعوة باسم الشخص</h2><p class="h">بتطلع على الظرف <b>"إلى: أبو أحمد"</b>. هاي الميزة موجودة بالباقة <b>المميزة</b> وفوق. إذا بدك إياها، اطلب الترقية من كرت.</p></div>`:''}
+ <details class="card${PL<2?' hide':''}" id="pers"><summary><h2><i>2</i>دعوة باسم الشخص <small>(${CAP<Infinity?'حتى '+CAP+' اسم':'اختياري: لكبار الضيوف'})</small></h2></summary>
   <p class="h">بتكتب الاسم، فبيطلع على الظرف <b>"إلى: أبو أحمد"</b>. كل اسم بسطر، وإذا حطيت رقمه جنبه، الزر بيفتح محادثته مباشرة.<br>مثال: <b>أبو أحمد - 0791234567</b></p>
   <button class="b o s hide" id="pick" style="margin-bottom:8px">📇 اختار من جهات الاتصال</button>
   <textarea id="names" placeholder="أبو أحمد - 0791234567&#10;خالتو سعاد&#10;شباب الجامعة"></textarea>
@@ -99,13 +100,14 @@ const parse=t=>t.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l
  $('names').value=store.names||'';$('msg').value=store.msg||DEF_MSG;
  const sent=store.sent||(store.sent={});
  const msgFor=g=>$('msg').value.replaceAll('{الاسم}',g.n).replaceAll('{الرابط}',invite(S,I,g.n));
- const draw=()=>{const G=parse($('names').value);const done=G.filter(g=>sent[g.n]).length;
+ const draw=()=>{const all=parse($('names').value),G=all.slice(0,CAP);const done=G.filter(g=>sent[g.n]).length;
   $('cnt').textContent=G.length?`انبعت ${done} من ${G.length}`:'';$('bar').style.width=G.length?(100*done/G.length)+'%':0;
   $('list').innerHTML=G.length?G.map((g,ix)=>`<div class="gu${sent[g.n]?' done':''}" data-ix="${ix}">
    <button class="ok" data-a="ok" title="علّمها انبعتت">✓</button>
    <div class="nm"><b>${esc(g.n)}</b>${g.p?`<small>+${esc(g.p)}</small>`:''}</div>
    <button class="b o s" data-a="cp">نسخ</button>
    <a class="b g s" data-a="wa" target="_blank" rel="noopener" href="https://wa.me/${g.p}?text=${encodeURIComponent(msgFor(g))}">واتساب</a></div>`).join(''):'<p class="empty">اكتب الأسماء فوق وبتطلع هون</p>';
+  if(all.length>G.length)$('list').insertAdjacentHTML('beforeend',`<p class="empty">باقتك بتسمح بـ ${CAP} اسم. الـ ${all.length-G.length} الباقيين ابعثلهم الرسالة العامة فوق، أو اطلب الباقة الملكية.</p>`);
   $('list').G=G};
  let t;const later=()=>{clearTimeout(t);t=setTimeout(()=>{store.names=$('names').value;store.msg=$('msg').value;save();draw()},250)};
  $('names').oninput=later;$('msg').oninput=later;

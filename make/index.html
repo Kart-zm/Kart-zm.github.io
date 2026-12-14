@@ -37,6 +37,11 @@ textarea{min-height:64px;resize:vertical}
 .b.o{background:transparent;color:var(--gold);border:1px solid var(--gold)}
 .b.g{background:#25d366;color:#04230f}
 .note{font-size:12px;color:var(--mute);margin-top:8px}
+.s{padding:7px 10px;font-size:13px}
+.upl{display:flex;gap:10px;align-items:center;margin:-4px 0 12px;font-size:13px;color:#cfc3a6;flex-wrap:wrap}
+.upl img{width:54px;height:54px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.tagp{font-size:11px;color:#000;background:var(--gold);border-radius:20px;padding:1px 8px;font-weight:700}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}summary h2{margin:0!important}details[open] summary h2{margin-bottom:12px!important}
 .tip{background:#1d1a12;border-right:3px solid var(--gold);padding:10px 12px;border-radius:8px;font-size:13px;color:#cfc3a6;margin-bottom:16px}
 .pvb,.pvx{display:none}
 @media(max-width:900px){
@@ -63,6 +68,7 @@ textarea{min-height:64px;resize:vertical}
    <label>التصميم<select id="s"></select></label>
    <label>المناسبة<select id="occ"></select></label>
   </div>
+  <label>الباقة<select id="pl"><option value="1">الأساسية · 10</option><option value="2">المميزة · 15</option><option value="3">الملكية · 25</option><option value="4">التفاعلية · 35</option></select></label>
   <label>عنوان الظرف (نوع الدعوة)<input id="k"></label>
   <label>الجملة الافتتاحية<textarea id="p" rows="2"></textarea></label>
  </div>
@@ -86,6 +92,20 @@ textarea{min-height:64px;resize:vertical}
   <label>مصدرها <small>(اختياري)</small><input id="r"></label>
   <label>رقم واتساب الزبون <small>(ردود تأكيد الحضور بتوصله هو)</small><input id="w" dir="ltr" inputmode="tel" placeholder="07XXXXXXXX"></label>
  </div>
+
+ <div class="card prem"><h2><i>5</i>الصورة والموسيقى <small class="tagp">المميزة وفوق</small></h2>
+  <p class="srv note hide" style="margin:0 0 10px">⚠️ لازم تركّب خادم كرت أول (الخطوات بملف المتابعة)، وتكتب كلمة السر تحت بـ "إعدادات كرت".</p>
+  <label>صورة العرسان أو صاحب المناسبة <small>(اختياري)</small><input type="file" id="phF" accept="image/*"></label>
+  <div class="upl"><span id="phS"></span><button class="b o s hide" type="button" id="phX">شيل الصورة</button></div>
+  <label>الموسيقى<select id="mu"><option value="">بدون موسيقى</option><option value="box">لحن كرت الهادئ (علبة موسيقى)</option><option value="file">أغنية من الزبون (ملف MP3)</option></select></label>
+  <label class="muf hide">ملف الأغنية <small>(MP3، أقل من 10 ميغا)</small><input type="file" id="muF" accept="audio/*"></label>
+  <div class="upl"><span id="muS"></span></div>
+ </div>
+
+ <details class="card" id="set"><summary><h2>⚙️ إعدادات كرت</h2></summary>
+  <label>كلمة سر كرت <small>(نفس اللي حطيتها بالخادم، بتنحفظ على جهازك)</small><input id="pass" type="password" autocomplete="off"></label>
+  <p class="note" id="srvS"></p>
+ </details>
 </form>
 
 <button class="b pvb" type="button" onclick="document.body.classList.add('pv')">👁 شوف الدعوة</button>
@@ -99,9 +119,14 @@ textarea{min-height:64px;resize:vertical}
   <div class="out" id="slink">…</div>
   <div class="btns"><button class="b o" id="cps">انسخ</button><a class="b g" id="toc" target="_blank">ابعثها للزبون واتساب</a></div>
   <p class="note">من صفحة الإرسال الزبون بيبعث رسالة وحدة لكل معازيمه بكبسة، وإذا بده بيعمل دعوة باسم كل شخص.</p>
+  <div id="gbox" class="hide"><h2 style="margin-top:16px">قائمة الردود والألبوم <small class="tagp">الملكية</small></h2>
+   <div class="out" id="glink">…</div>
+   <div class="btns"><button class="b o" id="cpg">انسخ</button><a class="b o" id="opg" target="_blank">افتح</a></div>
+   <p class="note">للزبون بس: فيها مين أكّد ومين اعتذر وعدد الأشخاص، وصور الألبوم.</p></div>
  </div>
 </div>
 </div>
+<script src="../assets/api.js?v=4a298219"></script>
 <script src="../assets/link.js?v=217cf143"></script>
 <script>
 const {DESIGNS,GROUPS,OCC,pack,unpack,phone,invite,sendPage,who,copy}=KART;
@@ -115,32 +140,58 @@ const layout=()=>{const s=single();document.querySelector('.couple').classList.t
 $('s').onchange=()=>{setOcc(DESIGNS.find(d=>d[0]===$('s').value)[2]);upd()};
 $('occ').onchange=()=>{setOcc($('occ').value);upd()};
 
+// الباقة والخادم
+const ST={e:'',ph:'',mu:''};
+const EV=(()=>{try{return JSON.parse(localStorage.getItem('kart-events'))||{}}catch(_){return{}}})();
+const plan=()=>+$('pl').value;
+$('pass').value=localStorage.getItem('kart-pass')||'';
+$('pass').oninput=()=>{localStorage.setItem('kart-pass',$('pass').value);checkSrv()};
+const ready=()=>!!(KART_API&&$('pass').value);
+const checkSrv=()=>{document.querySelector('.srv').classList.toggle('hide',ready());$('srvS').textContent=KART_API?'الخادم مركّب ✓':'الخادم مش مركّب لسا'};
+const ensureEvent=async()=>{if(ST.e)return ST.e;const r=await kartCall({a:'new',pass:$('pass').value});ST.e=r.e;EV[r.e]=r.k;localStorage.setItem('kart-events',JSON.stringify(EV));return ST.e};
+const planUI=()=>{const p=plan();document.querySelector('.prem').classList.toggle('hide',p<2);document.querySelector('.muf').classList.toggle('hide',$('mu').value!=='file');
+ if(p>=3&&!ST.e&&ready())ensureEvent().then(upd).catch(e=>alert('ما زبط تجهيز قائمة الردود: '+e.message))};
+$('pl').onchange=()=>{planUI();upd()};
+const showPh=()=>{$('phS').innerHTML=ST.ph?`<img src="${kartImg(ST.ph,200)}" referrerpolicy="no-referrer" alt=""> الصورة مرفوعة ✓`:'';$('phX').classList.toggle('hide',!ST.ph)};
+const showMu=()=>{$('muS').textContent=ST.mu&&ST.mu!=='box'?'الأغنية مرفوعة ✓':''};
+const upload=async(file,kind,stEl,b64)=>{if(!ready()){alert('لازم تكتب كلمة سر كرت بالإعدادات تحت، والخادم يكون مركّب');$('set').open=true;return null}
+ stEl.textContent='عم نرفع…';try{const e=await ensureEvent();const data=await b64(file);const r=await kartCall({a:'upload',pass:$('pass').value,e,kind,name:file.name,mime:kind==='photo'?'image/jpeg':(file.type||'audio/mpeg'),data});return r.id}catch(err){stEl.textContent='ما زبط: '+err.message;return null}};
+$('phF').onchange=async e=>{const f=e.target.files[0];if(!f)return;const id=await upload(f,'photo',$('phS'),x=>kartShrink(x,1400,.86));e.target.value='';if(id){ST.ph=id;showPh();upd()}};
+$('phX').onclick=()=>{ST.ph='';showPh();upd()};
+$('mu').onchange=()=>{planUI();if($('mu').value==='box')ST.mu='box';else if($('mu').value==='')ST.mu='';showMu();upd()};
+$('muF').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>10*1024*1024){$('muS').textContent='الملف أكبر من 10 ميغا';return}const id=await upload(f,'music',$('muS'),kartB64);e.target.value='';if(id){ST.mu=id;showMu();upd()}};
+
 const data=()=>{const s=single(),o={k:$('k').value.trim(),p:$('p').value.trim(),f:$('f2').value.trim(),d:($('dt').value||'2027-06-25')+'T'+($('tm').value||'20:00'),v:$('v').value.trim(),a:$('a').value.trim(),m:$('m').value.trim(),q:$('q').value.trim(),r:$('r').value.trim(),w:phone($('w').value),c:$('c').value.trim()};
  if(s)o.n=$('n').value.trim()||'—';else{o.g=$('g').value.trim()||'—';o.b=$('b').value.trim()||'—'}
  if($('s').value==='birthday-gold')o.y=$('y').value.replace(/\D/g,'').slice(0,3);
+ const p=plan();o.l=p;if(ST.e)o.e=ST.e;if(p>=2&&ST.ph)o.ph=ST.ph;if(p>=2&&ST.mu)o.mu=ST.mu;
  for(const k of['m','w','y'])if(!o[k])delete o[k];
  return o};
 const fill=(s,o)=>{$('s').value=s;const occ=Object.keys(OCC).find(k=>OCC[k][1]===o.k&&!!OCC[k][4]===!!o.n)||DESIGNS.find(d=>d[0]===s)[2];$('occ').value=occ;
  const [d,t]=(o.d||'').split('T');$('dt').value=d||'';$('tm').value=t||'';
  for(const[id,k]of[['k','k'],['p','p'],['g','g'],['b','b'],['n','n'],['f2','f'],['v','v'],['a','a'],['m','m'],['q','q'],['r','r'],['c','c'],['y','y']])$(id).value=o[k]||'';
- $('w').value=o.w?('0'+o.w.replace(/^962/,'')):'';layout()};
+ $('w').value=o.w?('0'+o.w.replace(/^962/,'')):'';
+ $('pl').value=o.l||1;ST.e=o.e||'';ST.ph=o.ph||'';ST.mu=o.mu||'';$('mu').value=!ST.mu?'':ST.mu==='box'?'box':'file';showPh();showMu();planUI();layout()};
 
 let t,last='';
 const upd=()=>{clearTimeout(t);t=setTimeout(async()=>{const s=$('s').value,o=data(),i=await pack(o),L=invite(s,i),S=sendPage(s,i);
  $('link').textContent=L;$('op').href=L;$('slink').textContent=S;
- const msg=`أهلاً 🌸\nدعوتك جاهزة، هاي شكلها:\n${L}\n\nومن هاي الصفحة بتبعث الدعوة لكل معزوم باسمه:\n${S}`;
+ const K=ST.e&&EV[ST.e],GL=o.l>=3&&K?`${KART.root}guests/?k=${K}&s=${encodeURIComponent(s)}&i=${i}`:'';
+ $('gbox').classList.toggle('hide',!GL);$('glink').textContent=GL;$('opg').href=GL;
+ const msg=`أهلاً 🌸\nدعوتك جاهزة، هاي شكلها:\n${L}\n\nومن هاي الصفحة بتبعث الدعوة لمعازيمك:\n${S}`+(GL?`\n\nوهون بتشوف مين أكّد حضوره، وصور ألبوم الحفلة (احتفظ فيه لإلك بس):\n${GL}`:'');
  $('toc').href='https://wa.me/'+(o.w||'')+'?text='+encodeURIComponent(msg);
  if(L!==last){last=L;$('pv').src=L+'#open'}
  localStorage.setItem('kart-make',JSON.stringify({s,o}))},350)};
 $('f').addEventListener('input',upd);
 $('cp').onclick=e=>copy($('link').textContent,e.target);
 $('cps').onclick=e=>copy($('slink').textContent,e.target);
+$('cpg').onclick=e=>copy($('glink').textContent,e.target);
 $('load').addEventListener('input',async e=>{try{const u=new URL(e.target.value.trim()),i=u.searchParams.get('i');let s=u.searchParams.get('s')||u.pathname.split('/').filter(Boolean).pop();if(!i||!DESIGNS.some(d=>d[0]===s))return;fill(s,await unpack(i));e.target.value='';upd()}catch(_){}});
 
 // البداية: آخر مسودّة أو مثال
 (()=>{let saved;try{saved=JSON.parse(localStorage.getItem('kart-make'))}catch(_){}
  if(saved&&saved.s){fill(saved.s,saved.o)}else{$('s').value='noir';setOcc('w');$('g').value='يوسف';$('b').value='ريم';$('v').value='قاعة القصر';$('a').value='عمّان، عبدون';$('dt').value='2027-06-25';$('tm').value='19:30'}
- layout();upd()})();
+ checkSrv();planUI();layout();upd()})();
 </script>
 </body>
 </html>

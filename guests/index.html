@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>كرت · ردود المعازيم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#0c0b09;--card:#15130f;--line:#2c2719;--gold:#d8b46a;--ink:#efe6d2;--mute:#9a8f78;--ok:#7fc98f;--no:#d98a7a}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 Tajawal,sans-serif;min-height:100vh}
+.wrap{max-width:680px;margin:auto;padding:24px 16px 60px}
+.top{text-align:center;margin-bottom:18px}
+.top small{color:var(--mute);letter-spacing:.1em}
+.top h1{font:700 32px 'Aref Ruqaa',serif;color:var(--gold);margin:4px 0}
+.top p{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h2 .sp{margin-right:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.stats b{display:block;font-size:30px;line-height:1.2;color:var(--gold)}
+.stats small{color:var(--mute);font-size:12px}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:none;color:var(--mute);border-radius:20px;padding:5px 12px;font:500 13px Tajawal;cursor:pointer}
+.tabs button.on{border-color:var(--gold);color:var(--gold)}
+input[type=search]{width:100%;background:#0e0d0a;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 12px;font:inherit;margin-bottom:8px}
+.r{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.r .n{flex:1;min-width:0}.r .n b{display:block}.r .n small{color:var(--mute);font-size:12px}
+.r .st{font-size:13px;font-weight:700;white-space:nowrap}
+.r .st.yes{color:var(--ok)}.r .st.no{color:var(--no)}
+.b{border:0;border-radius:10px;padding:8px 12px;font:700 13px Tajawal;cursor:pointer;background:transparent;color:var(--gold);border:1px solid var(--gold);text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.b.g{background:#25d366;color:#04230f;border-color:#25d366}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.empty,.err{color:var(--mute);text-align:center;padding:16px 0;font-size:14px}
+.err{padding:60px 20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.grid a{aspect-ratio:1;border-radius:8px;overflow:hidden;background:#0e0d0a}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.foot{text-align:center;color:#6f6654;font-size:12px;margin-top:20px}.foot a{color:var(--gold);text-decoration:none}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="err">…</p></div>
+<script src="../assets/api.js?v=4a298219"></script>
+<script src="../assets/link.js?v=217cf143"></script>
+<script>
+const {DESIGNS,unpack,invite,who,esc,copy}=KART;
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search),K=q.get('k'),S=q.get('s'),I=q.get('i');
+(async()=>{
+ let o;try{if(!K||!I||!DESIGNS.some(d=>d[0]===S))throw 0;o=await unpack(I);if(!o.e)throw 0}catch(_){$('app').innerHTML='<p class="err">الرابط ناقص أو غلط. اطلبه من جديد من كرت.</p>';return}
+ const W=who(o);
+ $('app').innerHTML=`
+ <div class="top"><small>${esc(o.k||'دعوة')}</small><h1>${esc(W)}</h1><p>ردود المعازيم أول بأول</p></div>
+ <div class="stats"><div><b id="tP">–</b><small>شخص جاي</small></div><div><b id="tY">–</b><small>أكّدوا</small></div><div><b id="tN">–</b><small>اعتذروا</small></div></div>
+ <div class="card"><h2>الردود<span class="sp"></span><button class="b" id="ref">↻ حدّث</button></h2>
+  <input type="search" id="qs" placeholder="دوّر على اسم">
+  <div class="tabs"><button class="on" data-f="all">الكل</button><button data-f="yes">جايين</button><button data-f="no">معتذرين</button></div>
+  <div id="list"><p class="empty">عم نجيب الردود…</p></div>
+  <div class="btns" style="margin-top:12px"><a class="b g" id="wa" target="_blank" rel="noopener">ابعث القائمة على واتساب</a><button class="b" id="cp">انسخ القائمة</button></div>
+ </div>
+ <div class="card ${o.l>=3?'':'hide'}"><h2>ألبوم الحفلة<span class="sp"></span><span id="ac" style="color:var(--mute);font-size:13px"></span></h2>
+  <p class="empty" style="text-align:start;padding:0 0 10px">المعازيم بيرفعوا صورهم من الدعوة نفسها، من يوم الحفلة. اضغط على أي صورة لتفتحها بحجمها الكامل وتحفظها.</p>
+  <div class="grid" id="al"></div>
+ </div>
+ <p class="foot">صُنعت بـ <a href="../">كرت</a> · رابط الدعوة: <a href="${esc(invite(S,I))}" target="_blank">افتحها</a></p>`;
+ let rows=[],f='all';
+ const fmt=t=>new Intl.DateTimeFormat('ar-JO-u-nu-latn',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(new Date(t));
+ const draw=()=>{
+  // آخر رد لكل اسم هو المعتمد
+  const m=new Map();for(const r of rows.slice().sort((a,b)=>a.t-b.t)){const key=String(r.n).trim().replace(/\s+/g,' ');m.set(key,{...r,n:key,ch:m.has(key)})}
+  const all=[...m.values()].sort((a,b)=>b.t-a.t),Y=all.filter(r=>r.s==='yes'),N=all.filter(r=>r.s==='no');
+  $('tP').textContent=Y.reduce((s,r)=>s+(+r.c||0),0);$('tY').textContent=Y.length;$('tN').textContent=N.length;
+  const qs=$('qs').value.trim(),L=all.filter(r=>(f==='all'||r.s===f)&&(!qs||r.n.includes(qs)));
+  $('list').innerHTML=L.length?L.map(r=>`<div class="r"><div class="n"><b>${esc(r.n)}</b><small>${fmt(r.t)}${r.ch?' · غيّر رده':''}</small></div><span class="st ${r.s}">${r.s==='yes'?'جاي · '+r.c+(r.c==1?' شخص':' أشخاص'):'معتذر'}</span></div>`).join(''):`<p class="empty">${rows.length?'ما في نتائج':'لسا ما وصل ولا رد. أول ما حدا يأكّد بيطلع هون.'}</p>`;
+  const txt=`ردود ${o.k||'الدعوة'} ${W}\nجايين: ${Y.length} (${$('tP').textContent} شخص) · معتذرين: ${N.length}\n\n✅ جايين:\n${Y.map(r=>`- ${r.n} (${r.c})`).join('\n')||'-'}\n\n❌ معتذرين:\n${N.map(r=>'- '+r.n).join('\n')||'-'}`;
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(txt);$('cp').onclick=e=>copy(txt,e.target)};
+ const load=async()=>{$('ref').textContent='…';
+  try{rows=(await kartCall({a:'list',e:o.e,k:K})).rows;draw()}catch(e){$('list').innerHTML=`<p class="empty">ما قدرنا نجيب الردود: ${esc(e.message)}</p>`}
+  if(o.l>=3)kartCall({a:'album',e:o.e}).then(r=>{$('ac').textContent=r.ids.length?r.ids.length+' صورة':'';$('al').innerHTML=r.ids.length?r.ids.map(id=>`<a href="${esc(kartImg(id,2400))}" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(kartImg(id,500))}" alt=""></a>`).join(''):'<p class="empty" style="grid-column:1/-1">لسا ما في صور</p>'}).catch(()=>{});
+  $('ref').textContent='↻ حدّث'};
+ $('qs').oninput=draw;
+ document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));draw()};
+ $('ref').onclick=load;load();setInterval(load,60000);
+})();
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 /* كرت — محرّك الدعوة. كل صفحة دعوة بتعرّف window.INVITE وبعدين بتحمّل هاد الملف */
 {
  /* معلومات الزبون بتيجي من الرابط (?i=...) وبتغطي على المعلومات التجريبية */
- const KEYS={k:'type',p:'pre',g:'groom',b:'bride',n:'name',f:'families',d:'date',v:'venue',a:'address',m:'map',q:'quote',r:'quoteBy',w:'wa',c:'cdLabel',y:'age'};
+ const KEYS={k:'type',p:'pre',g:'groom',b:'bride',n:'name',f:'families',d:'date',v:'venue',a:'address',m:'map',q:'quote',r:'quoteBy',w:'wa',c:'cdLabel',y:'age',l:'plan',e:'event',ph:'photo',mu:'music'};
  const fromB64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
  const unpack=async s=>{let u=fromB64(s.slice(1));if(s[0]==='z')u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());return JSON.parse(new TextDecoder().decode(u))};
  const run=C=>{
@@ -16,6 +16,7 @@
  const single=!!C.name;
  const who=single?C.name:`${C.groom} و ${C.bride}`;
  const initials=C.initials||(single?C.name[0]:((C.groom||' ')[0]+'·'+(C.bride||' ')[0]));
+ const album=!!(C.event&&C.plan>=3&&window.kartCall&&KART_API),party=new Date()>=new Date(when-12*3600e3);
  const map=C.map||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.mapQuery||C.address||''));
 
  const app=document.getElementById('app');
@@ -34,7 +35,7 @@
  </div>
  <main id="inv">
   <header>
-   ${C.ornament?`<div class="rv">${C.ornament}</div>`:''}
+   ${C.photo&&window.kartImg?`<div class="photo rv"><img src="${esc(kartImg(C.photo))}" alt="" referrerpolicy="no-referrer"></div>`:C.ornament?`<div class="rv">${C.ornament}</div>`:''}
    <p class="pre rv">${esc(C.pre||'يتشرّفون بدعوتكم لحضور حفل الزفاف')}</p>
    <h1 class="rv">${single?`<span class="foil">${esc(C.name)}</span>`:`<span class="foil">${esc(C.groom)}</span><span class="and">و</span><span class="foil">${esc(C.bride)}</span>`}</h1>
    ${C.families?`<p class="fam rv">${esc(C.families)}</p>`:''}
@@ -69,10 +70,15 @@
    </form>
    <div class="done" id="ok"></div>
   </section>
+  ${album?`<section class="album rv"><h2 class="foil">ألبوم الحفلة</h2>
+   <p class="a" id="alT">${party?'شاركونا صوركم من الحفلة، وشوفوا صور الكل هون':'بعد الحفلة بتقدروا تشاركونا صوركم هون'}</p>
+   ${party?'<label class="btn up">📷 أضف صورك<input type="file" id="alF" accept="image/*" multiple hidden></label><p class="a" id="alS"></p>':''}
+   <div class="grid" id="alG"></div></section>`:''}
   <footer class="rv">صُمّمت بحب من <b class="foil">كرت</b>${C.demo?'<div class="demo">نموذج تجريبي: الأسماء والمكان والتاريخ وهمية.</div>':''}</footer>
  </main>`;
 
  const $=id=>document.getElementById(id);
+ const music=MUSIC(C.music);
  document.querySelectorAll('.rv').forEach((e,i)=>e.style.transitionDelay=Math.min(i,6)*0.12+'s');
  const reveal=()=>requestAnimationFrame(()=>document.body.classList.add('shown'));
  const stage=$('stage'),env=$('env');
@@ -83,6 +89,7 @@
    if(env.classList.contains('open'))return;
    env.classList.add('open');
    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   music.start();
    setTimeout(()=>{stage.classList.add('gone');document.body.classList.remove('locked');scrollTo(0,0);reveal()},still?100:1900);
    setTimeout(()=>stage.remove(),still?1000:2900);
   });
@@ -103,11 +110,42 @@
   const p=document.createElement('div');p.style.fontSize='14px';
   p.textContent=yes?(n==1?'تم تسجيل حضور شخص واحد.':n==2?'تم تسجيل حضور شخصين.':`تم تسجيل حضور ${n} أشخاص.`):'تم تسجيل اعتذارك.';
   ok.append(t,p);
+  if(C.event&&window.kartCall&&KART_API)kartCall({a:'rsvp',e:C.event,n:name,s:yes?'yes':'no',c:yes?n:0}).catch(()=>{});
   if(C.wa){const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';
    a.href='https://wa.me/'+C.wa+'?text='+encodeURIComponent((yes?'تأكيد حضور: ':'اعتذار: ')+name+(yes?' — عدد الأشخاص: '+n:''));
    a.textContent='أرسل الرد على واتساب';ok.append(a)}
   ok.classList.add('on');$('f').style.display='none'});
+
+ if(album){
+  const G=$('alG');
+  const load=()=>kartCall({a:'album',e:C.event}).then(r=>{G.innerHTML=r.ids.map(id=>`<a href="${esc(kartImg(id,2000))}" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(kartImg(id,500))}" alt=""></a>`).join('');if(!r.ids.length&&party)G.innerHTML='<p class="a">لسا ما في صور. كونوا أول من يشارك!</p>'}).catch(()=>{});
+  load();
+  if($('alF'))$('alF').onchange=async e=>{const fs=[...e.target.files].slice(0,20),S=$('alS');let k=0;
+   for(const f of fs){S.textContent=`عم نرفع ${++k} من ${fs.length}…`;try{await kartCall({a:'album_add',e:C.event,mime:'image/jpeg',name:'photo.jpg',data:await kartShrink(f,1800,.82)})}catch(err){S.textContent='صار خطأ: '+err.message;return}}
+   S.textContent='وصلت صوركم، شكراً ❤';e.target.value='';load()};
+ }
  };
+
+ /* الموسيقى: 'box' = لحن علبة موسيقى من كرت، غير هيك = ملف من Drive */
+ function MUSIC(m){
+  if(!m)return{start(){}};
+  let on=false,audio,ctx,timer;
+  const btn=document.createElement('button');btn.className='mus';btn.type='button';btn.setAttribute('aria-label','الموسيقى');btn.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>';document.body.append(btn);
+  const box=()=>{ctx=new (window.AudioContext||window.webkitAudioContext)();const out=ctx.createGain();out.gain.value=.16;out.connect(ctx.destination);
+   const hz=n=>440*Math.pow(2,(n-69)/12);
+   const ch=[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],mel=[76,74,72,74,72,71,69,71,69,67,65,67,71,72,74,79];
+   const note=(n,t,d,v)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=hz(n);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05);
+    const o2=ctx.createOscillator(),g2=ctx.createGain();o2.frequency.value=hz(n)*4;g2.gain.setValueAtTime(v*.08,t);g2.gain.exponentialRampToValueAtTime(.0001,t+d*.4);o2.connect(g2).connect(out);o2.start(t);o2.stop(t+d)};
+   const B=.36;let next=ctx.currentTime+.1,step=0;
+   timer=setInterval(()=>{while(next<ctx.currentTime+.6){const bar=Math.floor(step/8)%4,c=ch[bar],i=step%8;
+     note(c[[0,1,2,1,0,1,2,1][i]]-12,next,1.6,.5);
+     if(i%2===0)note(mel[(Math.floor(step/2))%16],next,2.2,.42);
+     next+=B;step++}},100)};
+  const go=()=>{if(m==='box'){if(!ctx)box();else ctx.resume()}else{if(!audio){audio=new Audio(window.kartFile?kartFile(m):m);audio.loop=true}audio.play().catch(()=>{})}on=true;btn.classList.add('on')};
+  const stop=()=>{if(ctx)ctx.suspend();if(audio)audio.pause();on=false;btn.classList.remove('on')};
+  btn.onclick=()=>on?stop():go();
+  return{start:go};
+ }
 
  (async()=>{
   const C=Object.assign({},window.INVITE||{});
