@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كرت</title>
-<meta name="claude:search" content="صفحة عرض فاخرة لخدمة دعوات أعراس إلكترونية اسمها كرت، بالأسود والذهبي، فيها ظرف أسود بختم شمع يخرج منه كرت دعوة ذهبي، وسبعة تصاميم دعوات للأعراس والخطوبات وأعياد الميلاد والتخرّج داخل شاشات موبايل، وباقات أسعار بالدينار، وخطوات الطلب، وزر طلب عبر واتساب. تشبه مواقع دور الأزياء والمجوهرات الفاخرة.">
+<meta name="claude:search" content="صفحة عرض فاخرة لخدمة دعوات أعراس إلكترونية اسمها كرت، بالأسود والذهبي، فيها ظرف أسود بختم شمع يخرج منه كرت دعوة ذهبي، وثلاثة عشر تصميم دعوات للأعراس والخطوبات وأعياد الميلاد والتخرّج داخل شاشات موبايل، وباقات أسعار بالدينار، وخطوات الطلب، وزر طلب عبر واتساب. تشبه مواقع دور الأزياء والمجوهرات الفاخرة.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -132,9 +132,13 @@ footer .logo{font-size:28px;display:block;margin-bottom:4px}
   <p class="sub">كل دعوة تصل ضيوفكم في ظرف مختوم يُفتح بلمسة. اضغط على أي تصميم لتجربته.</p>
   <div class="phones" id="phones"></div>
   <div class="orn gold" style="margin-top:72px">◆</div>
-  <h2>أعياد الميلاد والتخرّج</h2>
-  <p class="sub">فرحة كل مناسبة تستحق دعوة بنفس الأناقة.</p>
+  <h2>أعياد الميلاد</h2>
+  <p class="sub">من أول شمعة لعيد الميلاد الثلاثين، لكل عمر تصميمه.</p>
   <div class="phones" id="phones2"></div>
+  <div class="orn gold" style="margin-top:72px">◆</div>
+  <h2>التخرّج</h2>
+  <p class="sub">التوجيهي والجامعة والماجستير، فرحة النجاح بدعوة تليق فيها.</p>
+  <div class="phones" id="phones3"></div>
  </div>
 </section>
 
@@ -180,11 +184,13 @@ footer .logo{font-size:28px;display:block;margin-bottom:4px}
  // رقم واتساب المشروع بالصيغة الدولية بدون + (مثلاً 9627xxxxxxxx)
  const WA='962793300700';
  const designs=[['ivory','العاجي','أبيض وذهب الشمبانيا'],['olive','الزيتوني','أخضر زيتون وذهبي'],['noir','الملكي','أسود وذهبي'],['midnight','الليلي','كحلي وفضي لؤلؤي'],['blush','الوردي','دافئ وعصري']];
- const designs2=[['birthday','عيد ميلاد','مرح وملوّن'],['graduation','تخرّج','عنابي وذهبي']];
+ const designs2=[['birthday-cake','الكيكة','باستيل ناعم'],['birthday','البالونات','مرح وملوّن'],['birthday-gold','الذهبي','للكبار، أسود وذهبي'],['birthday-space','الفضاء','للأولاد، صاروخ ونجوم']];
+ const designs3=[['grad-tawjihi','التوجيهي','أزرق وأصفر'],['graduation','العنابي','عنابي وذهبي'],['grad-rose','الذهب الوردي','أسود وذهبي وردي'],['grad-diploma','الشهادة','أبيض وكحلي']];
  const phone=([d,n,s],m)=>`<a class="ph${m?' mid':''}" href="${d}/" target="_blank" rel="noopener"><div class="fr"><div><iframe src="${d}/#open" title="${n}" loading="lazy" tabindex="-1"></iframe></div></div><b class="gold">${n}</b><small>${s}</small></a>`;
- const ph=document.getElementById('phones'),ph2=document.getElementById('phones2');
+ const ph=document.getElementById('phones'),ph2=document.getElementById('phones2'),ph3=document.getElementById('phones3');
  ph.innerHTML=designs.map((x,i)=>phone(x,i==2)).join('');
  ph2.innerHTML=designs2.map(x=>phone(x,0)).join('');
+ ph3.innerHTML=designs3.map(x=>phone(x,0)).join('');
  const boxes=document.querySelectorAll('.fr div');
  const fit=()=>boxes.forEach(b=>{b.firstChild.style.transform=`scale(${b.clientWidth/400})`});
  const ro=new ResizeObserver(fit);boxes.forEach(b=>ro.observe(b));

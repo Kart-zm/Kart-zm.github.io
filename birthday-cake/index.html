@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيد ميلاد الكيكة</title>
+<meta name="claude:search" content="نموذج دعوة عيد ميلاد إلكترونية ناعمة بألوان الباستيل الوردي والنعناعي، فيها كيكة بطبقات وشمعة ورشات ملوّنة، وظرف وردي مختوم ينفتح عند الضغط، واسم الطفل بخط عربي مرح وعدّاد تنازلي وموقع وتأكيد حضور.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marhey:wght@500;700&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/invite.css">
+<style>
+:root{color-scheme:light;--bg:#fdf6f8;--ink:#4a2f3c;--soft:#8f7381;--accent:#ef8fb0;--foil:linear-gradient(135deg,#f49cbb,#e0729a);--card:#ffffff;--line:#f4dde6;--stage:linear-gradient(160deg,#dff5ee,#fde1ea);--env:#f6b8cc;--env2:#f9c9d8;--env3:#f3aac2;--paper:#fff;--seal:radial-gradient(circle at 40% 35%,#a8e6d6,#5fbfa5);--seal-ink:#fff;--env-line:#fff;--f-title:Marhey,sans-serif;--f-body:"Readex Pro",Tahoma,sans-serif;--w-body:300;--btn:#4a2f3c;--btn-ink:#fff;--r:22px;--f-num:"Readex Pro",sans-serif;--names:clamp(58px,17vw,92px);}
+body{background:linear-gradient(180deg,#e3f6f0 0,#fdf6f8 380px)}.fam{color:var(--ink);font-size:17px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const CAKE=(()=>{const sp=[[96,136,'#5fbfa5',30],[120,150,'#ffd166',-20],[150,140,'#5fbfa5',60],[176,152,'#ef8fb0',10],[190,134,'#ffd166',-40],[108,104,'#ef8fb0',45],[140,98,'#ffd166',0],[170,106,'#5fbfa5',-30]];
+return `<svg class="orn" viewBox="0 0 280 210"><ellipse cx="140" cy="196" rx="96" ry="8" fill="#f4dde6"/><rect x="66" y="126" width="148" height="66" rx="14" fill="#f9c9d8"/><path d="M66 140 q12 14 24 0 q12 14 24 0 q12 14 24 0 q12 14 24 0 q12 14 24 0 q12 14 24 0 q12 14 4 0 V136 a14 14 0 0 0 -14 -10 H80 a14 14 0 0 0 -14 10Z" fill="#fff"/><rect x="88" y="86" width="104" height="44" rx="12" fill="#bfece0"/><path d="M88 98 q10 12 20 0 q10 12 20 0 q10 12 20 0 q10 12 20 0 q10 12 20 0 q6 8 4 0 V94 a12 12 0 0 0 -12 -8 H100 a12 12 0 0 0 -12 8Z" fill="#fff"/>${sp.map(([x,y,c,a])=>`<rect x="${x}" y="${y}" width="9" height="3.5" rx="1.7" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`).join('')}<rect x="134" y="44" width="12" height="42" rx="4" fill="#ffd166"/><path d="M134 54 l12 -6 M134 66 l12 -6 M134 78 l12 -6" stroke="#ef8fb0" stroke-width="3"/><path d="M140 14 C150 26 148 38 140 40 C132 38 130 26 140 14Z" fill="#ffb347"/><path d="M140 24 C145 31 144 37 140 38 C136 37 135 31 140 24Z" fill="#fff3c4"/></svg>`})();
+window.INVITE={
+ "type": "دعوة عيد ميلاد",
+ "pre": "تدعوكم لمشاركتها أول شمعة",
+ "name": "جود",
+ "families": "عيد ميلادها الأول",
+ "date": "2027-02-12T16:00",
+ "venue": "كافيه وحديقة الياسمين",
+ "address": "عمّان، عبدون",
+ "mapQuery": "عبدون عمان",
+ "cdLabel": "باقي على الحفلة",
+ "demo": true,
+ "wa": ""
+};
+window.INVITE.ornament=CAKE;
+</script>
+<script src="../assets/invite.js"></script>
+</body>
+</html>

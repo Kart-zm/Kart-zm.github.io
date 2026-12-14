@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نجاح التوجيهي</title>
+<meta name="claude:search" content="نموذج دعوة حفلة نجاح التوجيهي إلكترونية عصرية بالأزرق الكوبالتي والأصفر، فيها ثلاث قبعات تخرّج طائرة وقصاصات احتفال، وظرف أزرق مختوم ينفتح عند الضغط، واسم الناجح بخط عريض وعدّاد تنازلي وموقع وتأكيد حضور.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/invite.css">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#0b1a4d;--soft:#5b6690;--accent:#1240e0;--foil:linear-gradient(135deg,#1240e0,#0b1a8d);--card:#f2f5ff;--line:#dbe3ff;--stage:linear-gradient(160deg,#1240e0,#0b2aa8);--env:#ffd400;--env2:#ffe14d;--env3:#ffcb00;--paper:#fff;--seal:radial-gradient(circle at 40% 35%,#3d66ff,#0b2aa8);--seal-ink:#ffd400;--env-line:#0b1a4d;--f-title:Lalezar,sans-serif;--f-body:"Readex Pro",Tahoma,sans-serif;--w-body:300;--w-title:400;--btn:#1240e0;--btn-ink:#fff;--r:14px;--f-num:"Readex Pro",sans-serif;--names:clamp(62px,19vw,100px);}
+.stage .to,.stage .hint{color:#dbe3ff}.stage .to b{color:#fff}header{background:#1240e0;margin-inline:calc(-1*clamp(20px,6vw,40px));padding-inline:20px;color:#fff}header .pre,header .fam{color:#dbe3ff}header h1 .foil{background:none;color:#ffd400;-webkit-text-fill-color:#ffd400}.fam{font-size:17px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const CAPS=(()=>{const cap=(x,y,s,a,c)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 -26 L48 -6 L0 14 L-48 -6Z" fill="${c}"/><path d="M-26 4 V22 Q0 34 26 22 V4 L0 14Z" fill="${c}" opacity=".85"/><path d="M0 -6 L34 2 V26" fill="none" stroke="#ffd400" stroke-width="3"/><circle cx="34" cy="28" r="4" fill="#ffd400"/></g>`;
+const cf=[[30,30,'#ffd400',20],[250,40,'#fff',-30],[60,150,'#fff',45],[240,150,'#ffd400',10],[150,20,'#ffd400',-50],[20,100,'#fff',60],[262,100,'#fff',-20],[180,190,'#ffd400',30]];
+return `<svg class="orn" viewBox="0 0 280 210">${cf.map(([x,y,c,a])=>`<rect x="${x}" y="${y}" width="12" height="5" rx="2" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`).join('')}${cap(80,80,.8,-20,'#0b1a4d')}${cap(200,70,.7,18,'#0b1a4d')}${cap(140,140,1.05,-6,'#0b1a4d')}</svg>`})();
+window.INVITE={
+ "type": "دعوة حفلة نجاح",
+ "pre": "الفرحة كبيرة، وبدنا نشارككم فيها",
+ "name": "يزن",
+ "families": "ناجح في التوجيهي · الفرع العلمي",
+ "date": "2027-08-06T19:30",
+ "venue": "صالة الفرح",
+ "address": "إربد، شارع الجامعة",
+ "mapQuery": "شارع الجامعة اربد",
+ "cdLabel": "باقي على الحفلة",
+ "demo": true,
+ "wa": ""
+};
+window.INVITE.ornament=CAPS;
+</script>
+<script src="../assets/invite.js"></script>
+</body>
+</html>
