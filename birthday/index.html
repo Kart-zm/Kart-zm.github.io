@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوة عيد ميلاد</title>
+<meta name="claude:search" content="نموذج دعوة عيد ميلاد إلكترونية مرحة وأنيقة تبدأ بظرف مرجاني مختوم ينفتح عند الضغط، فيها بالونات ملوّنة وقصاصات احتفال، واسم صاحب الحفلة بخط عربي مرح وعدّاد تنازلي وموقع الحفلة وتأكيد حضور.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lemonada:wght@500;700&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/invite.css">
+<style>
+:root{color-scheme:light;--bg:#fff8ef;--ink:#2b2340;--soft:#7a6f86;--accent:#ff6f61;--foil:linear-gradient(135deg,#ff6f61,#f4a23f);--card:#ffffff;--line:#f3e1cc;--stage:linear-gradient(160deg,#fff1df,#ffd9cf);--env:#ff8a7a;--env2:#ff9d8f;--env3:#ff7d6c;--paper:#fff;--seal:radial-gradient(circle at 40% 35%,#ffd27a,#e89a1c);--seal-ink:#fff;--env-line:#fff;--f-title:Lemonada,sans-serif;--f-body:"Readex Pro",Tahoma,sans-serif;--w-body:300;--btn:#2b2340;--btn-ink:#fff;--r:18px;--f-num:"Readex Pro",sans-serif;--names:clamp(56px,17vw,92px);}
+body{background:radial-gradient(circle at 15% 8%,#ffe3d6 0,transparent 30%),radial-gradient(circle at 90% 20%,#d9f2ee 0,transparent 28%),#fff8ef}.fam{font-size:16px;color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const BAL=(()=>{const b=(x,y,r,c1,c2,id)=>`<defs><radialGradient id="${id}" cx=".35" cy=".3"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs><path d="M${x} ${y+r*1.18} q-10 30 6 60 q14 26 -4 52" fill="none" stroke="#c9bfd0" stroke-width="1.2"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.18}" fill="url(#${id})"/><path d="M${x-5} ${y+r*1.18+6} l5 -7 l5 7z" fill="${c2}"/><ellipse cx="${x-r*.38}" cy="${y-r*.45}" rx="${r*.18}" ry="${r*.3}" fill="#fff" opacity=".55" transform="rotate(-25 ${x-r*.38} ${y-r*.45})"/>`;
+let s='<svg class="orn" viewBox="0 0 280 220">'+b(92,78,40,'#ffb3a8','#ff6f61','b1')+b(190,70,44,'#9fe3d8','#2a9d8f','b2')+b(142,52,36,'#ffe19a','#f4a23f','b3');
+const cf=[[30,40,'#ff6f61',20],[250,30,'#2a9d8f',-30],[40,150,'#f4a23f',45],[245,140,'#ff6f61',10],[70,200,'#2a9d8f',-15],[215,205,'#f4a23f',35],[20,95,'#9b8cd9',60],[262,90,'#9b8cd9',-50]];
+s+=cf.map(([x,y,c,a])=>`<rect x="${x}" y="${y}" width="10" height="5" rx="2" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`).join('');return s+'</svg>'})();
+window.INVITE={
+ "type": "دعوة عيد ميلاد",
+ "pre": "تدعوكم لمشاركتها فرحة عيد ميلادها",
+ "name": "لين",
+ "families": "تتمّ عامها الخامس",
+ "date": "2027-04-23T17:00",
+ "venue": "حديقة ومطعم الربيع",
+ "address": "عمّان، خلدا",
+ "mapQuery": "خلدا عمان",
+ "cdLabel": "باقي على الحفلة",
+ "demo": true,
+ "wa": ""
+};
+window.INVITE.ornament=BAL;
+</script>
+<script src="../assets/invite.js"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كرت</title>
-<meta name="claude:search" content="صفحة عرض فاخرة لخدمة دعوات أعراس إلكترونية اسمها كرت، بالأسود والذهبي، فيها ظرف أسود بختم شمع يخرج منه كرت دعوة ذهبي، وخمسة تصاميم دعوات داخل شاشات موبايل، وباقات أسعار بالدينار، وخطوات الطلب، وزر طلب عبر واتساب. تشبه مواقع دور الأزياء والمجوهرات الفاخرة.">
+<meta name="claude:search" content="صفحة عرض فاخرة لخدمة دعوات أعراس إلكترونية اسمها كرت، بالأسود والذهبي، فيها ظرف أسود بختم شمع يخرج منه كرت دعوة ذهبي، وسبعة تصاميم دعوات للأعراس والخطوبات وأعياد الميلاد والتخرّج داخل شاشات موبايل، وباقات أسعار بالدينار، وخطوات الطلب، وزر طلب عبر واتساب. تشبه مواقع دور الأزياء والمجوهرات الفاخرة.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -128,9 +128,13 @@ footer .logo{font-size:28px;display:block;margin-bottom:4px}
 <section class="band designs" id="designs">
  <div class="w">
   <div class="orn gold">◆</div>
-  <h2>التصاميم</h2>
+  <h2>الأعراس والخطوبات</h2>
   <p class="sub">كل دعوة تصل ضيوفكم في ظرف مختوم يُفتح بلمسة. اضغط على أي تصميم لتجربته.</p>
   <div class="phones" id="phones"></div>
+  <div class="orn gold" style="margin-top:72px">◆</div>
+  <h2>أعياد الميلاد والتخرّج</h2>
+  <p class="sub">فرحة كل مناسبة تستحق دعوة بنفس الأناقة.</p>
+  <div class="phones" id="phones2"></div>
  </div>
 </section>
 
@@ -157,7 +161,7 @@ footer .logo{font-size:28px;display:block;margin-bottom:4px}
   <div class="orn gold">◆</div>
   <h2>لكل مناسبة كرت</h2>
   <p class="sub">التصاميم نفسها، مصاغة لمناسبتكم.</p>
-  <div class="occ"><span>زفاف</span><span>خطوبة</span><span>كتب كتاب</span><span>حنّة</span><span>عقيقة</span><span>تخرّج</span></div>
+  <div class="occ"><span>زفاف</span><span>خطوبة</span><span>كتب كتاب</span><span>حنّة</span><span>عقيقة</span><span>عيد ميلاد</span><span>تخرّج</span></div>
  </div>
 </section>
 
@@ -176,10 +180,14 @@ footer .logo{font-size:28px;display:block;margin-bottom:4px}
  // رقم واتساب المشروع بالصيغة الدولية بدون + (مثلاً 9627xxxxxxxx)
  const WA='962793300700';
  const designs=[['ivory','العاجي','أبيض وذهب الشمبانيا'],['olive','الزيتوني','أخضر زيتون وذهبي'],['noir','الملكي','أسود وذهبي'],['midnight','الليلي','كحلي وفضي لؤلؤي'],['blush','الوردي','دافئ وعصري']];
- const ph=document.getElementById('phones');
- ph.innerHTML=designs.map(([d,n,s],i)=>`<a class="ph${i==2?' mid':''}" href="${d}/" target="_blank" rel="noopener"><div class="fr"><div><iframe src="${d}/#open" title="${n}" loading="lazy" tabindex="-1"></iframe></div></div><b class="gold">${n}</b><small>${s}</small></a>`).join('');
- const fit=()=>ph.querySelectorAll('.fr div').forEach(b=>{b.firstChild.style.transform=`scale(${b.clientWidth/400})`});
- const ro=new ResizeObserver(fit);ph.querySelectorAll('.fr div').forEach(b=>ro.observe(b));
+ const designs2=[['birthday','عيد ميلاد','مرح وملوّن'],['graduation','تخرّج','عنابي وذهبي']];
+ const phone=([d,n,s],m)=>`<a class="ph${m?' mid':''}" href="${d}/" target="_blank" rel="noopener"><div class="fr"><div><iframe src="${d}/#open" title="${n}" loading="lazy" tabindex="-1"></iframe></div></div><b class="gold">${n}</b><small>${s}</small></a>`;
+ const ph=document.getElementById('phones'),ph2=document.getElementById('phones2');
+ ph.innerHTML=designs.map((x,i)=>phone(x,i==2)).join('');
+ ph2.innerHTML=designs2.map(x=>phone(x,0)).join('');
+ const boxes=document.querySelectorAll('.fr div');
+ const fit=()=>boxes.forEach(b=>{b.firstChild.style.transform=`scale(${b.clientWidth/400})`});
+ const ro=new ResizeObserver(fit);boxes.forEach(b=>ro.observe(b));
  const mid=ph.querySelector('.mid');ph.scrollLeft=0;requestAnimationFrame(()=>{if(ph.scrollWidth>ph.clientWidth)mid.scrollIntoView({block:'nearest',inline:'center'})});
 
  const steps=[['١','اختاروا التصميم','وأرسلوا لنا الأسماء والتاريخ والقاعة على واتساب.'],['٢','نصمّم كرتكم','نجهّز الدعوة بتفاصيلكم ونرسل لكم الرابط للمراجعة.'],['٣','نعدّل حتى ترضوا','أي تعديل تطلبونه ننفّذه دون تكلفة إضافية.'],['٤','أرسلوها لضيوفكم','رابط واحد لكل المجموعات، والردود تصلكم مباشرة.']];

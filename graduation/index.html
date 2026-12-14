@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوة تخرّج</title>
+<meta name="claude:search" content="نموذج دعوة حفل تخرّج إلكترونية فخمة بالعنابي الغامق والذهبي تبدأ بظرف عنابي مختوم ينفتح عند الضغط، فيها قبعة تخرّج وغصنا غار ذهبيان، واسم الخرّيج وتخصصه وعدّاد تنازلي وبيت شعر وموقع الحفل وتأكيد حضور.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/invite.css">
+<style>
+:root{color-scheme:dark;--bg:#3b0d1a;--ink:#f7ecdf;--soft:#cfb2a8;--accent:#d9b25f;--foil:linear-gradient(135deg,#f6dc98,#d0a24c 50%,#9b7330);--card:#4a1424;--line:#61243a;--stage:radial-gradient(ellipse at 50% 35%,#5a1628,#2a0812 75%);--env:#5a1a2b;--env2:#4d1524;--env3:#661f32;--paper:#f7ecdf;--seal:radial-gradient(circle at 40% 35%,#f6dc98,#b08637);--seal-ink:#3b0d1a;--env-line:#d9b25f;--f-title:"Noto Kufi Arabic",sans-serif;--f-body:Tajawal,Tahoma,sans-serif;--w-body:300;--btn:linear-gradient(135deg,#f6dc98,#d0a24c);--btn-ink:#2a0812;--r:8px;--r-btn:8px;--f-num:Tajawal,sans-serif;--f-quote:Tajawal,sans-serif;--names:clamp(50px,15vw,80px);}
+body{background:radial-gradient(ellipse at 50% 0,#561627,#3b0d1a 55%) fixed}.fam{color:var(--ink);font-size:16px}blockquote{font-size:20px;font-weight:500}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const CAP=(()=>{let s='<svg class="orn" viewBox="0 0 280 200"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc98"/><stop offset="1" stop-color="#9b7330"/></linearGradient></defs>';
+const leaf=(cx,cy,a)=>`<ellipse cx="${cx}" cy="${cy}" rx="11" ry="4.5" transform="rotate(${a} ${cx} ${cy})" fill="url(#gg)"/>`;
+for(const d of [-1,1]){s+=`<path d="M${140+d*30} 188 Q${140+d*112} 160 ${140+d*96} 60" fill="none" stroke="url(#gg)" stroke-width="2"/>`;for(let i=0;i<8;i++){const t=i/8,y=182-t*118,x=140+d*(34+Math.sin(t*2.6)*68);s+=leaf(x+d*9,y,d*-40)+leaf(x-d*7,y-6,d*40)}}
+s+='<path d="M140 52 L232 90 L140 128 L48 90Z" fill="#2a0812" stroke="url(#gg)" stroke-width="2"/><path d="M92 108 V140 Q140 162 188 140 V108 L140 128Z" fill="#2a0812" stroke="url(#gg)" stroke-width="2"/><circle cx="140" cy="90" r="5" fill="url(#gg)"/><path d="M140 90 L206 104 V138" fill="none" stroke="url(#gg)" stroke-width="2"/><path d="M200 138 h12 l3 18 h-18z" fill="url(#gg)"/>';
+return s+'</svg>'})();
+window.INVITE={
+ "type": "دعوة حفل تخرّج",
+ "pre": "بكل فخر، ندعوكم لمشاركتنا فرحة تخرّج",
+ "name": "رهف",
+ "families": "كلية الهندسة · دفعة 2027",
+ "date": "2027-07-02T19:00",
+ "venue": "قاعة الأمير للاحتفالات",
+ "address": "عمّان، الجبيهة",
+ "mapQuery": "الجبيهة عمان",
+ "cdLabel": "باقي على الحفلة",
+ "quote": "ومَن طلبَ العُلا سهرَ الليالي",
+ "quoteBy": "الإمام الشافعي",
+ "demo": true,
+ "wa": ""
+};
+window.INVITE.ornament=CAP;
+</script>
+<script src="../assets/invite.js"></script>
+</body>
+</html>

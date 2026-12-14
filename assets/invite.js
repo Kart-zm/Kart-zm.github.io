@@ -9,16 +9,18 @@
  const hr=h%12||12,ampm=h<12?'صباحاً':'مساءً';
  const time=`${hr}:${String(mi).padStart(2,'0')} ${ampm}`;
  const to=new URLSearchParams(location.search).get('to');
- const initials=C.initials||((C.groom||' ')[0]+'·'+(C.bride||' ')[0]);
+ const single=!!C.name;
+ const who=single?C.name:`${C.groom} و ${C.bride}`;
+ const initials=C.initials||(single?C.name[0]:((C.groom||' ')[0]+'·'+(C.bride||' ')[0]));
  const map=C.map||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.mapQuery||C.address||''));
 
  const app=document.getElementById('app');
  app.innerHTML=`
  <div class="stage" id="stage">
-  ${to?`<p class="to">إلى<b>${esc(to)}</b></p>`:`<p class="to">${esc(C.type||'دعوة')}<b>${esc(C.groom)} و ${esc(C.bride)}</b></p>`}
+  ${to?`<p class="to">إلى<b>${esc(to)}</b></p>`:`<p class="to">${esc(C.type||'دعوة')}<b>${esc(who)}</b></p>`}
   <button class="env" id="env" aria-label="افتح الدعوة">
    <span class="e-back"></span>
-   <span class="e-letter"><span class="foil">${esc(C.groom)} و ${esc(C.bride)}</span></span>
+   <span class="e-letter"><span class="foil">${esc(who)}</span></span>
    <span class="e-front"></span>
    <span class="e-lines"><svg viewBox="0 0 142 100" preserveAspectRatio="none"><path d="M0 0 L71 54 L142 0" fill="none" stroke="var(--env-line,var(--accent))" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x=".5" y=".5" width="141" height="99" fill="none" stroke="var(--env-line,var(--accent))" stroke-opacity=".5" vector-effect="non-scaling-stroke"/></svg></span>
    <span class="e-flap"></span>
@@ -30,7 +32,7 @@
   <header>
    ${C.ornament?`<div class="rv">${C.ornament}</div>`:''}
    <p class="pre rv">${esc(C.pre||'يتشرّفون بدعوتكم لحضور حفل الزفاف')}</p>
-   <h1 class="rv"><span class="foil">${esc(C.groom)}</span><span class="and">و</span><span class="foil">${esc(C.bride)}</span></h1>
+   <h1 class="rv">${single?`<span class="foil">${esc(C.name)}</span>`:`<span class="foil">${esc(C.groom)}</span><span class="and">و</span><span class="foil">${esc(C.bride)}</span>`}</h1>
    ${C.families?`<p class="fam rv">${esc(C.families)}</p>`:''}
   </header>
   <div class="date rv">
@@ -39,7 +41,7 @@
    <p><b>${Y}</b>${time}</p>
   </div>
   <section class="rv">
-   <p class="cd-t">${when>new Date()?'باقي على الفرح':'اليوم الموعود'}</p>
+   <p class="cd-t">${when>new Date()?esc(C.cdLabel||'باقي على الفرح'):'اليوم الموعود'}</p>
    <div class="cd"><div><b id="dd">0</b><small>يوم</small></div><div><b id="hh">0</b><small>ساعة</small></div><div><b id="mm">0</b><small>دقيقة</small></div><div><b id="ss">0</b><small>ثانية</small></div></div>
   </section>
   ${C.quote?`<section class="rv"><blockquote>${esc(C.quote)}${C.quoteBy?`<small>${esc(C.quoteBy)}</small>`:''}</blockquote></section>`:''}
