@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كرت</title>
-<meta name="claude:search" content="صفحة عرض فاخرة لخدمة دعوات أعراس إلكترونية اسمها كرت، بالأسود والذهبي، فيها ظرف أسود بختم شمع يخرج منه كرت دعوة ذهبي، وثلاثة عشر تصميم دعوات للأعراس والخطوبات وأعياد الميلاد والتخرّج داخل شاشات موبايل، وباقات أسعار بالدينار، وخطوات الطلب، وزر طلب عبر واتساب. تشبه مواقع دور الأزياء والمجوهرات الفاخرة.">
+<meta name="claude:search" content="صفحة عرض فاخرة لخدمة دعوات أعراس إلكترونية اسمها كرت، بالأسود والذهبي، فيها ظرف أسود بختم شمع يخرج منه كرت دعوة ذهبي، وثلاثة عشر تصميم دعوات للأعراس والخطوبات وأعياد الميلاد والتخرّج، وأربعة تصاميم تفاعلية بباب يُطرق وبطاقة كشط وتذكرة طائرة وستوري داخل شاشات موبايل، وباقات أسعار بالدينار، وخطوات الطلب، وزر طلب عبر واتساب. تشبه مواقع دور الأزياء والمجوهرات الفاخرة.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -59,7 +59,10 @@ h2{font:700 clamp(32px,4.5vw,50px)/1.2 "Aref Ruqaa",serif;margin:0;text-align:ce
 .steps h3{font:700 22px Amiri,serif;margin:10px 0 4px}
 .steps p{margin:0;color:var(--soft);font-size:16px}
 
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:20px;align-items:stretch}
+.inter{background:radial-gradient(ellipse at 50% 0,#3a0e1b 0,var(--bg) 65%);border-bottom:1px solid var(--line)}
+.badge{display:flex;justify-content:center;align-items:center;gap:10px;margin:0 0 10px;color:var(--g1);font-weight:700;font-size:18px}
+.badge span{background:var(--foil);color:#1a1206;padding:1px 12px;font-size:14px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:20px;align-items:stretch}
 .pl{border:1px solid var(--line);padding:34px 30px;display:flex;flex-direction:column;background:var(--bg2);position:relative}
 .pl.top{border:0;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,var(--foil) border-box;border:1.5px solid transparent;box-shadow:0 30px 70px #0008}
 .pl h3{font:700 28px "Aref Ruqaa",serif;margin:0}
@@ -142,6 +145,16 @@ footer .logo{font-size:28px;display:block;margin-bottom:4px}
  </div>
 </section>
 
+<section class="band inter" id="interactive">
+ <div class="w">
+  <div class="orn gold">◆</div>
+  <p class="badge"><span>جديد</span>35 دينار</p>
+  <h2>التصاميم <span class="gold">التفاعلية</span></h2>
+  <p class="sub">ضيوفكم ما بيقرأوا الدعوة وبس، بيعيشوها: بيطرقوا الباب، بيكشطوا الموعد، بيقطعوا تذكرة الرحلة، أو بيتابعوا قصتكم كستوري. اضغط على أي تصميم لتجربته.</p>
+  <div class="phones" id="phones4"></div>
+ </div>
+</section>
+
 <section class="band">
  <div class="w">
   <div class="orn gold">◆</div>
@@ -186,11 +199,13 @@ footer .logo{font-size:28px;display:block;margin-bottom:4px}
  const designs=[['ivory','العاجي','أبيض وذهب الشمبانيا'],['olive','الزيتوني','أخضر زيتون وذهبي'],['noir','الملكي','أسود وذهبي'],['midnight','الليلي','كحلي وفضي لؤلؤي'],['blush','الوردي','دافئ وعصري']];
  const designs2=[['birthday-cake','الكيكة','باستيل ناعم'],['birthday','البالونات','مرح وملوّن'],['birthday-gold','الذهبي','للكبار، أسود وذهبي'],['birthday-space','الفضاء','للأولاد، صاروخ ونجوم']];
  const designs3=[['grad-tawjihi','التوجيهي','أزرق وأصفر'],['graduation','العنابي','عنابي وذهبي'],['grad-rose','الذهب الوردي','أسود وذهبي وردي'],['grad-diploma','الشهادة','أبيض وكحلي']];
- const phone=([d,n,s],m)=>`<a class="ph${m?' mid':''}" href="${d}/" target="_blank" rel="noopener"><div class="fr"><div><iframe src="${d}/#open" title="${n}" loading="lazy" tabindex="-1"></iframe></div></div><b class="gold">${n}</b><small>${s}</small></a>`;
- const ph=document.getElementById('phones'),ph2=document.getElementById('phones2'),ph3=document.getElementById('phones3');
+ const designs4=[['lab/door','الباب الدمشقي','يُطرق وينفتح',''],['lab/scratch','اكشط واكتشف','للخطوبة وحفظ الموعد',''],['lab/ticket','رحلة العمر','تذكرة طيارة للعرس',''],['lab/story','ستوري','قصتكم شاشة ورا شاشة','']];
+ const phone=([d,n,s,h='#open'],m)=>`<a class="ph${m?' mid':''}" href="${d}/" target="_blank" rel="noopener"><div class="fr"><div><iframe src="${d}/${h}" title="${n}" loading="lazy" tabindex="-1"></iframe></div></div><b class="gold">${n}</b><small>${s}</small></a>`;
+ const ph=document.getElementById('phones'),ph2=document.getElementById('phones2'),ph3=document.getElementById('phones3'),ph4=document.getElementById('phones4');
  ph.innerHTML=designs.map((x,i)=>phone(x,i==2)).join('');
  ph2.innerHTML=designs2.map(x=>phone(x,0)).join('');
  ph3.innerHTML=designs3.map(x=>phone(x,0)).join('');
+ ph4.innerHTML=designs4.map(x=>phone(x,0)).join('');
  const boxes=document.querySelectorAll('.fr div');
  const fit=()=>boxes.forEach(b=>{b.firstChild.style.transform=`scale(${b.clientWidth/400})`});
  const ro=new ResizeObserver(fit);boxes.forEach(b=>ro.observe(b));
@@ -202,8 +217,9 @@ footer .logo{font-size:28px;display:block;margin-bottom:4px}
  const plans=[
   ['الأساسية',10,['تصميم من اختياركم','الأسماء والتاريخ والقاعة','عدّاد تنازلي وموقع على الخريطة','تأكيد حضور على الواتساب'],0],
   ['المميزة',15,['كل ما في الأساسية','صورة العروسين أو خلفية خاصة','موسيقى ترافق الدعوة','آية أو بيت شعر من اختياركم'],1],
-  ['الملكية',25,['كل ما في المميزة','قائمة مرتبة بردود الضيوف','دعوة باسم كل ضيف','ألبوم صور بعد الحفل'],0]];
- document.getElementById('plans').innerHTML=plans.map(([n,p,f,t])=>`<div class="pl${t?' top':''}">${t?'<span class="tag">الأكثر طلباً</span>':''}<h3${t?' class="gold"':''}>${n}</h3><div class="pr"><span class="gold">${p}</span> <small>دينار</small></div><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+  ['الملكية',25,['كل ما في المميزة','قائمة مرتبة بردود الضيوف','دعوة باسم كل ضيف','ألبوم صور بعد الحفل'],0],
+  ['التفاعلية',35,['تصميم تفاعلي: الباب الدمشقي، الكشط، تذكرة الرحلة أو الستوري','نصوص وقصة خاصة فيكم','كل ما في الملكية'],2]];
+ document.getElementById('plans').innerHTML=plans.map(([n,p,f,t])=>`<div class="pl${t?' top':''}">${t?`<span class="tag">${t==2?'جديد':'الأكثر طلباً'}</span>`:''}<h3${t?' class="gold"':''}>${n}</h3><div class="pr"><span class="gold">${p}</span> <small>دينار</small></div><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
  const wa=document.getElementById('wa');
  wa.innerHTML=WA?`<a class="btn" href="https://wa.me/${WA}?text=${encodeURIComponent('مرحبا، بدي أطلب دعوة من كرت')}" target="_blank" rel="noopener">راسلنا على واتساب</a><p class="num">+${WA}</p>`:'<a class="btn" href="#order">راسلنا على واتساب</a><p class="num" dir="rtl">رقم الواتساب رح ينحط هون</p>';
