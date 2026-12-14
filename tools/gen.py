@@ -14,7 +14,7 @@ PAGE='''<!DOCTYPE html>
 <meta property="og:site_name" content="كرت">
 <meta property="og:title" content="دعوتك وصلت 💌">
 <meta property="og:description" content="اضغط لفتح الدعوة وتأكيد الحضور">
-<meta property="og:image" content="https://zaidall89.github.io/Kart/{slug}/og.jpg?v={ogv}">
+<meta property="og:image" content="https://kart-zm.github.io/{slug}/og.jpg?v={ogv}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
