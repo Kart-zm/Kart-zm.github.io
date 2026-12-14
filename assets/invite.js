@@ -19,6 +19,7 @@
  const album=!!(C.event&&C.plan>=3&&window.kartCall&&KART_API),party=new Date()>=new Date(when-12*3600e3);
  const map=C.map||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.mapQuery||C.address||''));
 
+ if(!C.demo)document.title=`${C.type||'دعوة'} · ${who}`;
  const app=document.getElementById('app');
  app.innerHTML=`
  <div class="stage" id="stage">

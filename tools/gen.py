@@ -8,8 +8,16 @@ PAGE='''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
+<title>دعوتك وصلت 💌</title>
 <meta name="claude:search" content="{search}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="كرت">
+<meta property="og:title" content="دعوتك وصلت 💌">
+<meta property="og:description" content="اضغط لفتح الدعوة وتأكيد الحضور">
+<meta property="og:image" content="https://zaidall89.github.io/Kart/{slug}/og.jpg?v={ogv}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/invite.css?v={ver}">
@@ -238,7 +246,9 @@ return `<svg class="orn" viewBox="0 0 280 190"><defs><linearGradient id="rg" x1=
 
 for k,t in themes.items():
     os.makedirs(f'{ROOT}/{k}',exist_ok=True)
-    html=PAGE.format(ver=VER,title=t['title'],search=t['search'],fonts=t['fonts'],scheme=t['scheme'],vars=t['vars'],extra=t['extra'],pre=t['pre'],
+    og=f'{ROOT}/{k}/og.jpg'
+    ogv=hashlib.md5(open(og,'rb').read()).hexdigest()[:8] if os.path.exists(og) else '0'
+    html=PAGE.format(ver=VER,slug=k,ogv=ogv,title=t['title'],search=t['search'],fonts=t['fonts'],scheme=t['scheme'],vars=t['vars'],extra=t['extra'],pre=t['pre'],
         cfg=json.dumps(t['cfg'],ensure_ascii=False,indent=1),post=t['post'])
     open(f'{ROOT}/{k}/index.html','w',encoding='utf-8').write(html)
 print('written',list(themes))
