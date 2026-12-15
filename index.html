@@ -58,6 +58,9 @@ h2{font:700 clamp(32px,4.5vw,50px)/1.2 "Aref Ruqaa",serif;margin:0;text-align:ce
 .ph.mid .fr{width:min(215px,70vw)}
 .ph b{display:block;font:700 22px "Aref Ruqaa",serif;margin-top:18px}
 .ph small{color:var(--soft);font-size:14px}
+.ph.vip .fr{position:relative}
+.vipr{position:absolute;top:-11px;left:50%;transform:translateX(-50%);z-index:2;padding:5px 16px;border-radius:999px;background:linear-gradient(135deg,#f6e3a8,#c99a45 50%,#8a6424);color:#1a1206;font:800 12px/1 Tajawal,sans-serif;letter-spacing:3px;box-shadow:0 4px 12px #000a,0 0 0 1px #f6e3a855}
+.ph .pr{display:block;font-style:normal;font-size:12px;color:#d4b06a;margin-top:2px}
 
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:0;border-top:1px solid var(--line)}
 .steps div{padding:28px 24px;border-bottom:1px solid var(--line)}
@@ -235,16 +238,6 @@ footer{padding-bottom:90px}
  </div>
 </section>
 
-<section class="band inter" id="interactive">
- <div class="w">
-  <div class="orn gold">◆</div>
-  <p class="badge"><span>جديد</span>35 دينار</p>
-  <h2>التصاميم <span class="gold">التفاعلية</span></h2>
-  <p class="sub">ضيوفكم ما بيقرأوا الدعوة وبس، بيعيشوها: بيطرقوا الباب، بيكشطوا الموعد، بيقطعوا تذكرة الرحلة، بيطفّوا شموع الكيكة، بيفتحوا الهدية، أو بيرموا طاقية التخرّج. للأعراس وأعياد الميلاد والتخرّج. اضغط على أي تصميم لتجربته.</p>
-  <div class="phones" id="phones4"></div>
- </div>
-</section>
-
 <section class="band">
  <div class="w">
   <div class="orn gold">◆</div>
@@ -291,17 +284,15 @@ footer{padding-bottom:90px}
  // رقم واتساب المشروع بالصيغة الدولية بدون + (مثلاً 9627xxxxxxxx)
  const WA='962793300700';
  document.getElementById('fwa').href=`https://wa.me/${WA}?text=${encodeURIComponent('مرحبا، بدي أطلب دعوة من كرت')}`;
- const designs=[['ivory','Ivory','أبيض وذهب الشمبانيا'],['olive','Olive','أخضر زيتون وذهبي'],['noir','Royal','أسود وذهبي'],['midnight','Midnight','كحلي وفضي لؤلؤي'],['blush','Blush','دافئ وعصري']];
- const designs2=[['birthday-cake','Cake','باستيل ناعم'],['birthday','Balloons','مرح وملوّن'],['birthday-gold','Gold','للكبار، أسود وذهبي'],['birthday-space','Space','للأولاد، صاروخ ونجوم'],['birthday-hero','Super Hero','بطل طاير بعباية حمرا'],['birthday-pixel','Pixel World','مكعبات وبكسل للاعبين'],['birthday-doodle','Doodles','شخابيط أقلام ملوّنة'],['birthday-forest','Mushroom Forest','غابة سحرية ويراعات'],['birthday-castle','Princess Castle','قصر وردي للأميرات'],['birthday-dino','Dinosaurs','ديناصور وبركان ومغامرة'],['birthday-cars','Race Cars','سيارة سباق وأعلام'],['birthday-mermaid','Mermaid','حورية تحت البحر']];
- const designs3=[['grad-tawjihi','Tawjihi','أزرق وأصفر'],['graduation','Burgundy','عنابي وذهبي'],['grad-rose','Rose Gold','أسود وذهبي وردي'],['grad-diploma','Diploma','أبيض وكحلي']];
+ const designs=[['ivory','Ivory','أبيض وذهب الشمبانيا'],['olive','Olive','أخضر زيتون وذهبي'],['noir','Royal','أسود وذهبي'],['midnight','Midnight','كحلي وفضي لؤلؤي'],['blush','Blush','دافئ وعصري'],['lab/door','Damascene Door','يُطرق وينفتح','#open',1],['lab/scratch','Scratch & Reveal','للخطوبة وحفظ الموعد','#open',1],['lab/ticket','Boarding Pass','تذكرة طيارة للعرس','#open',1],['lab/story','Story','قصتكم شاشة ورا شاشة','#open',1]];
+ const designs2=[['birthday-cake','Cake','باستيل ناعم'],['birthday','Balloons','مرح وملوّن'],['birthday-gold','Gold','للكبار، أسود وذهبي'],['birthday-space','Space','للأولاد، صاروخ ونجوم'],['birthday-hero','Super Hero','بطل طاير بعباية حمرا'],['birthday-pixel','Pixel World','مكعبات وبكسل للاعبين'],['birthday-doodle','Doodles','شخابيط أقلام ملوّنة'],['birthday-forest','Mushroom Forest','غابة سحرية ويراعات'],['birthday-castle','Princess Castle','قصر وردي للأميرات'],['birthday-dino','Dinosaurs','ديناصور وبركان ومغامرة'],['birthday-cars','Race Cars','سيارة سباق وأعلام'],['birthday-mermaid','Mermaid','حورية تحت البحر'],['lab/candles','Make a Wish','طفّوا الشموع وتمنّوا','#open',1],['lab/gift','Surprise Gift','افتحوا الهدية','#open',1]];
+ const designs3=[['grad-tawjihi','Tawjihi','أزرق وأصفر'],['graduation','Burgundy','عنابي وذهبي'],['grad-rose','Rose Gold','أسود وذهبي وردي'],['grad-diploma','Diploma','أبيض وكحلي'],['lab/cap','Cap Toss','ارموا الطاقية لفوق','#open',1],['lab/scroll','The Scroll','افتحوا الشهادة','#open',1]];
  const designs5=[['moon','Moon','للولد · كحلي وذهبي'],['clouds','Clouds','للولد · أزرق سماوي'],['blossom','Blossom','للبنت · وردي وذهبي'],['butterfly','Butterfly','للبنت · ليلكي ووردي']];
- const designs4=[['lab/door','Damascene Door','يُطرق وينفتح',''],['lab/scratch','Scratch & Reveal','للخطوبة وحفظ الموعد',''],['lab/ticket','Boarding Pass','تذكرة طيارة للعرس',''],['lab/story','Story','قصتكم شاشة ورا شاشة',''],['lab/candles','Make a Wish','عيد ميلاد · طفّي الشموع',''],['lab/gift','Surprise Gift','عيد ميلاد · افتح الهدية',''],['lab/cap','Cap Toss','تخرّج · ارمِ الطاقية',''],['lab/scroll','The Scroll','تخرّج · افتح الشهادة',''],['reveal','Gender Reveal','ولد ولا بنت؟ فجّروا البالون','']];
- const phone=([d,n,s,h='#open'],m)=>`<a class="ph${m?' mid':''}" href="${d}/" target="_blank" rel="noopener"><div class="fr"><div><iframe src="${d}/${h}" title="${n}" loading="lazy" tabindex="-1"></iframe></div></div><b class="gold">${n}</b><small>${s}</small></a>`;
- const ph=document.getElementById('phones'),ph2=document.getElementById('phones2'),ph3=document.getElementById('phones3'),ph4=document.getElementById('phones4');
+ const phone=([d,n,s,h='#open',v],m)=>`<a class="ph${m?' mid':''}${v?' vip':''}" href="${d}/" target="_blank" rel="noopener"><div class="fr">${v?'<span class="vipr">VIP</span>':''}<div><iframe src="${d}/${h}" title="${n}" loading="lazy" tabindex="-1"></iframe></div></div><b class="gold">${n}</b><small>${s}</small>${v?'<em class="pr">تفاعلية · 35 دينار</em>':''}</a>`;
+ const ph=document.getElementById('phones'),ph2=document.getElementById('phones2'),ph3=document.getElementById('phones3');
  ph.innerHTML=designs.map((x,i)=>phone(x,i==2)).join('');
  ph2.innerHTML=designs2.map(x=>phone(x,0)).join('');
  ph3.innerHTML=designs3.map(x=>phone(x,0)).join('');
- ph4.innerHTML=designs4.map(x=>phone(x,0)).join('');
  document.getElementById('phones5').innerHTML=designs5.map(([k,n,d])=>phone(['story',n,d,`?d=${k}&embed=1`],0).replace('href="story/"',`href="https://wa.me/${WA}?text=${encodeURIComponent('مرحبا، بدي فيديو مولود من كرت، تصميم '+n)}"`)).join('');
  const boxes=document.querySelectorAll('.fr div');
  const fit=()=>boxes.forEach(b=>{b.firstChild.style.transform=`scale(${b.clientWidth/400})`});
@@ -315,7 +306,7 @@ footer{padding-bottom:90px}
   ['الأساسية',10,['تصميم من اختياركم','الأسماء والتاريخ والقاعة','عدّاد تنازلي وموقع على الخريطة','تأكيد حضور على الواتساب','رابط واحد بتبعثه لكل معازيمك بكبسة'],0],
   ['المميزة',15,['كل ما في الأساسية','صورة العرسان أو صاحب المناسبة','موسيقى ترافق الدعوة (لحن كرت أو أغنيتكم)','آية أو بيت شعر من اختياركم','دعوة باسم الشخص لكبار الضيوف (حتى 80 اسم)'],1],
   ['الملكية',25,['كل ما في المميزة','دعوة باسم كل ضيف بدون حد','صفحة خاصة فيها مين أكّد ومين اعتذر وعدد الأشخاص','ألبوم بيرفع فيه المعازيم صورهم من الحفلة'],0],
-  ['التفاعلية',35,['تصميم تفاعلي من اختياركم (4 تصاميم)','نصوص وقصة خاصة فيكم','كل ما في الملكية'],2]];
+  ['التفاعلية',35,['تصميم تفاعلي من اختياركم (VIP)','نصوص وقصة خاصة فيكم','كل ما في الملكية'],2]];
  document.getElementById('plans').innerHTML=plans.map(([n,p,f,t])=>`<div class="pl${t?' top':''}">${t?`<span class="tag">${t==2?'جديد':'الأكثر طلباً'}</span>`:''}<h3${t?' class="gold"':''}>${n}</h3><div class="pr"><span class="gold">${p}</span> <small>دينار</small></div><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
  const plans2=[
   ['أعياد الميلاد',7,['تصميم من تصاميم أعياد الميلاد','الاسم والعمر والتاريخ والمكان','صورة صاحب المناسبة','موسيقى ترافق الدعوة','عدّاد تنازلي وموقع على الخريطة','تأكيد حضور على الواتساب','رابط واحد بتبعثه لكل المعازيم'],0],
