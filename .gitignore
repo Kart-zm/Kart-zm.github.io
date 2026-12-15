@@ -1,7 +1,5 @@
 tools/vid/
 
 # فيديوهات الإنستغرام: بتنزل على إنستغرام بس، مش عالموقع
-brand/promo/wed-*.mp4
-brand/promo/grad-*.mp4
-brand/promo/vip-*.mp4
+brand/promo/*.mp4
 reels/
