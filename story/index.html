@@ -9,7 +9,7 @@
 <link rel="icon" href="../brand/kart-profile-gold.png">
 <meta name="apple-mobile-web-app-title" content="فيديو مولود">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&family=Lemonada:wght@700&family=Marhey:wght@700&family=El+Messiri:wght@700&family=Reem+Kufi+Fun:wght@700&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&family=Lemonada:wght@700&family=Marhey:wght@700&family=El+Messiri:wght@700&family=Reem+Kufi+Fun:wght@700&family=Reem+Kufi:wght@700&family=Great+Vibes&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
 :root{--bg:#0c0b09;--card:#15130f;--line:#2c2719;--gold:#d8b46a;--ink:#efe6d2;--mute:#9a8f78}
@@ -71,6 +71,7 @@ body.embed #cv{position:fixed;left:0;top:16.667vw;width:100vw;height:auto;max-wi
   <label>اسم المولود<input id="name"></label>
   <label>سطر تحت الاسم <small>(مثلاً: ابن أحمد وسارة)</small><input id="sub"></label>
   <label>تاريخ الولادة<input id="dt" type="date"></label>
+  <div class="row"><label>الوزن <small>(اختياري، كغ)</small><input id="wt" inputmode="decimal" placeholder="3.2"></label><label>الطول <small>(اختياري، سم)</small><input id="ln" inputmode="decimal" placeholder="50"></label></div>
   <label>الدعاء <small>(اختياري)</small><textarea id="dua" rows="2"></textarea></label>
   <div class="chips" id="duas"></div>
   <label class="tg"><input type="checkbox" id="mus" checked> مع موسيقى</label>
@@ -184,7 +185,55 @@ const cl=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 30 a
 const ht=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 6 C0 -2 10 -4 12 4 C14 -4 24 -2 24 6 C24 14 12 20 12 24 C12 20 0 14 0 6Z" fill="${c}"/>`;
 return[280,200,`${a}${cl(14,128,1.15)}${cl(196,128,1.15)}
 ${ht(30,20,1,'#f7a1bd')}${ht(232,34,.8,'#c3b1f0')}${ht(250,96,.55,'#f7a1bd')}${ht(8,84,.6,'#9fcdf2')}
-`]}};
+`]},sleepy:()=>{const fl=[];for(let i=0;i<9;i++){const x=22+i*32,y=24+Math.sin(i/8*Math.PI)*26;fl.push(`<path d="M${x-12} ${y-2} L${x+12} ${y+1} L${x+1} ${y+30}Z" fill="${['#8fbde8','#ffffff','#c9def3'][i%3]}" stroke="#a9c9ea" stroke-width="1"/><circle cx="${x+1}" cy="${y+10}" r="2.4" fill="${i%3===1?'#8fbde8':'#fff'}"/>`)}
+const st=(x,y,r)=>`<line x1="${x}" y1="30" x2="${x}" y2="${y-r}" stroke="#c9b37a" stroke-width=".8"/><path d="${star(x,y,r)}" fill="#f6d983"/>`;
+return[300,250,`<defs><linearGradient id="cw" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d3e5f6"/></linearGradient><radialGradient id="tb2" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#e8c9a3"/><stop offset="1" stop-color="#c39367"/></radialGradient></defs>
+<path d="M6 20 Q150 76 294 20" fill="none" stroke="#a9c9ea" stroke-width="1.6"/>${fl.join('')}${st(70,92,8)}${st(236,84,7)}${st(262,112,5)}
+<path d="M22 214 a30 30 0 0 1 40 -36 a42 42 0 0 1 74 -18 a40 40 0 0 1 74 8 a32 32 0 0 1 52 32 a22 22 0 0 1 -8 42 h-222 a24 24 0 0 1 -10 -28z" fill="url(#cw)"/>
+<ellipse cx="170" cy="178" rx="60" ry="28" fill="url(#tb2)"/><ellipse cx="226" cy="176" rx="13" ry="17" fill="url(#tb2)"/><ellipse cx="228" cy="178" rx="7" ry="9" fill="#f4e2c9"/>
+<path d="M128 170 Q170 150 214 170 Q216 206 172 208 Q128 206 128 170Z" fill="#a9cdef"/><path d="M128 170 Q170 150 214 170" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round"/>
+<circle cx="150" cy="186" r="2.4" fill="#fff"/><circle cx="176" cy="192" r="2.4" fill="#fff"/><circle cx="198" cy="182" r="2.4" fill="#fff"/>
+<circle cx="80" cy="140" r="12" fill="url(#tb2)"/><circle cx="114" cy="134" r="12" fill="url(#tb2)"/><circle cx="80" cy="140" r="6" fill="#f4e2c9"/><circle cx="114" cy="134" r="6" fill="#f4e2c9"/>
+<circle cx="100" cy="166" r="33" fill="url(#tb2)"/><ellipse cx="94" cy="178" rx="14" ry="10.5" fill="#f4e2c9"/><ellipse cx="94" cy="174" rx="5" ry="3.6" fill="#4a3426"/>
+<path d="M82 160 q5 4 10 0 M104 158 q5 4 10 0" stroke="#4a3426" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="78" cy="172" r="5" fill="#f2a6a6" opacity=".5"/><circle cx="116" cy="170" r="5" fill="#f2a6a6" opacity=".5"/>
+<ellipse cx="136" cy="190" rx="20" ry="9" fill="url(#tb2)" transform="rotate(-10 136 190)"/>
+<path d="M56 112 h12 l-12 14 h12 M40 92 h9 l-9 10 h9" stroke="#8fb5de" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`]},
+balloon:()=>{const cl=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 30 a16 16 0 0 1 28 -12 a22 22 0 0 1 40 4 a15 15 0 0 1 4 30 h-66 a12 12 0 0 1 -6 -22z" fill="#fff" opacity=".95"/>`;
+return[280,290,`<defs><clipPath id="env"><path d="M140 14 C76 14 44 66 56 118 C66 160 106 182 120 204 H160 C174 182 214 160 224 118 C236 66 204 14 140 14Z"/></clipPath><radialGradient id="hl" cx=".3" cy=".25" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#7a5a6a" stop-opacity=".18"/></radialGradient></defs>
+${cl(0,150,.9)}${cl(206,70,.85)}
+<g clip-path="url(#env)"><rect x="40" y="10" width="200" height="200" fill="#f6b6c6"/><ellipse cx="140" cy="108" rx="62" ry="100" fill="#fff5e9"/><ellipse cx="140" cy="108" rx="40" ry="100" fill="#a8dcc6"/><ellipse cx="140" cy="108" rx="16" ry="100" fill="#f6b6c6"/><rect x="40" y="168" width="200" height="40" fill="#e79bb0" opacity=".5"/><rect x="40" y="10" width="200" height="200" fill="url(#hl)"/></g>
+<path d="M58 116 Q140 136 222 116" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" opacity=".9"/>
+<path d="M122 204 L116 236 M158 204 L164 236 M134 206 L132 236 M146 206 L148 236" stroke="#b08b6a" stroke-width="1.6"/>
+<circle cx="124" cy="230" r="13" fill="#fff"/><ellipse cx="117" cy="208" rx="4.5" ry="14" fill="#fff" transform="rotate(-10 117 208)"/><ellipse cx="129" cy="208" rx="4.5" ry="14" fill="#fff" transform="rotate(10 129 208)"/><ellipse cx="117" cy="209" rx="2" ry="9" fill="#f8c3cc" transform="rotate(-10 117 209)"/><ellipse cx="129" cy="209" rx="2" ry="9" fill="#f8c3cc" transform="rotate(10 129 209)"/>
+<path d="M118 229 q3 3 6 0" stroke="#5a4036" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="117" cy="234" r="2.4" fill="#f6a9b4" opacity=".6"/>
+<circle cx="150" cy="221" r="5.5" fill="#d2a274"/><circle cx="166" cy="221" r="5.5" fill="#d2a274"/><circle cx="158" cy="231" r="12" fill="#ddb083"/><ellipse cx="158" cy="235" rx="5" ry="4" fill="#f4e0c6"/><path d="M152 229 q2.5 2.5 5 0 M160 229 q2.5 2.5 5 0" stroke="#4a3426" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<rect x="104" y="234" width="72" height="40" rx="7" fill="#d7a679"/><rect x="100" y="232" width="80" height="9" rx="4" fill="#c08c5c"/>
+<path d="M112 244 v26 M124 244 v26 M136 244 v26 M148 244 v26 M160 244 v26 M172 244 v26" stroke="#b47f50" stroke-width="1.4" opacity=".7"/><path d="M106 252 h68 M106 262 h68" stroke="#b47f50" stroke-width="1.4" opacity=".7"/>
+<path d="M24 54 q6 -6 12 0 q6 -6 12 0 M232 30 q5 -5 10 0 q5 -5 10 0" stroke="#7a8f88" stroke-width="2" fill="none" stroke-linecap="round"/>`]},
+cradle:()=>{let ru='';for(let x=56;x<=228;x+=12)ru+=`<circle cx="${x}" cy="152" r="7" fill="${(x/12)%2?'#fff':'#f9d3dd'}"/>`;
+const ht=(x,y,s,c)=>`<path transform="translate(${x-12*s} ${y-10*s}) scale(${s})" d="M0 6 C0 -2 10 -4 12 4 C14 -4 24 -2 24 6 C24 14 12 20 12 24 C12 20 0 14 0 6Z" fill="${c}"/>`;
+return[280,270,`<defs><linearGradient id="wk" x2="0" y2="1"><stop offset="0" stop-color="#f7e3d8"/><stop offset="1" stop-color="#e8c4b4"/></linearGradient></defs>
+<path d="M226 0 V18 M168 24 Q226 6 284 24" stroke="#c9a27a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<line x1="176" y1="22" x2="176" y2="46" stroke="#c9a27a" stroke-width=".9"/><path d="M182 50 A11 11 0 1 1 174 62 A8 8 0 1 0 182 50Z" fill="#f6d983"/>
+<line x1="226" y1="18" x2="226" y2="56" stroke="#c9a27a" stroke-width=".9"/><path d="${star(226,64,9)}" fill="#f6d983"/>
+<line x1="274" y1="22" x2="274" y2="42" stroke="#c9a27a" stroke-width=".9"/>${ht(274,52,.7,'#f3a6bb')}
+<path d="M70 262 L210 196 M210 262 L70 196" stroke="#c9a27a" stroke-width="6" stroke-linecap="round"/><path d="M60 262 h30 M190 262 h30" stroke="#b58c62" stroke-width="5" stroke-linecap="round"/>
+<path d="M48 152 Q48 214 140 218 Q232 214 232 152Z" fill="url(#wk)"/>
+<path d="M60 170 Q140 182 220 170 M66 186 Q140 198 214 186 M80 202 Q140 210 200 202" stroke="#d8ab98" stroke-width="2" fill="none" opacity=".8"/>
+<g transform="translate(46 0)"><circle cx="112" cy="132" r="20" fill="#ffe3d0"/><path d="M103 131 q3.5 3.5 7 0 M115 131 q3.5 3.5 7 0" stroke="#6b4a3e" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="102" cy="139" r="3.6" fill="#f7a8b0" opacity=".6"/><circle cx="123" cy="139" r="3.6" fill="#f7a8b0" opacity=".6"/>
+<path d="M104 115 q-10 -8 -2 -12 q6 4 8 10 q2 -6 8 -10 q8 4 -2 12z" fill="#f08aa6"/></g>
+<path d="M168 146 Q200 128 232 150 L232 152 L170 152Z" fill="#f9d0dc"/><circle cx="190" cy="142" r="2.2" fill="#fff"/><circle cx="210" cy="140" r="2.2" fill="#fff"/><circle cx="224" cy="146" r="2" fill="#fff"/>
+<path d="M44 154 C36 96 82 58 130 60 C114 90 108 122 112 154Z" fill="#f6c3d1"/><path d="M62 150 C58 110 84 80 112 70 M82 152 C80 120 94 96 118 84 M98 152 C98 128 104 110 116 100" stroke="#ec9fb5" stroke-width="2" fill="none"/>
+${ru}`]},
+hello:()=>{const cl=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 30 a16 16 0 0 1 28 -12 a22 22 0 0 1 40 4 a15 15 0 0 1 4 30 h-66 a12 12 0 0 1 -6 -22z" fill="#fff"/>`;
+return[270,270,`<defs><radialGradient id="hs" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#f6eedf"/></radialGradient><radialGradient id="tb3" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#e8c9a3"/><stop offset="1" stop-color="#c39367"/></radialGradient></defs>
+<circle cx="135" cy="130" r="112" fill="#bcd7ef"/><circle cx="135" cy="130" r="112" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".8"/><circle cx="135" cy="130" r="94" fill="url(#hs)"/>
+<path d="M75 158 h120" stroke="#d8c8ac" stroke-width="1.6" stroke-dasharray="3 5"/>
+<path d="${star(80,62,6)}" fill="#f6d983"/><path d="${star(196,70,8)}" fill="#f6d983"/><path d="${star(186,166,5)}" fill="#9fc3e8"/>
+${cl(150,14,1.05)}${cl(172,206,.9)}${cl(2,196,1.25)}
+<circle cx="40" cy="186" r="9" fill="url(#tb3)"/><circle cx="74" cy="186" r="9" fill="url(#tb3)"/><circle cx="57" cy="206" r="24" fill="url(#tb3)"/><ellipse cx="57" cy="216" rx="10" ry="7.5" fill="#f4e2c9"/><ellipse cx="57" cy="213" rx="4" ry="3" fill="#4a3426"/>
+<circle cx="49" cy="203" r="2.8" fill="#4a3426"/><circle cx="65" cy="203" r="2.8" fill="#4a3426"/><circle cx="45" cy="213" r="3.6" fill="#f2a6a6" opacity=".55"/><circle cx="69" cy="213" r="3.6" fill="#f2a6a6" opacity=".55"/>
+${cl(14,212,1)}`]}};
 
 const BOY={g:'b',top:'أهلاً بالأمير الصغير',pre:'بكل حب وامتنان لله، نعلن قدوم ابننا',born:'شرّف الدنيا',duas:['ربّ هب لي من لدنك ذريةً طيبة','اللهم اجعله قرّة عين لوالديه','اللهم بارك لنا فيه واجعله من الصالحين']};
 const GIRL={g:'g',top:'أهلاً بالأميرة الصغيرة',pre:'بكل حب وامتنان لله، نعلن قدوم ابنتنا',born:'شرّفت الدنيا',duas:['اللهم اجعلها قرّة عين لوالديها، وأنبتها نباتاً حسناً','اللهم بارك لنا فيها واحفظها','الحمد لله الذي وهبنا هذه الفرحة']};
@@ -193,11 +242,15 @@ const TH={
  clouds:{...BOY,label:'Clouds',bg:['#bfe0fa','#f4f9ff'],ink:'#22405f',soft:'#5f7c99',foil:['#2f78c8','#5aa8ec','#bfe2ff'],line:'#5aa2e6',ft:'Marhey',fx:'clouds',demo:['كرم','ابن خالد ودانة']},
  blossom:{...GIRL,label:'Blossom',bg:['#fbdde5','#fff8f6'],ink:'#5a3943',soft:'#94707a',foil:['#c46a88','#e79ab0','#ffe6ee'],line:'#d98aa1',ft:'El Messiri',fx:'petals',demo:['ليا','بنت محمد ورنا']},
  butterfly:{...GIRL,label:'Butterfly',bg:['#e9dcfb','#fde6f1'],ink:'#47375f',soft:'#806f9c',foil:['#9466d8','#be98ee','#ffe0f0'],line:'#b08ae0',ft:'Marhey',fx:'sparkles',demo:['جوري','بنت يزن ولانا']},
- stork:{...BOY,top:'وصل أحلى خبر',label:'Stork',bg:['#ffd6c0','#fff6ee'],ink:'#4a3636',soft:'#8f6f66',foil:['#d0724a','#f2a47a','#fff0e4'],line:'#e8987a',ft:"'Reem Kufi Fun'",fx:'feathers',demo:['يوسف','ابن عمر وهبة']},
+ stork:{...BOY,top:'وصل أحلى خبر',label:'Stork',bg:['#ffd6c0','#fff6ee'],ink:'#4a3636',soft:'#8f6f66',foil:['#d0724a','#f2a47a','#fff0e4'],line:'#e8987a',ft:"'Reem Kufi'",fx:'feathers',demo:['يوسف','ابن عمر وهبة']},
  teddy:{...BOY,top:'أهلاً بحبيبنا الصغير',label:'Teddy',bg:['#f3e1cb','#fffaf3'],ink:'#4b3424',soft:'#8b6e57',foil:['#a5693a','#d6a06a','#fff1de'],line:'#c99566',ft:'Lemonada',fx:'balloons',demo:['عمر','ابن سامي ولين']},
  royal:{...BOY,label:'Little Prince',fz:1.45,bg:['#1b2a5c','#060a1a'],ink:'#f5eed9',soft:'#bfb291',foil:['#b38428','#efc970','#fff6d4'],line:'#d9b25e',ft:"'Aref Ruqaa'",fx:'golddust',demo:['سند','ابن فارس وريم']},
  pearl:{...GIRL,top:'أهلاً بلؤلؤتنا الصغيرة',label:'Pearl',bg:['#c9ece3','#fdf0f3'],ink:'#36505a',soft:'#6c8a92',foil:['#c36f93','#ec9fbd','#fff3f8'],line:'#e3a3bd',ft:'El Messiri',fx:'bubbles',demo:['لين','بنت مازن وسلمى']},
  bunny:{...GIRL,top:'أهلاً بأرنوبتنا الحلوة',label:'Bunny',bg:['#fde4d6','#fffaf5'],ink:'#5a4036',soft:'#9a7c6e',foil:['#d4775f','#f2ad97','#fff1ea'],line:'#e8a48f',ft:'Marhey',fx:'daisies',demo:['تالا','بنت علي ونور']},
+ sleepy:{...BOY,os:1.22,top:'أهلاً بنجمنا الصغير',label:'Sleepy Cloud',bg:['#d6e8f8','#fbfdff'],ink:'#2f4a66',soft:'#6d87a3',foil:['#4f86c0','#86b6e6','#e6f2ff'],line:'#8fb8e0',ft:"'Reem Kufi'",fx:'twinkle',wash:[[180,320,520,'#bcd9f5'],[920,1500,620,'#e1d8f6']],demo:['زيد','ابن مالك وجنى']},
+ hello:{...BOY,os:1.22,top:'وصل حبيبنا للدنيا',label:'Hello World',bg:['#e8f1fb','#fffaf2'],ink:'#34495e',soft:'#7488a0',foil:['#5a86b8','#8fb5de','#eef6ff'],line:'#a9c6e6',ft:"'Reem Kufi'",fx:'balloons',wash:[[900,300,520,'#cfe1f5'],[160,1450,560,'#f5e6cf']],deco:'hello',demo:['كريم','ابن هادي ولمى']},
+ balloon:{...GIRL,os:1.22,top:'أهلاً بأحلى رحلة',label:'Air Balloon',bg:['#e2f3ec','#fff3f3'],ink:'#3f4e4a',soft:'#7a8f88',foil:['#d77f98','#f0aabc','#fff1f4'],line:'#9fd3c0',ft:'Lemonada',fx:'drift',wash:[[150,420,520,'#c4e8d8'],[950,1400,560,'#fbd0da']],demo:['جود','بنت رامي وعلا']},
+ cradle:{...GIRL,os:1.22,label:'Cradle',bg:['#fbe1e9','#fffaf7'],ink:'#5b3b46',soft:'#9a7682',foil:['#c66b86','#eba2b6','#fff0f4'],line:'#e4a3b5',ft:'El Messiri',fx:'hearts',wash:[[880,300,520,'#f8cbd9'],[150,1500,560,'#f3e1cf']],demo:['ريتال','بنت أنس وديما']},
  rainbow:{...GIRL,top:'أهلاً بقوس قزحنا',label:'Rainbow',bg:['#ffeef5','#efedff'],ink:'#4d3f5e',soft:'#8c7fa0',foil:['#e46f9a','#f2a65a','#5fbfb2'],line:'#f0a3bd',ft:"'Reem Kufi Fun'",fx:'hearts',demo:['ميرا','بنت حسام وروان']}};
 const IMG={};
 const loadOrn=k=>new Promise(r=>{const [w,h,body]=ORN[k]();const s=`<svg xmlns="http://www.w3.org/2000/svg" width="${w*4}" height="${h*4}" viewBox="0 0 ${w} ${h}">${body}</svg>`;const im=new Image();im.onload=()=>{IMG[k]=im;r()};im.onerror=()=>r();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)});
@@ -211,6 +264,8 @@ const seed=k=>{const r=Math.random;FX=[];
  if(k==='clouds')for(let i=0;i<7;i++)FX.push({x:r()*1500,y:120+r()*1700,s:.6+r()*.9,v:18+r()*30,a:.45+r()*.45});
  if(k==='blossom')for(let i=0;i<34;i++)FX.push({x:r()*W,y:r()*2100,v:60+r()*70,p:r()*6,rot:r()*6,rv:(r()-.5)*2,c:['#f2a7bb','#f7c6d3','#e895ad','#fff0f3'][i%4],s:.7+r()*.8});
  const F=TH[k].fx;
+ if(F==='drift')for(let i=0;i<7;i++)FX.push({x:r()*1500,y:120+r()*1700,s:.6+r()*.9,v:18+r()*30,a:.45+r()*.45});
+ if(F==='twinkle')for(let i=0;i<46;i++)FX.push({x:r()*W,y:r()*H,r:5+r()*12,p:r()*6,s:.8+r()*1.8,c:i%3?'#f6d983':'#ffffff'});
  if(F==='feathers')for(let i=0;i<22;i++)FX.push({x:r()*W,y:r()*2100,v:40+r()*50,p:r()*6,s:.6+r()*.9,a:.5+r()*.4});
  if(F==='balloons')for(let i=0;i<12;i++)FX.push({x:r()*W,y:r()*(H+300),v:50+r()*60,p:r()*6,s:.7+r()*.8,c:['#9fcdf2','#f3c58f','#f5b5c0','#bfe3c8','#d9c4f0'][i%5]});
  if(F==='golddust')for(let i=0;i<110;i++)FX.push({x:r()*W,y:r()*H,r:1.2+r()*3.6,v:14+r()*40,p:r()*6,s:.8+r()*2.4});
@@ -228,6 +283,8 @@ const fx=(c,k,t)=>{
   else{const x=o.x+Math.sin(t*.6+o.p)*140,y=((o.y-t*40)%(H+200)+H+200)%(H+200)-100,f=.35+.65*Math.abs(Math.sin(t*7+o.p));c.save();c.globalAlpha=.85;c.translate(x,y);c.scale(o.s,o.s);c.fillStyle=o.c;
    for(const sd of[-1,1]){c.save();c.scale(sd*f,1);c.beginPath();c.ellipse(-26,-12,28,20,-.5,0,7);c.fill();c.beginPath();c.ellipse(-16,16,16,13,.4,0,7);c.fill();c.restore()}c.fillStyle='#5b4778';c.fillRect(-3,-18,6,40);c.restore()}});
  const F=TH[k].fx;
+ if(F==='drift')FX.forEach(o=>{c.globalAlpha=o.a;c.fillStyle='#fff';cloudPath(c,((o.x+t*o.v)%1500)-300,o.y,o.s)});
+ if(F==='twinkle')FX.forEach(o=>{const a=Math.abs(Math.sin(t*o.s+o.p));c.globalAlpha=.25+.7*a;c.fillStyle=o.c;const r=o.r*(.6+.4*a);c.beginPath();c.moveTo(o.x,o.y-r);c.quadraticCurveTo(o.x,o.y,o.x+r,o.y);c.quadraticCurveTo(o.x,o.y,o.x,o.y+r);c.quadraticCurveTo(o.x,o.y,o.x-r,o.y);c.quadraticCurveTo(o.x,o.y,o.x,o.y-r);c.fill()});
  if(F==='feathers')FX.forEach(o=>{const y=((o.y+t*o.v)%2100)-100,x=o.x+Math.sin(t*.9+o.p)*70;c.save();c.globalAlpha=o.a;c.translate(x,y);c.rotate(Math.sin(t*1.3+o.p)*.7+.4);c.scale(o.s,o.s);c.fillStyle='#fff';c.beginPath();c.moveTo(0,-34);c.bezierCurveTo(14,-22,14,18,0,34);c.bezierCurveTo(-14,18,-14,-22,0,-34);c.fill();c.strokeStyle='rgba(190,160,140,.6)';c.lineWidth=1.6;c.beginPath();c.moveTo(0,-30);c.lineTo(0,42);c.stroke();c.restore()});
  if(F==='balloons')FX.forEach(o=>{const y=H+150-((t*o.v+o.y)%(H+300)),x=o.x+Math.sin(t*.7+o.p)*30;c.save();c.globalAlpha=.55;c.translate(x,y);c.scale(o.s,o.s);c.strokeStyle='rgba(120,100,80,.5)';c.lineWidth=1.5;c.beginPath();c.moveTo(0,34);c.quadraticCurveTo(8,60,0,86);c.stroke();c.fillStyle=o.c;c.beginPath();c.ellipse(0,0,26,32,0,0,7);c.fill();c.beginPath();c.moveTo(-5,34);c.lineTo(5,34);c.lineTo(0,28);c.fill();c.fillStyle='rgba(255,255,255,.7)';c.beginPath();c.ellipse(-9,-12,5,9,-.5,0,7);c.fill();c.restore()});
  if(F==='golddust')FX.forEach(o=>{const y=((o.y-t*o.v)%H+H)%H,a=.2+.8*Math.abs(Math.sin(t*o.s+o.p));c.globalAlpha=a;c.fillStyle='#f4d78e';c.beginPath();c.arc(o.x,y,o.r,0,7);c.fill();if(o.r>4.2){c.strokeStyle='#fff3cf';c.lineWidth=1.4;const L=o.r*3.2*a;c.beginPath();c.moveTo(o.x-L,y);c.lineTo(o.x+L,y);c.moveTo(o.x,y-L);c.lineTo(o.x,y+L);c.stroke()}});
@@ -236,6 +293,7 @@ const fx=(c,k,t)=>{
  if(F==='hearts')FX.forEach(o=>{const y=H+100-((t*o.v+o.y)%(H+200)),x=o.x+Math.sin(t*1.2+o.p)*36;c.save();c.globalAlpha=.6;c.translate(x,y);c.rotate(Math.sin(t+o.p)*.3);c.scale(o.s*1.4,o.s*1.4);c.fillStyle=o.c;c.beginPath();c.moveTo(0,-4);c.bezierCurveTo(-2,-14,-18,-12,-16,0);c.bezierCurveTo(-14,10,0,16,0,22);c.bezierCurveTo(0,16,14,10,16,0);c.bezierCurveTo(18,-12,2,-14,0,-4);c.fill();c.restore()});
  c.globalAlpha=1};
 
+const wash=(x,th)=>{if(!th.wash)return;for(const[a,b,r,col]of th.wash){const g=x.createRadialGradient(a,b,0,a,b,r);g.addColorStop(0,col+'cc');g.addColorStop(.6,col+'55');g.addColorStop(1,col+'00');x.fillStyle=g;x.fillRect(0,0,W,H)}};
 /* ===== الرسم ===== */
 const cv=$('cv'),c=cv.getContext('2d');
 let K='moon';
@@ -249,10 +307,10 @@ function drawCard(t,tf=t){const th=TH[K];
  c.setTransform(1,0,0,1,0,0);c.direction='rtl';c.textAlign='center';c.textBaseline='middle';
  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,th.bg[0]);g.addColorStop(1,th.bg[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
  const rg=c.createRadialGradient(W/2,560,40,W/2,560,760);rg.addColorStop(0,'rgba(255,255,255,.18)');rg.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=rg;c.fillRect(0,0,W,H);
- fx(c,K,tf);
+ wash(c,th);fx(c,K,tf);
  const B="'Readex Pro',Tajawal,sans-serif";
  T(val('top'),300,`400 44px ${B}`,th.soft,ap(t,.3));
- const im=IMG[K];if(im){const k=ap(t,.1,1.3),ow=500,oh=Math.min(ow*im.height/im.width,360),s=.82+.18*k,fy=Math.sin(tf*1.3)*10;c.save();c.globalAlpha=k;c.translate(W/2,560+fy);c.scale(s,s);c.drawImage(im,-oh*im.width/im.height/2,-oh/2,oh*im.width/im.height,oh);c.restore()}
+ const im=IMG[K];if(im){const k=ap(t,.1,1.3),os=th.os||1,ow=500*os,oh=Math.min(ow*im.height/im.width,360*os),s=.82+.18*k,fy=Math.sin(tf*1.3)*10;c.save();c.globalAlpha=k;c.translate(W/2,(os>1?548:560)+fy);c.scale(s,s);c.drawImage(im,-oh*im.width/im.height/2,-oh/2,oh*im.width/im.height,oh);if(th.deco==='hello'){const u=oh/270;c.direction='ltr';c.fillStyle='#4f7fb3';c.font=`${Math.round(46*u)}px 'Great Vibes',cursive`;c.fillText('Hello',0,-30*u);c.fillText('World',8*u,14*u);c.direction='rtl'}c.restore()}
  T(val('pre'),775,`400 46px ${B}`,th.soft,ap(t,1.3));
  const nm=val('name')||'—';let fs=Math.round((K==='moon'?180:205)*(th.fz||1));c.font=`700 ${fs}px ${th.ft}`;while(c.measureText(nm).width>920&&fs>90){fs-=10;c.font=`700 ${fs}px ${th.ft}`}
  const kn=ap(t,2.1,1.3);if(kn>0){const off=((tf*420)%2600)-1300,fg=c.createLinearGradient(W/2-700+off,0,W/2+700+off,0);fg.addColorStop(0,th.foil[0]);fg.addColorStop(.38,th.foil[1]);fg.addColorStop(.5,th.foil[2]);fg.addColorStop(.62,th.foil[1]);fg.addColorStop(1,th.foil[0]);
@@ -261,7 +319,8 @@ function drawCard(t,tf=t){const th=TH[K];
  const kl=ap(t,3.7,1);if(kl>0){c.globalAlpha=.6;c.strokeStyle=th.line;c.lineWidth=2;c.beginPath();c.moveTo(W/2-260*kl,1210);c.lineTo(W/2+260*kl,1210);c.stroke();c.globalAlpha=1;c.fillStyle=th.line;c.save();c.translate(W/2,1210);c.rotate(Math.PI/4);c.globalAlpha=kl;c.fillRect(-7,-7,14,14);c.restore();c.globalAlpha=1}
  const[d1,d2]=fmtDate();
  if(d1){T(TH[K].born,1280,`400 44px ${B}`,th.soft,ap(t,4.1));T(d1,1352,`600 60px ${B}`,th.ink,ap(t,4.5))}
- const du=val('dua');if(du){c.font=`500 64px ${B}`;const L=wrap(du,900),k=ap(t,5.3,1.1),y0=(d1?1490:1320);L.slice(0,3).forEach((ln,i)=>T(ln,y0+i*90,`500 64px ${B}`,th.ink,k))}
+ const wt=val('wt'),ln=val('ln'),stx=[wt&&`الوزن ${wt} كغ`,ln&&`الطول ${ln} سم`].filter(Boolean).join('   ·   ');if(stx)T(stx,d1?1428:1300,`400 42px ${B}`,th.soft,ap(t,4.8));
+ const du=val('dua');if(du){c.font=`500 64px ${B}`;const L=wrap(du,900),k=ap(t,5.3,1.1),y0=(d1?1490:1320)+(stx?60:0);L.slice(0,3).forEach((ln,i)=>T(ln,y0+i*90,`500 64px ${B}`,th.ink,k))}
  if($('wm').checked)T('صُمّم بـ كرت · kart-zm.github.io',1790,`400 28px ${B}`,th.soft,ap(t,6.4)*.75,0);
 }
 
@@ -269,7 +328,7 @@ function drawCard(t,tf=t){const th=TH[K];
 const pv=document.createElement('canvas');pv.width=W;pv.height=H;const pc=pv.getContext('2d');
 const rr=(x,a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
 function drawPic(i,lt,tf){const th=TH[K],im=PICS[i].im,x=pc;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;
- const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,th.bg[0]);g.addColorStop(1,th.bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);fx(x,K,tf);
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,th.bg[0]);g.addColorStop(1,th.bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);wash(x,th);fx(x,K,tf);
  x.direction='rtl';x.textAlign='center';x.textBaseline='middle';
  const nm=val('name');if(nm){let fs=110;x.font=`700 ${fs}px ${th.ft}`;while(x.measureText(nm).width>900&&fs>60){fs-=8;x.font=`700 ${fs}px ${th.ft}`}x.fillStyle=th.foil[1];x.fillText(nm,W/2,215)}
  const fw=880,fh=1260,fx0=(W-fw)/2,fy0=360,b=18,k=cl(lt/(PD+FADE*2)),z=1.02+.08*k,tilt=(i%2?1:-1)*1.2*Math.PI/180;
@@ -305,7 +364,7 @@ const setK=(k,fill)=>{const prevG=TH[K].g;K=k;seed(k);if(EMBED)document.document
  $('duas').innerHTML=th.duas.map(d=>`<button type="button">${d}</button>`).join('')+'<button type="button" data-x>بدون دعاء</button>';save()};
 thumbs.onclick=e=>{const b=e.target.closest('button');if(b)setK(b.dataset.k)};
 $('duas').onclick=e=>{const b=e.target.closest('button');if(b){$('dua').value=b.dataset.x!==undefined?'':b.textContent;save()}};
-const FIELDS=['top','pre','name','sub','dt','dua'];
+const FIELDS=['top','pre','name','sub','dt','wt','ln','dua'];
 const save=()=>{if(EMBED)return;localStorage.setItem('kart-story',JSON.stringify({K,...Object.fromEntries(FIELDS.map(f=>[f,$(f).value])),mus:$('mus').checked,wm:$('wm').checked}))};
 $('f').addEventListener('input',save);
 
@@ -354,7 +413,7 @@ $('img').onclick=()=>{recording=true;drawCard(CARD);cv.toBlob(b=>{recording=fals
 (async()=>{let st={};try{st=JSON.parse(localStorage.getItem('kart-story'))||{}}catch(_){}
  const qk=P.get('d');const k0=TH[qk]?qk:TH[st.K]?st.K:'moon';
  await Promise.all(Object.keys(TH).map(loadOrn));
- const fonts=['Lemonada','Marhey','El Messiri','Reem Kufi Fun','Aref Ruqaa'].map(f=>document.fonts.load(`700 80px "${f}"`)).concat([document.fonts.load(`400 40px "Readex Pro"`),document.fonts.load(`600 40px "Readex Pro"`)]);
+ const fonts=['Lemonada','Marhey','El Messiri','Reem Kufi Fun','Reem Kufi','Aref Ruqaa'].map(f=>document.fonts.load(`700 80px "${f}"`)).concat([document.fonts.load(`40px "Great Vibes"`),document.fonts.load(`400 40px "Readex Pro"`),document.fonts.load(`600 40px "Readex Pro"`)]);
  await Promise.race([Promise.all(fonts),new Promise(r=>setTimeout(r,3000))]);
  if(EMBED||!st.K){const th=TH[k0];K=k0;$('name').value=th.demo[0];$('sub').value=th.demo[1];const d=new Date();$('dt').value=d.toISOString().slice(0,10);setK(k0,true)}
  else{for(const f of FIELDS)$(f).value=st[f]||'';$('mus').checked=st.mus!==false;$('wm').checked=st.wm!==false;K=st.K;setK(k0,false)}
