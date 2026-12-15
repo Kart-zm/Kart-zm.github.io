@@ -109,7 +109,7 @@ input[type=text]{width:100%;font:16px var(--fb);padding:12px 14px;border-radius:
  </section>
  <p class="demo">نموذج تجريبي من مختبر كرت: الاسم والمكان والتاريخ وهمية.</p>
 </main>
-<script src="../../assets/link.js?v=2455303b"></script>
+<script src="../../assets/link.js?v=2b37a53d"></script>
 <script src="../../assets/api.js?v=0e91be07"></script>
 <script src="../../assets/music.js?v=19491b83"></script>
 <script src="../../assets/lab.js?v=2ceafabf"></script>
@@ -120,7 +120,7 @@ input[type=text]{width:100%;font:16px var(--fb);padding:12px 14px;border-radius:
  const $=id=>document.getElementById(id);
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const when=new Date(DEMO_WHEN);
- const tick=()=>{let s=Math.max(0,Math.floor(((window.LAB_WHEN||when)-new Date())/1000));$('dd').textContent=Math.floor(s/86400);s%=86400;$('hh').textContent=Math.floor(s/3600);s%=3600;$('mm').textContent=Math.floor(s/60);$('ss').textContent=s%60};
+ const tick=()=>{const w=window.LAB_WHEN||when;let s=Math.max(0,Math.floor((window.LAB_UP?new Date()-w:w-new Date())/1000));$('dd').textContent=Math.floor(s/86400);s%=86400;$('hh').textContent=Math.floor(s/3600);s%=3600;$('mm').textContent=Math.floor(s/60);$('ss').textContent=s%60};
  tick();setInterval(tick,1000);
  $('f').addEventListener('submit',e=>{e.preventDefault();const n=$('nm').value.trim(),yes=$('yes').checked,ok=$('ok'),b=document.createElement('b');
   b.textContent=yes?YES_MSG.replace('{n}',n):`شكراً ${n}، بنشتاقلك`;ok.append(b);window.LAB&&LAB.rsvp(ok,n,yes);ok.classList.add('on');$('f').style.display='none'});
