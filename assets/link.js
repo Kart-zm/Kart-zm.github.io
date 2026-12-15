@@ -8,8 +8,10 @@ window.KART=(()=>{
   ['grad-tawjihi','Tawjihi','t'],['graduation','Burgundy','g'],['grad-rose','Rose Gold','g'],['grad-diploma','Diploma','g'],
   // التفاعلية (lab/): العنصر الرابع = الجملة الافتتاحية الخاصة بالتصميم
   ['lab/door','Damascus Door','w','على صوت النافورة وريحة الياسمين، ندعوكم لحضور حفل زفاف'],['lab/scratch','Scratch & Reveal','e','عندنا خبر حلو، وبدنا تكونوا أول الناس'],
-  ['lab/ticket','Boarding Pass','w','تذكرتك جاهزة لأجمل رحلة'],['lab/story','Story','w','يتشرّفون بدعوتكم لحضور حفل زفافهم']];
- const GROUPS=[['أعراس وخطوبات',['noir','ivory','olive','midnight','blush','lab/door','lab/scratch','lab/ticket','lab/story']],['أعياد ميلاد',['birthday-cake','birthday','birthday-gold','birthday-space','birthday-hero','birthday-pixel','birthday-doodle','birthday-forest','birthday-castle','birthday-dino','birthday-cars','birthday-mermaid']],['تخرّج',['grad-tawjihi','graduation','grad-rose','grad-diploma']]];
+  ['lab/ticket','Boarding Pass','w','تذكرتك جاهزة لأجمل رحلة'],['lab/story','Story','w','يتشرّفون بدعوتكم لحضور حفل زفافهم'],
+  ['lab/candles','Make a Wish','bg','شمعة جديدة وفرحة جديدة، تعالوا نحتفل مع'],['lab/gift','Surprise Gift','bb','أحلى هدية إنكم تكونوا معنا بعيد ميلاد'],
+  ['lab/cap','Cap Toss','g','رمينا الطاقية لفوق، وبدنا نحتفل فيكم بتخرّج'],['lab/scroll','The Scroll','g','بكل فخر واعتزاز، ندعوكم لمشاركتنا فرحة تخرّج']];
+ const GROUPS=[['أعراس وخطوبات',['noir','ivory','olive','midnight','blush','lab/door','lab/scratch','lab/ticket','lab/story']],['أعياد ميلاد',['birthday-cake','birthday','birthday-gold','birthday-space','birthday-hero','birthday-pixel','birthday-doodle','birthday-forest','birthday-castle','birthday-dino','birthday-cars','birthday-mermaid','lab/candles','lab/gift']],['تخرّج',['grad-tawjihi','graduation','grad-rose','grad-diploma','lab/cap','lab/scroll']]];
  // المناسبة: [الاسم، نوع الدعوة، الجملة الافتتاحية، نص العدّاد، شخص واحد؟]
  const OCC={
   w:['زفاف','دعوة زفاف','يتشرّفون بدعوتكم لحضور حفل الزفاف','باقي على الفرح',0],

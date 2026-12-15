@@ -240,7 +240,7 @@ footer{padding-bottom:90px}
   <div class="orn gold">◆</div>
   <p class="badge"><span>جديد</span>35 دينار</p>
   <h2>التصاميم <span class="gold">التفاعلية</span></h2>
-  <p class="sub">ضيوفكم ما بيقرأوا الدعوة وبس، بيعيشوها: بيطرقوا الباب، بيكشطوا الموعد، بيقطعوا تذكرة الرحلة، أو بيتابعوا قصتكم كستوري. اضغط على أي تصميم لتجربته.</p>
+  <p class="sub">ضيوفكم ما بيقرأوا الدعوة وبس، بيعيشوها: بيطرقوا الباب، بيكشطوا الموعد، بيقطعوا تذكرة الرحلة، بيطفّوا شموع الكيكة، بيفتحوا الهدية، أو بيرموا طاقية التخرّج. للأعراس وأعياد الميلاد والتخرّج. اضغط على أي تصميم لتجربته.</p>
   <div class="phones" id="phones4"></div>
  </div>
 </section>
@@ -295,7 +295,7 @@ footer{padding-bottom:90px}
  const designs2=[['birthday-cake','Cake','باستيل ناعم'],['birthday','Balloons','مرح وملوّن'],['birthday-gold','Gold','للكبار، أسود وذهبي'],['birthday-space','Space','للأولاد، صاروخ ونجوم'],['birthday-hero','Super Hero','بطل طاير بعباية حمرا'],['birthday-pixel','Pixel World','مكعبات وبكسل للاعبين'],['birthday-doodle','Doodles','شخابيط أقلام ملوّنة'],['birthday-forest','Mushroom Forest','غابة سحرية ويراعات'],['birthday-castle','Princess Castle','قصر وردي للأميرات'],['birthday-dino','Dinosaurs','ديناصور وبركان ومغامرة'],['birthday-cars','Race Cars','سيارة سباق وأعلام'],['birthday-mermaid','Mermaid','حورية تحت البحر']];
  const designs3=[['grad-tawjihi','Tawjihi','أزرق وأصفر'],['graduation','Burgundy','عنابي وذهبي'],['grad-rose','Rose Gold','أسود وذهبي وردي'],['grad-diploma','Diploma','أبيض وكحلي']];
  const designs5=[['moon','Moon','للولد · كحلي وذهبي'],['clouds','Clouds','للولد · أزرق سماوي'],['blossom','Blossom','للبنت · وردي وذهبي'],['butterfly','Butterfly','للبنت · ليلكي ووردي']];
- const designs4=[['lab/door','Damascene Door','يُطرق وينفتح',''],['lab/scratch','Scratch & Reveal','للخطوبة وحفظ الموعد',''],['lab/ticket','Boarding Pass','تذكرة طيارة للعرس',''],['lab/story','Story','قصتكم شاشة ورا شاشة',''],['reveal','Gender Reveal','ولد ولا بنت؟ فجّروا البالون','']];
+ const designs4=[['lab/door','Damascene Door','يُطرق وينفتح',''],['lab/scratch','Scratch & Reveal','للخطوبة وحفظ الموعد',''],['lab/ticket','Boarding Pass','تذكرة طيارة للعرس',''],['lab/story','Story','قصتكم شاشة ورا شاشة',''],['lab/candles','Make a Wish','عيد ميلاد · طفّي الشموع',''],['lab/gift','Surprise Gift','عيد ميلاد · افتح الهدية',''],['lab/cap','Cap Toss','تخرّج · ارمِ الطاقية',''],['lab/scroll','The Scroll','تخرّج · افتح الشهادة',''],['reveal','Gender Reveal','ولد ولا بنت؟ فجّروا البالون','']];
  const phone=([d,n,s,h='#open'],m)=>`<a class="ph${m?' mid':''}" href="${d}/" target="_blank" rel="noopener"><div class="fr"><div><iframe src="${d}/${h}" title="${n}" loading="lazy" tabindex="-1"></iframe></div></div><b class="gold">${n}</b><small>${s}</small></a>`;
  const ph=document.getElementById('phones'),ph2=document.getElementById('phones2'),ph3=document.getElementById('phones3'),ph4=document.getElementById('phones4');
  ph.innerHTML=designs.map((x,i)=>phone(x,i==2)).join('');

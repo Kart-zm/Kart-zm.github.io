@@ -420,7 +420,7 @@ print('written',list(themes))
 # صفحات الأدوات: رقم نسخة لكل ملف مشترك عشان الجوالات ما تضل على القديم
 import re
 def _v(f): return hashlib.md5(open(os.path.join(ROOT,'assets',f),'rb').read()).hexdigest()[:8]
-for page in ('make','send','guests','lab/door','lab/scratch','lab/ticket','lab/story'):
+for page in ('make','send','guests','lab/door','lab/scratch','lab/ticket','lab/story','lab/candles','lab/gift','lab/cap','lab/scroll'):
     fp=os.path.join(ROOT,page,'index.html')
     if not os.path.exists(fp): continue
     s=open(fp,encoding='utf-8').read()
