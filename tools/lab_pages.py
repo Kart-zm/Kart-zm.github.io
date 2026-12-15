@@ -1,4 +1,4 @@
-# كرت — التصاميم التفاعلية لأعياد الميلاد والتخرّج (lab/candles, lab/gift, lab/cap, lab/scroll)
+# كرت — التصاميم التفاعلية لأعياد الميلاد والتخرّج والمولود (lab/candles, lab/gift, lab/cap, lab/scroll, lab/baby)
 # كل صفحة: شاشة بداية تفاعلية خاصة فيها (gate) + جسم دعوة مشترك (التاريخ، العدّاد، المكان، تأكيد الحضور).
 # معلومات الزبون بتيجي من الرابط عن طريق assets/lab.js (data-f). بدون ?i= الصفحة نموذج تجريبي.
 # التشغيل: python3 tools/lab_pages.py  وبعدين  python3 tools/gen.py  (لأرقام النسخ)
@@ -331,6 +331,121 @@ P['scroll'] = dict(
  window.LAB_HOOK=o=>{const x=$('paper');if(!o.f&&x)x.querySelector('[data-f="f"]').hidden=true};
  $('seal').onclick=()=>{$('scr').classList.add('open');noise(.18,.5,200);tone(180,.2,'square',.12);setTimeout(()=>noise(1.2,.12,2500),300);$('hint').hidden=true;
   setTimeout(()=>{cheer();confetti(['#c79a3e','#7a1f2b','#f3e2bf','#ffffff'],110);$('go').hidden=false;$('go').focus()},1300)};
+ $('go').onclick=()=>reveal(0);
+""")
+
+# 5) Hello Baby — اللقلق بيوصّل لفّة المولود، الضيف بيفك الشريطة بـ 3 كبسات وبتطلع صورة المولود واسمه
+STORK_SVG = """<svg viewBox="0 0 260 150" aria-hidden="true"><defs><linearGradient id="skb" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#efe4da"/></linearGradient></defs>
+ <g class="wb"><path d="M150 70 C132 30 104 10 70 4 C88 26 100 50 114 72Z" fill="#efe4da"/><path d="M82 8 C74 6 66 5 60 6 C68 14 76 22 84 30Z" fill="#3a3340" opacity=".8"/></g>
+ <path d="M196 72 L236 60 L232 78 L198 86Z" fill="url(#skb)"/><path d="M225 63 L236 60 L232 78 L222 79Z" fill="#3a3340"/>
+ <path d="M198 86 L244 102 M194 90 L240 110" stroke="#f0915a" stroke-width="3.2" stroke-linecap="round"/>
+ <ellipse cx="160" cy="78" rx="46" ry="21" fill="url(#skb)" transform="rotate(-6 160 78)"/>
+ <path d="M122 78 C100 76 86 60 92 44 C95 36 102 32 110 34" stroke="#fff" stroke-width="15" fill="none" stroke-linecap="round"/>
+ <circle cx="108" cy="34" r="13" fill="#fff"/><circle cx="103" cy="31" r="2.4" fill="#3a3340"/><circle cx="106" cy="39" r="3" fill="#f7b7a3" opacity=".7"/>
+ <path d="M96 32 L34 46 L96 40Z" fill="#f0915a"/>
+ <g class="wf"><path d="M160 74 C152 26 178 -6 222 -10 C210 16 204 48 184 80Z" fill="#fff" stroke="#e9ddd2" stroke-width="1.5"/><path d="M208 -6 C216 -8 224 -10 230 -9 C222 0 214 16 207 28Z" fill="#3a3340"/></g>
+</svg>"""
+BUNDLE_SVG = """<svg viewBox="0 0 200 230" aria-hidden="true"><defs>
+ <linearGradient id="bl1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6ef"/><stop offset="1" stop-color="#f3dccb"/></linearGradient>
+ <linearGradient id="bl2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdeee4"/><stop offset="1" stop-color="#ecd0bd"/></linearGradient></defs>
+ <path d="M100 30 C40 30 22 120 40 176 C54 214 146 214 160 176 C178 120 160 30 100 30Z" fill="#e7c7b1"/>
+ <g class="face"><circle cx="100" cy="66" r="30" fill="#ffe3cf"/><path d="M86 64 q5 5 10 0 M104 64 q5 5 10 0" stroke="#7a5442" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="84" cy="74" r="5" fill="#f7a8b0" opacity=".55"/><circle cx="116" cy="74" r="5" fill="#f7a8b0" opacity=".55"/><path d="M96 80 q4 3 8 0" stroke="#c9826e" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M70 58 C70 24 130 24 130 58 C120 40 80 40 70 58Z" fill="#cfe3d6"/><circle cx="100" cy="30" r="7" fill="#cfe3d6"/></g>
+ <g class="fl fl-l"><path d="M100 96 C70 84 40 100 34 140 C30 170 50 204 100 210Z" fill="url(#bl1)"/><path d="M100 96 C74 92 52 108 46 138" fill="none" stroke="#e2bfa7" stroke-width="2"/>"""+''.join(f'<circle cx="{x}" cy="{y}" r="3" fill="#f1c6b0"/>' for x,y in [(60,130),(78,160),(56,176),(84,190),(70,112)])+"""</g>
+ <g class="fl fl-r"><path d="M100 96 C130 84 160 100 166 140 C170 170 150 204 100 210Z" fill="url(#bl2)"/><path d="M100 96 C126 92 148 108 154 138" fill="none" stroke="#e2bfa7" stroke-width="2"/>"""+''.join(f'<circle cx="{x}" cy="{y}" r="3" fill="#f1c6b0"/>' for x,y in [(140,130),(122,160),(144,176),(116,190),(130,112)])+"""</g>
+ <g class="bow"><path d="M100 124 C78 104 58 112 66 128 C72 140 92 132 100 124Z" fill="#a8cdb8"/><path d="M100 124 C122 104 142 112 134 128 C128 140 108 132 100 124Z" fill="#a8cdb8"/><path d="M98 126 L86 156 L96 152 L100 160 M102 126 L114 156 L104 152 L100 160" fill="#8fbca3"/><circle cx="100" cy="124" r="8" fill="#8fbca3"/></g>
+</svg>"""
+BABY_ILL = """<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#fbe9de"/><circle cx="60" cy="64" r="34" fill="#ffe3cf"/><path d="M44 62 q6 6 12 0 M64 62 q6 6 12 0" stroke="#7a5442" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="42" cy="74" r="5.5" fill="#f7a8b0" opacity=".6"/><circle cx="78" cy="74" r="5.5" fill="#f7a8b0" opacity=".6"/><path d="M55 80 q5 4 10 0" stroke="#c9826e" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M58 30 q8 -10 2 -16" stroke="#b98a6a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>"""
+P['baby'] = dict(
+ title='دعوة Hello Baby',
+ search='دعوة استقبال مولود إلكترونية تفاعلية: سما الفجر بألوان الخوخ والليلكي وغيوم بتتحرك، لقلق أبيض بيطير ومعه لفّة المولود ويحطها على غيمة، يكبس الضيف على اللفّة ثلاث مرات فبتنفك الشريطة وبينفتح القماط وبتطلع صورة المولود بدائرة منوّرة مع اسمه ونجوم وقصاصات، وبعدها دعوة استقبال المولود بالتاريخ والعدّاد والمكان وتأكيد الحضور.',
+ fonts='https://fonts.googleapis.com/css2?family=Lemonada:wght@600;700&family=Tajawal:wght@400;500;700&display=swap',
+ vars='--bg:#fff8f2;--ink:#4a3a36;--soft:#8f7a72;--acc:#c9826e;--acc2:#a8cdb8;--on:#fff;--on2:#3d5a4a;--card:#fff;--line:#f1dfd3;--gbg:linear-gradient(180deg,#f6d7e6 0%,#fde3d3 45%,#fff3e6 100%);--gink:#5b4440;--fb:Tajawal,Tahoma,sans-serif;--fh:700 clamp(50px,15vw,78px)/1.35 Lemonada,serif;--fh2:700 24px Lemonada,serif;--fh3:700 46px/1 Lemonada,serif;--fq:600 20px/1.8 Lemonada,serif',
+ css=r"""
+.gate{justify-content:flex-start;padding-top:max(46px,env(safe-area-inset-top))}
+.gate .gt{font:700 30px/1.4 Lemonada,serif}
+.cl{position:absolute;width:130px;opacity:.9;pointer-events:none}
+.cl path{fill:#fff}
+@media(prefers-reduced-motion:no-preference){.cl{animation:drift 26s linear infinite}.cl.c2{animation-duration:34s;animation-delay:-12s}.cl.c3{animation-duration:40s;animation-delay:-25s}}
+@keyframes drift{from{transform:translateX(70vw)}to{transform:translateX(-90vw)}}
+.gate .stage{position:relative;width:min(84vw,340px);height:min(96vw,390px);margin-top:4px}
+.stork{position:absolute;width:62%;top:4%;left:42%;z-index:3;pointer-events:none}
+.gate>*:not(.cl){position:relative;z-index:1}.cl{z-index:0}
+.tether{position:absolute;left:50%;top:13%;width:2px;height:17%;background:#c9a27a;z-index:2;transform-origin:top;opacity:.8}
+.stork svg,.bun svg{width:100%;height:auto;overflow:visible;display:block}
+.wf,.wb{transform-box:fill-box;transform-origin:20% 90%}
+@media(prefers-reduced-motion:no-preference){.flap .wf{animation:wf .5s ease-in-out infinite alternate}.flap .wb{animation:wb .5s ease-in-out infinite alternate}}
+@keyframes wf{to{transform:rotate(26deg) scaleY(.8)}}@keyframes wb{to{transform:rotate(-18deg)}}
+.bun{position:absolute;width:52%;left:24%;top:30%;z-index:2;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
+.bun:focus-visible{outline:2px dashed #c9826e;outline-offset:6px;border-radius:30px}
+.bun .fl,.bun .bow{transform-box:fill-box;transition:transform 1s cubic-bezier(.3,1.3,.5,1),opacity .8s}
+.bun .fl-l{transform-origin:100% 0}.bun .fl-r{transform-origin:0 0}.bun .bow{transform-origin:50% 50%}
+.bun.t1 .bow{transform:scale(.9) rotate(-8deg)}.bun.t2 .bow{transform:scale(.75) rotate(10deg)}
+.bun.wig{animation:wig .45s}
+@keyframes wig{20%{transform:rotate(-7deg)}50%{transform:rotate(6deg)}80%{transform:rotate(-3deg)}}
+.bun.open .fl-l{transform:rotate(-70deg) translateX(-20px);opacity:0}.bun.open .fl-r{transform:rotate(70deg) translateX(20px);opacity:0}
+.bun.open .bow{transform:translateY(-140px) rotate(200deg) scale(.4);opacity:0}
+.bun.open .face{opacity:0;transition:opacity .5s .2s}
+.cloudbed{position:absolute;left:4%;right:4%;bottom:6%;height:24%;z-index:1}
+.cloudbed path{fill:#fff}
+.halo{position:absolute;left:50%;top:44%;width:66%;aspect-ratio:1;transform:translate(-50%,-50%) scale(0);border-radius:50%;z-index:4;transition:transform 1.1s cubic-bezier(.2,1.4,.4,1);box-shadow:0 0 0 8px #fff,0 0 0 14px #f6d2bf,0 0 60px 20px #ffe9b8}
+.halo img,.halo svg{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.halo.on{transform:translate(-50%,-50%) scale(1)}
+.ray{position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:0;opacity:0;background:repeating-conic-gradient(#fff6 0 8deg,#fff0 8deg 20deg);border-radius:50%;transition:opacity 1s;mask:radial-gradient(circle,#000 20%,#0000 70%);-webkit-mask:radial-gradient(circle,#000 20%,#0000 70%)}
+.ray.on{opacity:1}
+@media(prefers-reduced-motion:no-preference){.ray.on{animation:spin 18s linear infinite}}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hello{font:700 clamp(34px,10vw,46px)/1.3 Lemonada,serif;color:#c9826e;margin:0;min-height:1.3em;opacity:0;transform:translateY(12px);transition:.8s .3s}
+.hello.on{opacity:1;transform:none}
+.dots{display:flex;gap:8px;justify-content:center;margin:0}
+.dots i{width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #c9826e;transition:.3s}
+.dots i.on{background:#c9826e}
+.bph{width:150px;height:150px;border-radius:50%;object-fit:cover;margin:0 auto 14px;display:block;box-shadow:0 0 0 6px #fff,0 0 0 9px var(--acc2)}
+""",
+ gate="""<svg class="cl" style="top:12%" viewBox="0 0 80 40"><path d="M6 34 a12 12 0 0 1 14 -14 a16 16 0 0 1 30 -4 a12 12 0 0 1 22 10 a8 8 0 0 1 0 8z"/></svg>
+<svg class="cl c2" style="top:58%;width:100px" viewBox="0 0 80 40"><path d="M6 34 a12 12 0 0 1 14 -14 a16 16 0 0 1 30 -4 a12 12 0 0 1 22 10 a8 8 0 0 1 0 8z"/></svg>
+<svg class="cl c3" style="top:80%;width:160px" viewBox="0 0 80 40"><path d="M6 34 a12 12 0 0 1 14 -14 a16 16 0 0 1 30 -4 a12 12 0 0 1 22 10 a8 8 0 0 1 0 8z"/></svg>
+<p class="to" data-to hidden></p>
+<p class="gs" data-f="k">دعوة استقبال مولود</p>
+<p class="gt" id="gt">في أمانة وصلت لعندك 🤍</p>
+<div class="stage" id="stage">
+ <div class="ray" id="ray"></div>
+ <svg class="cloudbed" viewBox="0 0 300 80" preserveAspectRatio="none"><path d="M10 74 a26 26 0 0 1 34 -30 a36 36 0 0 1 64 -14 a34 34 0 0 1 64 6 a28 28 0 0 1 48 16 a24 24 0 0 1 60 10 a12 12 0 0 1 0 12z"/></svg>
+ <i class="tether" id="teth"></i>
+ <button class="bun" id="bun" type="button" aria-label="فك الشريطة وافتح اللفّة">"""+BUNDLE_SVG+"""</button>
+ <div class="stork flap" id="stork">"""+STORK_SVG+"""</div>
+ <div class="halo" id="halo"><img id="hph" alt="" hidden>"""+BABY_ILL+"""</div>
+</div>
+<p class="hello" id="hello">أهلاً يا <span data-f="n">يوسف</span></p>
+<p class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i></p>
+<p class="gs" id="hint">اكبس على اللفّة 3 مرات وفكّ الشريطة 🎀</p>
+<button class="tap" id="go" type="button" hidden>افتح الدعوة 💌</button>""",
+ body=demo(top='<img class="bph" id="bph" alt="" hidden>', pre='بكل فرح وامتنان لله، ندعوكم لمشاركتنا فرحة قدوم', name='يوسف', fam='ابن أحمد وسارة',
+   wday='الجمعة', month='أيلول', day='17', year='2027', time='6:00 مساءً', venue='بيت العيلة', addr='عمّان، دابوق', mapq='دابوق', cdt='باقي على الاستقبال', rsvp_t='تأكيد الحضور'),
+ when="'2027-09-17T18:00'", yes="'يا هلا {n}، المولود بيستناك 🍼'",
+ js=r"""
+ window.LAB_HOOK=o=>{if(o.ph&&window.kartImg){const u=kartImg(o.ph,900);[$('hph'),$('bph')].forEach(i=>{i.src=u;i.referrerPolicy='no-referrer';i.hidden=false});$('halo').querySelector('svg').remove()}};
+ const stork=$('stork'),bun=$('bun');let n=0,landed=false;
+ const lull=[72,76,79,84,79,76];
+ const land=()=>{landed=true;stork.classList.remove('flap')};
+ if(still)$('teth').remove();
+ if(!still){
+  const E='cubic-bezier(.2,.7,.3,1)',teth=$('teth');
+  stork.animate([{transform:'translate(120vw,-30px)'},{transform:'translate(0,0)'}],{duration:2300,easing:E,fill:'forwards'});
+  teth.animate([{transform:'translate(120vw,-30px)'},{transform:'translate(0,0)'}],{duration:2300,easing:E,fill:'forwards'});
+  bun.animate([{transform:'translate(120vw,-40px) rotate(-10deg)'},{transform:'translate(0,-40px) rotate(4deg)'}],{duration:2300,easing:E,fill:'backwards'});
+  setTimeout(()=>{teth.animate([{opacity:.8},{opacity:0,transform:'scaleY(.2)'}],{duration:300,fill:'forwards'});bun.animate([{transform:'translate(0,-40px) rotate(4deg)'},{transform:'translate(0,6px) rotate(-2deg)',offset:.7},{transform:'translate(0,0)'}],{duration:700,easing:'ease-in'})},2300);
+  setTimeout(()=>{stork.animate([{transform:'translate(0,0)'},{transform:'translate(-130vw,-160px)'}],{duration:2600,easing:'ease-in',fill:'forwards'});tone(880,.18,'sine',.12);tone(1175,.25,'sine',.1,.12)},2500);
+  setTimeout(land,5000)}else{stork.style.display='none';landed=true}
+ const hz=m=>440*Math.pow(2,(m-69)/12);
+ bun.onclick=()=>{if(n>=3)return;n++;bun.classList.remove('wig');void bun.offsetWidth;bun.classList.add('wig','t'+n);
+  document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i<n));
+  tone(hz(lull[n-1]+12),.6,'sine',.2);tone(hz(lull[n-1]+24),.3,'sine',.05);
+  if(n<3){$('hint').textContent=n===1?'كمان مرة 🎀':'آخر وحدة!';return}
+  bun.classList.add('open');$('hint').textContent='';$('dots').hidden=true;$('gt').textContent='مبروك! وصل الحبيب 🤍';
+  lull.forEach((m,i)=>tone(hz(m+12),.9,'sine',.16,.25+i*.22));
+  setTimeout(()=>{$('halo').classList.add('on');$('ray').classList.add('on');$('hello').classList.add('on');confetti(['#f6c3d1','#a8cdb8','#ffe9b8','#c9b6ec','#fff'],140)},450);
+  setTimeout(()=>{$('go').hidden=false;$('go').focus()},1900)};
  $('go').onclick=()=>reveal(0);
 """)
 

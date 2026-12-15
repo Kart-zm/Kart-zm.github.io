@@ -10,8 +10,9 @@ window.KART=(()=>{
   ['lab/door','Damascus Door','w','على صوت النافورة وريحة الياسمين، ندعوكم لحضور حفل زفاف'],['lab/scratch','Scratch & Reveal','e','عندنا خبر حلو، وبدنا تكونوا أول الناس'],
   ['lab/ticket','Boarding Pass','w','تذكرتك جاهزة لأجمل رحلة'],['lab/story','Story','w','يتشرّفون بدعوتكم لحضور حفل زفافهم'],
   ['lab/candles','Make a Wish','bg','شمعة جديدة وفرحة جديدة، تعالوا نحتفل مع'],['lab/gift','Surprise Gift','bb','أحلى هدية إنكم تكونوا معنا بعيد ميلاد'],
-  ['lab/cap','Cap Toss','g','رمينا الطاقية لفوق، وبدنا نحتفل فيكم بتخرّج'],['lab/scroll','The Scroll','g','بكل فخر واعتزاز، ندعوكم لمشاركتنا فرحة تخرّج']];
- const GROUPS=[['أعراس وخطوبات',['noir','ivory','olive','midnight','blush','lab/door','lab/scratch','lab/ticket','lab/story']],['أعياد ميلاد',['birthday-cake','birthday','birthday-gold','birthday-space','birthday-hero','birthday-pixel','birthday-doodle','birthday-forest','birthday-castle','birthday-dino','birthday-cars','birthday-mermaid','lab/candles','lab/gift']],['تخرّج',['grad-tawjihi','graduation','grad-rose','grad-diploma','lab/cap','lab/scroll']]];
+  ['lab/cap','Cap Toss','g','رمينا الطاقية لفوق، وبدنا نحتفل فيكم بتخرّج'],['lab/scroll','The Scroll','g','بكل فخر واعتزاز، ندعوكم لمشاركتنا فرحة تخرّج'],
+  ['lab/baby','Hello Baby','nb','بكل فرح وامتنان لله، ندعوكم لمشاركتنا فرحة قدوم']];
+ const GROUPS=[['أعراس وخطوبات',['noir','ivory','olive','midnight','blush','lab/door','lab/scratch','lab/ticket','lab/story']],['أعياد ميلاد',['birthday-cake','birthday','birthday-gold','birthday-space','birthday-hero','birthday-pixel','birthday-doodle','birthday-forest','birthday-castle','birthday-dino','birthday-cars','birthday-mermaid','lab/candles','lab/gift']],['تخرّج',['grad-tawjihi','graduation','grad-rose','grad-diploma','lab/cap','lab/scroll']],['مولود',['lab/baby']]];
  // المناسبة: [الاسم، نوع الدعوة، الجملة الافتتاحية، نص العدّاد، شخص واحد؟]
  const OCC={
   w:['زفاف','دعوة زفاف','يتشرّفون بدعوتكم لحضور حفل الزفاف','باقي على الفرح',0],
@@ -21,7 +22,8 @@ window.KART=(()=>{
   bg:['عيد ميلاد بنت','دعوة عيد ميلاد','تدعوكم لمشاركتها فرحة عيد ميلادها','باقي على الحفلة',1],
   bb:['عيد ميلاد ولد','دعوة عيد ميلاد','يدعوكم لمشاركته فرحة عيد ميلاده','باقي على الحفلة',1],
   g:['تخرّج','دعوة حفل تخرّج','بكل فخر، ندعوكم لمشاركتنا فرحة تخرّج','باقي على الحفلة',1],
-  t:['نجاح التوجيهي','دعوة حفلة نجاح','الفرحة كبيرة، وبدنا نشارككم فيها','باقي على الحفلة',1]};
+  t:['نجاح التوجيهي','دعوة حفلة نجاح','الفرحة كبيرة، وبدنا نشارككم فيها','باقي على الحفلة',1],
+  nb:['استقبال مولود','دعوة استقبال مولود','بكل فرح وامتنان لله، ندعوكم لمشاركتنا فرحة قدوم','باقي على الاستقبال',1]};
  const b64=u=>{let s='';for(const c of u)s+=String.fromCharCode(c);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
  const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
  const pack=async o=>{const j=new TextEncoder().encode(JSON.stringify(o));
