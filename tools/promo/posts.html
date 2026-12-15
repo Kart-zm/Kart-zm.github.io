@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<!-- بوستات إنستغرام لكرت (1080×1350). التشغيل: node tools/promo/posts.js ← الصور بـ reels/posts/ -->
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f3ec;--ink:#231d2b;--soft:#7a7186;--g1:#d9b264;--g2:#b0832f;--g3:#8c6420;--foil:linear-gradient(135deg,#d9b264 0%,#b0832f 45%,#e2c27a 60%,#8c6420 100%)}
+*{box-sizing:border-box}html,body{margin:0}
+body{width:1080px;height:1350px;overflow:hidden;position:relative;background:radial-gradient(900px 600px at 85% -5%,#fde3ec 0,transparent 60%),radial-gradient(800px 600px at 0% 25%,#ece6ff 0,transparent 55%),var(--bg);color:var(--ink);font-family:Tajawal,sans-serif}
+body.dark{background:radial-gradient(ellipse at 50% 35%,#4a1426 0,#1c0810 60%,#0e0508 100%);color:#f6ead2}
+body.dark .soft{color:#d8c3a5}
+.gold{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.dark .gold{background:linear-gradient(135deg,#fff0bd,#d9a94a 45%,#ffe3a0 60%,#b3812a);-webkit-background-clip:text;background-clip:text}
+.logo{position:absolute;top:54px;right:64px;font:700 64px/1 "Aref Ruqaa",serif}
+.tag{position:absolute;top:70px;left:64px;font:700 22px Tajawal;letter-spacing:1px;color:var(--soft);direction:ltr}
+body.dark .tag{color:#d8c3a5}
+.foot{position:absolute;bottom:48px;left:0;right:0;display:flex;justify-content:center;gap:26px;font:500 24px Tajawal;color:var(--soft);direction:ltr}
+body.dark .foot{color:#d8c3a5}
+.foot b{color:var(--ink);font-weight:800}body.dark .foot b{color:#f6ead2}
+.kick{display:inline-block;padding:8px 22px;border-radius:999px;background:#fff;box-shadow:0 6px 20px #231d2b12;font:700 24px Tajawal;color:var(--g3)}
+body.dark .kick{background:#ffffff14;color:#f0d28a;box-shadow:none;border:1px solid #f0d28a55}
+h1{font:700 104px/1.3 "Aref Ruqaa",serif;margin:18px 0 14px}
+h1.m{font-size:86px}
+p.d{font-size:32px;line-height:1.6;margin:0;color:var(--soft)}
+body.dark p.d{color:#e6d6bc}
+.txt{position:absolute;right:0;left:0;top:170px;text-align:center;padding:0 80px}
+/* تلفون فيه التصميم الحقيقي */
+.ph{position:absolute;aspect-ratio:9/19;border-radius:52px;padding:12px;background:linear-gradient(160deg,#2f2a38,#16131c 45%,#2a2532);box-shadow:0 0 0 1.5px #00000014,0 40px 80px #231d2b55}
+.ph>div{width:100%;height:100%;border-radius:41px;overflow:hidden;position:relative;background:#eee}
+.ph iframe{position:absolute;top:0;right:0;width:400px;height:1500px;border:0;transform-origin:top right;pointer-events:none}
+/* برواز المعرض */
+.fm{position:absolute;padding:14px;border-radius:6px;background:linear-gradient(115deg,#f6e2a4 0%,#b88a36 18%,#f3d995 34%,#9c7026 52%,#e9c87a 70%,#a77a2e 86%,#f2db9c 100%);box-shadow:inset 0 2px 0 #fff9,inset 0 -2px 0 #5a3f1266,0 4px 0 #7a5a20,0 40px 60px -20px #231d2b88}
+.fm:after{content:"";position:absolute;inset:8px;border:1.5px solid #6e4e1a66;border-radius:3px;pointer-events:none}
+.mat{position:relative;padding:28px 22px;background:radial-gradient(ellipse at 50% 30%,#fffdf8,#f4ecdc);box-shadow:inset 0 3px 10px #5a3f1238,inset 0 0 0 1.5px #d9b26466}
+.vipm .mat{background:radial-gradient(ellipse at 50% 25%,#5a1a2c,#2a0a14 80%);box-shadow:inset 0 3px 12px #000a,inset 0 0 0 1.5px #c9a05266}
+.cn{position:absolute;width:46px;height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23a8792b' stroke-linecap='round'%3E%3Cpath d='M3 41V14C3 8 8 3 14 3h27' stroke-width='1.4'/%3E%3Cpath d='M8 41V17c0-5 4-9 9-9h24' stroke-width='.7' opacity='.7'/%3E%3Cpath d='M14 14c0-5 7-6 8-1s-4 6-5 3' stroke-width='1.1'/%3E%3Cpath d='M14 14c-5 0-6 7-1 8s6-4 3-5' stroke-width='1.1'/%3E%3Ccircle cx='14' cy='14' r='1.8' fill='%23a8792b' stroke='none'/%3E%3Cpath d='M26 3.5c2 2 4 2 6 0M3.5 26c2 2 2 4 0 6' stroke-width='.9'/%3E%3C/svg%3E") center/contain no-repeat;z-index:2}
+.vipm .cn{filter:brightness(1.5) saturate(1.2)}
+.cn:nth-child(1){top:6px;right:6px;transform:scaleX(-1)}.cn:nth-child(2){top:6px;left:6px}.cn:nth-child(3){bottom:6px;right:6px;transform:scale(-1,-1)}.cn:nth-child(4){bottom:6px;left:6px;transform:scaleY(-1)}
+.fm .ph{position:relative}
+.vip{position:absolute;top:-20px;left:50%;transform:translateX(-50%);z-index:3;padding:9px 28px;border-radius:999px;background:#231d2b;color:#f0d28a;font:800 22px/1 Tajawal;letter-spacing:6px}
+.plq{position:absolute;left:50%!important;transform:translateX(-50%);padding:12px 34px;border-radius:5px;background:linear-gradient(180deg,#f4e0a6,#cfa552 55%,#a97f32);box-shadow:inset 0 2px 0 #fffb,0 4px 0 #7a5a20,0 14px 24px -10px #231d2b88;text-align:center;white-space:nowrap;color:#3a2a0e}
+.plq b{display:block;font:800 30px/1.2 Tajawal}.plq small{font-size:20px;color:#5a4218}
+/* قوائم */
+.feat{position:absolute;right:80px;left:80px;display:grid;gap:18px}
+.feat div{display:flex;gap:18px;align-items:center;background:#fff;border-radius:26px;padding:22px 28px;font:500 30px/1.35 Tajawal;box-shadow:0 10px 30px #231d2b10}
+body.dark .feat div{background:#ffffff10;box-shadow:none;border:1px solid #f0d28a33}
+.feat i{font-style:normal;font-size:40px;flex:none;width:64px;height:64px;display:grid;place-items:center;border-radius:20px;background:#f5ecda}
+body.dark .feat i{background:#ffffff14}
+.n{position:absolute;top:56px;left:64px;width:76px;height:76px;border-radius:24px;display:grid;place-items:center;background:#231d2b;color:#f0d28a;font:800 36px Tajawal}
+.swipe{position:absolute;bottom:120px;left:0;right:0;text-align:center;font:700 26px Tajawal;color:var(--g3)}
+</style></head><body>
+<div id="app"></div>
+<script>
+const q=new URLSearchParams(location.search),P=q.get('p'),R='../../';
+const phone=(src,x,y,w,rot=0,z=1)=>`<div class="ph" style="right:${x}px;top:${y}px;width:${w}px;transform:rotate(${rot}deg);z-index:${z}"><div><iframe src="${R+src}" data-w="${w-24}" tabindex="-1"></iframe></div></div>`;
+const framed=(src,x,y,w,name,desc,vip)=>`<div class="fm${vip?' vipm':''}" style="right:${x}px;top:${y}px"><div class="mat"><i class="cn"></i><i class="cn"></i><i class="cn"></i><i class="cn"></i>${vip?'<span class="vip">VIP</span>':''}<div class="ph" style="width:${w}px"><div><iframe src="${R+src}" data-w="${w-24}" tabindex="-1"></iframe></div></div></div></div>`;
+const plq=(x,y,name,desc)=>`<div class="plq" style="top:${y}px;right:auto;left:${x}px"><b>${name}</b><small>${desc}</small></div>`;
+const foot=`<div class="foot"><span>📲 <b>0793300700</b></span><span>🌐 kart-zm.github.io</span></div>`;
+const head=(t='')=>`<div class="logo gold">كرت</div><div class="tag">${t}</div>`;
+const feats=(top,list)=>`<div class="feat" style="top:${top}px">${list.map(([i,t])=>`<div><i>${i}</i><span>${t}</span></div>`).join('')}</div>`;
+const L={
+ // 1. تعريف: 3 تلفونات مفرودة
+ intro:()=>head('E-INVITATIONS')+`<div class="txt"><span class="kick">دعوات إلكترونية فاخرة 💌</span><h1>دعوتكم<br><span class="gold">بلمسة وحدة</span></h1></div>`
+  +phone('lab/candles/#open',650,640,300,-12)+phone('noir/#open',390,590,320,0,2)+phone('lab/ticket/#open',130,640,300,12)+foot,
+ // 2-5. كيف بتشتغل (كاروسيل)
+ how1:()=>head('HOW IT WORKS')+`<div class="txt" style="top:330px"><span class="kick">كيف بتشتغل؟</span><h1 class="m">من الطلب<br><span class="gold">لحد الضيوف</span></h1><p class="d">٤ خطوات بسيطة، ورابطكم جاهز غالباً بنفس اليوم.</p></div><div class="swipe">اسحب ←</div>`+foot,
+ how2:()=>head()+`<div class="n">١</div><div class="txt"><h1 class="m">اختاروا<br><span class="gold">التصميم</span></h1><p class="d">أكثر من ٣٠ تصميم للأعراس وأعياد الميلاد والتخرّج والمولود.</p></div>`+phone('ivory/#open',540,640,280,-6)+phone('birthday-space/#open',260,620,280,6)+foot,
+ how3:()=>head()+`<div class="n">٢</div><div class="txt"><h1 class="m">ابعتولنا<br><span class="gold">التفاصيل</span></h1><p class="d">الأسماء والتاريخ والقاعة على الواتساب، ونحنا منجهّز الكرت.</p></div>`+feats(650,[['💍','الأسماء والعائلات'],['📅','التاريخ والساعة'],['📍','القاعة والموقع على الخريطة'],['🎵','موسيقى وصورة (حسب الباقة)']])+foot,
+ how4:()=>head()+`<div class="n">٣</div><div class="txt"><h1 class="m">نعدّل<br><span class="gold">لحد ما ترضوا</span></h1><p class="d">أي تعديل بتطلبوه منعمله، بدون تكلفة إضافية.</p></div>`+phone('blush/#open',390,620,300)+foot,
+ how5:()=>head()+`<div class="n">٤</div><div class="txt"><h1 class="m">ابعتوها<br><span class="gold">لضيوفكم</span></h1><p class="d">رابط واحد لكل المجموعات، والردود بتوصلكم بصفحة وحدة.</p></div>`+feats(660,[['🔗','رابط واحد بتبعثوه بكبسة'],['✅','الضيف بيأكد حضوره بثانية'],['📋','بتشوفوا مين جاي ومين معتذر']])+foot,
+ // 6. الأعراس بالبرواز
+ wed:()=>head('WEDDINGS')+`<div class="txt" style="top:150px"><span class="kick">أعراس وخطوبات 💍</span><h1 class="m" style="margin-bottom:0">دعوة <span class="gold">تليق بفرحتكم</span></h1></div>`
+  +framed('noir/#open',338,420,336)+plq(394,1145,'Royal','أسود وذهبي')+foot,
+ // 7. VIP
+ vip:()=>head('VIP')+`<div class="txt" style="top:150px"><span class="kick">التصاميم التفاعلية ✨</span><h1 class="m" style="margin-bottom:0">ضيوفكم <span class="gold">بيلعبوا فيها</span></h1></div>`
+  +framed('lab/door/#open',338,420,336,0,0,1)+plq(330,1145,'Damascene Door','بيطرقوا الباب وبينفتح')+foot,
+ // 8. صفحة الردود
+ guests:()=>head('RSVP')+`<div class="txt" style="top:150px"><span class="kick">جديد عند كرت 📋</span><h1 class="m">مين جاي؟<br><span class="gold">بصفحة وحدة</span></h1></div>`
+  +phone(q.get('g'),110,560,320,3)+feats(640,[['✅','مين أكّد ومين اعتذر'],['👥','عدد الأشخاص بالمجموع'],['🎵','الأغاني اللي طلبوها'],['🔄','بتتحدّث لحالها']]).replace('style="top:640px"','style="top:640px;left:70px;right:auto;width:520px"')+foot,
+ // 9. الأغنية
+ song:()=>head('NEW')+`<div class="txt" style="top:150px"><span class="kick">جديد بدعوات الأعراس 🎵</span><h1 class="m">شو حابب<br><span class="gold">تسمع بالحفلة؟</span></h1><p class="d">كل ضيف بيكتب أغنيته وهو بيأكد حضوره،<br>والقائمة بتوصلكم جاهزة للـ DJ.</p></div>`
+  +phone('noir/#open',400,640,280,0,1).replace('<iframe','<iframe data-scroll="f"')+foot,
+ // 10. أعياد الميلاد
+ bday:()=>head('BIRTHDAYS')+`<div class="txt"><span class="kick">أعياد ميلاد 🎂</span><h1 class="m">لكل عمر<br><span class="gold">تصميمه</span></h1><p class="d">ديناصورات، فضاء، حورية البحر، قلعة الأميرة…</p></div>`
+  +phone('birthday-castle/#open',680,680,270,-10)+phone('birthday-dino/#open',405,640,270,0,2)+phone('birthday-mermaid/#open',130,680,270,10)+foot,
+ // 11. تخرّج
+ grad:()=>head('GRADUATION')+`<div class="txt"><span class="kick">تخرّج وتوجيهي 🎓</span><h1 class="m">فرحة النجاح<br><span class="gold">بدعوة تليق فيها</span></h1></div>`
+  +phone('grad-tawjihi/#open',560,600,300,-6)+phone('lab/cap/#open',220,600,300,6)+foot,
+ // 12. كشف الجنس والمولود
+ baby:()=>head('BABY')+`<div class="txt"><span class="kick">مولود وكشف جنس 👶</span><h1 class="m">ولد <span class="gold">ولا</span> بنت؟</h1><p class="d">بالونة بيفجّرها الضيوف بإيدهم، وفيديو ستوري للمولود الجديد.</p></div>`
+  +phone('reveal/?embed=1',560,620,300,-6)+phone('story/?d=blossom&embed=1',220,620,300,6)+foot,
+ // 13. ليش كرت (داكن)
+ why:()=>head('WHY KART')+`<div class="txt"><span class="kick">ليش كرت؟</span><h1 class="m">كل إشي<br><span class="gold">برابط واحد</span></h1></div>`
+  +feats(560,[['💌','ظرف مختوم بينفتح بلمسة'],['⏳','عدّاد لليوم المنتظر'],['📍','الموقع على الخريطة'],['📋','صفحة فيها مين جاي ومين معتذر'],['✏️','تعديلات مجانية لحد ما ترضوا']])+foot,
+};
+if(q.get('dark'))document.body.classList.add('dark');
+document.getElementById('app').innerHTML=(L[P]||L.intro)();
+const fit=()=>document.querySelectorAll('iframe').forEach(f=>{const k=f.parentNode.clientWidth/400;f.style.transform=`scale(${k})`;f.style.height=f.parentNode.clientHeight/k+'px'});fit();
+window.ready=()=>Promise.all([...document.querySelectorAll('iframe')].map(f=>new Promise(r=>{if(f.contentDocument&&f.contentDocument.readyState==='complete')r();else f.addEventListener('load',r)})));
+window.scrollFrames=()=>document.querySelectorAll('iframe[data-scroll]').forEach(f=>{const d=f.contentDocument,el=d&&d.getElementById(f.dataset.scroll);if(el){const s=d.getElementById('song');if(s)s.value='على دلعونا 🎶';const nm=d.getElementById('nm');if(nm)nm.value='أبو أحمد';f.contentWindow.scrollTo(0,el.getBoundingClientRect().top+f.contentWindow.scrollY-120)}});
+</script></body></html>
