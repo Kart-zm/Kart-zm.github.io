@@ -13,8 +13,10 @@ const open=()=>{document.documentElement.classList.remove('locked');document.get
 const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 // api.js بينحمّل بعد gate.js بالصفحة (أو مش موجود أصلاً)، فبنجيبه وقت الحاجة
 const api=()=>window.kartCall?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=new URL('api.js?v='+Date.now(),ME||location.href).href;s.onload=ok;s.onerror=()=>no(new Error('ما قدرنا نوصل للخادم'));document.head.appendChild(s)});
+// أيقونة على الشاشة الرئيسية: إلها ذاكرة لحالها، فبنفرجي خانة كلمة السر ديريكت (الزباين ما بيحفظوا صفحة التجهيز على الشاشة)
+const SA=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 const show=()=>{if(document.getElementById('gate'))return;const g=document.createElement('div');g.id='gate';
- g.innerHTML='<div><h2>صفحة خاصة بـ كرت</h2><p>هاي الأداة لفريق كرت بس.<br>بدك دعوة أو فيديو؟ احكيلنا وبنجهزلك ياها.</p><a class="wa" href="https://wa.me/962793300700?text='+encodeURIComponent('مرحبا، بدي أطلب من كرت')+'">راسلنا على واتساب</a><details><summary>فريق كرت</summary><form><input type="password" autocomplete="current-password" placeholder="كلمة سر كرت"><button>دخول</button><div class="er"></div></form></details></div>';
+ g.innerHTML='<div><h2>صفحة خاصة بـ كرت</h2><p>هاي الأداة لفريق كرت بس.<br>بدك دعوة أو فيديو؟ احكيلنا وبنجهزلك ياها.</p><a class="wa" href="https://wa.me/962793300700?text='+encodeURIComponent('مرحبا، بدي أطلب من كرت')+'">راسلنا على واتساب</a><details'+(SA?' open':'')+'><summary>فريق كرت</summary>'+(SA?'<p style="margin:10px 0 0;opacity:1">أول مرة على هاي الأيقونة: اكتب كلمة سر كرت، وبعدها بتفتح لحالها.</p>':'')+'<form><input type="password" autocomplete="current-password" placeholder="كلمة سر كرت"><button>دخول</button><div class="er"></div></form></details></div>';
  document.body.appendChild(g);const i=g.querySelector('input'),er=g.querySelector('.er'),b=g.querySelector('button');
  g.querySelector('form').onsubmit=async e=>{e.preventDefault();const pass=i.value.trim();if(!pass)return;b.disabled=true;er.textContent='لحظة…';
   try{await api();await window.kartCall({a:'auth',pass});localStorage.setItem('kart-pass',pass);localStorage.setItem(K,PW);open();dispatchEvent(new Event('kart-unlock'))}
