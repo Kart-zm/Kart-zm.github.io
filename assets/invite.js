@@ -176,20 +176,48 @@
   kick(o,.35);hat(o+B*.5,.05);bass(o+24*B,36,B*2.5,.3);}
  let pk=0;for(let i=0;i<N;i++)pk=Math.max(pk,Math.abs(buf[i]));const g=.85/pk;for(let i=0;i<N;i++)buf[i]*=g;
  return {buf,SR}};
+  const sharqi=()=>{const SR=22050,E=.25,BAR=8*E,hz=n=>440*Math.pow(2,(n-69)/12);
+ const MEL=[[[69,1],[69,1],[70,1],[69,1],[67,1],[66,1],[67,2]],[[69,2],[66,1],[67,1],[63,2],[62,2]],
+  [[69,1],[69,1],[70,1],[72,1],[70,1],[69,1],[67,2]],[[69,1],[70,1],[69,1],[67,1],[66,4]],
+  [[74,2],[72,1],[70,1],[72,2],[70,1],[69,1]],[[70,2],[69,1],[67,1],[69,4]],
+  [[67,1],[69,1],[70,1],[72,1],[70,1],[69,1],[67,1],[66,1]],[[67,1],[66,1],[63,1],[66,1],[62,4]]];
+ const BASS=[38,38,38,36,43,38,36,38],NB=1+8*2,N=Math.round(NB*BAR*SR),buf=new Float32Array(N);
+ let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647*2-1;
+ const add=(t,len,fn)=>{const s0=Math.round(t*SR),n=Math.round(len*SR);for(let k=0;k<n;k++)buf[(s0+k)%N]+=fn(k/SR)};
+ const pluck=(t,n,len,v,bright)=>{const p=Math.max(2,Math.round(SR/hz(n))),d=new Float32Array(p);for(let i=0;i<p;i++)d[i]=rnd()*(bright?1:.7);let i=0,last=0;const s0=Math.round(t*SR),L=Math.round(len*SR),damp=bright?.4985:.497;
+  for(let k=0;k<L;k++){const j=(i+1)%p,y=damp*(d[i]+d[j]);const o=d[i];d[i]=y;i=j;const env=k<L-400?1:(L-k)/400;buf[(s0+k)%N]+=v*o*env;last=o}};
+ const dum=(t,v)=>{let ph=0;add(t,.34,tt=>{ph+=2*Math.PI*(68+70*Math.exp(-tt*30))/SR;return v*(Math.exp(-tt*9)*Math.sin(ph)+.15*Math.exp(-tt*60)*rnd())})};
+ const tek=(t,v)=>{let p=0;add(t,.07,tt=>{const r=rnd(),y=r-p;p=r;return v*(Math.exp(-tt*80)*y*.45+Math.exp(-tt*55)*Math.sin(2*Math.PI*640*tt)*.6)})};
+ const riq=(t,v)=>{let p=0,q=0;add(t,.14,tt=>{const r=rnd(),y=r-p;p=r;const z=y-q;q=y;return v*Math.exp(-tt*30)*z*.5})};
+ const clap=(t,v)=>{let p=0;add(t,.15,tt=>{const r=rnd(),y=r-.5*p;p=r;const burst=tt<.03?(Math.floor(tt/.009)%2?.4:1):1;return v*burst*Math.exp(-tt*24)*y})};
+ const bass=(t,n,d,v)=>{const w=2*Math.PI*hz(n);add(t,d+.08,tt=>v*(tt<.008?tt/.008:1)*Math.exp(-tt*3)*(tt>d?Math.exp(-(tt-d)*35):1)*(Math.sin(w*tt)+.35*Math.sin(2*w*tt)+.1*Math.sin(3*w*tt)))};
+ const drums=(b0,full)=>{const t0=b0*BAR;
+  dum(t0,.55);tek(t0+E,.32);tek(t0+3*E,.36);dum(t0+4*E,.5);tek(t0+6*E,.36);
+  if(full){tek(t0+2*E,.14);tek(t0+5*E,.14);tek(t0+7*E,.2);clap(t0+2*E,.2);clap(t0+6*E,.2)}
+  for(let e=0;e<8;e++)riq(t0+e*E,e%2?.06:.1)};
+ drums(0,0);riq(BAR-E*.5,.2);tek(BAR-E*.5,.2);
+ for(let pass=0;pass<2;pass++)for(let b=0;b<8;b++){const bi=1+pass*8+b,t0=bi*BAR;drums(bi,pass===1||b>=4);
+  bass(t0,BASS[b],E*1.5,.42);bass(t0+3*E,BASS[b],E*.8,.25);bass(t0+4*E,BASS[b],E*1.5,.38);bass(t0+6*E,BASS[b]+7,E*.9,.25);
+  let e=0;for(const[n,d]of MEL[b]){const t=t0+e*E;
+   if(d>=4){for(let r=0;r<d*2;r++)pluck(t+r*E/2,n,E*.9,r?.17:.3,1)}else pluck(t,n,d*E+.25,.3,1);
+   if(pass===1)pluck(t,n+12,d*E+.15,.13,1);else pluck(t,n-12,d*E+.2,.1,0);e+=d}}
+ let pk=0;for(let i=0;i<N;i++)pk=Math.max(pk,Math.abs(buf[i]));const g=.88/pk;for(let i=0;i<N;i++)buf[i]*=g;
+ return {buf,SR}};
   const wavURL=(buf,SR,G)=>{const N=buf.length;
    const wav=new DataView(new ArrayBuffer(44+N*2)),str=(o,x)=>{for(let i=0;i<x.length;i++)wav.setUint8(o+i,x.charCodeAt(i))};
    str(0,'RIFF');wav.setUint32(4,36+N*2,true);str(8,'WAVEfmt ');wav.setUint32(16,16,true);wav.setUint16(20,1,true);wav.setUint16(22,1,true);wav.setUint32(24,SR,true);wav.setUint32(28,SR*2,true);wav.setUint16(32,2,true);wav.setUint16(34,16,true);str(36,'data');wav.setUint32(40,N*2,true);
    for(let i=0;i<N;i++)wav.setInt16(44+i*2,Math.max(-1,Math.min(1,buf[i]*G))*32767,true);
    return URL.createObjectURL(new Blob([wav],{type:'audio/wav'}))};
   const synth=kind=>{const SR=22050,hz=n=>440*Math.pow(2,(n-69)/12),ev=[];let L,G;
-   if(kind==='bday'){const r=bday2();return wavURL(r.buf,r.SR,1)}
+   if(kind==='bday'){const r=sharqi();return wavURL(r.buf,r.SR,1)}
+   if(kind==='hb'){const r=bday2();return wavURL(r.buf,r.SR,1)}
    {const B=.36,ch=[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],mel=[76,74,72,74,72,71,69,71,69,67,65,67,71,72,74,79];
     for(let st=0;st<32;st++){const c=ch[Math.floor(st/8)%4],i=st%8;ev.push([st*B,c[[0,1,2,1,0,1,2,1][i]]-12,1.6,.5]);if(i%2===0)ev.push([st*B,mel[Math.floor(st/2)%16],2.2,.42])}L=32*B;G=.16}
    const N=Math.round(L*SR),buf=new Float32Array(N);
    for(const[t,n,d,v]of ev){const f=hz(n),s0=Math.round(t*SR),len=Math.round((d+.05)*SR),k1=Math.log(.0005/v)/d,k2=Math.log(.0001/(v*.08))/(d*.4),w=2*Math.PI*f/SR;
     for(let k=0;k<len;k++){const tt=k/SR,a=tt<.01?v*tt/.01:v*Math.exp(k1*(tt-.01));let y=a*Math.sin(w*k);if(tt<d*.4)y+=v*.08*Math.exp(k2*tt)*Math.sin(4*w*k);buf[(s0+k)%N]+=y*G}}
    return wavURL(buf,SR,1.6)};
-  let url;const built=m==='box'||m==='bday';if(built)setTimeout(()=>{if(!url)url=synth(m)},700);
+  let url;const built=m==='box'||m==='bday'||m==='hb';if(built)setTimeout(()=>{if(!url)url=synth(m)},700);
   const go=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}
    if(!audio){audio=new Audio(built?(url||(url=synth(m))):(window.kartFile?kartFile(m):m));audio.loop=true;audio.setAttribute('playsinline','')}
    audio.play().catch(()=>{});on=true;btn.classList.add('on')};
