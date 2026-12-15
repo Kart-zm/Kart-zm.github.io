@@ -220,7 +220,7 @@ footer .logo{font-size:28px;display:block;margin-bottom:4px}
  ph2.innerHTML=designs2.map(x=>phone(x,0)).join('');
  ph3.innerHTML=designs3.map(x=>phone(x,0)).join('');
  ph4.innerHTML=designs4.map(x=>phone(x,0)).join('');
- document.getElementById('phones5').innerHTML=designs5.map(([k,n,d])=>phone(['story',n,d,`?d=${k}&embed=1`],0).replace('href="story/"',`href="story/?d=${k}"`)).join('');
+ document.getElementById('phones5').innerHTML=designs5.map(([k,n,d])=>phone(['story',n,d,`?d=${k}&embed=1`],0).replace('href="story/"',`href="https://wa.me/${WA}?text=${encodeURIComponent('مرحبا، بدي فيديو مولود من كرت، تصميم '+n)}"`)).join('');
  const boxes=document.querySelectorAll('.fr div');
  const fit=()=>boxes.forEach(b=>{b.firstChild.style.transform=`scale(${b.clientWidth/400})`});
  const ro=new ResizeObserver(fit);boxes.forEach(b=>ro.observe(b));
