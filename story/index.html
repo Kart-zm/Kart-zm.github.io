@@ -104,10 +104,10 @@ return[280,200,`<defs><linearGradient id="w1" x1="0" y1="0" x2="1" y2="1"><stop 
 const BOY={g:'b',top:'أهلاً بالأمير الصغير',pre:'بكل حب وامتنان لله، نعلن قدوم ابننا',born:'شرّف الدنيا',duas:['ربّ هب لي من لدنك ذريةً طيبة','اللهم اجعله قرّة عين لوالديه','اللهم بارك لنا فيه واجعله من الصالحين']};
 const GIRL={g:'g',top:'أهلاً بالأميرة الصغيرة',pre:'بكل حب وامتنان لله، نعلن قدوم ابنتنا',born:'شرّفت الدنيا',duas:['اللهم اجعلها قرّة عين لوالديها، وأنبتها نباتاً حسناً','اللهم بارك لنا فيها واحفظها','الحمد لله الذي وهبنا هذه الفرحة']};
 const TH={
- moon:{...BOY,label:'القمر',bg:['#22386a','#0b1426'],ink:'#eef2ff',soft:'#a5b0cc',foil:['#c39a45','#e9c97a','#fff6d8'],line:'#e9c97a',ft:'Lemonada',fx:'stars',demo:['آدم','ابن أحمد وسارة']},
- clouds:{...BOY,label:'الغيوم',bg:['#bfe0fa','#f4f9ff'],ink:'#22405f',soft:'#5f7c99',foil:['#2f78c8','#5aa8ec','#bfe2ff'],line:'#5aa2e6',ft:'Marhey',fx:'clouds',demo:['كرم','ابن خالد ودانة']},
- blossom:{...GIRL,label:'الورد',bg:['#fbdde5','#fff8f6'],ink:'#5a3943',soft:'#94707a',foil:['#c46a88','#e79ab0','#ffe6ee'],line:'#d98aa1',ft:'El Messiri',fx:'petals',demo:['ليا','بنت محمد ورنا']},
- butterfly:{...GIRL,label:'الفراشات',bg:['#e9dcfb','#fde6f1'],ink:'#47375f',soft:'#806f9c',foil:['#9466d8','#be98ee','#ffe0f0'],line:'#b08ae0',ft:'Marhey',fx:'sparkles',demo:['جوري','بنت يزن ولانا']}};
+ moon:{...BOY,label:'Moon',bg:['#22386a','#0b1426'],ink:'#eef2ff',soft:'#a5b0cc',foil:['#c39a45','#e9c97a','#fff6d8'],line:'#e9c97a',ft:'Lemonada',fx:'stars',demo:['آدم','ابن أحمد وسارة']},
+ clouds:{...BOY,label:'Clouds',bg:['#bfe0fa','#f4f9ff'],ink:'#22405f',soft:'#5f7c99',foil:['#2f78c8','#5aa8ec','#bfe2ff'],line:'#5aa2e6',ft:'Marhey',fx:'clouds',demo:['كرم','ابن خالد ودانة']},
+ blossom:{...GIRL,label:'Blossom',bg:['#fbdde5','#fff8f6'],ink:'#5a3943',soft:'#94707a',foil:['#c46a88','#e79ab0','#ffe6ee'],line:'#d98aa1',ft:'El Messiri',fx:'petals',demo:['ليا','بنت محمد ورنا']},
+ butterfly:{...GIRL,label:'Butterfly',bg:['#e9dcfb','#fde6f1'],ink:'#47375f',soft:'#806f9c',foil:['#9466d8','#be98ee','#ffe0f0'],line:'#b08ae0',ft:'Marhey',fx:'sparkles',demo:['جوري','بنت يزن ولانا']}};
 const IMG={};
 const loadOrn=k=>new Promise(r=>{const [w,h,body]=ORN[k]();const s=`<svg xmlns="http://www.w3.org/2000/svg" width="${w*4}" height="${h*4}" viewBox="0 0 ${w} ${h}">${body}</svg>`;const im=new Image();im.onload=()=>{IMG[k]=im;r()};im.onerror=()=>r();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)});
 

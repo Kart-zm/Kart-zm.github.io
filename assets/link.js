@@ -1,9 +1,9 @@
 /* كرت — أدوات مشتركة لصفحة تجهيز الدعوة وصفحة الإرسال */
 window.KART=(()=>{
  const DESIGNS=[
-  ['noir','الملكي','w'],['ivory','العاجي','w'],['olive','الزيتوني','w'],['midnight','الليلي','e'],['blush','الوردي','w'],
-  ['birthday-cake','الكيكة','bg'],['birthday','البالونات','bg'],['birthday-gold','الذهبي (رقم العمر)','bg'],['birthday-space','الفضاء','bb'],
-  ['grad-tawjihi','التوجيهي','t'],['graduation','العنابي','g'],['grad-rose','الذهب الوردي','g'],['grad-diploma','الشهادة','g']];
+  ['noir','Royal','w'],['ivory','Ivory','w'],['olive','Olive','w'],['midnight','Midnight','e'],['blush','Blush','w'],
+  ['birthday-cake','Cake','bg'],['birthday','Balloons','bg'],['birthday-gold','Gold (رقم العمر)','bg'],['birthday-space','Space','bb'],
+  ['grad-tawjihi','Tawjihi','t'],['graduation','Burgundy','g'],['grad-rose','Rose Gold','g'],['grad-diploma','Diploma','g']];
  const GROUPS=[['أعراس وخطوبات',['noir','ivory','olive','midnight','blush']],['أعياد ميلاد',['birthday-cake','birthday','birthday-gold','birthday-space']],['تخرّج',['grad-tawjihi','graduation','grad-rose','grad-diploma']]];
  // المناسبة: [الاسم، نوع الدعوة، الجملة الافتتاحية، نص العدّاد، شخص واحد؟]
  const OCC={

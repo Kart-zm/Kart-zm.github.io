@@ -74,6 +74,8 @@ h2{font:700 clamp(32px,4.5vw,50px)/1.2 "Aref Ruqaa",serif;margin:0;text-align:ce
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:20px;align-items:stretch}
 .pl{border:1px solid var(--line);padding:34px 30px;display:flex;flex-direction:column;background:var(--bg2);position:relative}
 .pl.top{border:0;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,var(--foil) border-box;border:1.5px solid transparent;box-shadow:0 30px 70px #0008}
+.ptl{font:700 24px Tajawal,sans-serif;color:var(--g1);text-align:center;margin:44px 0 18px}
+.pl small.f{color:var(--soft);font-size:15px;margin-top:6px}
 .pl h3{font:700 28px "Aref Ruqaa",serif;margin:0}
 .pr{font:700 64px/1 Amiri,serif;margin:18px 0 4px}
 .pr small{font:400 18px Tajawal,sans-serif;color:var(--soft)}
@@ -180,9 +182,12 @@ footer .logo{font-size:28px;display:block;margin-bottom:4px}
 <section class="band" style="padding-top:0">
  <div class="w">
   <div class="orn gold">◆</div>
-  <h2>الباقات</h2>
-  <p class="sub">جميع الباقات تشمل التعديلات حتى تصبح الدعوة كما تحبون.</p>
+  <h2>الأسعار</h2>
+  <p class="sub">جميع الأسعار تشمل التعديلات حتى تصبح الدعوة كما تحبون.</p>
+  <h3 class="ptl">الأعراس والخطوبات</h3>
   <div class="plans" id="plans"></div>
+  <h3 class="ptl">باقي المناسبات</h3>
+  <div class="plans" id="plans2"></div>
  </div>
 </section>
 
@@ -209,11 +214,11 @@ footer .logo{font-size:28px;display:block;margin-bottom:4px}
 {
  // رقم واتساب المشروع بالصيغة الدولية بدون + (مثلاً 9627xxxxxxxx)
  const WA='962793300700';
- const designs=[['ivory','العاجي','أبيض وذهب الشمبانيا'],['olive','الزيتوني','أخضر زيتون وذهبي'],['noir','الملكي','أسود وذهبي'],['midnight','الليلي','كحلي وفضي لؤلؤي'],['blush','الوردي','دافئ وعصري']];
- const designs2=[['birthday-cake','الكيكة','باستيل ناعم'],['birthday','البالونات','مرح وملوّن'],['birthday-gold','الذهبي','للكبار، أسود وذهبي'],['birthday-space','الفضاء','للأولاد، صاروخ ونجوم']];
- const designs3=[['grad-tawjihi','التوجيهي','أزرق وأصفر'],['graduation','العنابي','عنابي وذهبي'],['grad-rose','الذهب الوردي','أسود وذهبي وردي'],['grad-diploma','الشهادة','أبيض وكحلي']];
- const designs5=[['moon','القمر','للولد · كحلي وذهبي'],['clouds','الغيوم','للولد · أزرق سماوي'],['blossom','الورد','للبنت · وردي وذهبي'],['butterfly','الفراشات','للبنت · ليلكي ووردي']];
- const designs4=[['lab/door','الباب الدمشقي','يُطرق وينفتح',''],['lab/scratch','اكشط واكتشف','للخطوبة وحفظ الموعد',''],['lab/ticket','رحلة العمر','تذكرة طيارة للعرس',''],['lab/story','ستوري','قصتكم شاشة ورا شاشة','']];
+ const designs=[['ivory','Ivory','أبيض وذهب الشمبانيا'],['olive','Olive','أخضر زيتون وذهبي'],['noir','Royal','أسود وذهبي'],['midnight','Midnight','كحلي وفضي لؤلؤي'],['blush','Blush','دافئ وعصري']];
+ const designs2=[['birthday-cake','Cake','باستيل ناعم'],['birthday','Balloons','مرح وملوّن'],['birthday-gold','Gold','للكبار، أسود وذهبي'],['birthday-space','Space','للأولاد، صاروخ ونجوم']];
+ const designs3=[['grad-tawjihi','Tawjihi','أزرق وأصفر'],['graduation','Burgundy','عنابي وذهبي'],['grad-rose','Rose Gold','أسود وذهبي وردي'],['grad-diploma','Diploma','أبيض وكحلي']];
+ const designs5=[['moon','Moon','للولد · كحلي وذهبي'],['clouds','Clouds','للولد · أزرق سماوي'],['blossom','Blossom','للبنت · وردي وذهبي'],['butterfly','Butterfly','للبنت · ليلكي ووردي']];
+ const designs4=[['lab/door','Damascene Door','يُطرق وينفتح',''],['lab/scratch','Scratch & Reveal','للخطوبة وحفظ الموعد',''],['lab/ticket','Boarding Pass','تذكرة طيارة للعرس',''],['lab/story','Story','قصتكم شاشة ورا شاشة','']];
  const phone=([d,n,s,h='#open'],m)=>`<a class="ph${m?' mid':''}" href="${d}/" target="_blank" rel="noopener"><div class="fr"><div><iframe src="${d}/${h}" title="${n}" loading="lazy" tabindex="-1"></iframe></div></div><b class="gold">${n}</b><small>${s}</small></a>`;
  const ph=document.getElementById('phones'),ph2=document.getElementById('phones2'),ph3=document.getElementById('phones3'),ph4=document.getElementById('phones4');
  ph.innerHTML=designs.map((x,i)=>phone(x,i==2)).join('');
@@ -233,8 +238,14 @@ footer .logo{font-size:28px;display:block;margin-bottom:4px}
   ['الأساسية',10,['تصميم من اختياركم','الأسماء والتاريخ والقاعة','عدّاد تنازلي وموقع على الخريطة','تأكيد حضور على الواتساب','رابط واحد بتبعثه لكل معازيمك بكبسة'],0],
   ['المميزة',15,['كل ما في الأساسية','صورة العرسان أو صاحب المناسبة','موسيقى ترافق الدعوة (لحن كرت أو أغنيتكم)','آية أو بيت شعر من اختياركم','دعوة باسم الشخص لكبار الضيوف (حتى 80 اسم)'],1],
   ['الملكية',25,['كل ما في المميزة','دعوة باسم كل ضيف بدون حد','صفحة خاصة فيها مين أكّد ومين اعتذر وعدد الأشخاص','ألبوم بيرفع فيه المعازيم صورهم من الحفلة'],0],
-  ['التفاعلية',35,['تصميم تفاعلي: الباب الدمشقي، الكشط، تذكرة الرحلة أو الستوري','نصوص وقصة خاصة فيكم','كل ما في الملكية'],2]];
+  ['التفاعلية',35,['تصميم تفاعلي من اختياركم (4 تصاميم)','نصوص وقصة خاصة فيكم','كل ما في الملكية'],2]];
  document.getElementById('plans').innerHTML=plans.map(([n,p,f,t])=>`<div class="pl${t?' top':''}">${t?`<span class="tag">${t==2?'جديد':'الأكثر طلباً'}</span>`:''}<h3${t?' class="gold"':''}>${n}</h3><div class="pr"><span class="gold">${p}</span> <small>دينار</small></div><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+ const plans2=[
+  ['أعياد الميلاد',7,['تصميم من تصاميم أعياد الميلاد','الاسم والعمر والتاريخ والمكان','عدّاد تنازلي وموقع على الخريطة','تأكيد حضور على الواتساب','رابط واحد بتبعثه لكل المعازيم'],0],
+  ['التخرّج والتوجيهي',7,['تصميم من تصاميم التخرّج والتوجيهي','الاسم والتخصص والتاريخ والمكان','عدّاد تنازلي وموقع على الخريطة','تأكيد حضور على الواتساب','رابط واحد بتبعثه لكل المعازيم'],0],
+  ['فيديو مولود',5,['فيديو ستوري جاهز مع موسيقى','اسم المولود ويوم ولادته ودعاء','4 تصاميم للولد والبنت','بتنشروه على الواتساب والإنستغرام'],2],
+  ['فيديو + صورة',7,['كل ما في فيديو المولود','صورة بنفس التصميم للبروفايل والحالة'],0]];
+ document.getElementById('plans2').innerHTML=plans2.map(([n,p,f,t])=>`<div class="pl${t?' top':''}">${t?`<span class="tag">${t==2?'جديد':'الأكثر طلباً'}</span>`:''}<h3${t?' class="gold"':''}>${n}</h3><div class="pr"><span class="gold">${p}</span> <small>دينار</small></div><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
  const wa=document.getElementById('wa');
  wa.innerHTML=WA?`<a class="btn" href="https://wa.me/${WA}?text=${encodeURIComponent('مرحبا، بدي أطلب دعوة من كرت')}" target="_blank" rel="noopener">راسلنا على واتساب</a><p class="num">+${WA}</p>`:'<a class="btn" href="#order">راسلنا على واتساب</a><p class="num" dir="rtl">رقم الواتساب رح ينحط هون</p>';
