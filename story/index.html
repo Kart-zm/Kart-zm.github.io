@@ -66,7 +66,6 @@ body.view #cv{display:block;position:static;margin:12px auto 0;height:calc(100sv
 #vw .nv button{width:44px;height:44px;border-radius:50%;border:1px solid #5a4a2a;background:#17140f;color:#d8b56a;font-size:22px;cursor:pointer}
 #vw .nv b{color:#f3e6c4;font:700 17px Tajawal,sans-serif}#vw .nv small{display:block;color:#a99;font:13px Tajawal,sans-serif}
 #vw .rw{display:flex;gap:8px}#vw .rw>*{flex:1;padding:13px 8px;border-radius:12px;font:700 15px Tajawal,sans-serif;text-decoration:none;cursor:pointer}
-#vw .rw.in{margin-bottom:8px}#vw .rw.in input{margin:0;padding:11px 10px;text-align:center;border-radius:12px;font:600 15px Tajawal,sans-serif;background:#17140f;border:1px solid #5a4a2a;color:#fff;min-width:0}
 #vw .snd{background:none;border:1px solid #d8b56a;color:#d8b56a}#vw .wa{background:#d8b56a;color:#1a140a;border:0}
 </style>
 </head>
@@ -102,7 +101,7 @@ body.view #cv{display:block;position:static;margin:12px auto 0;height:calc(100sv
 </form>
 <div class="side">
  <canvas id="cv" width="1080" height="1920"></canvas>
- <div id="vw"><div class="nv"><button type="button" id="vp" aria-label="السابق">→</button><div><b id="vt"></b><small id="vs"></small></div><button type="button" id="vn" aria-label="التالي">←</button></div><div class="rw in"><input id="vnm" placeholder="اسم المولود" maxlength="20"><input id="vfa" placeholder="اسم الأب (اختياري)" maxlength="20"></div><div class="rw"><button type="button" class="snd" id="vm">🔊 شغّل مع الموسيقى</button><a class="wa" id="vwa" target="_blank" rel="noopener">اطلب هالتصميم</a></div></div>
+ <div id="vw"><div class="nv"><button type="button" id="vp" aria-label="السابق">→</button><div><b id="vt"></b><small id="vs"></small></div><button type="button" id="vn" aria-label="التالي">←</button></div><div class="rw"><button type="button" class="snd" id="vm">🔊 شغّل مع الموسيقى</button><a class="wa" id="vwa" target="_blank" rel="noopener">اطلب هالتصميم</a></div></div>
  <button class="b" id="rec" type="button">🎬 اصنع الفيديو</button>
  <div class="bar hide" id="bar"><i></i></div>
  <button class="b g hide" id="save" type="button">💾 احفظ الفيديو</button>
@@ -577,15 +576,8 @@ const mStep=(ctx,out,step,t)=>{const c=MCH[Math.floor(step/8)%4],i=step%8;mNote(
 const musicBox=(ctx,dest)=>{const out=ctx.createGain();out.gain.value=.2;out.connect(dest);let next=ctx.currentTime+.05,step=0;
  const tm=setInterval(()=>{while(next<ctx.currentTime+.6){mStep(ctx,out,step,next);next+=MBT;step++}},100);
  return()=>{clearInterval(tm);out.gain.setTargetAtTime(0,ctx.currentTime,.3)}};
-// نفس اللحن كملف صوت عادي (WAV بيلفّ بدون قطعة): الآيفون بيشغله حتى لو التلفون عالصامت وجوّا متصفح الإنستغرام
-let MWAV=null,MURL=null;const musicWav=()=>MWAV||(MWAV=(async()=>{const sr=22050,L=32*MBT,n=Math.round(L*sr),C=window.OfflineAudioContext||window.webkitOfflineAudioContext;
- const ctx=new C(1,Math.ceil(sr*(L+2.6)),sr),out=ctx.createGain();out.gain.value=.2;out.connect(ctx.destination);for(let i=0;i<32;i++)mStep(ctx,out,i,.02+i*MBT);
- const buf=await new Promise((ok,no)=>{ctx.oncomplete=e=>ok(e.renderedBuffer);const r=ctx.startRendering();if(r&&r.then)r.then(ok,no)});
- const d=buf.getChannelData(0),a=new Float32Array(n);for(let i=0;i<d.length;i++)a[i%n]+=d[i];let pk=0;for(const v of a)pk=Math.max(pk,Math.abs(v));const k=.8/(pk||1);
- const ab=new ArrayBuffer(44+n*2),v=new DataView(ab),ws=(o,t)=>[...t].forEach((ch,q)=>v.setUint8(o+q,ch.charCodeAt(0)));
- ws(0,'RIFF');v.setUint32(4,36+n*2,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,n*2,true);
- for(let i=0;i<n;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,a[i]*k))*32767,true);return MURL=URL.createObjectURL(new Blob([ab],{type:'audio/wav'}))})());
-setTimeout(()=>musicWav().catch(()=>{}),300);
+// اللحن كملف صوت جاهز (assets/kart-lullaby.m4a): الآيفون بيشغله حتى عالصامت وجوّا متصفح الإنستغرام، والتسجيل بياخذه كمان
+const MURL='../assets/kart-lullaby.m4a';
 
 /* ===== الحلقة ===== */
 let t0=performance.now(),recording=false;
@@ -630,16 +622,15 @@ $('img').onclick=()=>{recording=true;drawCard(CD());cv.toBlob(b=>{recording=fals
  Object.keys(TH).forEach(drawThumb);t0=performance.now();requestAnimationFrame(loop)})();
 // صفحة المعاينة للزبون (?view=1&d=…): بيشوف التصميم وبيطلبه، بدون أدوات التجهيز
 if(VIEW){const KS=Object.keys(TH),NM={moon:'Moon',clouds:'Clouds',blossom:'Blossom',butterfly:'Butterfly',royal:'Little Prince',stork:'Stork',teddy:'Teddy',pearl:'Pearl',bunny:'Bunny',rainbow:'Rainbow',sleepy:'Sleepy Cloud',hello:'Hello World',balloon:'Air Balloon',cradle:'Cradle',meadow:'Meadow',rum:'Wadi Rum',sea:'Sea Breeze',roses:'Rose Garden',lavender:'Lavender',sakura:'Sakura'};
- const au=new Audio();au.loop=true;au.preload='auto';au.setAttribute('playsinline','');musicWav().then(u=>{au.src=u;au.load()}).catch(()=>{});let on=false;
+ const au=new Audio(MURL);au.loop=true;au.preload='auto';au.setAttribute('playsinline','');let on=false;
  const mute=()=>{on=false;au.pause();$('vm').textContent='🔊 شغّل مع الموسيقى'};
  const nm=k=>TH[k].label||NM[k]||k;
- const upd=()=>{$('vt').textContent=nm(K);$('vs').textContent=(TH[K].g==='g'?'للبنت':'للولد')+(TH[K].layout==='mono'?' · سينمائي':'');$('vwa').href='https://wa.me/962793300700?text='+encodeURIComponent('مرحبا، بدي فيديو مولود من كرت، تصميم '+nm(K)+($('vnm').value.trim()?'، اسم المولود: '+$('vnm').value.trim():'')+($('vfa').value.trim()?'، اسم الأب: '+$('vfa').value.trim():''));const q=new URLSearchParams({view:1,d:K});if($('vnm').value.trim())q.set('n',$('vnm').value.trim());if($('vfa').value.trim())q.set('f',$('vfa').value.trim());history.replaceState(null,'','?'+q)};
- const apply=()=>{const th=TH[K],n=$('vnm').value.trim(),f=$('vfa').value.trim();$('name').value=n||th.demo[0];$('sub').value=f?(th.g==='g'?'بنت ':'بن ')+f:(n?'':th.demo[1]);$('ini').value=''};
+ const upd=()=>{$('vt').textContent=nm(K);$('vs').textContent=(TH[K].g==='g'?'للبنت':'للولد')+(TH[K].layout==='mono'?' · سينمائي':'');$('vwa').href='https://wa.me/962793300700?text='+encodeURIComponent('مرحبا، بدي فيديو مولود من كرت، تصميم '+nm(K));history.replaceState(null,'','?view=1&d='+K)};
+ const apply=()=>{const th=TH[K];$('name').value=th.demo[0];$('sub').value=th.demo[1];$('ini').value=''};
  const go=dl=>{mute();const k=KS[(KS.indexOf(K)+dl+KS.length)%KS.length];setK(k,true);apply();t0=performance.now();upd()};
- let tmr;const typed=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{apply();t0=performance.now();upd()},400)};$('vnm').oninput=typed;$('vfa').oninput=typed;
- if(P.get('n')){$('vnm').value=P.get('n');if(P.get('f'))$('vfa').value=P.get('f');setTimeout(()=>{apply();t0=performance.now()},60)}
  $('vn').onclick=()=>go(1);$('vp').onclick=()=>go(-1);
- $('vm').onclick=()=>{if(on)return mute();if(!au.src){$('vm').textContent='لحظة…';musicWav().then(u=>{au.src=u;$('vm').textContent='🔊 اضغط كمان مرة'});return}on=true;au.currentTime=0;const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{on=false;$('vm').textContent='🔊 اضغط كمان مرة'});t0=performance.now();$('vm').textContent='🔇 وقّف الصوت'};
+ const play=()=>{on=true;au.currentTime=0;const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{on=false;$('vm').textContent='🔊 اضغط كمان مرة'});t0=performance.now();$('vm').textContent='🔇 وقّف الصوت'};
+ $('vm').onclick=()=>on?mute():play();$('cv').onclick=()=>{if(!on)play()};
  addEventListener('load',upd);setTimeout(upd,50)}
 </script>
 </body>
