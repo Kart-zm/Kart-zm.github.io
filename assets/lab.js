@@ -3,6 +3,7 @@
  * إذا المفتاح فاضي العنصر بيفضى (ما بيضل النص التجريبي)، وإذا جوّا data-opt بيختفي (مثلاً الآية إذا ما في آية). data-map = رابط الخريطة. data-to = "إلى فلان" من ?to=
  * العدّاد بيقرا window.LAB_WHEN. وتأكيد الحضور بينادي LAB.rsvp(...) (واتساب الزبون + قائمة الردود).
  * بيتحمّل قبل سكربت الصفحة، والصفحة اللي بدها تستنى (زي الستوري) بتستعمل LAB.ready.
+ * الموسيقى (mu) بتشتغل عن طريق assets/music.js مع أول ضغطة.
  * بدون ?i= الصفحة بتضل نموذج تجريبي زي ما هي. */
 (()=>{
  const q=new URLSearchParams(location.search),I=q.get('i'),to=q.get('to');
@@ -32,6 +33,11 @@
   document.querySelectorAll('.demo').forEach(el=>el.remove());
   document.title=`${o.k||'دعوة'} · ${F.who}`;
   if(window.LAB_HOOK)LAB_HOOK(o,F);
+  /* الموسيقى: بتبلش مع أول ضغطة على الدعوة (فتح البوابة)، وزر 🎵 بالزاوية للإيقاف */
+  if(o.mu&&o.mu!=='0'&&window.KART_MUSIC){const M=KART_MUSIC(o.mu);if(M.btn){M.btn.hidden=true;let s=0;
+   const first=e=>{if(s||(e.target&&e.target.closest&&e.target.closest('.mus')))return;s=1;M.btn.hidden=false;M.start();
+    removeEventListener('click',first,true);removeEventListener('touchend',first,true)};
+   addEventListener('click',first,true);addEventListener('touchend',first,true)}}
  };
  LAB.ready=new Promise(r=>{const s=()=>go().catch(()=>{}).then(r);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',s):s()});
 })();
