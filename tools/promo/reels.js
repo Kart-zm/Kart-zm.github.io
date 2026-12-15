@@ -2,7 +2,7 @@
 const M=require('./make.js');const {record,outro,build,soundsOf,tap,cap,scroll,BASE,TMP,OV}=M;const path=require('path');
 const BD=[['birthday-cake','Cake'],['birthday','Balloons'],['birthday-gold','Gold'],['birthday-space','Space'],['birthday-hero','Super Hero'],['birthday-pixel','Pixel World'],['birthday-doodle','Doodles'],['birthday-forest','Mushroom Forest'],['birthday-castle','Princess Castle'],['birthday-dino','Dinosaurs'],['birthday-cars','Race Cars'],['birthday-mermaid','Mermaid']];
 const R={};
-const BD_OUT=['دعوة عيد ميلاد بتتحرك وبتغنّي 🎂','بـ <b>7</b> دنانير بس'];
+const BD_OUT=['دعوة عيد ميلاد بتتحرك وبتغنّي 🎂','بـ <b>10</b> دنانير بس'];
 
 // عيد ميلاد: الظرف مسكّر ← كبسة ← الدعوة بحركتها وموسيقاها ← نزول ← بطاقة كرت
 const bdayKey=k=>'bday-'+(k==='birthday'?'balloons':k.replace('birthday-',''));
@@ -45,7 +45,7 @@ async function storyFrames(k,dir,sec,start=0){fs.rmSync(dir,{recursive:true,forc
  for(let i=0;i<n;i++){const d=await p.evaluate(t=>{draw(Math.min(t,DUR));return document.getElementById('cv').toDataURL('image/jpeg',.93)},start+i/M.FPS);
   fs.writeFileSync(path.join(dir,`f${String(i).padStart(5,'0')}.jpg`),Buffer.from(d.split(',')[1],'base64'))}
  await b.close();return {dir,n,sounds:[]}}
-const ST_OUT=['فيديو ستوري لإعلان المولود 👶<br>بالاسم والتاريخ والدعاء','بـ <b>5</b> دنانير'];
+const ST_OUT=['فيديو ستوري لإعلان المولود 👶<br>بالاسم والتاريخ والدعاء','بـ <b>10</b> دنانير'];
 for(const [k,n] of ST)R['story-'+k]=async name=>{
  const s={meta:await storyFrames(k,path.join(TMP,name),13)};const o=await outro('story',...ST_OUT,'light');
  build(name,[s,o],[{file:await tune('box'),at:0,loop:true,vol:.9,fin:.3}])};
