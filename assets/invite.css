@@ -152,3 +152,26 @@ svg.orn{overflow:visible}
 @keyframes aSwish{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
 @keyframes aSquish{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.95)}}
 @media (prefers-reduced-motion:reduce){.orn *{animation:none!important}}
+
+/* ===== البرواز المزخرف ===== */
+.frm{position:fixed;z-index:30;pointer-events:none;color:var(--accent);
+ top:max(9px,env(safe-area-inset-top));bottom:max(9px,env(safe-area-inset-bottom));left:max(9px,env(safe-area-inset-left));right:max(9px,env(safe-area-inset-right))}
+.frm:before,.frm:after{content:"";position:absolute;border:1px solid currentColor;opacity:.55}
+.frm:before{inset:0;border-radius:3px}
+.frm:after{inset:5px;opacity:.3;border-radius:2px}
+.frm .c{position:absolute;width:clamp(70px,21vw,110px);height:clamp(70px,21vw,110px);margin:-1px;filter:drop-shadow(0 0 6px color-mix(in srgb,currentColor 35%,transparent))}
+.frm .c svg,.frm .m svg{display:block;width:100%;height:100%}
+.frm .c1{top:0;right:0;transform:scaleX(-1)}.frm .c2{top:0;left:0}
+.frm .c3{bottom:0;right:0;transform:scale(-1,-1)}.frm .c4{bottom:0;left:0;transform:scaleY(-1)}
+.frm .m{position:absolute;left:50%;width:64px;height:26px;margin-left:-32px}
+.frm .m1{top:-12px}.frm .m2{bottom:-12px}
+body.locked .frm{opacity:0}
+.frm{transition:opacity .8s}
+@media(prefers-reduced-motion:no-preference){
+ .frm path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.4,.1,.2,1) .5s}
+ .frm circle{opacity:0;transition:opacity .6s 1.8s}
+ .frm:before,.frm:after{clip-path:inset(0 50% 0 50%);transition:clip-path 1.6s cubic-bezier(.4,.1,.2,1) .3s}
+ .shown .frm path{stroke-dashoffset:0}.shown .frm circle{opacity:1}
+ .shown .frm:before,.shown .frm:after{clip-path:inset(0 0 0 0)}
+}
+.frm~.mus,.mus{top:max(24px,calc(env(safe-area-inset-top) + 16px));left:max(24px,calc(env(safe-area-inset-left) + 16px))}
