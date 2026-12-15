@@ -30,7 +30,7 @@ window.KART=(()=>{
  const unpack=async s=>{let u=unb64(s.slice(1));if(s[0]==='z')u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());return JSON.parse(new TextDecoder().decode(u))};
  const phone=p=>{let d=String(p||'').replace(/[^0-9]/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.length===10&&d.startsWith('07'))d='962'+d.slice(1);if(d.length===9&&d.startsWith('7'))d='962'+d;return d};
  // رابط خادم كرت على Cloudflare (معاينة الواتساب بالأسماء). فاضي = روابط الدعوات على kart-zm.github.io
- const SHARE='https://kart.zaidalawi89.workers.dev';
+ const SHARE='https://kart.kart-zm.workers.dev';
  const root=SHARE?SHARE.replace(/\/?$/,'/'):new URL('../',location.href).href;
  const invite=(s,i,to)=>`${root}${s}/?i=${i}${to?'&to='+encodeURIComponent(to):''}`;
  const sendPage=(s,i)=>`${root}send/?s=${encodeURIComponent(s)}&i=${i}`;
