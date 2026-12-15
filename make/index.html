@@ -51,14 +51,15 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 .cats .on{background:var(--gold);color:#1a140a;border-color:var(--gold)}
 @media(max-width:600px){.cats{grid-template-columns:repeat(3,1fr)}.cats>*{font-size:14px;padding:11px 4px}}
 .tip{background:#1d1a12;border-right:3px solid var(--gold);padding:10px 12px;border-radius:8px;font-size:13px;color:#cfc3a6;margin-bottom:16px}
-.pvb,.pvx{display:none}
+.pvb,.pvx,.pvr{display:none}
 @media(max-width:900px){
  .wrap{grid-template-columns:1fr;padding-bottom:90px}.side{position:static}
  .phone{display:none;position:fixed;inset:0;width:auto;height:auto;border:0;border-radius:0;z-index:50;box-shadow:none}
  body.pv .phone{display:block}
  .phone iframe{width:100%;height:100%;transform:none}
  .pvb{display:block;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:40;box-shadow:0 8px 30px #000c;padding:13px 26px;font-size:16px}
- body.pv .pvx{display:block;position:fixed;top:14px;left:14px;z-index:60;padding:10px 16px}
+ body.pv .pvx,body.pv .pvr{display:block;position:fixed;bottom:16px;z-index:60;padding:12px 18px;box-shadow:0 8px 30px #000c}
+ body.pv .pvx{left:16px}body.pv .pvr{right:16px}
  body.pv .pvb{display:none}
 }
 #svS a{color:var(--gold)}
@@ -66,7 +67,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 </style>
 </head>
 <body>
-<script src="../assets/gate.js?v=4"></script>
+<script src="../assets/gate.js?v=5"></script>
 <header><h1>جهّز دعوة</h1><p>عبّي معلومات الزبون، بتشوف الدعوة بتتغير قدامك، وبالآخر بتاخذ الرابط جاهز.</p><button class="b newc" type="button" id="newc">➕ زبون جديد</button></header>
 <nav class="cats" id="cats"><button type="button" data-g="0">💍 أعراس</button><button type="button" data-g="1">🎂 أعياد ميلاد</button><button type="button" data-g="2">🎓 تخرّج</button><a href="../story/">👶 مولود</a><a href="../reveal/make/">🎈 كشف جنس</a></nav>
 <div class="wrap">
@@ -136,6 +137,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 
 <button class="b pvb" type="button" onclick="document.body.classList.add('pv')">👁 شوف الدعوة</button>
 <button class="b pvx" type="button" onclick="document.body.classList.remove('pv')">✕ رجوع</button>
+<button class="b o pvr" type="button" id="pvr">▶ شغّلها من الأول</button>
 <div class="side">
  <div class="phone"><iframe id="pv" title="معاينة"></iframe></div>
  <div class="card" style="margin-top:16px"><h2>رابط الدعوة</h2>
@@ -175,7 +177,14 @@ const layout=()=>{const s=single(),B=birth();document.querySelector('.venuebox')
 const isLab=()=>$('s').value.startsWith('lab/');
 $('s').onchange=()=>{const D=DESIGNS.find(d=>d[0]===$('s').value);setOcc(D[2]);if(D[3])$('p').value=D[3];if(isLab()){$('pl').value='4';planUI()}if($('s').value.startsWith('birthday')&&!ST.mu){ST.mu='bday';$('mu').value='bday';showMu()}upd()};
 $('occ').onchange=()=>{setOcc($('occ').value);upd()};
-$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=+b.dataset.g;if(g===CAT)return;drawSel(g);$('s').onchange();dirty=true;upd()};
+$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=+b.dataset.g;if(g===CAT)return;drawSel(g);$('s').onchange();
+ // اسم تجريبي إذا الخانة فاضية، عشان المعاينة ما تطلع "—"
+ if(single()&&!$('n').value.trim())$('n').value=g===2?'سارة':'لين';
+ if(!single()&&!$('g').value.trim()&&!$('b').value.trim()){$('g').value='يوسف';$('b').value='ريم'}
+ dirty=true;upd()};
+// المعاينة بتفتح على الدعوة ديريكت (#open). هاد الزر بيشغّلها من أولها، زي ما الضيف بيشوفها
+$('pvr').onclick=()=>{$('pv').src=$('link').textContent+'&_='+Date.now()};
+$('op').insertAdjacentHTML('afterend',' <button class="b o" type="button" id="pvr2">▶ من الأول</button>');$('pvr2').onclick=$('pvr').onclick;
 
 // الباقة والخادم
 const ST={e:'',ph:'',mu:'',id:''};let dirty=false;
