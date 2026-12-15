@@ -2,7 +2,7 @@
 # كل صفحة: شاشة بداية تفاعلية خاصة فيها (gate) + جسم دعوة مشترك (التاريخ، العدّاد، المكان، تأكيد الحضور).
 # معلومات الزبون بتيجي من الرابط عن طريق assets/lab.js (data-f). بدون ?i= الصفحة نموذج تجريبي.
 # التشغيل: python3 tools/lab_pages.py  وبعدين  python3 tools/gen.py  (لأرقام النسخ)
-import os, json
+import os, json, hashlib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 BASE_CSS = r"""
@@ -112,7 +112,9 @@ PAGE = """<!DOCTYPE html>
 <meta name="claude:search" content="{search}">
 <meta property="og:title" content="دعوتك وصلت 💌">
 <meta property="og:description" content="اضغط لفتح الدعوة وتأكيد الحضور">
-<meta property="og:image" content="https://kart-zm.github.io/brand/og.jpg">
+<meta property="og:image" content="https://kart-zm.github.io/lab/{slug}/og.jpg?v={ogv}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="{fonts}" rel="stylesheet">
@@ -334,7 +336,9 @@ P['scroll'] = dict(
 def build():
     for k, d in P.items():
         os.makedirs(f'{ROOT}/lab/{k}', exist_ok=True)
-        html = PAGE.format(title=d['title'], search=d['search'], fonts=d['fonts'], vars=d['vars'], base=BASE_CSS.strip(), css=d['css'].strip(),
+        og = f'{ROOT}/lab/{k}/og.jpg'
+        ogv = hashlib.md5(open(og,'rb').read()).hexdigest()[:8] if os.path.exists(og) else '0'
+        html = PAGE.format(slug=k, ogv=ogv, title=d['title'], search=d['search'], fonts=d['fonts'], vars=d['vars'], base=BASE_CSS.strip(), css=d['css'].strip(),
                            gate=d['gate'], body=d['body'], when=d['when'], yes=d['yes'], common=COMMON_JS.rstrip(), js=d['js'].rstrip())
         open(f'{ROOT}/lab/{k}/index.html', 'w', encoding='utf-8').write(html)
     print('lab pages:', list(P))
