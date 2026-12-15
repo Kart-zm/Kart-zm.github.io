@@ -3,9 +3,8 @@ window.KART=(()=>{
  const DESIGNS=[
   ['noir','الملكي','w'],['ivory','العاجي','w'],['olive','الزيتوني','w'],['midnight','الليلي','e'],['blush','الوردي','w'],
   ['birthday-cake','الكيكة','bg'],['birthday','البالونات','bg'],['birthday-gold','الذهبي (رقم العمر)','bg'],['birthday-space','الفضاء','bb'],
-  ['grad-tawjihi','التوجيهي','t'],['graduation','العنابي','g'],['grad-rose','الذهب الوردي','g'],['grad-diploma','الشهادة','g'],
-  ['baby-moon','القمر (ولد)','nb'],['baby-clouds','الغيوم (ولد)','nb'],['baby-blossom','الورد (بنت)','ng'],['baby-butterfly','الفراشات (بنت)','ng']];
- const GROUPS=[['أعراس وخطوبات',['noir','ivory','olive','midnight','blush']],['أعياد ميلاد',['birthday-cake','birthday','birthday-gold','birthday-space']],['تخرّج',['grad-tawjihi','graduation','grad-rose','grad-diploma']],['إعلان مولود',['baby-moon','baby-clouds','baby-blossom','baby-butterfly']]];
+  ['grad-tawjihi','التوجيهي','t'],['graduation','العنابي','g'],['grad-rose','الذهب الوردي','g'],['grad-diploma','الشهادة','g']];
+ const GROUPS=[['أعراس وخطوبات',['noir','ivory','olive','midnight','blush']],['أعياد ميلاد',['birthday-cake','birthday','birthday-gold','birthday-space']],['تخرّج',['grad-tawjihi','graduation','grad-rose','grad-diploma']]];
  // المناسبة: [الاسم، نوع الدعوة، الجملة الافتتاحية، نص العدّاد، شخص واحد؟]
  const OCC={
   w:['زفاف','دعوة زفاف','يتشرّفون بدعوتكم لحضور حفل الزفاف','باقي على الفرح',0],
@@ -15,9 +14,7 @@ window.KART=(()=>{
   bg:['عيد ميلاد بنت','دعوة عيد ميلاد','تدعوكم لمشاركتها فرحة عيد ميلادها','باقي على الحفلة',1],
   bb:['عيد ميلاد ولد','دعوة عيد ميلاد','يدعوكم لمشاركته فرحة عيد ميلاده','باقي على الحفلة',1],
   g:['تخرّج','دعوة حفل تخرّج','بكل فخر، ندعوكم لمشاركتنا فرحة تخرّج','باقي على الحفلة',1],
-  t:['نجاح التوجيهي','دعوة حفلة نجاح','الفرحة كبيرة، وبدنا نشارككم فيها','باقي على الحفلة',1],
-  nb:['مولود ولد','أهلاً بالأمير الصغير','بكل حب وامتنان لله، نعلن قدوم ابننا','عمره هلّق',1,'birth'],
-  ng:['مولودة بنت','أهلاً بالأميرة الصغيرة','بكل حب وامتنان لله، نعلن قدوم ابنتنا','عمرها هلّق',1,'birth']};
+  t:['نجاح التوجيهي','دعوة حفلة نجاح','الفرحة كبيرة، وبدنا نشارككم فيها','باقي على الحفلة',1]};
  const b64=u=>{let s='';for(const c of u)s+=String.fromCharCode(c);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
  const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
  const pack=async o=>{const j=new TextEncoder().encode(JSON.stringify(o));

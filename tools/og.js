@@ -1,7 +1,7 @@
 // صورة المعاينة اللي بتطلع بالواتساب لكل تصميم (og.jpg بمجلد التصميم): ظرف مختوم بدون أسماء
 // التشغيل: python3 -m http.server 8765 (من مجلد المشروع) وبعدين node tools/og.js
 const {chromium}=require('playwright');const {execFileSync}=require('child_process');
-const D=['noir','ivory','olive','midnight','blush','birthday','birthday-cake','birthday-gold','birthday-space','graduation','grad-diploma','grad-tawjihi','grad-rose','baby-moon','baby-clouds','baby-blossom','baby-butterfly'];
+const D=['noir','ivory','olive','midnight','blush','birthday','birthday-cake','birthday-gold','birthday-space','graduation','grad-diploma','grad-tawjihi','grad-rose'];
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:630}});
 for(const d of (process.argv[2]?[process.argv[2]]:D)){
  await p.goto(`http://localhost:8765/${d}/`);await p.waitForLoadState('networkidle');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);

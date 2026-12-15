@@ -152,8 +152,8 @@ footer .logo{font-size:28px;display:block;margin-bottom:4px}
   <p class="sub">التوجيهي والجامعة والماجستير، فرحة النجاح بدعوة تليق فيها.</p>
   <div class="phones" id="phones3"></div>
   <div class="orn gold" style="margin-top:72px">◆</div>
-  <h2>إعلان مولود <span class="newb">جديد</span></h2>
-  <p class="sub">بشّروا حبايبكم بالمولود الجديد: اسمه ويوم ولادته، وعدّاد لعمره، وتهاني بتوصلكم على الواتساب.</p>
+  <h2>فيديو مولود <span class="newb">جديد</span></h2>
+  <p class="sub">بشّروا حبايبكم بالمولود الجديد بفيديو ستوري جاهز، باسمه ويوم ولادته ودعاء، وبتنشروه على الواتساب والإنستغرام.</p>
   <div class="phones" id="phones5"></div>
  </div>
 </section>
@@ -212,7 +212,7 @@ footer .logo{font-size:28px;display:block;margin-bottom:4px}
  const designs=[['ivory','العاجي','أبيض وذهب الشمبانيا'],['olive','الزيتوني','أخضر زيتون وذهبي'],['noir','الملكي','أسود وذهبي'],['midnight','الليلي','كحلي وفضي لؤلؤي'],['blush','الوردي','دافئ وعصري']];
  const designs2=[['birthday-cake','الكيكة','باستيل ناعم'],['birthday','البالونات','مرح وملوّن'],['birthday-gold','الذهبي','للكبار، أسود وذهبي'],['birthday-space','الفضاء','للأولاد، صاروخ ونجوم']];
  const designs3=[['grad-tawjihi','التوجيهي','أزرق وأصفر'],['graduation','العنابي','عنابي وذهبي'],['grad-rose','الذهب الوردي','أسود وذهبي وردي'],['grad-diploma','الشهادة','أبيض وكحلي']];
- const designs5=[['baby-moon','القمر','للولد · كحلي وذهبي'],['baby-clouds','الغيوم','للولد · أزرق سماوي'],['baby-blossom','الورد','للبنت · وردي وذهبي'],['baby-butterfly','الفراشات','للبنت · ليلكي ووردي']];
+ const designs5=[['moon','القمر','للولد · كحلي وذهبي'],['clouds','الغيوم','للولد · أزرق سماوي'],['blossom','الورد','للبنت · وردي وذهبي'],['butterfly','الفراشات','للبنت · ليلكي ووردي']];
  const designs4=[['lab/door','الباب الدمشقي','يُطرق وينفتح',''],['lab/scratch','اكشط واكتشف','للخطوبة وحفظ الموعد',''],['lab/ticket','رحلة العمر','تذكرة طيارة للعرس',''],['lab/story','ستوري','قصتكم شاشة ورا شاشة','']];
  const phone=([d,n,s,h='#open'],m)=>`<a class="ph${m?' mid':''}" href="${d}/" target="_blank" rel="noopener"><div class="fr"><div><iframe src="${d}/${h}" title="${n}" loading="lazy" tabindex="-1"></iframe></div></div><b class="gold">${n}</b><small>${s}</small></a>`;
  const ph=document.getElementById('phones'),ph2=document.getElementById('phones2'),ph3=document.getElementById('phones3'),ph4=document.getElementById('phones4');
@@ -220,7 +220,7 @@ footer .logo{font-size:28px;display:block;margin-bottom:4px}
  ph2.innerHTML=designs2.map(x=>phone(x,0)).join('');
  ph3.innerHTML=designs3.map(x=>phone(x,0)).join('');
  ph4.innerHTML=designs4.map(x=>phone(x,0)).join('');
- document.getElementById('phones5').innerHTML=designs5.map(x=>phone(x,0)).join('');
+ document.getElementById('phones5').innerHTML=designs5.map(([k,n,d])=>phone(['story',n,d,`?d=${k}&embed=1`],0).replace('href="story/"',`href="story/?d=${k}"`)).join('');
  const boxes=document.querySelectorAll('.fr div');
  const fit=()=>boxes.forEach(b=>{b.firstChild.style.transform=`scale(${b.clientWidth/400})`});
  const ro=new ResizeObserver(fit);boxes.forEach(b=>ro.observe(b));
