@@ -143,6 +143,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
  <div class="card" style="margin-top:16px"><h2>رابط الدعوة</h2>
   <div class="btns" style="margin:0 0 10px"><button class="b" type="button" id="svB">💾 احفظ بدعواتي</button></div>
   <p class="note" id="svS" style="margin:0 0 8px"></p>
+  <p class="note" id="ogS" style="margin:0 0 8px"></p>
   <div class="out" id="link">…</div>
   <div class="btns"><button class="b" id="cp">انسخ</button><a class="b o" id="op" target="_blank">افتح</a></div>
   <h2 style="margin-top:16px">صفحة الإرسال للزبون</h2>
@@ -157,7 +158,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 </div>
 </div>
 <script src="../assets/api.js?v=0e91be07"></script>
-<script src="../assets/link.js?v=96278354"></script>
+<script src="../assets/link.js?v=e7e2bd7c"></script>
 <script>
 const {DESIGNS,GROUPS,OCC,pack,unpack,phone,invite,sendPage,who,copy}=KART;
 const $=id=>document.getElementById(id);
@@ -187,7 +188,7 @@ $('pvr').onclick=()=>{$('pv').src=$('link').textContent+'&_='+Date.now()};
 $('op').insertAdjacentHTML('afterend',' <button class="b o" type="button" id="pvr2">▶ من الأول</button>');$('pvr2').onclick=$('pvr').onclick;
 
 // الباقة والخادم
-const ST={e:'',ph:'',mu:'',id:''};let dirty=false;
+const ST={e:'',ph:'',mu:'',id:'',og:''};let dirty=false;
 const EV=(()=>{try{return JSON.parse(localStorage.getItem('kart-events'))||{}}catch(_){return{}}})();
 const plan=()=>+$('pl').value;
 $('pass').value=localStorage.getItem('kart-pass')||'';
@@ -212,7 +213,7 @@ const data=()=>{const s=single(),o={k:$('k').value.trim(),p:$('p').value.trim(),
  if(birth()){o.md='birth';delete o.v;delete o.a;delete o.m}
  if(s)o.n=$('n').value.trim()||'—';else{o.g=$('g').value.trim()||'—';o.b=$('b').value.trim()||'—'}
  if(['birthday-gold','lab/candles','lab/gift'].includes($('s').value))o.y=$('y').value.replace(/\D/g,'').slice(0,3);
- const p=plan();o.l=p;if(p===2&&+$('x').value&&+$('x').value!==80)o.x=+$('x').value;if(ST.e)o.e=ST.e;if(p>=2&&ST.ph)o.ph=ST.ph;if(p>=2&&ST.mu)o.mu=ST.mu;else if(p>=2&&$('s').value.startsWith('birthday'))o.mu='0';
+ const p=plan();o.l=p;if(p===2&&+$('x').value&&+$('x').value!==80)o.x=+$('x').value;if(ST.e)o.e=ST.e;if(ST.og)o.og=ST.og;if(p>=2&&ST.ph)o.ph=ST.ph;if(p>=2&&ST.mu)o.mu=ST.mu;else if(p>=2&&$('s').value.startsWith('birthday'))o.mu='0';
  if($('s').value==='lab/story')for(const k of['sa','sb','sc','sd']){const v=$(k).value.trim();if(v)o[k]=v}
  if(isLab()){delete o.ph;delete o.mu}
  for(const k of['m','w','y'])if(!o[k])delete o[k];
@@ -221,7 +222,7 @@ const fill=(s,o)=>{drawSel(gOf(s),s);const occ=Object.keys(OCC).find(k=>OCC[k][1
  const [d,t]=(o.d||'').split('T');$('dt').value=d||'';$('tm').value=t||'';
  for(const[id,k]of[['sa','sa'],['sb','sb'],['sc','sc'],['sd','sd'],['k','k'],['p','p'],['g','g'],['b','b'],['n','n'],['f2','f'],['v','v'],['a','a'],['m','m'],['q','q'],['r','r'],['c','c'],['y','y']])$(id).value=o[k]||'';
  $('w').value=o.w?('0'+o.w.replace(/^962/,'')):'';
- $('pl').value=o.l||1;$('x').value=o.x||80;ST.e=o.e||'';ST.ph=o.ph||'';ST.mu=o.mu||'';$('mu').value=!ST.mu||ST.mu==='0'?'':['box','bday','hb'].includes(ST.mu)?ST.mu:'file';if(ST.mu==='0')ST.mu='';showPh();showMu();planUI();layout()};
+ $('pl').value=o.l||1;$('x').value=o.x||80;ST.e=o.e||'';ST.og=o.og||'';ogSig=o.og?sigOf(s,o):'';ST.ph=o.ph||'';ST.mu=o.mu||'';$('mu').value=!ST.mu||ST.mu==='0'?'':['box','bday','hb'].includes(ST.mu)?ST.mu:'file';if(ST.mu==='0')ST.mu='';showPh();showMu();planUI();layout()};
 
 let t,last='';
 const upd=()=>{clearTimeout(t);t=setTimeout(async()=>{const s=$('s').value,o=data(),i=await pack(o),L=invite(s,i),S=sendPage(s,i);
@@ -231,11 +232,36 @@ const upd=()=>{clearTimeout(t);t=setTimeout(async()=>{const s=$('s').value,o=dat
  const msg=`أهلاً 🌸\nدعوتك جاهزة، هاي شكلها:\n${L}\n\nومن هاي الصفحة بتبعث الدعوة لمعازيمك:\n${S}`+(GL?`\n\nوهون بتشوف مين أكّد حضوره، وصور ألبوم الحفلة (احتفظ فيه لإلك بس):\n${GL}`:'');
  $('toc').href='https://wa.me/'+(o.w||'')+'?text='+encodeURIComponent(msg);
  if(L!==last){last=L;$('pv').src=L+'#open'}
- localStorage.setItem('kart-make',JSON.stringify({s,o,id:ST.id}));
+ localStorage.setItem('kart-make',JSON.stringify({s,o,id:ST.id}));ogQueue(s,o);
  if(!ready())$('svS').innerHTML='⚠️ الدعوة مش محفوظة على حسابك: <a href="#set" onclick="document.getElementById(\'set\').open=true">اكتب كلمة سر كرت بـ ⚙️ إعدادات كرت</a>';
  else{if($('svS').textContent.includes('مش محفوظة'))$('svS').textContent='';if(dirty)saveMine({s,n:o.n||[o.g,o.b].filter(Boolean).join(' و '),d:o.d,L,S,G:GL,o},saveNow?0:1500);saveNow=false}},350)};
 // الحفظ على الحساب (جدول Kart)
 let svT,MINE=[],saveNow=false;
+// صورة معاينة الواتساب بأسماء الزبون: بتنرسم هون (صورة التصميم + الأسماء والتاريخ) وبتنرفع على Drive،
+// ورقمها بيروح بالرابط (og) وخادم كرت على Cloudflare بيحطها بالمعاينة. بتشتغل بس إذا SHARE مركّب بـ link.js
+let ogSig='',ogT;
+const sigOf=(s,o)=>JSON.stringify([s,o.k,o.g,o.b,o.n,o.d]);
+const ogDraw=async(s,o)=>{const W=1200,H=630,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ // خلفية: صورة التصميم مغبّشة (بتصغيرها كثير وتكبيرها، بتشتغل على كل الجوالات) عشان تبيّن ألوانه بس
+ const im=new Image();im.src=`../${s}/og.jpg`;x.fillStyle='#0b0908';x.fillRect(0,0,W,H);
+ try{await im.decode();const t=document.createElement('canvas');t.width=48;t.height=25;const tx=t.getContext('2d');tx.drawImage(im,0,0,48,25);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(t,-40,-40,W+80,H+80)}catch(_){}
+ const g=x.createRadialGradient(W/2,H/2,80,W/2,H/2,700);g.addColorStop(0,'#00000099');g.addColorStop(1,'#000000d9');x.fillStyle=g;x.fillRect(0,0,W,H);
+ await Promise.all(['700 100px "Aref Ruqaa"','500 34px Tajawal','700 34px Tajawal'].map(f=>document.fonts.load(f).catch(()=>{})));
+ x.direction='rtl';x.textAlign='center';x.textBaseline='middle';
+ const gold=x.createLinearGradient(300,0,900,0);gold.addColorStop(0,'#f6e3a8');gold.addColorStop(.45,'#c99a45');gold.addColorStop(.6,'#f0d28a');gold.addColorStop(1,'#b8893a');
+ const who=o.n||[o.g,o.b].filter(Boolean).join(' و ');
+ x.fillStyle='#f2e8d5';x.font='500 34px Tajawal';x.fillText(o.k||'دعوة',W/2,150);
+ let fs=110;do{x.font=`700 ${fs}px "Aref Ruqaa"`;fs-=4}while(x.measureText(who).width>1060&&fs>40);
+ x.fillStyle=gold;x.fillText(who,W/2,290);
+ const [dp,tp='19:00']=(o.d||'').split('T'),[Y,M,D]=dp.split('-').map(Number);
+ if(Y){const w=new Date(Y,M-1,D),f=k=>new Intl.DateTimeFormat('ar-JO-u-nu-latn',k).format(w);x.fillStyle='#f2e8d5';x.font='700 34px Tajawal';x.fillText(`${f({weekday:'long'})} ${D} ${f({month:'long'})} ${Y}`,W/2,420)}
+ x.fillStyle='#c99a45';x.fillRect(W/2-60,470,120,2);
+ x.fillStyle='#f2e8d5cc';x.font='500 28px Tajawal';x.fillText('اضغط لفتح الدعوة 💌',W/2,530);
+ return c.toDataURL('image/jpeg',.86).split(',')[1]};
+const ogQueue=(s,o)=>{if(!KART.SHARE||!ready()||birth())return;const sig=sigOf(s,o);if(sig===ogSig)return;clearTimeout(ogT);$('ogS').textContent='🖼️ عم نجهّز صورة الواتساب…';
+ ogT=setTimeout(async()=>{ogSig=sig;try{const e=await ensureEvent(),data=await ogDraw(s,o);
+  const r=await kartCall({a:'upload',pass:$('pass').value,e,kind:'og',name:'og.jpg',mime:'image/jpeg',data});ST.og=r.id;$('ogS').textContent='🖼️ صورة الواتساب جاهزة بالأسماء ✓';dirty=true;upd()}
+  catch(err){ogSig='';$('ogS').textContent='⚠️ صورة الواتساب ما زبطت: '+err.message}},2500)};
 $('svB').onclick=()=>{if(!ready()){alert('اكتب كلمة سر كرت بـ ⚙️ إعدادات كرت أول، وبعدين احفظ');$('set').open=true;$('pass').focus();return}dirty=true;saveNow=true;upd()};
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const saveMine=(x,w=1500)=>{clearTimeout(svT);$('svS').textContent='عم نحفظ على حسابك…';svT=setTimeout(async()=>{if(!ST.id)ST.id=nid();

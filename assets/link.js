@@ -29,11 +29,13 @@ window.KART=(()=>{
   return 'j'+b64(j)};
  const unpack=async s=>{let u=unb64(s.slice(1));if(s[0]==='z')u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());return JSON.parse(new TextDecoder().decode(u))};
  const phone=p=>{let d=String(p||'').replace(/[^0-9]/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.length===10&&d.startsWith('07'))d='962'+d.slice(1);if(d.length===9&&d.startsWith('7'))d='962'+d;return d};
- const root=new URL('../',location.href).href;
+ // رابط خادم كرت على Cloudflare (معاينة الواتساب بالأسماء). فاضي = روابط الدعوات على kart-zm.github.io
+ const SHARE='';
+ const root=SHARE?SHARE.replace(/\/?$/,'/'):new URL('../',location.href).href;
  const invite=(s,i,to)=>`${root}${s}/?i=${i}${to?'&to='+encodeURIComponent(to):''}`;
  const sendPage=(s,i)=>`${root}send/?s=${encodeURIComponent(s)}&i=${i}`;
  const who=o=>o.n?o.n:[o.g,o.b].filter(Boolean).join(' و ');
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const copy=async(t,btn)=>{try{await navigator.clipboard.writeText(t);if(btn){const o=btn.textContent;btn.textContent='انتسخ ✓';setTimeout(()=>btn.textContent=o,1500)}return true}catch(e){return false}};
- return{DESIGNS,GROUPS,OCC,pack,unpack,phone,root,invite,sendPage,who,esc,copy};
+ return{DESIGNS,GROUPS,OCC,pack,unpack,phone,root,SHARE,invite,sendPage,who,esc,copy};
 })();

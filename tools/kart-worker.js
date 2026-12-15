@@ -1,0 +1,71 @@
+/**
+ * كرت — خادم صغير على Cloudflare Workers (مجاني) عشان معاينة الواتساب تطلع بأسماء الزبون.
+ *
+ * شو بيعمل:
+ *  - كل الطلبات بتمر عليه لموقع كرت (kart-zm.github.io) وبترجع زي ما هي.
+ *  - صفحة دعوة فيها ?i=… : بيفك معلومات الزبون من الرابط، وبيحط بالـ og:title الأسماء
+ *    (وإذا في ?to= اسم الضيف)، وبالـ og:image صورة الدعوة اللي عملتها صفحة "جهّز دعوة" (o.og = رقم ملف بـ Google Drive).
+ *  - /og/<التصميم>/<رقم الملف>.jpg : بيجيب الصورة من Drive (وإذا ما زبط، صورة التصميم العادية).
+ *
+ * التركيب (مرة وحدة، الخطوات بالتفصيل بـ PROGRESS.md):
+ *  dash.cloudflare.com ← Workers & Pages ← Create ← Hello World ← سمّيه kart ← Deploy ← Edit code
+ *  امسح اللي فيه والصق هاد الملف كله ← Deploy. وابعث الرابط (…workers.dev) لـ Claude.
+ */
+const ORIGIN = 'https://kart-zm.github.io';
+
+const unpack = async s => {
+  const b = Uint8Array.from(atob(s.slice(1).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  const u = s[0] === 'z' ? new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()) : b;
+  return JSON.parse(new TextDecoder().decode(u));
+};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const setMeta = (html, attr, key, val) => {
+  const re = new RegExp(`<meta\\s+${attr}="${key}"\\s+content="[^"]*"\\s*/?>`, 'i');
+  const tag = `<meta ${attr}="${key}" content="${esc(val)}">`;
+  return re.test(html) ? html.replace(re, tag) : html.replace(/<\/head>/i, tag + '\n</head>');
+};
+
+export default {
+  async fetch(req, env) {
+    const origin = (env && env.ORIGIN) || ORIGIN;
+    const u = new URL(req.url);
+
+    // صورة المعاينة من Drive
+    const m = u.pathname.match(/^\/og\/([a-z0-9/-]+)\/([\w-]{10,})\.jpg$/i);
+    if (m) {
+      const hdr = { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=604800' };
+      try {
+        const r = await fetch(`https://drive.google.com/thumbnail?id=${m[2]}&sz=w1200`, { cf: { cacheTtl: 604800, cacheEverything: true } });
+        if (r.ok && (r.headers.get('content-type') || '').startsWith('image/')) return new Response(r.body, { headers: hdr });
+      } catch (_) {}
+      const f = await fetch(`${origin}/${m[1]}/og.jpg`);
+      return new Response(f.body, { status: f.status, headers: hdr });
+    }
+
+    // كل الباقي: من موقع كرت
+    const r = await fetch(origin + u.pathname + u.search, { redirect: 'manual', headers: { 'user-agent': req.headers.get('user-agent') || '' } });
+    const loc = r.headers.get('location');
+    if (loc) { const h = new Headers(r.headers); h.set('location', loc.replace(origin, u.origin)); return new Response(null, { status: r.status, headers: h }); }
+    const i = u.searchParams.get('i');
+    if (!i || !(r.headers.get('content-type') || '').includes('text/html')) return new Response(r.body, r);
+
+    let html = await r.text(), o;
+    try { o = await unpack(i); } catch (_) { return new Response(html, r); }
+    const who = o.n || [o.g, o.b].filter(Boolean).join(' و ');
+    const to = u.searchParams.get('to');
+    if (!u.pathname.startsWith('/send/') && !u.pathname.startsWith('/guests/') && who) {
+      const title = (to ? `إلى ${to} · ` : '') + `${o.k || 'دعوة'} · ${who}`;
+      html = setMeta(html, 'property', 'og:title', title);
+      html = setMeta(html, 'property', 'og:description', 'اضغط لفتح الدعوة وتأكيد الحضور 💌');
+      html = html.replace(/<title>[^<]*<\/title>/i, `<title>${esc(title)}</title>`);
+      if (o.og && /^[\w-]{10,}$/.test(o.og)) {
+        const design = u.pathname.replace(/^\/|\/$/g, '').replace(/[^a-z0-9/-]/gi, '');
+        html = setMeta(html, 'property', 'og:image', `${u.origin}/og/${design}/${o.og}.jpg`);
+        html = setMeta(html, 'property', 'og:image:width', '1200');
+        html = setMeta(html, 'property', 'og:image:height', '630');
+      }
+    }
+    const h = new Headers(r.headers); h.delete('content-length'); h.delete('content-encoding'); h.delete('etag'); h.set('content-type', 'text/html; charset=utf-8'); h.set('cache-control', 'public, max-age=300');
+    return new Response(html, { status: r.status, headers: h });
+  },
+};
