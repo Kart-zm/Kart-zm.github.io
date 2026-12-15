@@ -1,0 +1,37 @@
+/* كرت — معلومات الزبون للتصاميم التفاعلية (lab/*)
+ * المعلومات بتيجي من الرابط (?i=...) نفس باقي الدعوات، وبتنحط بالعناصر اللي عليها data-f="المفتاح".
+ * إذا المفتاح فاضي العنصر بيفضى (ما بيضل النص التجريبي)، وإذا جوّا data-opt بيختفي (مثلاً الآية إذا ما في آية). data-map = رابط الخريطة. data-to = "إلى فلان" من ?to=
+ * العدّاد بيقرا window.LAB_WHEN. وتأكيد الحضور بينادي LAB.rsvp(...) (واتساب الزبون + قائمة الردود).
+ * بيتحمّل قبل سكربت الصفحة، والصفحة اللي بدها تستنى (زي الستوري) بتستعمل LAB.ready.
+ * بدون ?i= الصفحة بتضل نموذج تجريبي زي ما هي. */
+(()=>{
+ const q=new URLSearchParams(location.search),I=q.get('i'),to=q.get('to');
+ const LAB=window.LAB={C:null,F:null,
+  rsvp(ok,name,yes=true,cls='btn'){const C=LAB.C;if(!C)return;
+   if(C.e&&window.kartCall&&window.KART_API)kartCall({a:'rsvp',e:C.e,n:name,s:yes?'yes':'no',c:yes?1:0}).catch(()=>{});
+   if(C.w){const a=document.createElement('a');a.className=cls;a.target='_blank';a.rel='noopener';a.style.marginTop='12px';
+    a.href='https://wa.me/'+C.w+'?text='+encodeURIComponent((yes?'تأكيد حضور: ':'اعتذار: ')+name);a.textContent='أرسل الرد على واتساب';
+    ok.append(document.createElement('br'),a)}}};
+ const go=async()=>{
+  if(!I)return;
+  let o;try{o=await KART.unpack(I)}catch(_){return}
+  LAB.C=o;
+  const [dp,tp='19:00']=(o.d||'2027-06-25T19:30').split('T'),[Y,M,D]=dp.split('-').map(Number),[h,mi]=tp.split(':').map(Number);
+  const when=window.LAB_WHEN=new Date(Y,M-1,D,h,mi);
+  const fmt=x=>new Intl.DateTimeFormat('ar-JO-u-nu-latn',x).format(when);
+  const time=`${h%12||12}:${String(mi).padStart(2,'0')} ${h<12?'صباحاً':'مساءً'}`,p2=n=>String(n).padStart(2,'0');
+  const F=LAB.F={who:KART.who(o),g:o.g,b:o.b,n:o.n,k:o.k,p:o.p,f:o.f,v:o.v,a:o.a,q:o.q,r:o.r,c:o.c,sa:o.sa,sb:o.sb,sc:o.sc,sd:o.sd,
+   wday:fmt({weekday:'long'}),month:fmt({month:'long'}),day:String(D),mnum:String(M),year:String(Y),time,
+   dmy:`${D}/${M}/${Y}`,wdmy:`${fmt({weekday:'long'})} ${D}/${M}/${Y}`,
+   full:`${fmt({weekday:'long'})} ${D} ${fmt({month:'long'})} ${Y} · الساعة ${time}`,
+   place:[o.v,o.a].filter(Boolean).join('، '),flight:`KR ${p2(D)}${p2(M)}`,code:`KART · ZM · ${p2(D)}${p2(M)}${Y}`};
+  document.querySelectorAll('[data-f]').forEach(el=>{const v=F[el.dataset.f];if(v)el.textContent=v;else{el.textContent='';const x=el.closest('[data-opt]');if(x)x.hidden=true}});
+  const map=o.m||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([o.v,o.a].filter(Boolean).join(' ')));
+  document.querySelectorAll('[data-map]').forEach(a=>a.href=map);
+  if(to)document.querySelectorAll('[data-to]').forEach(el=>{el.textContent='إلى '+to;el.hidden=false});
+  document.querySelectorAll('.demo').forEach(el=>el.remove());
+  document.title=`${o.k||'دعوة'} · ${F.who}`;
+  if(window.LAB_HOOK)LAB_HOOK(o,F);
+ };
+ LAB.ready=new Promise(r=>{const s=()=>go().catch(()=>{}).then(r);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',s):s()});
+})();

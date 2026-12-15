@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دعوة اكشط واكتشف</title>
 <meta name="claude:search" content="دعوة خطوبة إلكترونية تفاعلية بأسلوب بطاقة الكشط: يكشط الضيف بإصبعه ثلاث دوائر ذهبية لامعة ليكتشف اليوم والشهر والسنة، وعند كشفها تنطلق قصاصات احتفال وتظهر تفاصيل الحفل والعدّاد والمكان وتأكيد الحضور. ألوان وردية فاتحة وذهبية.">
+<meta property="og:title" content="دعوتك وصلت 💌">
+<meta property="og:description" content="اضغط لفتح الدعوة وتأكيد الحضور">
+<meta property="og:image" content="https://kart-zm.github.io/brand/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Alexandria:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -53,18 +57,19 @@ input[type=text]{width:100%;font:16px Alexandria,sans-serif;padding:12px 14px;bo
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
 <main>
- <p class="pre">عندنا خبر حلو، وبدنا تكونوا أول الناس</p>
- <h1>كريم<i>و</i>هيا</h1>
- <p class="lead">قرّرنا نخطب! بس إيمتى؟</p>
+<p class="pre" data-to hidden></p>
+ <p class="pre" data-f="p">عندنا خبر حلو، وبدنا تكونوا أول الناس</p>
+ <h1><span data-f="g">كريم</span><i>و</i><span data-f="b">هيا</span></h1>
+ <p class="lead" id="lead">قرّرنا نخطب! بس إيمتى؟</p>
  <p class="hint">اكشط الدوائر الذهبية بإصبعك واكتشف الموعد</p>
  <div class="row" id="row"></div>
  <div class="labels"><span>اليوم</span><span>الشهر</span><span>السنة</span></div>
  <button class="skip" id="skip">اكشف الكل مرة وحدة</button>
 
  <div id="more">
-  <p class="big">الجمعة 17 أيلول 2027 · الساعة 7 مساءً</p>
+  <p class="big" data-f="full">الجمعة 17 أيلول 2027 · الساعة 7 مساءً</p>
   <div class="cd"><div><b id="dd">0</b><small>يوم</small></div><div><b id="hh">0</b><small>ساعة</small></div><div><b id="mm">0</b><small>دقيقة</small></div><div><b id="ss">0</b><small>ثانية</small></div></div>
-  <div class="card"><h2>المكان</h2><p><strong>حديقة البيت الأبيض</strong></p><p class="s">عمّان، دابوق</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%D8%AF%D8%A7%D8%A8%D9%88%D9%82" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></div>
+  <div class="card"><h2>المكان</h2><p><strong data-f="v">حديقة البيت الأبيض</strong></p><p class="s" data-f="a">عمّان، دابوق</p><a class="btn" data-map href="https://www.google.com/maps/search/?api=1&query=%D8%AF%D8%A7%D8%A8%D9%88%D9%82" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></div>
   <div class="card"><h2>رح تكون معنا؟</h2>
    <form id="f"><label for="nm">الاسم</label><input type="text" id="nm" required placeholder="اكتب اسمك"><button class="go" type="submit">أكيد جاي!</button></form>
    <p class="done" id="ok"></p>
@@ -72,6 +77,9 @@ input[type=text]{width:100%;font:16px Alexandria,sans-serif;padding:12px 14px;bo
  </div>
  <p class="demo">نموذج تجريبي من مختبر كرت: الأسماء والمكان والتاريخ وهمية.</p>
 </main>
+<script src="../../assets/link.js?v=39b1411e"></script>
+<script src="../../assets/api.js?v=0e91be07"></script>
+<script src="../../assets/lab.js?v=7f1983a3"></script>
 <script>
 {
  const $=id=>document.getElementById(id);
@@ -109,9 +117,12 @@ input[type=text]{width:100%;font:16px Alexandria,sans-serif;padding:12px 14px;bo
  const finish=()=>{$('skip').style.display='none';$('more').classList.add('on');confetti();setTimeout(()=>$('more').scrollIntoView({behavior:'smooth',block:'start'}),900)};
 
  const when=new Date(2027,8,17,19,0);
- const tick=()=>{let s=Math.max(0,Math.floor((when-new Date())/1000));$('dd').textContent=Math.floor(s/86400);s%=86400;$('hh').textContent=Math.floor(s/3600);s%=3600;$('mm').textContent=Math.floor(s/60);$('ss').textContent=s%60};
+ // معلومات الزبون: الأرقام تحت الكشط، وسطر "قرّرنا…" حسب المناسبة
+ window.LAB_HOOK=(o,F)=>{[F.day,F.mnum,F.year].forEach((v,i)=>$('sc'+i).querySelector('span').textContent=v);
+  $('lead').textContent=/خطوب/.test(o.k||'')?'قرّرنا نخطب! بس إيمتى؟':/كتب كتاب/.test(o.k||'')?'قرّرنا نكتب الكتاب! بس إيمتى؟':'قرّرنا نتزوّج! بس إيمتى؟'};
+ const tick=()=>{let s=Math.max(0,Math.floor(((window.LAB_WHEN||when)-new Date())/1000));$('dd').textContent=Math.floor(s/86400);s%=86400;$('hh').textContent=Math.floor(s/3600);s%=3600;$('mm').textContent=Math.floor(s/60);$('ss').textContent=s%60};
  tick();setInterval(tick,1000);
- $('f').addEventListener('submit',e=>{e.preventDefault();$('ok').textContent=`يا هلا ${$('nm').value.trim()}، بنستناك!`;$('ok').classList.add('on');$('f').style.display='none'});
+ $('f').addEventListener('submit',e=>{e.preventDefault();$('ok').textContent=`يا هلا ${$('nm').value.trim()}، بنستناك!`;window.LAB&&LAB.rsvp($('ok'),$('nm').value.trim());$('ok').classList.add('on');$('f').style.display='none'});
  if(location.hash==='#open')[0,1,2].forEach(i=>{done.add(i);$('sc'+i).classList.add('clear')}),$('skip').style.display='none',$('more').classList.add('on');
 }
 </script>

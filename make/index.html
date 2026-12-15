@@ -108,6 +108,13 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
  <div class="card"><h2><i>4</i>إضافات</h2>
   <label>آية أو عبارة <small>(اختياري)</small><textarea id="q" rows="2"></textarea></label>
   <label>مصدرها <small>(اختياري)</small><input id="r"></label>
+  <div class="storybox hide">
+   <p class="note" style="margin:10px 0 0">قصة العرسان بالستوري (شاشتين قبل الأسماء). اتركها فاضية إذا ما بدهم قصة.</p>
+   <label>الشاشة الأولى: العنوان<input id="sa" placeholder="بلّشت بفنجان قهوة"></label>
+   <label>الشاشة الأولى: الحكاية<textarea id="sb" rows="2" placeholder="بكافتيريا الجامعة، سنة 2019…"></textarea></label>
+   <label>الشاشة الثانية: العنوان<input id="sc" placeholder="وبعد 6 سنين… قالت نعم"></label>
+   <label>الشاشة الثانية: الحكاية<textarea id="sd" rows="2" placeholder="والحكاية بتكمل، وإنت جزء منها"></textarea></label>
+  </div>
   <label>رقم واتساب الزبون <small>(ردود تأكيد الحضور بتوصله هو)</small><input id="w" dir="ltr" inputmode="tel" placeholder="07XXXXXXXX"></label>
  </div>
 
@@ -148,13 +155,14 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 </div>
 </div>
 <script src="../assets/api.js?v=0e91be07"></script>
-<script src="../assets/link.js?v=cf371452"></script>
+<script src="../assets/link.js?v=39b1411e"></script>
 <script>
 const {DESIGNS,GROUPS,OCC,pack,unpack,phone,invite,sendPage,who,copy}=KART;
 const $=id=>document.getElementById(id);
 // القوائم
 let CAT=0;const gOf=id=>Math.max(0,GROUPS.findIndex(g=>g[1].includes(id)));
-const drawSel=(g,keep)=>{CAT=g;const v=keep||GROUPS[g][1][0];$('s').innerHTML=GROUPS[g][1].map(id=>`<option value="${id}">${DESIGNS.find(d=>d[0]===id)[1]}</option>`).join('');$('s').value=v;
+const drawSel=(g,keep)=>{CAT=g;const v=keep||GROUPS[g][1][0];const op=ids=>ids.map(id=>`<option value="${id}">${DESIGNS.find(d=>d[0]===id)[1]}</option>`).join(''),ids=GROUPS[g][1],A=ids.filter(i=>!i.startsWith('lab/')),X=ids.filter(i=>i.startsWith('lab/'));
+ $('s').innerHTML=`<optgroup label="التصاميم">${op(A)}</optgroup>`+(X.length?`<optgroup label="تفاعلية ✨ · 35">${op(X)}</optgroup>`:'');$('s').value=v;
  document.querySelectorAll('#cats button').forEach(b=>b.classList.toggle('on',+b.dataset.g===g))};
 drawSel(0);
 $('occ').innerHTML=Object.entries(OCC).map(([k,o])=>`<option value="${k}">${o[0]}</option>`).join('');
@@ -163,8 +171,9 @@ const setOcc=k=>{const o=OCC[k];$('occ').value=k;$('k').value=o[1];$('p').value=
 const birth=()=>OCC[$('occ').value][5]==='birth';
 const layout=()=>{const s=single(),B=birth();document.querySelector('.venuebox').classList.toggle('hide',B);
  $('h3').textContent=B?'الولادة':'الموعد والمكان';$('dL').textContent=B?'تاريخ الولادة':'التاريخ';$('tL').textContent=B?'ساعة الولادة':'الساعة';$('nL').textContent=B?'اسم المولود':'اسم صاحب المناسبة';$('fL').textContent=B?'(مثلاً: ابن أحمد وسارة)':'(اختياري: أسماء الأهل، التخصص، الجامعة…)';
- document.querySelector('.couple').classList.toggle('hide',s);document.querySelector('.single').classList.toggle('hide',!s);document.querySelector('.agebox').classList.toggle('hide',$('s').value!=='birthday-gold')};
-$('s').onchange=()=>{setOcc(DESIGNS.find(d=>d[0]===$('s').value)[2]);if($('s').value.startsWith('birthday')&&!ST.mu){ST.mu='bday';$('mu').value='bday';showMu()}upd()};
+ document.querySelector('.couple').classList.toggle('hide',s);document.querySelector('.single').classList.toggle('hide',!s);document.querySelector('.agebox').classList.toggle('hide',$('s').value!=='birthday-gold');document.querySelector('.storybox').classList.toggle('hide',$('s').value!=='lab/story')};
+const isLab=()=>$('s').value.startsWith('lab/');
+$('s').onchange=()=>{const D=DESIGNS.find(d=>d[0]===$('s').value);setOcc(D[2]);if(D[3])$('p').value=D[3];if(isLab()){$('pl').value='4';planUI()}if($('s').value.startsWith('birthday')&&!ST.mu){ST.mu='bday';$('mu').value='bday';showMu()}upd()};
 $('occ').onchange=()=>{setOcc($('occ').value);upd()};
 $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=+b.dataset.g;if(g===CAT)return;drawSel(g);$('s').onchange();dirty=true;upd()};
 
@@ -178,7 +187,7 @@ addEventListener('kart-unlock',()=>{$('pass').value=localStorage.getItem('kart-p
 const ready=()=>!!(KART_API&&$('pass').value);
 const checkSrv=()=>{document.querySelector('.srv').classList.toggle('hide',ready());$('srvS').textContent=KART_API?'الخادم مركّب ✓':'الخادم مش مركّب لسا'};
 const ensureEvent=async()=>{if(ST.e)return ST.e;const r=await kartCall({a:'new',pass:$('pass').value});ST.e=r.e;EV[r.e]=r.k;localStorage.setItem('kart-events',JSON.stringify(EV));return ST.e};
-const planUI=()=>{const p=plan();document.querySelector('.prem').classList.toggle('hide',p<2);document.querySelector('.capbox').classList.toggle('hide',p!==2);document.querySelector('.muf').classList.toggle('hide',$('mu').value!=='file');
+const planUI=()=>{const p=plan();document.querySelector('.prem').classList.toggle('hide',p<2||isLab());document.querySelector('.capbox').classList.toggle('hide',p!==2);document.querySelector('.muf').classList.toggle('hide',$('mu').value!=='file');
  if(p>=3&&!ST.e&&ready())ensureEvent().then(upd).catch(e=>alert('ما زبط تجهيز قائمة الردود: '+e.message))};
 $('pl').onchange=()=>{planUI();upd()};
 const showPh=()=>{$('phS').innerHTML=ST.ph?`<img src="${kartImg(ST.ph,200)}" referrerpolicy="no-referrer" alt=""> الصورة مرفوعة ✓`:'';$('phX').classList.toggle('hide',!ST.ph)};
@@ -195,11 +204,13 @@ const data=()=>{const s=single(),o={k:$('k').value.trim(),p:$('p').value.trim(),
  if(s)o.n=$('n').value.trim()||'—';else{o.g=$('g').value.trim()||'—';o.b=$('b').value.trim()||'—'}
  if($('s').value==='birthday-gold')o.y=$('y').value.replace(/\D/g,'').slice(0,3);
  const p=plan();o.l=p;if(p===2&&+$('x').value&&+$('x').value!==80)o.x=+$('x').value;if(ST.e)o.e=ST.e;if(p>=2&&ST.ph)o.ph=ST.ph;if(p>=2&&ST.mu)o.mu=ST.mu;else if(p>=2&&$('s').value.startsWith('birthday'))o.mu='0';
+ if($('s').value==='lab/story')for(const k of['sa','sb','sc','sd']){const v=$(k).value.trim();if(v)o[k]=v}
+ if(isLab()){delete o.ph;delete o.mu}
  for(const k of['m','w','y'])if(!o[k])delete o[k];
  return o};
 const fill=(s,o)=>{drawSel(gOf(s),s);const occ=Object.keys(OCC).find(k=>OCC[k][1]===o.k&&!!OCC[k][4]===!!o.n)||DESIGNS.find(d=>d[0]===s)[2];$('occ').value=occ;
  const [d,t]=(o.d||'').split('T');$('dt').value=d||'';$('tm').value=t||'';
- for(const[id,k]of[['k','k'],['p','p'],['g','g'],['b','b'],['n','n'],['f2','f'],['v','v'],['a','a'],['m','m'],['q','q'],['r','r'],['c','c'],['y','y']])$(id).value=o[k]||'';
+ for(const[id,k]of[['sa','sa'],['sb','sb'],['sc','sc'],['sd','sd'],['k','k'],['p','p'],['g','g'],['b','b'],['n','n'],['f2','f'],['v','v'],['a','a'],['m','m'],['q','q'],['r','r'],['c','c'],['y','y']])$(id).value=o[k]||'';
  $('w').value=o.w?('0'+o.w.replace(/^962/,'')):'';
  $('pl').value=o.l||1;$('x').value=o.x||80;ST.e=o.e||'';ST.ph=o.ph||'';ST.mu=o.mu||'';$('mu').value=!ST.mu||ST.mu==='0'?'':['box','bday','hb'].includes(ST.mu)?ST.mu:'file';if(ST.mu==='0')ST.mu='';showPh();showMu();planUI();layout()};
 

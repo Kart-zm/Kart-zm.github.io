@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دعوة الباب الدمشقي</title>
 <meta name="claude:search" content="دعوة عرس إلكترونية تفاعلية تبدأ بباب خشبي دمشقي منقوش بزخارف هندسية ومطرقة نحاسية، يطرقه الضيف فيسمع الطرقات وينفتح الباب على فناء بيت شامي فيه نافورة وياسمين متساقط، ثم تظهر أسماء العروسين والتاريخ والعدّاد والمكان وتأكيد الحضور.">
+<meta property="og:title" content="دعوتك وصلت 💌">
+<meta property="og:description" content="اضغط لفتح الدعوة وتأكيد الحضور">
+<meta property="og:image" content="https://kart-zm.github.io/brand/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -80,7 +84,8 @@ section{padding-block:22px}
 </head>
 <body class="locked">
 <div class="gate" id="gate">
- <p>دعوة زفاف<span class="t" style="display:block">غيث و تالا</span></p>
+ <p data-to hidden style="color:#f3e2b8;font-weight:500"></p>
+ <p><span data-f="k">دعوة زفاف</span><span class="t" style="display:block" data-f="who">غيث و تالا</span></p>
  <div class="portal" id="portal">
   <div class="arch"></div>
   <div class="opening">
@@ -105,15 +110,15 @@ section{padding-block:22px}
   <path d="M260 148 q-18 -40 -34 4 M260 148 q18 -40 34 4 M260 148 v-36" fill="none" stroke="#7cc6bd" stroke-width="3" stroke-linecap="round"/>
   <g id="tree"></g>
  </svg>
- <p class="pre rv">على صوت النافورة وريحة الياسمين، ندعوكم لحضور حفل زفاف</p>
- <h1 class="rv"><span>غيث</span><span class="w">و</span><span>تالا</span></h1>
- <p class="fam rv">نجل السيد مازن الحلبي · كريمة السيد سليم الدمشقي</p>
+ <p class="pre rv" data-f="p">على صوت النافورة وريحة الياسمين، ندعوكم لحضور حفل زفاف</p>
+ <h1 class="rv"><span data-f="g">غيث</span><span class="w">و</span><span data-f="b">تالا</span></h1>
+ <p class="fam rv" data-opt data-f="f">نجل السيد مازن الحلبي · كريمة السيد سليم الدمشقي</p>
  <div class="ablaq rv"></div>
- <div class="date rv"><p><b>الخميس</b>آب</p><div class="d">19</div><p><b>2027</b>8:00 مساءً</p></div>
+ <div class="date rv"><p><b data-f="wday">الخميس</b><span data-f="month">آب</span></p><div class="d" data-f="day">19</div><p><b data-f="year">2027</b><span data-f="time">8:00 مساءً</span></p></div>
  <div class="cd rv"><div><b id="dd">0</b><small>يوم</small></div><div><b id="hh">0</b><small>ساعة</small></div><div><b id="mm">0</b><small>دقيقة</small></div><div><b id="ss">0</b><small>ثانية</small></div></div>
  <div class="ablaq rv"></div>
- <section class="rv"><blockquote>«يا مال الشام يا الله يا مالي»<small>من التراث الشامي</small></blockquote></section>
- <section class="rv"><h2>المكان</h2><p class="v">بيت الياسمين للمناسبات</p><p class="a">عمّان، جبل اللويبدة</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%84%D9%88%D9%8A%D8%A8%D8%AF%D8%A9" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></section>
+ <section class="rv" data-opt><blockquote><span data-f="q">«يا مال الشام يا الله يا مالي»</span><small data-opt data-f="r">من التراث الشامي</small></blockquote></section>
+ <section class="rv"><h2>المكان</h2><p class="v" data-f="v">بيت الياسمين للمناسبات</p><p class="a" data-f="a">عمّان، جبل اللويبدة</p><a class="btn" data-map href="https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%84%D9%88%D9%8A%D8%A8%D8%AF%D8%A9" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></section>
  <section class="rv"><h2>تأكيد الحضور</h2>
   <form id="f"><label for="nm">الاسم</label><input type="text" id="nm" required placeholder="اكتب اسمك">
   <label>هل ستحضر؟</label><div class="opts"><label><input type="radio" name="a" id="yes" checked> سأحضر</label><label><input type="radio" name="a"> أعتذر</label></div>
@@ -123,6 +128,9 @@ section{padding-block:22px}
  <p class="demo">نموذج تجريبي من مختبر كرت: الأسماء والمكان والتاريخ وهمية.</p>
 </main>
 
+<script src="../../assets/link.js?v=39b1411e"></script>
+<script src="../../assets/api.js?v=0e91be07"></script>
+<script src="../../assets/lab.js?v=7f1983a3"></script>
 <script>
 {
  const $=id=>document.getElementById(id);
@@ -161,9 +169,9 @@ section{padding-block:22px}
  });
 
  const when=new Date(2027,7,19,20,0);
- const tick=()=>{let s=Math.max(0,Math.floor((when-new Date())/1000));$('dd').textContent=Math.floor(s/86400);s%=86400;$('hh').textContent=Math.floor(s/3600);s%=3600;$('mm').textContent=Math.floor(s/60);$('ss').textContent=s%60};
+ const tick=()=>{let s=Math.max(0,Math.floor(((window.LAB_WHEN||when)-new Date())/1000));$('dd').textContent=Math.floor(s/86400);s%=86400;$('hh').textContent=Math.floor(s/3600);s%=3600;$('mm').textContent=Math.floor(s/60);$('ss').textContent=s%60};
  tick();setInterval(tick,1000);
- $('f').addEventListener('submit',e=>{e.preventDefault();const ok=$('ok'),b=document.createElement('b');b.textContent=$('yes').checked?`أهلاً وسهلاً ${$('nm').value.trim()}، البيت بيتك`:`شكراً ${$('nm').value.trim()}، بنشتاقلك`;ok.append(b);ok.classList.add('on');$('f').style.display='none'});
+ $('f').addEventListener('submit',e=>{e.preventDefault();const ok=$('ok'),b=document.createElement('b');b.textContent=$('yes').checked?`أهلاً وسهلاً ${$('nm').value.trim()}، البيت بيتك`:`شكراً ${$('nm').value.trim()}، بنشتاقلك`;ok.append(b);window.LAB&&LAB.rsvp(ok,$('nm').value.trim(),$('yes').checked);ok.classList.add('on');$('f').style.display='none'});
 }
 </script>
 </body>
