@@ -4,7 +4,7 @@
 (()=>{const H='019f0fe834acfbf9c51738bad0cfaa23e58855c2230e5567d0ae73116a1f3301',
 OLD='cc8a50ec50a1fb907bdbcd4b5506eace2b27a9e53e2d48aa20a18f1b3af43fa0',K='kart-owner',PW='pw';
 const ME=document.currentScript&&document.currentScript.src;
-if(new URLSearchParams(location.search).has('embed'))return;
+{const q=new URLSearchParams(location.search);if(q.has('embed')||(q.has('view')&&/\/story\//.test(location.pathname)))return}
 const saved=localStorage.getItem(K);
 if(saved===H||saved===OLD||(saved===PW&&localStorage.getItem('kart-pass')))return;
 const st=document.createElement('style');st.textContent='html.locked body>*:not(#gate){display:none!important}#gate{position:fixed;inset:0;z-index:99999;background:#0b0a09;color:#eee;display:flex;align-items:center;justify-content:center;font-family:inherit;padding:24px;text-align:center}#gate>div{max-width:320px;width:100%}#gate h2{color:#d8b56a;margin:0 0 8px}#gate p{opacity:.8;margin:0 0 18px;line-height:1.8}#gate .wa{display:block;padding:13px;border-radius:12px;background:#d8b56a;color:#1a140a;font-weight:700;text-decoration:none}#gate details{margin-top:28px;opacity:.75}#gate summary{cursor:pointer;font-size:14px}#gate input{width:100%;box-sizing:border-box;margin-top:12px;padding:13px;border-radius:12px;border:1px solid #5a4a2a;background:#17140f;color:#fff;font-size:17px;text-align:center}#gate button{margin-top:10px;width:100%;padding:12px;border:1px solid #d8b56a;border-radius:12px;background:none;color:#d8b56a;font-weight:700;font-size:15px;font-family:inherit}#gate .er{color:#e88;min-height:1.4em;margin-top:8px;font-size:14px}';
