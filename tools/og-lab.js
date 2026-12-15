@@ -4,7 +4,7 @@
 // التشغيل: python3 -m http.server 8765 (من مجلد المشروع) وبعدين node tools/og-lab.js [اسم التصميم]
 // وبعدين python3 tools/lab_pages.py && python3 tools/gen.py (لرقم نسخة الصورة)
 const {chromium}=require('playwright');const {execFileSync}=require('child_process');const fs=require('fs');
-const D={door:'ادخل وشوف',scratch:'اكشط واكتشف',ticket:'تذكرتك جاهزة',story:'شوف القصة',candles:'طفّي الشموع',gift:'افتح الهدية',cap:'ارمِ الطاقية',scroll:'افتح الشهادة'};
+const D={door:'ادخل وشوف',scratch:'اكشط واكتشف',ticket:'تذكرتك جاهزة',story:'شوف القصة',candles:'طفّي الشموع',gift:'افتح الهدية',cap:'ارمِ الطاقية',scroll:'افتح الشهادة',baby:'فكّ الشريطة'};
 const TMP=process.env.TMPDIR||'/tmp';
 (async()=>{const b=await chromium.launch();
  const shot=await b.newPage({viewport:{width:400,height:840},deviceScaleFactor:2});

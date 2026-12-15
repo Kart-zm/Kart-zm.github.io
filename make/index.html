@@ -46,7 +46,7 @@ textarea{min-height:64px;resize:vertical}
 .tagp{font-size:11px;color:#000;background:var(--gold);border-radius:20px;padding:1px 8px;font-weight:700}
 summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}summary h2{margin:0!important}details[open] summary h2{margin-bottom:12px!important}
 .newc{margin-right:auto}
-.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:6px 20px 14px;max-width:1200px}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:6px 20px 14px;max-width:1200px}
 .cats>*{padding:12px 6px;border-radius:14px;border:1px solid #ffffff22;background:#ffffff08;color:inherit;font:inherit;font-size:15px;font-weight:600;text-align:center;text-decoration:none;cursor:pointer;line-height:1.4}
 .cats .on{background:var(--gold);color:#1a140a;border-color:var(--gold)}
 @media(max-width:600px){.cats{grid-template-columns:repeat(3,1fr)}.cats>*{font-size:14px;padding:11px 4px}}
@@ -69,7 +69,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 <body>
 <script src="../assets/gate.js?v=5"></script>
 <header><h1>جهّز دعوة</h1><p>عبّي معلومات الزبون، بتشوف الدعوة بتتغير قدامك، وبالآخر بتاخذ الرابط جاهز.</p><button class="b newc" type="button" id="newc">➕ زبون جديد</button></header>
-<nav class="cats" id="cats"><button type="button" data-g="0">💍 أعراس</button><button type="button" data-g="1">🎂 أعياد ميلاد</button><button type="button" data-g="2">🎓 تخرّج</button><a href="../story/">👶 مولود</a><a href="../reveal/make/">🎈 كشف جنس</a></nav>
+<nav class="cats" id="cats"><button type="button" data-g="0">💍 أعراس</button><button type="button" data-g="1">🎂 أعياد ميلاد</button><button type="button" data-g="2">🎓 تخرّج</button><button type="button" data-g="3">✨ مولود VIP</button><a href="../story/">👶 فيديو مولود</a><a href="../reveal/make/">🎈 كشف جنس</a></nav>
 <div class="wrap">
 <form id="f" autocomplete="off" onsubmit="return false">
  <div class="tip">عندك رابط دعوة قديم وبدك تعدّل عليه؟ الصقه هون:
@@ -158,7 +158,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 </div>
 </div>
 <script src="../assets/api.js?v=0e91be07"></script>
-<script src="../assets/link.js?v=4979b963"></script>
+<script src="../assets/link.js?v=2455303b"></script>
 <script>
 const {DESIGNS,GROUPS,OCC,pack,unpack,phone,invite,sendPage,who,copy}=KART;
 const $=id=>document.getElementById(id);
@@ -176,11 +176,11 @@ const layout=()=>{const s=single(),B=birth();document.querySelector('.venuebox')
  $('h3').textContent=B?'الولادة':'الموعد والمكان';$('dL').textContent=B?'تاريخ الولادة':'التاريخ';$('tL').textContent=B?'ساعة الولادة':'الساعة';$('nL').textContent=B?'اسم المولود':'اسم صاحب المناسبة';$('fL').textContent=B?'(مثلاً: ابن أحمد وسارة)':'(اختياري: أسماء الأهل، التخصص، الجامعة…)';
  document.querySelector('.couple').classList.toggle('hide',s);document.querySelector('.single').classList.toggle('hide',!s);document.querySelector('.agebox').classList.toggle('hide',!['birthday-gold','lab/candles','lab/gift'].includes($('s').value));document.querySelector('.storybox').classList.toggle('hide',$('s').value!=='lab/story')};
 const isLab=()=>$('s').value.startsWith('lab/');
-$('s').onchange=()=>{const D=DESIGNS.find(d=>d[0]===$('s').value);setOcc(D[2]);if(D[3])$('p').value=D[3];if(isLab()){$('pl').value='4';planUI()}if($('s').value.startsWith('birthday')&&!ST.mu){ST.mu='bday';$('mu').value='bday';showMu()}upd()};
+$('s').onchange=()=>{const D=DESIGNS.find(d=>d[0]===$('s').value);setOcc(D[2]);if(D[3])$('p').value=D[3];if(isLab()){$('pl').value='4';planUI()}if($('s').value.startsWith('birthday')&&!ST.mu){ST.mu='bday';$('mu').value='bday';showMu()}if($('s').value==='lab/baby'&&!ST.mu){ST.mu='box';$('mu').value='box';showMu()}upd()};
 $('occ').onchange=()=>{setOcc($('occ').value);upd()};
 $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=+b.dataset.g;if(g===CAT)return;drawSel(g);$('s').onchange();
  // اسم تجريبي إذا الخانة فاضية، عشان المعاينة ما تطلع "—"
- if(single()&&!$('n').value.trim())$('n').value=g===2?'سارة':'لين';
+ if(single()&&!$('n').value.trim())$('n').value=g===2?'سارة':g===3?'يوسف':'لين';if(g===3&&!$('f2').value.trim())$('f2').value='ابن أحمد وسارة';
  if(!single()&&!$('g').value.trim()&&!$('b').value.trim()){$('g').value='يوسف';$('b').value='ريم'}
  dirty=true;upd()};
 // المعاينة بتفتح على الدعوة ديريكت (#open). هاد الزر بيشغّلها من أولها، زي ما الضيف بيشوفها
@@ -197,7 +197,7 @@ addEventListener('kart-unlock',()=>{$('pass').value=localStorage.getItem('kart-p
 const ready=()=>!!(KART_API&&$('pass').value);
 const checkSrv=()=>{document.querySelector('.srv').classList.toggle('hide',ready());$('srvS').textContent=KART_API?'الخادم مركّب ✓':'الخادم مش مركّب لسا'};
 const ensureEvent=async()=>{if(ST.e)return ST.e;const r=await kartCall({a:'new',pass:$('pass').value});ST.e=r.e;EV[r.e]=r.k;localStorage.setItem('kart-events',JSON.stringify(EV));return ST.e};
-const planUI=()=>{const p=plan();document.querySelector('.prem').classList.toggle('hide',p<2&&!isLab());document.querySelector('.phbox').classList.toggle('hide',isLab());document.querySelector('.capbox').classList.toggle('hide',p!==2);document.querySelector('.muf').classList.toggle('hide',$('mu').value!=='file');
+const planUI=()=>{const p=plan();document.querySelector('.prem').classList.toggle('hide',p<2&&!isLab());document.querySelector('.phbox').classList.toggle('hide',isLab()&&$('s').value!=='lab/baby');document.querySelector('.capbox').classList.toggle('hide',p!==2);document.querySelector('.muf').classList.toggle('hide',$('mu').value!=='file');
  if(!birth()&&!ST.e&&ready())ensureEvent().then(upd).catch(e=>alert('ما زبط تجهيز قائمة الردود: '+e.message))};
 $('pl').onchange=()=>{planUI();upd()};
 const showPh=()=>{$('phS').innerHTML=ST.ph?`<img src="${kartImg(ST.ph,200)}" referrerpolicy="no-referrer" alt=""> الصورة مرفوعة ✓`:'';$('phX').classList.toggle('hide',!ST.ph)};

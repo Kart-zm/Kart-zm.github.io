@@ -24,7 +24,7 @@ window.KD=(()=>{
   {id:'weddings',e:'💍',t:'أعراس وخطوبات',sub:'كل دعوة بتوصل ضيوفكم بظرف مختوم بينفتح بلمسة.',items:designs.map(mk)},
   {id:'birthdays',e:'🎂',t:'أعياد ميلاد',sub:'من أول شمعة لعيد الميلاد الثلاثين، لكل عمر تصميمه.',items:designs2.map(mk)},
   {id:'grad',e:'🎓',t:'تخرّج',sub:'التوجيهي والجامعة والماجستير، فرحة النجاح بدعوة تليق فيها.',items:designs3.map(mk)},
-  {id:'newborn',e:'👶',t:'مولود',sub:'فيديو ستوري جاهز باسم المولود ويوم ولادته ودعاء.',items:designs5.map(([k,n,s])=>({d:'story',n,s,src:R+'story/?d='+k+'&embed=1',href:'https://wa.me/'+WA+'?text='+encodeURIComponent('مرحبا، بدي فيديو مولود من كرت، تصميم '+n),v:false}))},
+  {id:'newborn',e:'👶',t:'مولود',sub:'دعوة استقبال تفاعلية VIP، وفيديو ستوري جاهز باسم المولود ويوم ولادته ودعاء.',items:[mk(['lab/baby','Hello Baby','اللقلق بيوصّل اللفّة وبتنفتح','#open',1])].concat(designs5.map(([k,n,s])=>({d:'story',n,s,src:R+'story/?d='+k+'&embed=1',href:'https://wa.me/'+WA+'?text='+encodeURIComponent('مرحبا، بدي فيديو مولود من كرت، تصميم '+n),v:false})))},
   {id:'reveal',e:'🎈',t:'كشف جنس',sub:'ولد ولا بنت؟ الضيوف بيتوقّعوا وبيفجّروا البالون.',items:[{d:'reveal',n:'Gender Reveal',s:'ولد ولا بنت؟',src:R+'reveal/?embed=1',href:R+'reveal/',v:false}]}];
  const wa=(t='مرحبا، بدي أطلب دعوة من كرت')=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
  // تلفون فيه التصميم الحقيقي (iframe بعرض 400 بيتصغّر على قد الإطار)
