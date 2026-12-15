@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوة افتح الشهادة</title>
+<meta name="claude:search" content="دعوة تخرّج إلكترونية تفاعلية: لفافة ورق قديم مربوطة بختم شمع أحمر، يكبس الضيف على الختم فينكسر وتنفرد اللفافة وتظهر شهادة فخر مكتوب عليها اسم الخريج بخط الرقعة، وبعدها دعوة حفل التخرّج بالتاريخ والعدّاد والمكان وتأكيد الحضور.">
+<meta property="og:title" content="دعوتك وصلت 💌">
+<meta property="og:description" content="اضغط لفتح الدعوة وتأكيد الحضور">
+<meta property="og:image" content="https://kart-zm.github.io/brand/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f8f1e2;--ink:#3a2a18;--soft:#857055;--acc:#7a1f2b;--acc2:#c79a3e;--on:#fff;--on2:#3a2a18;--card:#fffaf0;--line:#e7d9bd;--gbg:radial-gradient(ellipse at 50% 40%,#5a3a24,#211309 75%);--gink:#f3e2bf;--fb:Tajawal,Tahoma,sans-serif;--fh:700 clamp(54px,16vw,84px)/1.2 "Aref Ruqaa",serif;--fh2:700 28px "Aref Ruqaa",serif;--fh3:700 56px/1 "Aref Ruqaa",serif;--fq:700 22px/1.8 "Aref Ruqaa",serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.8 var(--fb);overflow-x:clip}
+body.locked{overflow:hidden;height:100vh}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.gate{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;background:var(--gbg);color:var(--gink);transition:opacity .9s,visibility .9s;overflow:hidden}
+.gate.gone{opacity:0;visibility:hidden}
+.gate .to{margin:0;font-weight:700;opacity:.95}
+.gate .gt{margin:0;font:var(--fh2);line-height:1.3}
+.gate .gs{margin:0;opacity:.8;font-size:15px}
+.gate .tap{min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid currentColor;background:none;color:inherit;font:600 16px var(--fb);cursor:pointer}
+.gate .skip{background:none;border:0;color:inherit;opacity:.6;font:13px var(--fb);text-decoration:underline;cursor:pointer;padding:8px}
+main{max-width:540px;margin:0 auto;padding:30px 20px 44px;text-align:center}
+main .to{color:var(--acc);font-weight:700;margin:0 0 6px}
+.pre{color:var(--soft);margin:0 0 4px}
+h1{font:var(--fh);margin:0;color:var(--acc)}
+.fam{color:var(--soft);margin:8px 0 0}
+.age{display:inline-grid;place-items:center;width:96px;height:96px;border-radius:50%;margin:18px auto 0;background:var(--acc2);color:var(--on2);line-height:1}
+.age b{font:var(--fh3)}.age small{font-size:13px;margin-top:-6px}
+.date{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-top:26px}
+.date .d{font:var(--fh3);color:var(--acc);padding-inline:18px;border-inline:2px solid var(--acc2)}
+.date p{margin:0}.date b{display:block;font-weight:700;font-size:17px}
+.cdt{margin:24px 0 8px;color:var(--soft)}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cd div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 4px}
+.cd b{display:block;font-size:25px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.cd small{color:var(--soft);font-size:13px}
+section{padding-top:30px}
+blockquote{margin:0;font:var(--fq);color:var(--acc)}
+blockquote small{display:block;font:400 13px var(--fb);color:var(--soft)}
+h2{font:var(--fh2);color:var(--acc);margin:0 0 6px}
+.v{font-weight:700;font-size:19px;margin:0}.a{color:var(--soft);margin:0 0 14px}
+.btn,button.go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font:600 16px var(--fb);text-decoration:none;cursor:pointer}
+.btn{border:1.5px solid var(--acc);color:var(--acc);background:none}
+button.go{width:100%;border:0;background:var(--acc);color:var(--on);margin-top:16px}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+form{text-align:start}
+label{display:block;font-size:14px;color:var(--soft);margin:12px 0 4px}
+input[type=text]{width:100%;font:16px var(--fb);padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts label{margin:0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opts label:has(input:checked){border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.opts input{accent-color:var(--acc)}
+.done{display:none;padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.done.on{display:block}.done b{font:var(--fh2);color:var(--acc);display:block}
+.demo{font-size:12px;color:var(--soft);margin-top:26px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.shown main>*{animation:up .8s both}.shown main>*:nth-child(2){animation-delay:.1s}.shown main>*:nth-child(3){animation-delay:.2s}.shown main>*:nth-child(4){animation-delay:.3s}.shown main>*:nth-child(5){animation-delay:.4s}}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+.scr{position:relative;width:min(80vw,320px);display:flex;flex-direction:column;align-items:center}
+.paper{width:88%;height:0;overflow:hidden;background:linear-gradient(90deg,#e9d6ad,#fbf1da 15%,#fbf1da 85%,#e9d6ad);color:#3a2a18;transition:height 1.4s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 16px;box-shadow:inset 0 0 30px #b8925055}
+.scr.open .paper{height:300px}
+.paper .ct{font:700 30px "Aref Ruqaa",serif;color:#7a1f2b;margin:0}
+.paper .cn{font:700 44px/1.3 "Aref Ruqaa",serif;margin:6px 0}
+.paper p{margin:0;font-size:14px;color:#6b5638}
+.paper .orn{width:70%;height:10px;margin:10px 0;background:radial-gradient(circle,#c79a3e 2px,transparent 2.5px) 0 50%/14px 10px repeat-x}
+.roll{width:100%;height:34px;border-radius:17px;background:linear-gradient(180deg,#c9a56a,#f3e0b5 40%,#a9844c);box-shadow:0 6px 14px #0006;position:relative;z-index:2}
+.roll::before,.roll::after{content:"";position:absolute;top:4px;width:14px;height:26px;border-radius:7px;background:#5a3a24}
+.roll::before{left:-6px}.roll::after{right:-6px}
+.seal{position:absolute;top:50%;left:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,#b23a48,#6d1420);color:#f3c9a0;font:700 30px "Aref Ruqaa",serif;cursor:pointer;z-index:3;box-shadow:0 4px 10px #0007,inset 0 0 0 5px #8f2533;transition:transform .5s,opacity .5s}
+.seal span{display:block;transform:translateY(-3px)}
+.scr.open .seal{transform:scale(1.4) rotate(25deg);opacity:0;pointer-events:none}
+.ribbon{position:absolute;top:50%;left:50%;width:30px;height:90px;margin:-10px 0 0 -15px;background:linear-gradient(90deg,#7a1f2b,#a8323f);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);transition:opacity .4s}
+.scr.open .ribbon{opacity:0}
+@media(prefers-reduced-motion:no-preference){.seal{animation:pls 2s ease-in-out infinite}.scr.open .seal{animation:none}}
+@keyframes pls{50%{box-shadow:0 4px 10px #0007,inset 0 0 0 5px #8f2533,0 0 0 12px #b23a4822}}
+</style>
+</head>
+<body class="locked">
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="gate" id="gate">
+<p class="to" data-to hidden></p>
+<p class="gs" data-f="k">دعوة حفل تخرّج</p>
+<div class="scr" id="scr">
+ <div class="roll"></div>
+ <div class="paper" id="paper"><p class="ct">شهادة فخر</p><div class="orn"></div><p>نشهد بكل حب إنه</p><p class="cn" data-f="n">يزن</p><p data-f="f">خرّيج دفعة 2027 · كلية الطب</p><div class="orn"></div></div>
+ <div class="roll"></div>
+ <div class="ribbon"></div>
+ <button class="seal" id="seal" type="button" aria-label="اكسر الختم وافتح الشهادة"><span>ك</span></button>
+</div>
+<p class="gs" id="hint">اكبس على الختم وافتح الشهادة 📜</p>
+<button class="tap" id="go" type="button" hidden>شوف الدعوة</button>
+</div>
+<main id="inv">
+ <p class="to" data-to hidden></p>
+ 
+ <p class="pre" data-f="p">بكل فخر واعتزاز، ندعوكم لمشاركتنا فرحة تخرّج</p>
+ <h1 data-f="n">يزن</h1>
+ <p class="fam" data-opt data-f="f">خرّيج دفعة 2027 · كلية الطب</p>
+ 
+ <div class="date"><p><b data-f="wday">السبت</b><span data-f="month">آب</span></p><div class="d" data-f="day">7</div><p><b data-f="year">2027</b><span data-f="time">8:00 مساءً</span></p></div>
+ <p class="cdt" data-f="c">باقي على الحفلة</p>
+ <div class="cd"><div><b id="dd">0</b><small>يوم</small></div><div><b id="hh">0</b><small>ساعة</small></div><div><b id="mm">0</b><small>دقيقة</small></div><div><b id="ss">0</b><small>ثانية</small></div></div>
+ <section data-opt hidden><blockquote><span data-f="q"></span><small data-opt data-f="r"></small></blockquote></section>
+ <section><h2>المكان</h2><p class="v" data-f="v">فندق الأردن، القاعة الملكية</p><p class="a" data-f="a">عمّان، الدوار الثالث</p><a class="btn" data-map href="https://www.google.com/maps/search/?api=1&amp;query=الدوار الثالث" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></section>
+ <section><h2>تأكيد الحضور</h2>
+  <form id="f"><label for="nm">الاسم</label><input type="text" id="nm" required placeholder="اكتب اسمك">
+  <label>رح تكون معنا؟</label><div class="opts"><label><input type="radio" name="a" id="yes" checked> أكيد جاي</label><label><input type="radio" name="a"> بعتذر</label></div>
+  <button class="go" type="submit">أرسل الرد</button></form>
+  <div class="done" id="ok"></div>
+ </section>
+ <p class="demo">نموذج تجريبي من مختبر كرت: الاسم والمكان والتاريخ وهمية.</p>
+</main>
+<script src="../../assets/link.js?v=96278354"></script>
+<script src="../../assets/api.js?v=0e91be07"></script>
+<script src="../../assets/lab.js?v=c8afbdf3"></script>
+<script>
+{
+ const DEMO_WHEN='2027-08-07T20:00';const YES_MSG='يا هلا {n}، نورتنا 🎓';
+
+ const $=id=>document.getElementById(id);
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const when=new Date(DEMO_WHEN);
+ const tick=()=>{let s=Math.max(0,Math.floor(((window.LAB_WHEN||when)-new Date())/1000));$('dd').textContent=Math.floor(s/86400);s%=86400;$('hh').textContent=Math.floor(s/3600);s%=3600;$('mm').textContent=Math.floor(s/60);$('ss').textContent=s%60};
+ tick();setInterval(tick,1000);
+ $('f').addEventListener('submit',e=>{e.preventDefault();const n=$('nm').value.trim(),yes=$('yes').checked,ok=$('ok'),b=document.createElement('b');
+  b.textContent=yes?YES_MSG.replace('{n}',n):`شكراً ${n}، بنشتاقلك`;ok.append(b);window.LAB&&LAB.rsvp(ok,n,yes);ok.classList.add('on');$('f').style.display='none'});
+ const to=new URLSearchParams(location.search).get('to');if(to&&$('nm'))$('nm').value=to;
+ // أصوات بسيطة بتتولّد بالمتصفح
+ let AC=null;const ac=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();return AC}catch(_){return null}};
+ const tone=(f,d=.15,type='sine',v=.25,at=0,f2)=>{const A=ac();if(!A)return;const t=A.currentTime+at,o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(A.destination);o.start(t);o.stop(t+d+.05)};
+ const noise=(d=.25,v=.3,hp=800,at=0)=>{const A=ac();if(!A)return;const t=A.currentTime+at,n=A.createBuffer(1,A.sampleRate*d,A.sampleRate),c=n.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*(1-i/c.length);const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=n;f.type='highpass';f.frequency.value=hp;g.gain.value=v;s.connect(f);f.connect(g);g.connect(A.destination);s.start(t)};
+ const cheer=()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.35,'triangle',.18,i*.09))};
+ // قصاصات الاحتفال
+ const fx=$('fx'),X=fx.getContext('2d');
+ const confetti=(cols,n=150)=>{if(still)return;fx.width=innerWidth;fx.height=innerHeight;
+  const P=Array.from({length:n},()=>({x:innerWidth/2+(Math.random()-.5)*80,y:innerHeight*.5,vx:(Math.random()-.5)*15,vy:-Math.random()*15-5,r:Math.random()*6+4,c:cols[Math.random()*cols.length|0],a:Math.random()*6,s:(Math.random()-.5)*.3}));
+  let t=0;const step=()=>{X.clearRect(0,0,fx.width,fx.height);P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;X.save();X.translate(p.x,p.y);X.rotate(p.a);X.fillStyle=p.c;X.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);X.restore()});if(++t<220)requestAnimationFrame(step);else X.clearRect(0,0,fx.width,fx.height)};step()};
+ const gate=$('gate');
+ const reveal=(delay=0)=>{setTimeout(()=>{gate.classList.add('gone');document.body.classList.remove('locked');document.body.classList.add('shown');scrollTo(0,0);setTimeout(()=>gate.remove(),1000)},still?0:delay)};
+
+ window.LAB_HOOK=o=>{const x=$('paper');if(!o.f&&x)x.querySelector('[data-f="f"]').hidden=true};
+ $('seal').onclick=()=>{$('scr').classList.add('open');noise(.18,.5,200);tone(180,.2,'square',.12);setTimeout(()=>noise(1.2,.12,2500),300);$('hint').hidden=true;
+  setTimeout(()=>{cheer();confetti(['#c79a3e','#7a1f2b','#f3e2bf','#ffffff'],110);$('go').hidden=false;$('go').focus()},1300)};
+ $('go').onclick=()=>reveal(0);
+ if(location.hash==='#open'){gate.remove();document.body.classList.remove('locked')}
+}
+</script>
+</body>
+</html>

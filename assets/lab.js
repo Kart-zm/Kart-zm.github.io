@@ -20,12 +20,12 @@
   const when=window.LAB_WHEN=new Date(Y,M-1,D,h,mi);
   const fmt=x=>new Intl.DateTimeFormat('ar-JO-u-nu-latn',x).format(when);
   const time=`${h%12||12}:${String(mi).padStart(2,'0')} ${h<12?'صباحاً':'مساءً'}`,p2=n=>String(n).padStart(2,'0');
-  const F=LAB.F={who:KART.who(o),g:o.g,b:o.b,n:o.n,k:o.k,p:o.p,f:o.f,v:o.v,a:o.a,q:o.q,r:o.r,c:o.c,sa:o.sa,sb:o.sb,sc:o.sc,sd:o.sd,
+  const F=LAB.F={who:KART.who(o),g:o.g,b:o.b,n:o.n,k:o.k,p:o.p,f:o.f,v:o.v,a:o.a,q:o.q,r:o.r,c:o.c,y:o.y,sa:o.sa,sb:o.sb,sc:o.sc,sd:o.sd,
    wday:fmt({weekday:'long'}),month:fmt({month:'long'}),day:String(D),mnum:String(M),year:String(Y),time,
    dmy:`${D}/${M}/${Y}`,wdmy:`${fmt({weekday:'long'})} ${D}/${M}/${Y}`,
    full:`${fmt({weekday:'long'})} ${D} ${fmt({month:'long'})} ${Y} · الساعة ${time}`,
    place:[o.v,o.a].filter(Boolean).join('، '),flight:`KR ${p2(D)}${p2(M)}`,code:`KART · ZM · ${p2(D)}${p2(M)}${Y}`};
-  document.querySelectorAll('[data-f]').forEach(el=>{const v=F[el.dataset.f];if(v)el.textContent=v;else{el.textContent='';const x=el.closest('[data-opt]');if(x)x.hidden=true}});
+  document.querySelectorAll('[data-f]').forEach(el=>{const v=F[el.dataset.f];if(v){el.textContent=v;const x=el.closest('[data-opt]');if(x)x.hidden=false}else{el.textContent='';const x=el.closest('[data-opt]');if(x)x.hidden=true}});
   const map=o.m||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([o.v,o.a].filter(Boolean).join(' ')));
   document.querySelectorAll('[data-map]').forEach(a=>a.href=map);
   if(to)document.querySelectorAll('[data-to]').forEach(el=>{el.textContent='إلى '+to;el.hidden=false});
