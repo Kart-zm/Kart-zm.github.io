@@ -132,6 +132,7 @@ PAGE = """<!DOCTYPE html>
 {body}
 <script src="../../assets/link.js?v=0"></script>
 <script src="../../assets/api.js?v=0"></script>
+<script src="../../assets/music.js?v=0"></script>
 <script src="../../assets/lab.js?v=0"></script>
 <script>
 {{

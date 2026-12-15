@@ -121,8 +121,8 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 
  <div class="card prem"><h2><i>5</i>الصورة والموسيقى <small class="tagp">المميزة وفوق</small></h2>
   <p class="srv note hide" style="margin:0 0 10px">⚠️ لازم تركّب خادم كرت أول (الخطوات بملف المتابعة)، وتكتب كلمة السر تحت بـ "إعدادات كرت".</p>
-  <label>صورة العرسان أو صاحب المناسبة <small>(اختياري)</small><input type="file" id="phF" accept="image/*"></label>
-  <div class="upl"><span id="phS"></span><button class="b o s hide" type="button" id="phX">شيل الصورة</button></div>
+  <div class="phbox"><label>صورة العرسان أو صاحب المناسبة <small>(اختياري)</small><input type="file" id="phF" accept="image/*"></label>
+  <div class="upl"><span id="phS"></span><button class="b o s hide" type="button" id="phX">شيل الصورة</button></div></div>
   <label class="capbox">عدد الأسماء بالدعوة باسم الشخص <small>(بالمميزة: 80، وبتقدر تزيده حسب الاتفاق)</small><input id="x" type="number" min="1" inputmode="numeric" value="80"></label>
   <label>الموسيقى<select id="mu"><option value="">بدون موسيقى</option><option value="bday">لحن عيد ميلاد شرقي فرحان 🥁</option><option value="hb">Happy Birthday بالبيانو 🎂</option><option value="box">لحن كرت الهادئ (علبة موسيقى)</option><option value="file">أغنية من الزبون (ملف MP3)</option></select></label>
   <label class="muf hide">ملف الأغنية <small>(MP3، أقل من 10 ميغا)</small><input type="file" id="muF" accept="audio/*"></label>
@@ -197,7 +197,7 @@ addEventListener('kart-unlock',()=>{$('pass').value=localStorage.getItem('kart-p
 const ready=()=>!!(KART_API&&$('pass').value);
 const checkSrv=()=>{document.querySelector('.srv').classList.toggle('hide',ready());$('srvS').textContent=KART_API?'الخادم مركّب ✓':'الخادم مش مركّب لسا'};
 const ensureEvent=async()=>{if(ST.e)return ST.e;const r=await kartCall({a:'new',pass:$('pass').value});ST.e=r.e;EV[r.e]=r.k;localStorage.setItem('kart-events',JSON.stringify(EV));return ST.e};
-const planUI=()=>{const p=plan();document.querySelector('.prem').classList.toggle('hide',p<2||isLab());document.querySelector('.capbox').classList.toggle('hide',p!==2);document.querySelector('.muf').classList.toggle('hide',$('mu').value!=='file');
+const planUI=()=>{const p=plan();document.querySelector('.prem').classList.toggle('hide',p<2&&!isLab());document.querySelector('.phbox').classList.toggle('hide',isLab());document.querySelector('.capbox').classList.toggle('hide',p!==2);document.querySelector('.muf').classList.toggle('hide',$('mu').value!=='file');
  if(p>=3&&!ST.e&&ready())ensureEvent().then(upd).catch(e=>alert('ما زبط تجهيز قائمة الردود: '+e.message))};
 $('pl').onchange=()=>{planUI();upd()};
 const showPh=()=>{$('phS').innerHTML=ST.ph?`<img src="${kartImg(ST.ph,200)}" referrerpolicy="no-referrer" alt=""> الصورة مرفوعة ✓`:'';$('phX').classList.toggle('hide',!ST.ph)};
@@ -215,7 +215,7 @@ const data=()=>{const s=single(),o={k:$('k').value.trim(),p:$('p').value.trim(),
  if(['birthday-gold','lab/candles','lab/gift'].includes($('s').value))o.y=$('y').value.replace(/\D/g,'').slice(0,3);
  const p=plan();o.l=p;if(p===2&&+$('x').value&&+$('x').value!==80)o.x=+$('x').value;if(ST.e)o.e=ST.e;if(ST.og)o.og=ST.og;if(p>=2&&ST.ph)o.ph=ST.ph;if(p>=2&&ST.mu)o.mu=ST.mu;else if(p>=2&&$('s').value.startsWith('birthday'))o.mu='0';
  if($('s').value==='lab/story')for(const k of['sa','sb','sc','sd']){const v=$(k).value.trim();if(v)o[k]=v}
- if(isLab()){delete o.ph;delete o.mu}
+ if(isLab())delete o.ph;
  for(const k of['m','w','y'])if(!o[k])delete o[k];
  return o};
 const fill=(s,o)=>{drawSel(gOf(s),s);const occ=Object.keys(OCC).find(k=>OCC[k][1]===o.k&&!!OCC[k][4]===!!o.n)||DESIGNS.find(d=>d[0]===s)[2];$('occ').value=occ;

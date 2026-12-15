@@ -1,7 +1,7 @@
 import json, os, hashlib
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # رقم نسخة من محتوى الملفات المشتركة: لما يتغيروا، الجوالات بتجيب النسخة الجديدة بدل القديمة
-VER=hashlib.md5(b''.join(open(os.path.join(ROOT,'assets',f),'rb').read() for f in ('invite.css','invite.js','api.js'))).hexdigest()[:8]
+VER=hashlib.md5(b''.join(open(os.path.join(ROOT,'assets',f),'rb').read() for f in ('invite.css','invite.js','api.js','music.js'))).hexdigest()[:8]
 
 PAGE='''<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -34,6 +34,7 @@ window.INVITE={cfg};
 {post}
 </script>
 <script src="../assets/api.js?v={ver}"></script>
+<script src="../assets/music.js?v={ver}"></script>
 <script src="../assets/invite.js?v={ver}"></script>
 </body>
 </html>
@@ -424,5 +425,5 @@ for page in ('make','send','guests','lab/door','lab/scratch','lab/ticket','lab/s
     fp=os.path.join(ROOT,page,'index.html')
     if not os.path.exists(fp): continue
     s=open(fp,encoding='utf-8').read()
-    s2=re.sub(r'assets/(api|link|lab)\.js(\?v=[^"]*)?"',lambda m:f'assets/{m.group(1)}.js?v={_v(m.group(1)+".js")}"',s)
+    s2=re.sub(r'assets/(api|link|lab|music)\.js(\?v=[^"]*)?"',lambda m:f'assets/{m.group(1)}.js?v={_v(m.group(1)+".js")}"',s)
     if s2!=s: open(fp,'w',encoding='utf-8').write(s2)
