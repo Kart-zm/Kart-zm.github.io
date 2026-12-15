@@ -61,6 +61,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
  body.pv .pvx{display:block;position:fixed;top:14px;left:14px;z-index:60;padding:10px 16px}
  body.pv .pvb{display:none}
 }
+#svS a{color:var(--gold)}
 .mlist{display:grid;gap:8px;margin-top:10px;max-height:420px;overflow:auto}.mlist button{display:flex;justify-content:space-between;gap:10px;text-align:start;width:100%;padding:11px 13px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff08;color:inherit;font:inherit;cursor:pointer}.mlist button.on{border-color:#d8b56a}.mlist b{font-weight:600}.mlist small{opacity:.65;white-space:nowrap}
 </style>
 </head>
@@ -171,7 +172,7 @@ const ST={e:'',ph:'',mu:'',id:''};let dirty=false;
 const EV=(()=>{try{return JSON.parse(localStorage.getItem('kart-events'))||{}}catch(_){return{}}})();
 const plan=()=>+$('pl').value;
 $('pass').value=localStorage.getItem('kart-pass')||'';
-$('pass').oninput=()=>{localStorage.setItem('kart-pass',$('pass').value);checkSrv();loadMine()};
+let pwT;$('pass').oninput=()=>{localStorage.setItem('kart-pass',$('pass').value);checkSrv();clearTimeout(pwT);pwT=setTimeout(()=>{loadMine();upd()},900)};
 addEventListener('kart-unlock',()=>{$('pass').value=localStorage.getItem('kart-pass')||'';checkSrv();loadMine()});
 const ready=()=>!!(KART_API&&$('pass').value);
 const checkSrv=()=>{document.querySelector('.srv').classList.toggle('hide',ready());$('srvS').textContent=KART_API?'الخادم مركّب ✓':'الخادم مش مركّب لسا'};
@@ -210,7 +211,8 @@ const upd=()=>{clearTimeout(t);t=setTimeout(async()=>{const s=$('s').value,o=dat
  $('toc').href='https://wa.me/'+(o.w||'')+'?text='+encodeURIComponent(msg);
  if(L!==last){last=L;$('pv').src=L+'#open'}
  localStorage.setItem('kart-make',JSON.stringify({s,o,id:ST.id}));
- if(dirty&&ready())saveMine({s,n:o.n||[o.g,o.b].filter(Boolean).join(' و '),d:o.d,L,S,G:GL,o})},350)};
+ if(!ready())$('svS').innerHTML='⚠️ الدعوة مش محفوظة على حسابك: <a href="#set" onclick="document.getElementById(\'set\').open=true">اكتب كلمة سر كرت بـ ⚙️ إعدادات كرت</a>';
+ else{if($('svS').textContent.includes('مش محفوظة'))$('svS').textContent='';if(dirty)saveMine({s,n:o.n||[o.g,o.b].filter(Boolean).join(' و '),d:o.d,L,S,G:GL,o})}},350)};
 // الحفظ على الحساب (جدول Kart)
 let svT,MINE=[];
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -226,7 +228,7 @@ const drawMine=()=>{const q=$('mineQ').value.trim(),L=MINE.filter(m=>!q||String(
 $('mineQ').oninput=drawMine;
 $('mineL').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=MINE.find(x=>x.id===b.dataset.id);if(!m||!m.o||!m.s)return;
  fill(m.s,m.o);ST.id=m.id;dirty=false;$('svS').textContent='محفوظة على حسابك ✓';drawMine();upd();scrollTo({top:0,behavior:'smooth'})};
-const loadMine=async()=>{if(!ready())return;try{const r=await kartCall({a:'invites',pass:$('pass').value});MINE=r.rows||[];Object.assign(EV,r.keys||{});localStorage.setItem('kart-events',JSON.stringify(EV));drawMine();upd()}catch(e){$('mineL').innerHTML='<p class="note"></p>';$('mineL').firstChild.textContent='⚠️ '+(e.message==='unknown'?'لازم تحدّث سكربت الخادم (الخطوات بـ PROGRESS.md)':e.message)}};
+const loadMine=async()=>{if(!ready()){$('mineL').innerHTML='<p class="note">اكتب كلمة سر كرت بـ ⚙️ إعدادات كرت (تحت) لتبيّن دعواتك هون.</p>';return}try{const r=await kartCall({a:'invites',pass:$('pass').value});MINE=r.rows||[];Object.assign(EV,r.keys||{});localStorage.setItem('kart-events',JSON.stringify(EV));drawMine();upd()}catch(e){$('mineL').innerHTML='<p class="note"></p>';$('mineL').firstChild.textContent='⚠️ '+(e.message==='unknown'?'لازم تحدّث سكربت الخادم (الخطوات بـ PROGRESS.md)':e.message)}};
 $('f').addEventListener('input',e=>{if(!e.target.closest('#mine,#set')){dirty=true;upd()}});
 $('cp').onclick=e=>copy($('link').textContent,e.target);
 $('cps').onclick=e=>copy($('slink').textContent,e.target);
