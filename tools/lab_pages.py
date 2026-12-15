@@ -84,7 +84,7 @@ COMMON_JS = r"""
  const $=id=>document.getElementById(id);
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const when=new Date(DEMO_WHEN);
- const tick=()=>{let s=Math.max(0,Math.floor(((window.LAB_WHEN||when)-new Date())/1000));$('dd').textContent=Math.floor(s/86400);s%=86400;$('hh').textContent=Math.floor(s/3600);s%=3600;$('mm').textContent=Math.floor(s/60);$('ss').textContent=s%60};
+ const tick=()=>{const w=window.LAB_WHEN||when;let s=Math.max(0,Math.floor((window.LAB_UP?new Date()-w:w-new Date())/1000));$('dd').textContent=Math.floor(s/86400);s%=86400;$('hh').textContent=Math.floor(s/3600);s%=3600;$('mm').textContent=Math.floor(s/60);$('ss').textContent=s%60};
  tick();setInterval(tick,1000);
  $('f').addEventListener('submit',e=>{e.preventDefault();const n=$('nm').value.trim(),yes=$('yes').checked,ok=$('ok'),b=document.createElement('b');
   b.textContent=yes?YES_MSG.replace('{n}',n):`شكراً ${n}، بنشتاقلك`;ok.append(b);window.LAB&&LAB.rsvp(ok,n,yes);ok.classList.add('on');$('f').style.display='none'});
@@ -424,7 +424,9 @@ P['baby'] = dict(
    wday='الجمعة', month='أيلول', day='17', year='2027', time='6:00 مساءً', venue='بيت العيلة', addr='عمّان، دابوق', mapq='دابوق', cdt='باقي على الاستقبال', rsvp_t='تأكيد الحضور'),
  when="'2027-09-17T18:00'", yes="'يا هلا {n}، المولود بيستناك 🍼'",
  js=r"""
- window.LAB_HOOK=o=>{if(o.ph&&window.kartImg){const u=kartImg(o.ph,900);[$('hph'),$('bph')].forEach(i=>{i.src=u;i.referrerPolicy='no-referrer';i.hidden=false});$('halo').querySelector('svg').remove()}};
+ window.LAB_HOOK=o=>{if(o.md==='birth'){window.LAB_UP=true;tick();[$('ok'),document.querySelector('[data-map]')].forEach(e=>{const s=e&&e.closest('section');if(s)s.remove()});$('go').textContent='شوف التفاصيل 🤍';$('gt').textContent='في خبر حلو وصل لعندك 🤍';
+  const pre=document.querySelector('main .cdt');if(pre&&!o.c)pre.textContent='عمره هلّق'}
+  if(o.ph&&window.kartImg){const u=kartImg(o.ph,900);[$('hph'),$('bph')].forEach(i=>{i.src=u;i.referrerPolicy='no-referrer';i.hidden=false});$('halo').querySelector('svg').remove()}};
  const stork=$('stork'),bun=$('bun');let n=0,landed=false;
  const lull=[72,76,79,84,79,76];
  const land=()=>{landed=true;stork.classList.remove('flap')};
