@@ -37,7 +37,7 @@ for(const x of ['g','b'])R['reveal-'+(x==='g'?'girl':'boy')]=async name=>{
 
 // فيديو المولود: الصفحة بترسم كل فريم بـ draw(t) على كانفس 1080×1920، فبناخذ الكانفس نفسه فريم فريم
 const {chromium}=require('playwright');const fs=require('fs');
-const ST=[['moon','Moon'],['clouds','Clouds'],['blossom','Blossom'],['butterfly','Butterfly'],['royal','Little Prince'],['stork','Stork'],['teddy','Teddy'],['pearl','Pearl'],['bunny','Bunny'],['rainbow','Rainbow'],['sleepy','Sleepy Cloud'],['hello','Hello World'],['balloon','Air Balloon'],['cradle','Cradle'],['meadow','Meadow'],['rum','Wadi Rum'],['sea','Sea Breeze'],['roses','Rose Garden'],['lavender','Lavender'],['sakura','Sakura']];
+const ST=[['moon','Moon'],['clouds','Clouds'],['blossom','Blossom'],['butterfly','Butterfly'],['royal','Little Prince'],['stork','Stork'],['teddy','Teddy'],['pearl','Pearl'],['bunny','Bunny'],['rainbow','Rainbow'],['sleepy','Sleepy Cloud'],['hello','Hello World'],['balloon','Air Balloon'],['cradle','Cradle'],['meadow','Meadow'],['rum','Wadi Rum'],['sea','Sea Breeze'],['roses','Rose Garden'],['lavender','Lavender'],['sakura','Sakura'],['olive','Olive Grove'],['forest','Pine Forest'],['night','Starry Night'],['tulips','Tulip Field'],['swing','Garden Swing'],['lanterns','Lantern Night']];
 async function storyFrames(k,dir,sec,start=0){fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true});
  const b=await chromium.launch();const p=await b.newPage({viewport:{width:540,height:960}});
  await p.goto(`${BASE}/story/?d=${k}&embed=1`);await p.waitForLoadState('networkidle');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(800);
