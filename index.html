@@ -214,7 +214,7 @@ nav{background:#f8f3ecd9;border-bottom:1px solid var(--line)}
  const all=K.cats.flatMap(c=>c.items.map(x=>Object.assign({c:c.id},x)));
  const pick=n=>all.find(x=>x.n===n);
  $('fan').innerHTML=[pick('Make a Wish'),pick('Royal'),pick('Boarding Pass')].map(x=>K.phone(x)).join('');K.mount($('fan'));
- const F=[{id:'all',t:'الكل',e:''},...K.cats.map(c=>({id:c.id,t:c.t,e:c.e})),{id:'vip',t:'تفاعلية VIP',e:'✨'}];
+ const F=[{id:'all',t:'الكل',e:''},...K.cats.map(c=>({id:c.id,t:c.t,e:c.e}))];
  const count=id=>id==='all'?all.length:id==='vip'?all.filter(x=>x.v).length:all.filter(x=>x.c===id).length;
  $('chips').innerHTML=F.map(f=>`<button data-f="${f.id}"${f.id==='vip'?' class="vipc"':''}>${f.e} ${f.t} <i>${count(f.id)}</i></button>`).join('');
  const show=id=>{const L=id==='all'?all:id==='vip'?all.filter(x=>x.v):all.filter(x=>x.c===id);
