@@ -34,10 +34,8 @@ main{position:relative;max-width:460px;margin:0 auto;padding:26px 16px 40px}
 .city small{color:var(--soft);font-size:14px}
 .path{position:relative;height:60px}
 .path svg{width:100%;height:100%;overflow:visible}
-.path .plane{offset-rotate:auto;position:absolute;top:0;left:0;width:26px;height:26px;offset-anchor:50% 50%;offset-distance:0%;overflow:visible}
-@media(prefers-reduced-motion:no-preference){.plane{animation:fly 3.2s cubic-bezier(.45,0,.3,1) .4s forwards}}
-@media(prefers-reduced-motion:reduce){.plane{offset-distance:100%}}
-@keyframes fly{to{offset-distance:100%}}
+/* الطيارة بتمشي على المنحنى بالجافاسكربت (offset-path بيتصرّف غير بسفاري) */
+.path .plane{position:absolute;top:0;left:0;width:26px;height:26px;overflow:visible;transform-origin:50% 50%;will-change:transform}
 .who{padding:6px 20px 14px;text-align:center}
 .who small{color:var(--soft);font-size:13px}
 .who p{margin:0;font-weight:700;font-size:24px}
@@ -83,7 +81,7 @@ input[type=text]{width:100%;font:16px "IBM Plex Sans Arabic",sans-serif;padding:
   <div class="route">
    <div class="city"><b>SGL</b><small>العزوبية</small></div>
    <div class="path" id="path"><svg id="ps" viewBox="0 0 160 60"><path id="pp" d="M8 46 Q 80 -6 152 46" fill="none" stroke="#c3cfe2" stroke-width="2" stroke-dasharray="4 5" vector-effect="non-scaling-stroke"/><circle cx="8" cy="46" r="4" fill="#0f1f3a"/><circle id="pe" cx="152" cy="46" r="4" fill="#ff6a4d"/></svg>
-    <svg class="plane" id="plane" viewBox="0 0 24 24"><g transform="translate(24 0) scale(-1 1)"><path d="M2 13l8-1 5-8h3l-3 8 5 0 2-3h2l-1 4 1 4h-2l-2-3h-5l3 8h-3l-5-8-8-1z" fill="#ff6a4d"/></g></svg></div>
+    <svg class="plane" id="plane" viewBox="0 0 24 24"><path d="M2 13l8-1 5-8h3l-3 8 5 0 2-3h2l-1 4 1 4h-2l-2-3h-5l3 8h-3l-5-8-8-1z" fill="#ff6a4d"/></svg></div>
    <div class="city"><b>LUV</b><small>القفص الذهبي</small></div>
   </div>
   <div class="who"><small>الركّاب</small><p data-f="who">زيد و ميرا</p></div>
@@ -126,8 +124,18 @@ input[type=text]{width:100%;font:16px "IBM Plex Sans Arabic",sans-serif;padding:
  if(to){$('pax').textContent=to;$('nm').value=to}
  $('bar').innerHTML=Array.from({length:46},(_,i)=>`<i style="flex:${[1,2,1,3,1,1,2][(i*7+3)%7]}"></i><span style="flex:${[1,1,2,1][(i*5)%4]}"></span>`).join('');
  $('clouds').innerHTML=[[8,60,1,38],[30,140,.7,52],[62,90,.5,46],[80,180,.9,60]].map(([top,w,o,d],i)=>`<svg style="top:${top}%;width:${w}px;opacity:${o};animation-duration:${d}s;animation-delay:-${i*11}s" viewBox="0 0 120 50"><path d="M20 45 a16 16 0 0 1 4-31 a22 22 0 0 1 42-6 a18 18 0 0 1 32 10 a14 14 0 0 1 2 27z" fill="#fff"/></svg>`).join('');
- const lay=()=>{const b=$('path'),w=b.clientWidth,h=b.clientHeight,d=`M${w-8} ${h-14} Q ${w/2} -6 8 ${h-14}`;$('ps').setAttribute('viewBox',`0 0 ${w} ${h}`);$('pp').setAttribute('d',d);$('pe').setAttribute('cx',8);$('pe').setAttribute('cy',h-14);const o=$('ps').querySelector('circle');o.setAttribute('cx',w-8);o.setAttribute('cy',h-14);$('plane').style.offsetPath=`path("${d}")`};
+ const lay=()=>{const b=$('path'),w=b.clientWidth,h=b.clientHeight,d=`M${w-8} ${h-14} Q ${w/2} -6 8 ${h-14}`;$('ps').setAttribute('viewBox',`0 0 ${w} ${h}`);$('pp').setAttribute('d',d);$('pe').setAttribute('cx',8);$('pe').setAttribute('cy',h-14);const o=$('ps').querySelector('circle');o.setAttribute('cx',w-8);o.setAttribute('cy',h-14);fly()};
+ // المنحنى: من SGL (يمين) لـ LUV (شمال). الطيارة راسها لليسار وبتميل مع المنحنى وبتضل واقفة على قاعدتها
+ let k=matchMedia('(prefers-reduced-motion: reduce)').matches?1:0,t0=null;
+ const fly=()=>{const b=$('path'),w=b.clientWidth,h=b.clientHeight,y0=h-14,P=[[w-8,y0],[w/2,-6],[8,y0]],u=1-k;
+  const x=u*u*P[0][0]+2*u*k*P[1][0]+k*k*P[2][0],y=u*u*P[0][1]+2*u*k*P[1][1]+k*k*P[2][1];
+  const dx=2*u*(P[1][0]-P[0][0])+2*k*(P[2][0]-P[1][0]),dy=2*u*(P[1][1]-P[0][1])+2*k*(P[2][1]-P[1][1]);
+  const a=Math.atan2(dy,dx)*180/Math.PI-180;
+  $('plane').style.transform=`translate(${x-13}px,${y-13}px) rotate(${a}deg)`};
+ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ const step=now=>{if(t0===null)t0=now;const t=Math.min(1,Math.max(0,(now-t0-400)/3200));k=ease(t);fly();if(t<1)requestAnimationFrame(step)};
  lay();const ro=new ResizeObserver(lay);ro.observe($('path'));
+ if(k<1)requestAnimationFrame(step);
  $('board').onclick=()=>{$('stub').classList.add('gone');setTimeout(()=>{$('stub').remove();document.querySelector('.tear').style.marginBottom='0'},1100);$('conf').classList.add('on');setTimeout(()=>$('conf').scrollIntoView({behavior:'smooth',block:'center'}),500)};
  $('f').addEventListener('submit',e=>{e.preventDefault();const n=$('nm').value.trim();$('seat').textContent='محجوز ✓';$('pax').textContent=n;$('ok').textContent=`تم حجز مقعدك يا ${n}، نشوفك على متن الرحلة!`;window.LAB&&LAB.rsvp($('ok'),n,true,'map');$('ok').classList.add('on');$('f').style.display='none'});
  const when=new Date(2027,7,21,19,30);

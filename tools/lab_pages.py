@@ -218,8 +218,6 @@ P['gift'] = dict(
 @keyframes shk{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
 .box.open .lid{transform:translate(40%,-150%) rotate(35deg);opacity:0}
 .bal{position:absolute;bottom:30%;width:46px;opacity:0;pointer-events:none}
-.box.open .bal{animation:rise 2.6s ease-in forwards}
-@keyframes rise{0%{opacity:0;transform:translateY(0)}10%{opacity:1}100%{opacity:1;transform:translateY(-120vh) rotate(var(--r))}}
 .cnt{font:400 26px Lalezar,serif;min-height:1.4em;margin:0}
 @media(prefers-reduced-motion:reduce){.box,.box *{animation:none!important;transition:none!important}}
 """,
@@ -227,7 +225,7 @@ P['gift'] = dict(
 <p class="gs"><span data-f="k">دعوة عيد ميلاد</span></p>
 <p class="gt">عندك هدية من <span data-f="n">آدم</span> 🎁</p>
 <button class="box" id="box" type="button" aria-label="افتح الهدية">
- """+''.join(f'<svg class="bal" style="left:{x}%;animation-delay:{d}s;--r:{r}deg" viewBox="0 0 40 70"><path d="M20 2 C34 2 38 18 34 30 C30 42 24 46 20 48 C16 46 10 42 6 30 C2 18 6 2 20 2z" fill="{c}"/><path d="M20 48 l-3 4 h6z" fill="{c}"/><path d="M20 52 q4 8 -2 18" fill="none" stroke="#fff" stroke-width="1.2"/></svg>' for x,d,r,c in [(10,0,-8,'#ff6b4a'),(36,.15,6,'#ffd23f'),(60,.05,-4,'#7b6cf6'),(22,.3,10,'#ff9ecd'),(70,.25,-10,'#fff')])+"""
+ """+''.join(f'<svg class="bal" style="left:{x}%" data-d="{d}" data-r="{r}" viewBox="0 0 40 70"><path d="M20 2 C34 2 38 18 34 30 C30 42 24 46 20 48 C16 46 10 42 6 30 C2 18 6 2 20 2z" fill="{c}"/><path d="M20 48 l-3 4 h6z" fill="{c}"/><path d="M20 52 q4 8 -2 18" fill="none" stroke="#fff" stroke-width="1.2"/></svg>' for x,d,r,c in [(10,0,-8,'#ff6b4a'),(36,.15,6,'#ffd23f'),(60,.05,-4,'#7b6cf6'),(22,.3,10,'#ff9ecd'),(70,.25,-10,'#fff')])+"""
  <svg class="base" viewBox="0 0 200 150"><rect x="14" y="10" width="172" height="136" rx="10" fill="#ff6b4a"/><rect x="88" y="10" width="24" height="136" fill="#ffd23f"/><rect x="14" y="10" width="172" height="14" fill="#00000018"/>"""+''.join(f'<circle cx="{x}" cy="{y}" r="5" fill="#ffffff55"/>' for x,y in [(40,50),(150,40),(55,110),(140,118),(165,80),(35,85)])+"""</svg>
  <svg class="lid" viewBox="0 0 200 80"><path d="M100 30 C70 -4 40 4 56 26 C64 36 88 34 100 30 C112 34 136 36 144 26 C160 4 130 -4 100 30z" fill="#ffd23f" stroke="#e0a800" stroke-width="2"/><rect x="4" y="30" width="192" height="40" rx="8" fill="#ff8a6e"/><rect x="88" y="30" width="24" height="40" fill="#ffd23f"/></svg>
 </button>
@@ -241,7 +239,7 @@ P['gift'] = dict(
  let n=0;const box=$('box');
  box.onclick=()=>{if(n>=3)return;n++;box.classList.remove('s1','s2');void box.offsetWidth;
   if(n<3){box.classList.add(n===1?'s1':'s2');tone(n===1?330:440,.12,'square',.12);$('cnt').textContent=n===1?'كمان!':'كمان مرة!'}
-  else{box.classList.add('open');noise(.2,.4,300);tone(600,.25,'triangle',.25,0,1200);$('cnt').textContent='مفاجأة! 🎉';$('hint').textContent='';setTimeout(()=>{cheer();confetti(['#ff6b4a','#ffd23f','#7b6cf6','#ff9ecd','#2bb3a3'])},300);reveal(2200)}};
+  else{box.classList.add('open');if(!still)box.querySelectorAll('.bal').forEach(b=>b.animate([{opacity:0,transform:'translateY(0) rotate(0deg)'},{opacity:1,transform:'translateY(-12vh) rotate(0deg)',offset:.1},{opacity:1,transform:`translateY(-120vh) rotate(${b.dataset.r}deg)`}],{duration:2600,delay:b.dataset.d*1000,easing:'ease-in',fill:'forwards'}));noise(.2,.4,300);tone(600,.25,'triangle',.25,0,1200);$('cnt').textContent='مفاجأة! 🎉';$('hint').textContent='';setTimeout(()=>{cheer();confetti(['#ff6b4a','#ffd23f','#7b6cf6','#ff9ecd','#2bb3a3'])},300);reveal(2200)}};
 """)
 
 # 3) ارمِ الطاقية — طاقية تخرّج، الضيف بيسحبها لفوق أو بيكبس عليها وبتطير مع طواقي كمان
@@ -257,8 +255,6 @@ P['cap'] = dict(
 .capw.fly .cap{animation:toss 1.6s cubic-bezier(.2,.7,.4,1) forwards}
 @keyframes toss{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-150vh) rotate(720deg)}}
 .mini{position:fixed;bottom:-80px;width:60px;opacity:0;pointer-events:none;z-index:30}
-.mini.go{animation:mfly 2.2s ease-out forwards}
-@keyframes mfly{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:1;transform:translate(var(--x),-120vh) rotate(var(--r))}}
 .up{font-size:30px;line-height:1;opacity:.8}
 @media(prefers-reduced-motion:no-preference){.up{animation:bob 1.2s ease-in-out infinite}}
 @keyframes bob{50%{transform:translateY(-8px)}}
@@ -281,7 +277,7 @@ P['cap'] = dict(
  const capw=$('capw');let thrown=false,y0=null;
  const capSVG='<svg viewBox="0 0 260 200"><path d="M70 92 v40 q60 32 120 0 v-40z" fill="#5a6aa8"/><path d="M130 36 L250 82 L130 128 L10 82z" fill="#8090cc" stroke="#f6e7c1" stroke-width="3"/><path d="M130 82 Q190 92 214 104 V150" fill="none" stroke="#d4a63c" stroke-width="5"/></svg>';
  const toss=()=>{if(thrown)return;thrown=true;capw.classList.add('fly');noise(.5,.3,600);tone(300,.6,'sine',.15,0,900);$('hint').textContent='';
-  if(!still)for(let i=0;i<14;i++){const m=document.createElement('div');m.className='mini';m.innerHTML=capSVG;m.style.left=(5+Math.random()*85)+'%';m.style.setProperty('--x',(Math.random()-.5)*200+'px');m.style.setProperty('--r',(Math.random()-.5)*900+'deg');m.style.animationDelay=(Math.random()*.5)+'s';document.body.append(m);requestAnimationFrame(()=>m.classList.add('go'));setTimeout(()=>m.remove(),3200)}
+  if(!still)for(let i=0;i<14;i++){const m=document.createElement('div');m.className='mini';m.innerHTML=capSVG;m.style.left=(5+Math.random()*85)+'%';document.body.append(m);m.animate([{opacity:1,transform:'translate(0,0) rotate(0deg)'},{opacity:1,transform:`translate(${(Math.random()-.5)*200}px,-120vh) rotate(${(Math.random()-.5)*900}deg)`}],{duration:2200,delay:Math.random()*500,easing:'ease-out',fill:'forwards'});setTimeout(()=>m.remove(),3200)}
   setTimeout(()=>{cheer();confetti(['#d4a63c','#f6e7c1','#ffffff','#2a3f78'])},500);reveal(1900)};
  capw.addEventListener('pointerdown',e=>{y0=e.clientY;capw.setPointerCapture(e.pointerId)});
  capw.addEventListener('pointermove',e=>{if(y0!==null&&y0-e.clientY>40){y0=null;toss()}});

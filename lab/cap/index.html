@@ -68,8 +68,6 @@ input[type=text]{width:100%;font:16px var(--fb);padding:12px 14px;border-radius:
 .capw.fly .cap{animation:toss 1.6s cubic-bezier(.2,.7,.4,1) forwards}
 @keyframes toss{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-150vh) rotate(720deg)}}
 .mini{position:fixed;bottom:-80px;width:60px;opacity:0;pointer-events:none;z-index:30}
-.mini.go{animation:mfly 2.2s ease-out forwards}
-@keyframes mfly{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:1;transform:translate(var(--x),-120vh) rotate(var(--r))}}
 .up{font-size:30px;line-height:1;opacity:.8}
 @media(prefers-reduced-motion:no-preference){.up{animation:bob 1.2s ease-in-out infinite}}
 @keyframes bob{50%{transform:translateY(-8px)}}
@@ -141,7 +139,7 @@ input[type=text]{width:100%;font:16px var(--fb);padding:12px 14px;border-radius:
  const capw=$('capw');let thrown=false,y0=null;
  const capSVG='<svg viewBox="0 0 260 200"><path d="M70 92 v40 q60 32 120 0 v-40z" fill="#5a6aa8"/><path d="M130 36 L250 82 L130 128 L10 82z" fill="#8090cc" stroke="#f6e7c1" stroke-width="3"/><path d="M130 82 Q190 92 214 104 V150" fill="none" stroke="#d4a63c" stroke-width="5"/></svg>';
  const toss=()=>{if(thrown)return;thrown=true;capw.classList.add('fly');noise(.5,.3,600);tone(300,.6,'sine',.15,0,900);$('hint').textContent='';
-  if(!still)for(let i=0;i<14;i++){const m=document.createElement('div');m.className='mini';m.innerHTML=capSVG;m.style.left=(5+Math.random()*85)+'%';m.style.setProperty('--x',(Math.random()-.5)*200+'px');m.style.setProperty('--r',(Math.random()-.5)*900+'deg');m.style.animationDelay=(Math.random()*.5)+'s';document.body.append(m);requestAnimationFrame(()=>m.classList.add('go'));setTimeout(()=>m.remove(),3200)}
+  if(!still)for(let i=0;i<14;i++){const m=document.createElement('div');m.className='mini';m.innerHTML=capSVG;m.style.left=(5+Math.random()*85)+'%';document.body.append(m);m.animate([{opacity:1,transform:'translate(0,0) rotate(0deg)'},{opacity:1,transform:`translate(${(Math.random()-.5)*200}px,-120vh) rotate(${(Math.random()-.5)*900}deg)`}],{duration:2200,delay:Math.random()*500,easing:'ease-out',fill:'forwards'});setTimeout(()=>m.remove(),3200)}
   setTimeout(()=>{cheer();confetti(['#d4a63c','#f6e7c1','#ffffff','#2a3f78'])},500);reveal(1900)};
  capw.addEventListener('pointerdown',e=>{y0=e.clientY;capw.setPointerCapture(e.pointerId)});
  capw.addEventListener('pointermove',e=>{if(y0!==null&&y0-e.clientY>40){y0=null;toss()}});
