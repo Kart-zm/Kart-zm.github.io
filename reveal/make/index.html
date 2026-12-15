@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جهّز كشف الجنس · كرت</title>
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="../../brand/kart-profile-gold.png">
+<link rel="icon" href="../../brand/kart-profile-gold.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;min-width:0}
+:root{--bg:#0c0b09;--card:#15130f;--line:#2c2719;--gold:#d8b46a;--ink:#efe6d2;--mute:#9a8f78}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 Tajawal,sans-serif;min-height:100vh}
+header{padding:22px 20px 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font:700 28px 'Aref Ruqaa',serif;color:var(--gold)}
+header p{color:var(--mute);flex:1 1 220px}
+header a{color:var(--gold);font-size:14px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;padding:12px 20px 40px;max-width:1100px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.card h2{font-size:16px;color:var(--gold);margin-bottom:12px}
+.card h2 small{color:var(--mute);font-weight:400}
+label{display:block;margin-bottom:12px;font-size:13px;color:var(--mute)}
+input,textarea,select{display:block;width:100%;margin-top:5px;background:#0f0e0b;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:11px 12px;font:15px Tajawal,sans-serif}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.sx label{margin:0}.sx input{display:none}
+.sx span{display:block;text-align:center;padding:12px 6px;border-radius:12px;border:1px solid var(--line);color:var(--ink);font-weight:700;cursor:pointer}
+.sx input:checked+span{border-color:var(--gold);background:#2a2314}
+.note{color:var(--mute);font-size:13px;margin:-4px 0 12px}
+.b{display:inline-block;padding:12px 18px;border-radius:12px;border:0;background:var(--gold);color:#1a1206;font:700 15px Tajawal,sans-serif;cursor:pointer;text-decoration:none;margin:4px 0 0 6px}
+.b.o{background:none;border:1px solid var(--gold);color:var(--gold)}
+#link{direction:ltr;font-size:12px;color:var(--mute);word-break:break-all;margin-top:10px;background:#0f0e0b;border:1px solid var(--line);border-radius:10px;padding:10px}
+.side{position:sticky;top:12px;align-self:start}
+.ph{width:100%;aspect-ratio:9/18.5;border-radius:34px;border:8px solid #2a251b;overflow:hidden;background:#000}
+.ph iframe{width:100%;height:100%;border:0;background:#fff}
+.side p{color:var(--mute);font-size:13px;text-align:center;margin-top:8px}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}.side{position:static;max-width:340px;margin:auto;width:100%}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<script src="../../assets/gate.js?v=1"></script>
+<header><h1>جهّز كشف الجنس</h1><p>عبّي معلومات الزبون، بتشوف الصفحة قدامك، وبالآخر بتاخذ الرابط.</p><a href="../../make/">← جهّز دعوة</a></header>
+<div class="wrap">
+<form id="f" autocomplete="off" onsubmit="return false">
+ <div class="card"><h2>الجواب</h2>
+  <div class="sx"><label><input type="radio" name="x" value="b"><span>💙 ولد</span></label><label><input type="radio" name="x" value="g" checked><span>💗 بنت</span></label><label><input type="radio" name="x" value=""><span>🎈 لسا (دعوة حفلة)</span></label></div>
+  <p class="note" id="xn"></p>
+  <label>اسم المولود <small>(اختياري، بيطلع بعد الكشف)</small><input id="bn"></label>
+ </div>
+ <div class="card"><h2>النصوص</h2>
+  <label>السطر الصغير فوق<input id="t" value="عندنا خبر حلو 👶"></label>
+  <label>أسماء الأهل <small>(مثلاً: أحمد و سارة)</small><input id="n"></label>
+  <label>الجملة تحت الأسماء<input id="p" value="قرّبت الفرحة، وحابين تعرفوا معنا"></label>
+  <label>رسالة بعد الكشف <small>(اختياري، إذا فاضية بتطلع رسالة جاهزة)</small><input id="msg"></label>
+  <label>رقم واتساب الأهل <small>(للمباركة وتأكيد الحضور)</small><input id="w" inputmode="tel" placeholder="07xxxxxxxx"></label>
+ </div>
+ <div class="card"><h2>الحفلة <small>(اختياري)</small></h2>
+  <div class="row"><label>التاريخ<input id="dt" type="date"></label><label>الساعة<input id="tm" type="time" value="18:00"></label></div>
+  <label>المكان<input id="v"></label>
+  <label>العنوان<input id="a"></label>
+  <label>رابط خرائط جوجل <small>(اختياري)</small><input id="m" dir="ltr"></label>
+ </div>
+ <div class="card"><h2>الرابط</h2>
+  <button class="b" type="button" id="cp">📋 انسخ الرابط</button><a class="b o" id="wa" target="_blank" rel="noopener">ابعته عالواتس</a><button class="b o" type="button" id="new">➕ زبون جديد</button>
+  <div id="link"></div>
+ </div>
+</form>
+<div class="side"><div class="ph"><iframe id="pv" title="معاينة"></iframe></div><p>المعاينة بتتحدث لحالها</p></div>
+</div>
+<script>
+{
+ const $=id=>document.getElementById(id),F=['t','n','p','bn','msg','w','dt','tm','v','a','m'];
+ const b64=u=>{let s='';for(const c of u)s+=String.fromCharCode(c);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+ const pack=async o=>{const j=new TextEncoder().encode(JSON.stringify(o));if(window.CompressionStream){const z=new Uint8Array(await new Response(new Blob([j]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());return 'z'+b64(z)}return 'j'+b64(j)};
+ const phone=p=>{let d=String(p||'').replace(/[^0-9]/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.length===10&&d.startsWith('07'))d='962'+d.slice(1);if(d.length===9&&d.startsWith('7'))d='962'+d;return d};
+ const sx=()=>document.querySelector('input[name=x]:checked').value;
+ const root=new URL('../',location.href).href;
+ const data=()=>{const o={};for(const k of['t','n','p','bn','msg','v','a','m'])if($(k).value.trim())o[k]=$(k).value.trim();const x=sx();if(x)o.x=x;else delete o.bn;
+  const w=phone($('w').value);if(w)o.w=w;if($('dt').value)o.d=$('dt').value+'T'+($('tm').value||'18:00');return o};
+ let url='',t;
+ const upd=async()=>{const x=sx();$('xn').textContent=x?'الضيف بيتوقّع، وبيفجّر البالون، وبيطلعله الجواب.':'ما في جواب بالرابط: الضيف بيبعت توقّعه عالواتس، والجواب بالحفلة.';
+  const o=data();url=root+'?i='+await pack(o);$('link').textContent=url;
+  $('wa').href='https://wa.me/?text='+encodeURIComponent((x?'ولد ولا بنت؟ 🎈 اكبس وفجّر البالون واعرف:\n':'ولد ولا بنت؟ 🎈 شو توقّعك؟\n')+url);
+  const pv=url+(x?'':'');if($('pv').dataset.u!==pv){$('pv').dataset.u=pv;$('pv').src=pv}
+  localStorage.setItem('kart-reveal',JSON.stringify({x,...Object.fromEntries(F.map(k=>[k,$(k).value]))}))};
+ const later=()=>{clearTimeout(t);t=setTimeout(upd,400)};
+ $('f').addEventListener('input',later);$('f').addEventListener('change',later);
+ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('cp').textContent='✓ انسخ'}catch(_){prompt('انسخ الرابط:',url)}setTimeout(()=>$('cp').textContent='📋 انسخ الرابط',1500)};
+ $('new').onclick=()=>{if(!confirm('بدك تبلش لزبون جديد؟ (روابط الزبون القديم بتضل شغالة)'))return;for(const k of['n','bn','msg','w','dt','v','a','m'])$(k).value='';$('t').value='عندنا خبر حلو 👶';$('p').value='قرّبت الفرحة، وحابين تعرفوا معنا';$('tm').value='18:00';upd()};
+ try{const s=JSON.parse(localStorage.getItem('kart-reveal'));if(s){for(const k of F)if(k in s)$(k).value=s[k];const r=document.querySelector(`input[name=x][value="${s.x||''}"]`);if(r)r.checked=true}}catch(_){}
+ upd();
+}
+</script>
+</body>
+</html>

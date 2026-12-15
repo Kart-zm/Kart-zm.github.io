@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ولد ولا بنت؟</title>
+<meta name="claude:search" content="صفحة كشف جنس المولود التفاعلية من كرت: الضيف بيختار توقّعه ولد ولا بنت، وبعدين بيكبس على بالون ذهبي فيه علامة استفهام ثلاث مرات لحد ما ينفجر، فيتلوّن كل شي أزرق أو وردي وتنزل قصاصات احتفال ويطلع الجواب واسم المولود، مع زر مباركة على الواتساب.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="كرت">
+<meta property="og:title" content="ولد ولا بنت؟ 🎈">
+<meta property="og:description" content="اكبس وفجّر البالون واعرف الجواب">
+<meta property="og:image" content="https://kart-zm.github.io/reveal/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marhey:wght@500;700&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#3a3340;--soft:#857b8c;--boy:#4f9be8;--boy2:#bfe0ff;--girl:#ec6f9d;--girl2:#ffd3e3;--gold:#d8ac4f;--card:#ffffffcc;--line:#ece4ea}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{min-height:100vh;color:var(--ink);font:300 16px/1.8 "Readex Pro",Tahoma,sans-serif;overflow-x:clip;background:linear-gradient(160deg,#e3f1ff 0%,#fdf7f1 45%,#ffe6ef 100%);transition:background 1.2s}
+body.boy{background:linear-gradient(170deg,#cfe7ff,#eef7ff 60%,#d9ecff)}
+body.girl{background:linear-gradient(170deg,#ffd9e7,#fff3f7 60%,#ffe1ec)}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+main{max-width:480px;margin:0 auto;padding:34px 20px 50px;text-align:center;position:relative}
+.top{color:var(--soft);margin:0;font-size:15px}
+h1{font:700 clamp(40px,12vw,58px)/1.25 Marhey,sans-serif;margin:4px 0 2px;background:linear-gradient(90deg,var(--boy),#9a8ad8 50%,var(--girl));-webkit-background-clip:text;background-clip:text;color:transparent;padding:.1em .1em}
+h1 i{font-style:normal;font-size:.55em;margin:0 8px;vertical-align:middle}
+.pre{margin:4px 0 0;font-size:17px}
+.q{font:700 30px/1.3 Marhey,sans-serif;margin:26px 0 12px}
+.q b{color:var(--boy)}.q em{color:var(--girl);font-style:normal}
+.guess{display:flex;gap:12px;justify-content:center;margin:0 0 6px}
+.guess button{flex:1;max-width:170px;padding:14px 10px;border-radius:20px;border:2px solid transparent;font:600 18px "Readex Pro",sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.guess .b{background:var(--boy2);color:#1d5a99}.guess .g{background:var(--girl2);color:#a43765}
+.guess button.on{border-color:currentColor;transform:scale(1.05);box-shadow:0 10px 26px #0002}
+.guess button:active{transform:scale(.96)}
+.gnote{min-height:1.8em;color:var(--soft);font-size:14px;margin:0}
+.stage{position:relative;height:380px;margin:18px 0 0;display:flex;align-items:flex-start;justify-content:center}
+#bal{width:185px;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 40%;animation:float 3.2s ease-in-out infinite;touch-action:manipulation;border:0;background:none;padding:0}
+#bal svg{width:100%;height:auto;display:block;overflow:visible;transform-origin:50% 8%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+#bal.shake svg{animation:shake .35s}
+@keyframes float{50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes shake{20%{transform:var(--s) rotate(-6deg)}50%{transform:var(--s) rotate(5deg)}80%{transform:var(--s) rotate(-3deg)}}
+.tap{position:absolute;bottom:6px;left:0;right:0;margin:0;font-weight:600;color:var(--ink)}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:4px}.dots i{width:10px;height:10px;border-radius:50%;background:#0002;transition:background .3s}.dots i.on{background:var(--gold)}
+.res{display:none;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
+.res.on{display:block}
+@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+.res h2{font:700 clamp(54px,17vw,84px)/1.15 Marhey,sans-serif;margin:10px 0 0}
+body.boy .res h2{color:var(--boy)}body.girl .res h2{color:var(--girl)}
+.res .nm{font:700 26px Marhey,sans-serif;margin:6px 0 0}
+.res .msg{font-size:17px;margin:10px 0 0}
+.res .your{display:inline-block;margin:14px 0 0;padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin:22px 0 0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.card h3{font:700 20px Marhey,sans-serif;margin:0 0 6px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 4px}.cd div{background:#fff;border-radius:14px;padding:10px 2px;border:1px solid var(--line)}.cd b{display:block;font:600 24px "Readex Pro";line-height:1.2}.cd small{color:var(--soft);font-size:12px}
+.btn{display:inline-block;margin:10px 4px 0;padding:12px 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;border:0;font-family:inherit;font-size:15px;cursor:pointer}
+.btn.l{background:#fff;color:var(--ink);border:1px solid var(--line)}
+body.boy .btn:not(.l){background:#2f78c8}body.girl .btn:not(.l){background:#d0527f}
+.s{color:var(--soft);margin:0}
+footer{margin-top:30px;color:var(--soft);font-size:13px}
+footer b{color:var(--gold)}
+.demo{font-size:12px;opacity:.8}
+.again{background:none;border:0;color:var(--soft);text-decoration:underline;font:inherit;font-size:13px;margin-top:14px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#bal{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+ <p class="top" id="top"></p>
+ <h1 id="nm"></h1>
+ <p class="pre" id="pre"></p>
+
+ <section id="play">
+  <p class="q">شو توقّعك؟ <b>ولد</b> ولا <em>بنت</em>؟</p>
+  <div class="guess"><button class="b" type="button" data-g="b">💙 ولد</button><button class="g" type="button" data-g="g">💗 بنت</button></div>
+  <p class="gnote" id="gnote"></p>
+  <div class="stage" id="stage">
+   <button id="bal" type="button" aria-label="اكبس على البالون لتفجيره"></button>
+   <div class="tap"><span id="tapT">اكبس عالبالون 3 مرات وفجّره!</span><div class="dots"><i></i><i></i><i></i></div></div>
+  </div>
+ </section>
+
+ <section class="res" id="res" aria-live="polite">
+  <h2 id="ans"></h2>
+  <p class="nm" id="bn"></p>
+  <p class="msg" id="msg"></p>
+  <span class="your" id="your"></span>
+  <div><a class="btn" id="wa" target="_blank" rel="noopener">باركلهم على الواتساب</a><button class="btn l" id="share" type="button">ابعتها لغيرك</button></div>
+  <button class="again" id="again" type="button">شوفها كمان مرة</button>
+ </section>
+
+ <section id="party"></section>
+
+ <footer>صُمّمت بحب من <b>كرت</b><div class="demo" id="demo"></div></footer>
+</main>
+<script>
+{
+ const $=id=>document.getElementById(id);
+ const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const DEMO={t:'عندنا خبر حلو 👶',n:'أحمد و سارة',p:'قرّبت الفرحة، وحابين تعرفوا معنا',x:'g',bn:'',w:''};
+ const fromB64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+ const unpack=async s=>{let u=fromB64(s.slice(1));if(s[0]==='z')u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());return JSON.parse(new TextDecoder().decode(u))};
+
+ // صوت الفرقعة والاحتفال كملف (الآيفون ما بيسكّته على الصامت)
+ const sound=(()=>{const SR=22050,N=SR*2,b=new Float32Array(N);let sd=3;const r=()=>(sd=(sd*16807)%2147483647)/2147483647*2-1;
+  let p=0;for(let k=0;k<SR*.12;k++){const t=k/SR,y=r();p=p*.6+y*.4;b[k]+=p*Math.exp(-t*38)*.9}
+  [[72,.08],[76,.2],[79,.32],[84,.44],[88,.56]].forEach(([n,t])=>{const f=440*Math.pow(2,(n-69)/12),s0=Math.round(t*SR);for(let k=0;s0+k<N;k++){const tt=k/SR;b[s0+k]+=.22*Math.exp(-tt*3)*(Math.sin(2*Math.PI*f*tt)+.4*Math.sin(2*Math.PI*f*2.76*tt)*Math.exp(-tt*5))}});
+  let pk=0;for(const v of b)pk=Math.max(pk,Math.abs(v));const w=new DataView(new ArrayBuffer(44+N*2)),S=(o,x)=>{for(let i=0;i<x.length;i++)w.setUint8(o+i,x.charCodeAt(i))};
+  S(0,'RIFF');w.setUint32(4,36+N*2,true);S(8,'WAVEfmt ');w.setUint32(16,16,true);w.setUint16(20,1,true);w.setUint16(22,1,true);w.setUint32(24,SR,true);w.setUint32(28,SR*2,true);w.setUint16(32,2,true);w.setUint16(34,16,true);S(36,'data');w.setUint32(40,N*2,true);
+  for(let i=0;i<N;i++)w.setInt16(44+i*2,b[i]/pk*.9*32767,true);return URL.createObjectURL(new Blob([w],{type:'audio/wav'}))})();
+
+ const balloon=`<svg viewBox="0 0 200 290"><defs><radialGradient id="bg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff6d8"/><stop offset=".45" stop-color="#e9c46a"/><stop offset="1" stop-color="#b8862d"/></radialGradient></defs><path d="M100 196 q-8 30 6 50 q12 18 -4 42" fill="none" stroke="#b8a9c2" stroke-width="2"/><ellipse cx="100" cy="98" rx="86" ry="98" fill="url(#bg)"/><path d="M92 196 l8 -9 8 9z" fill="#b8862d"/><ellipse cx="66" cy="54" rx="16" ry="28" fill="#fff" opacity=".45" transform="rotate(-24 66 54)"/><text x="100" y="128" text-anchor="middle" font-family="Marhey,sans-serif" font-weight="700" font-size="92" fill="#fff" opacity=".95">؟</text><g fill="#4f9be8"><circle cx="150" cy="40" r="5"/><circle cx="40" cy="150" r="4"/></g><g fill="#ec6f9d"><circle cx="158" cy="140" r="5"/><circle cx="52" cy="30" r="3.5"/></g></svg>`;
+
+ (async()=>{
+  const q=new URLSearchParams(location.search);let D=DEMO,demo=true;
+  if(q.get('i')){try{D=await unpack(q.get('i'));demo=false}catch(e){console.warn(e)}}
+  const boy=D.x==='b',KEY='kart-rv-'+(q.get('i')||'demo').slice(-16);
+  $('top').textContent=D.t||'';$('nm').innerHTML=esc(D.n||'').replace(/ و /,' <i>🤍</i> ');$('pre').textContent=D.p||'';
+  if(demo)$('demo').textContent='نموذج تجريبي: الأسماء وهمية.';
+  document.title=(D.n?D.n+' · ':'')+'ولد ولا بنت؟';
+  $('bal').innerHTML=balloon;
+
+  // التوقّع
+  let guess=localStorage.getItem(KEY+'g')||'';
+  const setG=g=>{guess=g;localStorage.setItem(KEY+'g',g);document.querySelectorAll('.guess button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));$('gnote').textContent=g?(g==='b'?'توقّعت ولد 💙 يلا فجّر البالون!':'توقّعت بنت 💗 يلا فجّر البالون!'):''};
+  document.querySelectorAll('.guess button').forEach(b=>b.onclick=()=>setG(b.dataset.g));if(guess)setG(guess);
+
+  // معلومات الحفلة (اختيارية)
+  if(D.d||D.v){const when=D.d?new Date(D.d):null;
+   const fmt=when?when.toLocaleDateString('ar-JO-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+when.toLocaleTimeString('ar-JO-u-nu-latn',{hour:'numeric',minute:'2-digit'}):'';
+   const map=D.m||(D.v?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([D.v,D.a].filter(Boolean).join(' ')):'');
+   $('party').innerHTML=`<div class="card"><h3>حفلة كشف الجنس</h3>${fmt?`<p class="s">${fmt}</p><div class="cd"><div><b id="dd">0</b><small>يوم</small></div><div><b id="hh">0</b><small>ساعة</small></div><div><b id="mi">0</b><small>دقيقة</small></div><div><b id="ss">0</b><small>ثانية</small></div></div>`:''}${D.v?`<p style="margin:8px 0 0"><strong>${esc(D.v)}</strong></p><p class="s">${esc(D.a)}</p><a class="btn l" href="${esc(map)}" target="_blank" rel="noopener">افتح الموقع على الخريطة</a>`:''}${D.w?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${esc(D.w)}?text=${encodeURIComponent('أكيد جايين على حفلة كشف الجنس 🎈')}">أكّد حضورك</a>`:''}</div>`;
+   if(when){const tk=()=>{let s=Math.max(0,Math.floor((when-new Date())/1000));$('dd').textContent=Math.floor(s/86400);s%=86400;$('hh').textContent=Math.floor(s/3600);s%=3600;$('mi').textContent=Math.floor(s/60);$('ss').textContent=s%60};tk();setInterval(tk,1000)}}
+
+  // بدون جواب بالرابط: صفحة دعوة للحفلة والتوقّع بيروح عالواتس
+  if(!D.x){$('stage').style.display='none';$('gnote').textContent='';
+   document.querySelectorAll('.guess button').forEach(b=>b.onclick=()=>{setG(b.dataset.g);if(D.w)open(`https://wa.me/${D.w}?text=${encodeURIComponent('توقّعي: '+(b.dataset.g==='b'?'ولد 💙':'بنت 💗'))}`,'_blank')});
+   $('gnote').textContent=D.w?'اختار توقّعك وابعته إلهم، والجواب بالحفلة 🎈':'والجواب بالحفلة 🎈';return}
+
+  // البالون
+  let taps=0;const bal=$('bal'),dots=[...document.querySelectorAll('.dots i')];
+  const fx=$('fx'),cx=fx.getContext('2d');
+  const boom=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const dpr=Math.min(2,devicePixelRatio||1);fx.width=innerWidth*dpr;fx.height=innerHeight*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+   const r=bal.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height*.35;
+   const cols=boy?['#4f9be8','#8cc4ff','#2f78c8','#ffffff','#d8ac4f']:['#ec6f9d','#ffb3cf','#d0527f','#ffffff','#d8ac4f'];
+   const P=Array.from({length:220},()=>{const a=Math.random()*Math.PI*2,v=Math.random()*13+4;return{x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:Math.random()*7+4,c:cols[Math.random()*5|0],a:Math.random()*6,s:(Math.random()-.5)*.35,h:Math.random()<.25}});
+   let t=0;const step=()=>{cx.clearRect(0,0,innerWidth,innerHeight);P.forEach(p=>{p.vy+=.28;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;
+    if(p.h){cx.beginPath();const z=p.r*.6;cx.moveTo(0,z);cx.bezierCurveTo(-z*1.6,-z*.4,-z*.6,-z*1.6,0,-z*.5);cx.bezierCurveTo(z*.6,-z*1.6,z*1.6,-z*.4,0,z);cx.fill()}else cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});
+    if(++t<260)requestAnimationFrame(step);else cx.clearRect(0,0,innerWidth,innerHeight)};step()};
+  const show=(anim)=>{document.body.classList.add(boy?'boy':'girl');$('play').style.display='none';
+   $('ans').textContent=boy?'طلع ولد! 💙':'طلعت بنت! 💗';$('bn').textContent=D.bn?(boy?'واسمه ':'واسمها ')+D.bn:'';$('bn').style.display=D.bn?'':'none';
+   $('msg').textContent=D.msg||'مبروك إلنا ولإلكم، وعقبال ما تحملوه بإيديكم 🤍';
+   if(guess){$('your').textContent=guess===D.x?'توقّعك كان صح 🎉':'توقّعك ما زبط هالمرة 😄';$('your').style.display=''}else $('your').style.display='none';
+   if(D.w){$('wa').href=`https://wa.me/${D.w}?text=${encodeURIComponent('ألف مبروك! '+(boy?'الولد 💙':'البنت 💗')+' يتربّى بعزّكم 🤍')}`;$('wa').style.display=''}else $('wa').style.display='none';
+   $('res').classList.add('on');if(anim)boom();scrollTo({top:0,behavior:'smooth'})};
+  bal.onclick=()=>{taps++;dots.forEach((d,i)=>d.classList.toggle('on',i<taps));
+   if(taps<3){const s=1+taps*.1;bal.querySelector('svg').style.setProperty('--s',`scale(${s})`);bal.querySelector('svg').style.transform=`scale(${s})`;bal.classList.remove('shake');void bal.offsetWidth;bal.classList.add('shake');$('tapT').textContent=taps===1?'كمان مرتين!':'كمان وحدة… 😮';if(navigator.vibrate)navigator.vibrate(15);return}
+   try{const a=new Audio(sound);a.play().catch(()=>{})}catch(_){}if(navigator.vibrate)navigator.vibrate([30,40,60]);
+   bal.style.visibility='hidden';localStorage.setItem(KEY+'seen','1');show(true)};
+  $('again').onclick=()=>{taps=0;dots.forEach(d=>d.classList.remove('on'));const sv=bal.querySelector('svg');sv.style.transform='';bal.style.visibility='';$('tapT').textContent='اكبس عالبالون 3 مرات وفجّره!';
+   document.body.classList.remove('boy','girl');$('res').classList.remove('on');$('play').style.display=''};
+  $('share').onclick=async()=>{const u=location.href.split('#')[0];try{if(navigator.share){await navigator.share({title:'ولد ولا بنت؟ 🎈',text:'اكبس وفجّر البالون واعرف 🎈',url:u});return}}catch(_){return}try{await navigator.clipboard.writeText(u);$('share').textContent='انسخ الرابط ✓'}catch(_){}};
+  if(location.hash==='#open')show(false);
+ })();
+}
+</script>
+</body>
+</html>
