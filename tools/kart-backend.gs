@@ -29,6 +29,7 @@ function handle_(p) {
       case 'auth': admin_(p); return { ok: true };
       case 'save': admin_(p); return saveInvite_(p);
       case 'invites': admin_(p); return invites_();
+      case 'del': admin_(p); return delInvite_(p);
       case 'new': admin_(p); return newEvent_();
       case 'upload': admin_(p); event_(p.e); return { ok: true, id: save_(p.e, p.kind || 'file', p) };
       case 'rsvp': return rsvp_(p);
@@ -115,6 +116,16 @@ function saveInvite_(p) {
   for (let i = 1; i < ids.length; i++) if (String(ids[i][0]) === id) { sh.getRange(i + 1, 1, 1, row.length).setValues([row]); return { ok: true }; }
   sh.appendRow(row);
   return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+// حذف دعوة من "دعواتي" بس (الرابط اللي انبعت والردود والألبوم بضلّوا زي ما هم)
+function delInvite_(p) {
+  const id = String(p.id || ''); if (!id) throw new Error('no id');
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const sh = sheet_('الدعوات', INV_HEAD), ids = sh.getRange(1, 1, Math.max(1, sh.getLastRow()), 1).getValues();
+    for (let i = ids.length - 1; i >= 1; i--) if (String(ids[i][0]) === id) sh.deleteRow(i + 1);
+    return { ok: true };
   } finally { lock.releaseLock(); }
 }
 function invites_() {

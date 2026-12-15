@@ -63,7 +63,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
  body.pv .pvb{display:none}
 }
 #svS a{color:var(--gold)}
-.mlist{display:grid;gap:8px;margin-top:10px;max-height:420px;overflow:auto}.mlist button{display:flex;justify-content:space-between;gap:10px;text-align:start;width:100%;padding:11px 13px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff08;color:inherit;font:inherit;cursor:pointer}.mlist button.on{border-color:#d8b56a}.mlist b{font-weight:600}.mlist small{opacity:.65;white-space:nowrap}
+.mlist{display:grid;gap:8px;margin-top:10px;max-height:420px;overflow:auto}.mlist button{display:flex;justify-content:space-between;gap:10px;text-align:start;width:100%;padding:11px 13px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff08;color:inherit;font:inherit;cursor:pointer}.mlist button.on{border-color:#d8b56a}.mlist .mi{display:flex;gap:6px}.mlist .mi .mo{flex:1;min-width:0}.mlist button.mx{width:46px;flex:none;justify-content:center;padding:0;font-size:18px}.mlist button.mx:disabled{opacity:.4}.mlist b{font-weight:600}.mlist small{opacity:.65;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -286,10 +286,14 @@ const saveMine=(x,w=1500)=>{clearTimeout(svT);$('svS').textContent='عم نحف�
  catch(e){$('svS').textContent='⚠️ ما انحفظت على حسابك: '+(e.message==='unknown'?'لازم تحدّث سكربت الخادم':e.message)}},w)};
 const dname=s=>(DESIGNS.find(d=>d[0]===s)||[,s])[1];
 const drawMine=()=>{const q=$('mineQ').value.trim(),L=MINE.filter(m=>!q||String(m.n).includes(q));$('mineN').textContent=MINE.length?'('+MINE.length+')':'';
- $('mineL').innerHTML=L.length?L.map(m=>`<button type="button" data-id="${m.id}" class="${m.id===ST.id?'on':''}"><b></b><small>${dname(m.s)} · ${String(m.d||'').split('T')[0]}</small></button>`).join(''):'<p class="note">'+(MINE.length?'ما في نتيجة':'لسا ما في دعوات محفوظة')+'</p>';
- $('mineL').querySelectorAll('button').forEach((b,i)=>b.querySelector('b').textContent=L[i].n||'—')};
+ $('mineL').innerHTML=L.length?L.map(m=>`<div class="mi"><button type="button" data-id="${m.id}" class="mo ${m.id===ST.id?'on':''}"><b></b><small>${dname(m.s)} · ${String(m.d||'').split('T')[0]}</small></button><button type="button" class="mx" data-x="${m.id}" aria-label="احذف الدعوة" title="احذف">🗑️</button></div>`).join(''):'<p class="note">'+(MINE.length?'ما في نتيجة':'لسا ما في دعوات محفوظة')+'</p>';
+ $('mineL').querySelectorAll('.mo').forEach((b,i)=>b.querySelector('b').textContent=L[i].n||'—')};
 $('mineQ').oninput=drawMine;
-$('mineL').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=MINE.find(x=>x.id===b.dataset.id);if(!m||!m.o||!m.s)return;
+$('mineL').onclick=async e=>{const x=e.target.closest('.mx');if(x){const m=MINE.find(v=>v.id===x.dataset.x);if(!m)return;
+  if(!confirm(`تحذف دعوة "${m.n||'بدون اسم'}" من دعواتي؟\n(الرابط اللي انبعت للزبون بضل شغّال، بس بتختفي من هون)`))return;
+  x.disabled=true;try{await kartCall({a:'del',pass:$('pass').value,id:m.id});MINE=MINE.filter(v=>v.id!==m.id);if(ST.id===m.id){ST.id='';dirty=false;$('svS').textContent='انحذفت من دعواتي'}drawMine()}
+  catch(err){x.disabled=false;alert(err.message==='unknown'?'لازم تحدّث سكربت الخادم أول (الصق ملف kart-backend.gs الجديد واعمل New version)':'ما انحذفت: '+err.message)}return}
+ const b=e.target.closest('.mo');if(!b)return;const m=MINE.find(x=>x.id===b.dataset.id);if(!m||!m.o||!m.s)return;
  fill(m.s,m.o);ST.id=m.id;dirty=false;$('svS').textContent='محفوظة على حسابك ✓';drawMine();upd();scrollTo({top:0,behavior:'smooth'})};
 const loadMine=async()=>{if(!ready()){$('mineL').innerHTML='<p class="note">اكتب كلمة سر كرت بـ ⚙️ إعدادات كرت (تحت) لتبيّن دعواتك هون.</p>';return}try{const r=await kartCall({a:'invites',pass:$('pass').value});MINE=r.rows||[];Object.assign(EV,r.keys||{});localStorage.setItem('kart-events',JSON.stringify(EV));drawMine();upd()}catch(e){$('mineL').innerHTML='<p class="note"></p>';$('mineL').firstChild.textContent='⚠️ '+(e.message==='unknown'?'لازم تحدّث سكربت الخادم (الخطوات بـ PROGRESS.md)':e.message)}};
 $('f').addEventListener('input',e=>{if(!e.target.closest('#mine,#set')){dirty=true;upd()}});
