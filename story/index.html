@@ -46,6 +46,13 @@ input[type=date],input[type=time]{direction:ltr;text-align:right}
 .bar{height:6px;background:#2a2518;border-radius:6px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:var(--gold)}
 .note{font-size:12px;color:var(--mute);margin-top:8px}
 .hide{display:none!important}
+.card h2 small{color:var(--mute);font-weight:400;font-size:12px}
+.b.sm{padding:9px 10px;font-size:13px;margin-top:5px}
+.pics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pics div{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#222}
+.pics img{width:100%;height:100%;object-fit:cover;display:block}
+.pics button{position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;border:0;background:#000b;color:#fff;font:14px/1 Tajawal;cursor:pointer}
+.pics b{position:absolute;bottom:4px;right:6px;color:#fff;font-size:12px;text-shadow:0 1px 3px #000}
 body.embed{background:transparent;overflow:hidden}
 body.embed header,body.embed .wrap>form,body.embed .side>:not(#cv){display:none}
 body.embed .wrap{display:block;padding:0;max-width:none}
@@ -63,10 +70,20 @@ body.embed #cv{position:fixed;left:0;top:16.667vw;width:100vw;height:auto;max-wi
   <label>الجملة قبل الاسم<input id="pre"></label>
   <label>اسم المولود<input id="name"></label>
   <label>سطر تحت الاسم <small>(مثلاً: ابن أحمد وسارة)</small><input id="sub"></label>
-  <div class="row"><label>تاريخ الولادة<input id="dt" type="date"></label><label>الساعة <small>(اختياري)</small><input id="tm" type="time"></label></div>
+  <label>تاريخ الولادة<input id="dt" type="date"></label>
   <label>الدعاء <small>(اختياري)</small><textarea id="dua" rows="2"></textarea></label>
   <div class="chips" id="duas"></div>
-  <label class="tg"><input type="checkbox" id="mus" checked> مع لحن هادئ</label>
+  <label class="tg"><input type="checkbox" id="mus" checked> مع موسيقى</label>
+ </div>
+ <div class="card"><h2>الأغنية <small>(اختياري)</small></h2>
+  <label>أغنية من عند الزبون <small>(MP3 أو M4A · إذا ما اخترت، بنحط لحن كرت الهادئ)</small><input type="file" id="song" accept="audio/*"></label>
+  <div class="row"><label>تبدأ من الثانية <small>(عشان تتخطى المقدمة)</small><input id="ss" type="number" min="0" value="0" inputmode="numeric"></label><label>&nbsp;<button type="button" class="b o sm" id="sx">✕ شيل الأغنية</button></label></div>
+  <p class="note" id="sn"></p>
+ </div>
+ <div class="card"><h2>صور المولود <small>(اختياري · لحد 8 صور)</small></h2>
+  <label>الصور اللي بعتها الزبون <small>(بتطلع بالفيديو بعد الكرت، صورة ورا صورة)</small><input type="file" id="phs" accept="image/*" multiple></label>
+  <div class="pics" id="pics"></div>
+  <p class="note">الصور والأغنية ما بينحفظوا بالمتصفح؛ إذا سكّرت الصفحة بتختارهم من جديد.</p>
   <label class="tg"><input type="checkbox" id="wm" checked> اسم كرت صغير تحت</label>
  </div>
 </form>
@@ -80,7 +97,9 @@ body.embed #cv{position:fixed;left:0;top:16.667vw;width:100vw;height:auto;max-wi
 </div>
 </div>
 <script>
-const $=id=>document.getElementById(id),W=1080,H=1920,DUR=11.5;
+const $=id=>document.getElementById(id),W=1080,H=1920,CARD=11.5,PS=8,PD=3,FADE=.7;
+let PICS=[],SONG=null;
+const DURF=()=>PICS.length?PS+PICS.length*PD+FADE+3.5:CARD;
 const P=new URLSearchParams(location.search),EMBED=P.has('embed');
 if(EMBED)document.body.classList.add('embed');
 
@@ -138,28 +157,58 @@ let K='moon';
 const val=id=>$(id).value.trim();
 const fmtDate=()=>{const d=val('dt');if(!d)return['',''];const[y,m,dd]=d.split('-').map(Number);const dt=new Date(y,m-1,dd);
  const a=new Intl.DateTimeFormat('ar-JO-u-nu-latn',{weekday:'long'}).format(dt)+' '+dd+' '+new Intl.DateTimeFormat('ar-JO-u-nu-latn',{month:'long'}).format(dt)+' '+y;
- const tm=val('tm');let b='';if(tm){const[h,mi]=tm.split(':').map(Number);b=`الساعة ${h%12||12}:${String(mi).padStart(2,'0')} ${h<12?'صباحاً':'مساءً'}`}return[a,b]};
+ return[a,'']};
 const wrap=(txt,max)=>{const tw=c.measureText(txt).width;if(tw>max)max=Math.min(max,tw/Math.ceil(tw/max)+60);const w=txt.split(' ');const L=[];let cur='';for(const x of w){const t=cur?cur+' '+x:x;if(c.measureText(t).width>max&&cur){L.push(cur);cur=x}else cur=t}if(cur)L.push(cur);return L};
 const T=(txt,y,font,color,k,dy=40)=>{if(!txt||k<=0)return;c.globalAlpha=k;c.font=font;c.fillStyle=color;c.fillText(txt,W/2,y+dy*(1-k));c.globalAlpha=1};
-function draw(t){const th=TH[K];
+function drawCard(t,tf=t){const th=TH[K];
  c.setTransform(1,0,0,1,0,0);c.direction='rtl';c.textAlign='center';c.textBaseline='middle';
  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,th.bg[0]);g.addColorStop(1,th.bg[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
  const rg=c.createRadialGradient(W/2,560,40,W/2,560,760);rg.addColorStop(0,'rgba(255,255,255,.18)');rg.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=rg;c.fillRect(0,0,W,H);
- fx(c,K,t);
+ fx(c,K,tf);
  const B="'Readex Pro',Tajawal,sans-serif";
  T(val('top'),300,`400 44px ${B}`,th.soft,ap(t,.3));
- const im=IMG[K];if(im){const k=ap(t,.1,1.3),ow=500,oh=Math.min(ow*im.height/im.width,360),s=.82+.18*k,fy=Math.sin(t*1.3)*10;c.save();c.globalAlpha=k;c.translate(W/2,560+fy);c.scale(s,s);c.drawImage(im,-oh*im.width/im.height/2,-oh/2,oh*im.width/im.height,oh);c.restore()}
+ const im=IMG[K];if(im){const k=ap(t,.1,1.3),ow=500,oh=Math.min(ow*im.height/im.width,360),s=.82+.18*k,fy=Math.sin(tf*1.3)*10;c.save();c.globalAlpha=k;c.translate(W/2,560+fy);c.scale(s,s);c.drawImage(im,-oh*im.width/im.height/2,-oh/2,oh*im.width/im.height,oh);c.restore()}
  T(val('pre'),775,`400 46px ${B}`,th.soft,ap(t,1.3));
  const nm=val('name')||'—';let fs=K==='moon'?180:205;c.font=`700 ${fs}px ${th.ft}`;while(c.measureText(nm).width>920&&fs>90){fs-=10;c.font=`700 ${fs}px ${th.ft}`}
- const kn=ap(t,2.1,1.3);if(kn>0){const off=((t*420)%2600)-1300,fg=c.createLinearGradient(W/2-700+off,0,W/2+700+off,0);fg.addColorStop(0,th.foil[0]);fg.addColorStop(.38,th.foil[1]);fg.addColorStop(.5,th.foil[2]);fg.addColorStop(.62,th.foil[1]);fg.addColorStop(1,th.foil[0]);
+ const kn=ap(t,2.1,1.3);if(kn>0){const off=((tf*420)%2600)-1300,fg=c.createLinearGradient(W/2-700+off,0,W/2+700+off,0);fg.addColorStop(0,th.foil[0]);fg.addColorStop(.38,th.foil[1]);fg.addColorStop(.5,th.foil[2]);fg.addColorStop(.62,th.foil[1]);fg.addColorStop(1,th.foil[0]);
   c.save();c.globalAlpha=kn;c.translate(W/2,975);const sc=.8+.2*kn;c.scale(sc,sc);c.font=`700 ${fs}px ${th.ft}`;c.fillStyle=fg;c.fillText(nm,0,0);c.restore()}
  T(val('sub'),1135,`600 54px ${B}`,th.ink,ap(t,3.1));
  const kl=ap(t,3.7,1);if(kl>0){c.globalAlpha=.6;c.strokeStyle=th.line;c.lineWidth=2;c.beginPath();c.moveTo(W/2-260*kl,1210);c.lineTo(W/2+260*kl,1210);c.stroke();c.globalAlpha=1;c.fillStyle=th.line;c.save();c.translate(W/2,1210);c.rotate(Math.PI/4);c.globalAlpha=kl;c.fillRect(-7,-7,14,14);c.restore();c.globalAlpha=1}
  const[d1,d2]=fmtDate();
- if(d1){T(TH[K].born,1275,`400 42px ${B}`,th.soft,ap(t,4.1));T(d1,1342,`600 58px ${B}`,th.ink,ap(t,4.5));T(d2,1408,`400 44px ${B}`,th.soft,ap(t,4.9))}
- const du=val('dua');if(du){c.font=`400 46px ${B}`;const L=wrap(du,860),k=ap(t,5.6,1.1),y0=(d1?1495:1310);L.slice(0,3).forEach((ln,i)=>T(ln,y0+i*64,`400 46px ${B}`,th.ink,k))}
- if($('wm').checked)T('صُمّم بـ كرت · kart-zm.github.io',1640,`400 28px ${B}`,th.soft,ap(t,6.4)*.75,0);
+ if(d1){T(TH[K].born,1280,`400 44px ${B}`,th.soft,ap(t,4.1));T(d1,1352,`600 60px ${B}`,th.ink,ap(t,4.5))}
+ const du=val('dua');if(du){c.font=`500 64px ${B}`;const L=wrap(du,900),k=ap(t,5.3,1.1),y0=(d1?1490:1320);L.slice(0,3).forEach((ln,i)=>T(ln,y0+i*90,`500 64px ${B}`,th.ink,k))}
+ if($('wm').checked)T('صُمّم بـ كرت · kart-zm.github.io',1790,`400 28px ${B}`,th.soft,ap(t,6.4)*.75,0);
 }
+
+/* ===== الصور ===== */
+const pv=document.createElement('canvas');pv.width=W;pv.height=H;const pc=pv.getContext('2d');
+const rr=(x,a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+function drawPic(i,lt,tf){const th=TH[K],im=PICS[i].im,x=pc;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,th.bg[0]);g.addColorStop(1,th.bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);fx(x,K,tf);
+ x.direction='rtl';x.textAlign='center';x.textBaseline='middle';
+ const nm=val('name');if(nm){let fs=110;x.font=`700 ${fs}px ${th.ft}`;while(x.measureText(nm).width>900&&fs>60){fs-=8;x.font=`700 ${fs}px ${th.ft}`}x.fillStyle=th.foil[1];x.fillText(nm,W/2,215)}
+ const fw=880,fh=1260,fx0=(W-fw)/2,fy0=360,b=18,k=cl(lt/(PD+FADE*2)),z=1.02+.08*k,tilt=(i%2?1:-1)*1.2*Math.PI/180;
+ x.save();x.translate(W/2,fy0+fh/2);x.rotate(tilt);x.translate(-W/2,-(fy0+fh/2));
+ x.shadowColor='rgba(0,0,0,.28)';x.shadowBlur=50;x.shadowOffsetY=18;x.fillStyle='#fff';rr(x,fx0,fy0,fw,fh,38);x.fill();x.shadowColor='transparent';
+ rr(x,fx0+b,fy0+b,fw-2*b,fh-2*b,24);x.clip();
+ const iw=fw-2*b,ih=fh-2*b,s=Math.max(iw/im.width,ih/im.height)*z,dw=im.width*s,dh=im.height*s,px=(i%2?-1:1)*(dw-iw)/2*(k-.5);
+ x.drawImage(im,fx0+b+(iw-dw)/2+px,fy0+b+(ih-dh)/2,dw,dh);x.restore();
+ const sb=val('sub');if(sb){x.font=`600 50px 'Readex Pro',Tajawal,sans-serif`;x.fillStyle=th.ink;x.fillText(sb,W/2,1730)}
+ x.globalAlpha=1}
+function draw(t){const n=PICS.length;if(!n||t<PS){drawCard(Math.min(t,CARD),t);return}
+ const END=PS+n*PD,FULL=7.5;
+ if(t>=END+FADE){drawCard(FULL,t);return}
+ if(t>=END){drawCard(FULL,t);drawPic(n-1,t-PS-(n-1)*PD+FADE,t);c.globalAlpha=1-(t-END)/FADE;c.drawImage(pv,0,0);c.globalAlpha=1;return}
+ const i=Math.floor((t-PS)/PD),lt=t-PS-i*PD;
+ if(lt<FADE){if(i===0)drawCard(Math.min(t,CARD),t);else{drawPic(i-1,lt+PD,t);c.drawImage(pv,0,0)}drawPic(i,lt,t);c.globalAlpha=lt/FADE;c.drawImage(pv,0,0);c.globalAlpha=1}
+ else{drawPic(i,lt,t);c.drawImage(pv,0,0)}}
+const shrink=f=>new Promise(r=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(im.width,im.height)),cc=document.createElement('canvas');cc.width=Math.round(im.width*s);cc.height=Math.round(im.height*s);cc.getContext('2d').drawImage(im,0,0,cc.width,cc.height);URL.revokeObjectURL(u);r({im:cc,src:cc.toDataURL('image/jpeg',.6)})};im.onerror=()=>{URL.revokeObjectURL(u);r(null)};im.src=u});
+const drawPics=()=>{$('pics').innerHTML=PICS.map((p,i)=>`<div><img src="${p.src}" alt=""><b>${i+1}</b><button type="button" data-i="${i}" aria-label="شيل">✕</button></div>`).join('');$('nt').textContent=`الفيديو بياخذ حوالي ${Math.round(DURF()+1)} ثانية ليجهز. خلّي الصفحة مفتوحة لحد ما يخلص.`;t0=performance.now()};
+$('phs').onchange=async e=>{for(const f of [...e.target.files].slice(0,8-PICS.length)){const p=await shrink(f);if(p)PICS.push(p)}e.target.value='';drawPics()};
+$('pics').onclick=e=>{const b=e.target.closest('button');if(b){PICS.splice(+b.dataset.i,1);drawPics()}};
+$('song').onchange=e=>{const f=e.target.files[0];if(!f)return;if(SONG)URL.revokeObjectURL(SONG.url);SONG={url:URL.createObjectURL(f),name:f.name};$('mus').checked=true;$('sn').textContent='🎵 '+f.name;
+ const a=new Audio(SONG.url);a.onloadedmetadata=()=>{$('sn').textContent=`🎵 ${f.name} · ${Math.floor(a.duration/60)}:${String(Math.round(a.duration%60)).padStart(2,'0')}`}};
+$('sx').onclick=()=>{if(SONG)URL.revokeObjectURL(SONG.url);SONG=null;$('song').value='';$('sn').textContent=''};
 
 /* ===== الواجهة ===== */
 const thumbs=$('th');
@@ -171,7 +220,7 @@ const setK=(k,fill)=>{const prevG=TH[K].g;K=k;seed(k);if(EMBED)document.document
  $('duas').innerHTML=th.duas.map(d=>`<button type="button">${d}</button>`).join('')+'<button type="button" data-x>بدون دعاء</button>';save()};
 thumbs.onclick=e=>{const b=e.target.closest('button');if(b)setK(b.dataset.k)};
 $('duas').onclick=e=>{const b=e.target.closest('button');if(b){$('dua').value=b.dataset.x!==undefined?'':b.textContent;save()}};
-const FIELDS=['top','pre','name','sub','dt','tm','dua'];
+const FIELDS=['top','pre','name','sub','dt','dua'];
 const save=()=>{if(EMBED)return;localStorage.setItem('kart-story',JSON.stringify({K,...Object.fromEntries(FIELDS.map(f=>[f,$(f).value])),mus:$('mus').checked,wm:$('wm').checked}))};
 $('f').addEventListener('input',save);
 
@@ -186,7 +235,7 @@ const musicBox=(ctx,dest)=>{const out=ctx.createGain();out.gain.value=.2;out.con
 
 /* ===== الحلقة ===== */
 let t0=performance.now(),recording=false;
-const loop=now=>{let t=(now-t0)/1000;if(!recording&&t>DUR+1.5){t0=now;t=0}draw(Math.min(t,DUR));requestAnimationFrame(loop)};
+const loop=now=>{let t=(now-t0)/1000;const D=DURF();if(!recording&&t>D+1.5){t0=now;t=0}draw(Math.min(t,D));requestAnimationFrame(loop)};
 
 /* ===== تصدير ===== */
 let out=null;
@@ -197,7 +246,12 @@ $('rec').onclick=async()=>{if(!window.MediaRecorder||!cv.captureStream){$('nt').
  const types=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
  const mt=types.find(x=>MediaRecorder.isTypeSupported(x))||'';
  const vs=cv.captureStream(30);let stream=vs,ac=null,stop=null;
- if($('mus').checked){try{ac=new (window.AudioContext||window.webkitAudioContext)();const dest=ac.createMediaStreamDestination();stop=musicBox(ac,dest);stream=new MediaStream([...vs.getVideoTracks(),...dest.stream.getAudioTracks()])}catch(_){}}
+ const DUR=DURF();
+ if($('mus').checked){try{ac=new (window.AudioContext||window.webkitAudioContext)();const dest=ac.createMediaStreamDestination();
+  if(SONG){const a=new Audio(SONG.url);a.loop=true;a.playsInline=true;a.currentTime=Math.max(0,+$('ss').value||0);const src=ac.createMediaElementSource(a),gn=ac.createGain();gn.gain.value=0;src.connect(gn).connect(dest);
+   await a.play();const n0=ac.currentTime;gn.gain.setValueAtTime(0,n0);gn.gain.linearRampToValueAtTime(1,n0+.8);gn.gain.setValueAtTime(1,n0+DUR-1.2);gn.gain.linearRampToValueAtTime(0,n0+DUR+.4);stop=()=>setTimeout(()=>a.pause(),300)}
+  else stop=musicBox(ac,dest);
+  stream=new MediaStream([...vs.getVideoTracks(),...dest.stream.getAudioTracks()])}catch(_){}}
  const rec=new MediaRecorder(stream,mt?{mimeType:mt,videoBitsPerSecond:8e6}:{videoBitsPerSecond:8e6});const parts=[];rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
  $('rec').disabled=true;$('save').classList.add('hide');$('bar').classList.remove('hide');$('nt').textContent='عم نصنع الفيديو… خلّي الصفحة مفتوحة';
  recording=true;t0=performance.now();rec.start(500);
@@ -209,7 +263,7 @@ $('rec').onclick=async()=>{if(!window.MediaRecorder||!cv.captureStream){$('nt').
  $('rec').disabled=false;$('bar').classList.add('hide');$('save').classList.remove('hide');$('rec').textContent='🎬 اصنعه من جديد';
  $('nt').textContent=ext==='mp4'?'جاهز! اكبس "احفظ الفيديو" واختار "حفظ الفيديو" أو ابعثه واتساب.':'جاهز! (صيغة WebM: إذا الجوال ما قبله، جرّب من الآيفون Safari)'};
 $('save').onclick=()=>out&&share(out);
-$('img').onclick=()=>{recording=true;draw(DUR);cv.toBlob(b=>{recording=false;share(new File([b],fname('png'),{type:'image/png'}))},'image/png')};
+$('img').onclick=()=>{recording=true;drawCard(CARD);cv.toBlob(b=>{recording=false;share(new File([b],fname('png'),{type:'image/png'}))},'image/png')};
 
 /* ===== البداية ===== */
 (async()=>{let st={};try{st=JSON.parse(localStorage.getItem('kart-story'))||{}}catch(_){}
@@ -217,7 +271,7 @@ $('img').onclick=()=>{recording=true;draw(DUR);cv.toBlob(b=>{recording=false;sha
  await Promise.all(Object.keys(TH).map(loadOrn));
  const fonts=['Lemonada','Marhey','El Messiri'].map(f=>document.fonts.load(`700 80px "${f}"`)).concat([document.fonts.load(`400 40px "Readex Pro"`),document.fonts.load(`600 40px "Readex Pro"`)]);
  await Promise.race([Promise.all(fonts),new Promise(r=>setTimeout(r,3000))]);
- if(EMBED||!st.K){const th=TH[k0];K=k0;$('name').value=th.demo[0];$('sub').value=th.demo[1];const d=new Date();$('dt').value=d.toISOString().slice(0,10);$('tm').value='04:25';setK(k0,true)}
+ if(EMBED||!st.K){const th=TH[k0];K=k0;$('name').value=th.demo[0];$('sub').value=th.demo[1];const d=new Date();$('dt').value=d.toISOString().slice(0,10);setK(k0,true)}
  else{for(const f of FIELDS)$(f).value=st[f]||'';$('mus').checked=st.mus!==false;$('wm').checked=st.wm!==false;K=st.K;setK(k0,false)}
  Object.keys(TH).forEach(drawThumb);t0=performance.now();requestAnimationFrame(loop)})();
 </script>
