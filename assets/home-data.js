@@ -28,7 +28,8 @@ window.KD=(()=>{
   {id:'reveal',e:'🎈',t:'كشف جنس',sub:'ولد ولا بنت؟ الضيوف بيتوقّعوا وبيفجّروا البالون.',items:[{d:'reveal',n:'Gender Reveal',s:'ولد ولا بنت؟',src:R+'reveal/?embed=1',href:R+'reveal/',v:false}]}];
  const wa=(t='مرحبا، بدي أطلب دعوة من كرت')=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
  // تلفون فيه التصميم الحقيقي (iframe بعرض 400 بيتصغّر على قد الإطار)
- const phone=(x,cls='')=>`<a class="kph ${cls}${x.v?' vip':''}" href="${x.href}" target="_blank" rel="noopener"><div class="kfr">${x.v?'<span class="kvip">VIP</span>':''}<div><iframe data-src="${x.src}" title="${x.n}" tabindex="-1"></iframe></div></div><b>${x.n}</b><small>${x.s}</small>${x.v?'<em>تفاعلية · 35 دينار</em>':''}</a>`;
+ // كل تصميم معلّق مثل لوحة بمعرض: برواز ذهبي، كرتونة عاجية جوّاته بزخرفة بالزوايا، والتلفون بالنص، وتحته لوحة نحاس فيها الاسم
+ const phone=(x,cls='')=>`<a class="kph ${cls}${x.v?' vip':''}" href="${x.href}" target="_blank" rel="noopener"><span class="fm"><span class="mat"><i class="cn"></i><i class="cn"></i><i class="cn"></i><i class="cn"></i><div class="kfr">${x.v?'<span class="kvip">VIP</span>':''}<div><iframe data-src="${x.src}" title="${x.n}" tabindex="-1"></iframe></div></div></span></span><span class="plq"><b>${x.n}</b><small>${x.s}</small></span>${x.v?'<em>تفاعلية · 35 دينار</em>':''}</a>`;
  const ro=new ResizeObserver(es=>es.forEach(e=>{const f=e.target.firstChild;if(f)f.style.transform=`scale(${e.target.clientWidth/400})`}));
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const f=e.target;if(!f.src)f.src=f.dataset.src;io.unobserve(f)}}),{rootMargin:'300px'});
  const mount=root=>root.querySelectorAll('.kfr>div').forEach(b=>{ro.observe(b);const f=b.querySelector('iframe');if(f&&!f.src)io.observe(f)});
