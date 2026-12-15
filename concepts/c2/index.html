@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>كرت · نموذج ج: المعرض (فاتح)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f8f3ec;--card:#ffffff;--ink:#231d2b;--soft:#7a7186;--line:#e9e0d4;--g1:#f3dfa6;--g2:#c9a052;--pink:#ff7aa8;--vio:#8b6cff;--foil:linear-gradient(135deg,#d9b264 0%,#b0832f 45%,#d6ae5c 60%,#8c6420 100%)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16.5px/1.75 Tajawal,sans-serif;overflow-x:clip}
+.gold{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+a{color:inherit}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;pointer-events:none;z-index:0}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px max(5vw,16px);background:#0c0a14b3;-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
+.logo{font:700 32px/1 "Aref Ruqaa",serif;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:16px;background:var(--foil);color:#1a1206;font:800 16px Tajawal;text-decoration:none;border:0;cursor:pointer}
+.btn.s{min-height:40px;padding:0 16px;font-size:14px;border-radius:12px}
+.btn.gl{background:#ffffff10;color:var(--ink);border:1px solid var(--line);font-weight:700}
+
+/* الواجهة: 3 تلفونات مفرودة */
+.hero{position:relative;text-align:center;padding:30px 18px 10px;overflow:hidden}
+.hero .pill{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:999px;background:#ffffff0d;border:1px solid var(--line);font-size:13.5px;color:var(--soft)}
+.hero .pill b{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px #3ddc8433}
+.hero h1{position:relative;font:700 clamp(42px,9vw,80px)/1.15 "Aref Ruqaa",serif;margin:14px 0 10px}
+.hero p{position:relative;color:var(--soft);max-width:40ch;margin:0 auto 22px}
+.hero .row{position:relative;display:flex;gap:10px;justify-content:center}
+.fan{position:relative;height:430px;margin-top:34px;display:flex;justify-content:center;align-items:flex-start}
+.fan .kph{position:absolute;width:190px;transition:transform .6s}
+.fan .kph:nth-child(1){transform:translateX(-118px) translateY(36px) rotate(-11deg)}
+.fan .kph:nth-child(2){z-index:2;width:205px}
+.fan .kph:nth-child(3){transform:translateX(118px) translateY(36px) rotate(11deg)}
+.fan .kph b,.fan .kph small,.fan .kph em{display:none}
+@media(prefers-reduced-motion:no-preference){.fan .kph:nth-child(2){animation:fl 5s ease-in-out infinite}}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.fan:after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,var(--bg));z-index:3}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:760px;margin:-40px auto 0;padding:0 16px;position:relative;z-index:4}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 8px;text-align:center;font-size:13.5px;color:var(--soft);line-height:1.4}
+.stats b{display:block;font-size:22px;color:var(--ink);margin-bottom:2px}
+
+/* المعرض بفلاتر */
+.gal{max-width:1150px;margin:0 auto;padding:60px 16px 20px}
+.hd{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:14px}
+.hd h2{font:800 clamp(26px,5vw,38px)/1.2 Tajawal;margin:0}
+.hd span{color:var(--soft);font-size:14px}
+.chips{position:sticky;top:62px;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 -16px;padding-inline:16px;scrollbar-width:none;background:linear-gradient(var(--bg) 75%,transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:#ffffff08;color:var(--ink);border-radius:12px;padding:8px 14px;font:700 14.5px Tajawal;cursor:pointer;display:flex;gap:6px;align-items:center}
+.chips button i{font-style:normal;font-size:12px;color:var(--soft);background:#ffffff10;border-radius:8px;padding:0 6px}
+.chips button.on{background:var(--ink);color:var(--bg)}.chips button.on i{color:var(--bg);background:#0001}
+.chips button.vipc{border-color:#c9a05266}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 14px;margin-top:10px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}@media(min-width:1000px){.grid{grid-template-columns:repeat(5,1fr)}}
+.kph{display:block;text-decoration:none;animation:in .5s both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.kfr{position:relative;aspect-ratio:9/19;border-radius:30px;padding:7px;background:linear-gradient(160deg,#3a3550,#16131f 40%,#2a2538);box-shadow:0 0 0 1px #ffffff1a,0 24px 50px #0009}
+.kfr>div{width:100%;height:100%;border-radius:24px;overflow:hidden;position:relative;background:#1a1726}
+.kfr iframe{position:absolute;top:0;right:0;width:400px;height:1300px;border:0;transform-origin:top right;pointer-events:none}
+.kph.vip .kfr{background:var(--foil);box-shadow:0 0 0 1px #f3dfa655,0 24px 60px #c9a05233}
+.kvip{position:absolute;top:-10px;left:50%;transform:translateX(-50%);z-index:2;padding:4px 14px;border-radius:999px;background:#0c0a14;color:var(--g1);border:1px solid var(--g2);font:800 11px/1 Tajawal;letter-spacing:3px}
+.kph b{display:block;font:800 16px Tajawal;margin-top:10px}
+.kph small{display:block;color:var(--soft);font-size:13px;line-height:1.45}
+.kph em{display:inline-block;margin-top:5px;font-style:normal;font-size:12px;font-weight:700;color:#1a1206;background:var(--foil);border-radius:8px;padding:1px 8px}
+
+/* كيف + أسعار */
+.sec{max-width:1000px;margin:0 auto;padding:60px 16px 10px}
+.sec h2{font:800 clamp(26px,5vw,38px)/1.2 Tajawal;margin:0 0 18px}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.st div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.st b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#8b6cff26;color:#c9b8ff;font-weight:800}
+.st h3{margin:10px 0 2px;font:800 17px Tajawal}.st p{margin:0;color:var(--soft);font-size:14.5px}
+.seg{display:flex;gap:4px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;width:max-content;margin-bottom:16px}
+.seg button{border:0;background:none;color:var(--soft);padding:8px 16px;border-radius:10px;font:700 14.5px Tajawal;cursor:pointer}.seg button.on{background:#ffffff14;color:var(--ink)}
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;position:relative}
+.pc.top{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--vio),var(--pink)) border-box;border:1.5px solid transparent}
+.pc.vipp{background:linear-gradient(var(--card),var(--card)) padding-box,var(--foil) border-box;border:1.5px solid transparent}
+.pc .tg{position:absolute;top:16px;left:16px;font-size:12px;font-weight:800;padding:2px 10px;border-radius:8px;background:linear-gradient(135deg,var(--vio),var(--pink))}
+.pc h3{margin:0;font:800 18px Tajawal;color:var(--soft)}
+.pc .p{font:800 44px/1.1 Tajawal;margin:6px 0}.pc .p small{font-size:15px;color:var(--soft);font-weight:500}
+.pc ul{list-style:none;margin:10px 0 0;padding:0;font-size:14.5px}
+.pc li{padding:3px 0;display:flex;gap:8px}.pc li:before{content:"✓";color:#3ddc84;font-weight:800}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;padding:14px 18px}
+.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--soft)}.faq details[open] summary:after{content:"−"}
+.faq p{margin:8px 0 0;color:var(--soft);font-size:15px}
+.order{position:relative;overflow:hidden;max-width:1000px;margin:60px 16px 120px;border-radius:28px;padding:44px 20px;text-align:center;background:linear-gradient(135deg,#2a1f4d,#4a1838)}
+@media(min-width:1032px){.order{margin-inline:auto}}
+.order h2{position:relative;font:700 clamp(38px,8vw,60px)/1.2 "Aref Ruqaa",serif;margin:0}
+.order p{position:relative;color:#d9cfee;margin:6px 0 20px}
+.bar{position:fixed;inset:auto 12px max(12px,env(safe-area-inset-bottom));z-index:60;display:flex;gap:8px;padding:8px;border-radius:20px;background:#15121fe6;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);max-width:520px;margin:0 auto;box-shadow:0 20px 40px #0008}
+.bar .btn{flex:1}.bar .wa{background:#25d366;color:#fff;flex:none;width:50px;padding:0}
+.bar .wa svg{width:26px;height:26px}
+
+/* ===== النسخة الفاتحة ===== */
+body{background:radial-gradient(900px 500px at 85% -10%,#fde3ec 0,transparent 60%),radial-gradient(800px 500px at 0% 20%,#ece6ff 0,transparent 55%),var(--bg)}
+.blob{opacity:.32}
+nav{background:#f8f3ecd9;border-bottom:1px solid var(--line)}
+.btn{color:#fff;box-shadow:0 10px 24px #b0832f33}
+.btn.gl{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:0 4px 14px #231d2b0d}
+.hero .pill{background:#fff;box-shadow:0 4px 14px #231d2b0d}
+.stats div,.st div,.pc,.faq details,.seg{box-shadow:0 8px 24px #231d2b0f}
+.kfr{background:linear-gradient(160deg,#2f2a38,#16131c 45%,#2a2532);box-shadow:0 0 0 1px #00000010,0 22px 44px #231d2b33}
+.kfr>div{background:#eee}
+.kvip{background:#231d2b;color:#f0d28a;border-color:#231d2b}
+.kph em{color:#fff}
+.chips{background:linear-gradient(var(--bg) 75%,transparent)}
+.chips button{background:#fff;box-shadow:0 2px 8px #231d2b0a}
+.chips button i{background:#231d2b0d}
+.chips button.on{background:var(--ink);color:#fff}.chips button.on i{color:#fff;background:#ffffff26}
+.st b{background:#8b6cff1a;color:#6a4fe0}
+.pc .tg{color:#fff}
+.pc li:before{color:#1fae5f}
+.fan:after{background:linear-gradient(#f8f3ec00,var(--bg))}
+.order{background:linear-gradient(135deg,#efe7ff,#ffe3ec);border:1px solid var(--line)}
+.order p{color:var(--soft)}
+.bar{background:#ffffffe6;box-shadow:0 16px 36px #231d2b26}
+</style>
+</head>
+<body>
+<nav><a class="logo gold" href="#">كرت</a><a class="btn s gl" href="#prices">الأسعار</a></nav>
+
+<header class="hero">
+ <div class="blob" style="width:320px;height:320px;background:var(--vio);top:-60px;right:-80px"></div>
+ <div class="blob" style="width:300px;height:300px;background:var(--pink);top:240px;left:-120px"></div>
+ <span class="pill"><b></b>جاهزة غالباً بنفس اليوم</span>
+ <h1>دعوتكم<br><span class="gold">بلمسة وحدة</span></h1>
+ <p>أعراس، أعياد ميلاد، تخرّج، مولود وكشف جنس. رابط واحد بتبعثوه لكل الضيوف، وردودهم بتوصلكم عالواتساب.</p>
+ <div class="row"><a class="btn" href="#gal">اختار تصميمك</a><a class="btn gl" href="#how">كيف بتشتغل؟</a></div>
+ <div class="fan" id="fan"></div>
+</header>
+<div class="stats"><div><b>+٣٠</b>تصميم</div><div><b>٥ دنانير</b>بتبلش الأسعار</div><div><b>VIP ✨</b>تصاميم تفاعلية</div></div>
+
+<section class="gal" id="gal">
+ <div class="hd"><h2>التصاميم</h2><span id="cnt"></span></div>
+ <div class="chips" id="chips"></div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section class="sec" id="how">
+ <h2>كيف بتشتغل؟</h2>
+ <div class="st" id="st"></div>
+</section>
+
+<section class="sec" id="prices">
+ <h2>الأسعار</h2>
+ <div class="seg" id="seg"><button class="on" data-p="0">💍 الأعراس</button><button data-p="1">🎉 باقي المناسبات</button></div>
+ <div class="pr" id="pr"></div>
+</section>
+
+<section class="sec faq">
+ <h2>أسئلة بتتكرر</h2>
+ <details><summary>قديش بتاخذ الدعوة لتجهز؟</summary><p>غالباً بنفس اليوم، بعد ما توصلنا الأسماء والتاريخ والقاعة.</p></details>
+ <details><summary>بقدر أعدّل بعد ما تجهز؟</summary><p>أكيد، التعديلات مجانية لحد ما تصير الدعوة زي ما بدكم.</p></details>
+ <details><summary>كيف بتوصلني ردود الضيوف؟</summary><p>كل ضيف بيأكد حضوره من الدعوة وبيوصلكم الرد على الواتساب، وبالباقة الملكية في صفحة فيها كل الردود.</p></details>
+ <details><summary>شو يعني تفاعلية VIP؟</summary><p>دعوات بتتحرك وبيلعب فيها الضيف: بيطرق الباب، بيحك البطاقة، بيطفي الشموع أو بيرمي الطاقية، وبعدين بتنكشف الدعوة.</p></details>
+</section>
+
+<section class="order" id="order">
+ <div class="blob" style="width:260px;height:260px;background:var(--pink);top:-80px;left:-60px;opacity:.35"></div>
+ <h2>يلا نجهّز <span class="gold">كرتك</span></h2>
+ <p>ابعتلنا نوع المناسبة والتاريخ والتصميم اللي عجبك.</p>
+ <a class="btn" id="wa" target="_blank" rel="noopener">راسلنا على واتساب</a>
+</section>
+
+<div class="bar"><a class="btn" href="#gal">اختار تصميمك</a><a class="btn wa" id="fwa" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a></div>
+
+<script src="../kart-data.js"></script>
+<script>
+{
+ const $=id=>document.getElementById(id),K=KD;
+ const all=K.cats.flatMap(c=>c.items.map(x=>Object.assign({c:c.id},x)));
+ const pick=n=>all.find(x=>x.n===n);
+ $('fan').innerHTML=[pick('Make a Wish'),pick('Royal'),pick('Boarding Pass')].map(x=>K.phone(x)).join('');K.mount($('fan'));
+ const F=[{id:'all',t:'الكل',e:''},...K.cats.map(c=>({id:c.id,t:c.t,e:c.e})),{id:'vip',t:'تفاعلية VIP',e:'✨'}];
+ const count=id=>id==='all'?all.length:id==='vip'?all.filter(x=>x.v).length:all.filter(x=>x.c===id).length;
+ $('chips').innerHTML=F.map(f=>`<button data-f="${f.id}"${f.id==='vip'?' class="vipc"':''}>${f.e} ${f.t} <i>${count(f.id)}</i></button>`).join('');
+ const show=id=>{const L=id==='all'?all:id==='vip'?all.filter(x=>x.v):all.filter(x=>x.c===id);
+  $('chips').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f===id));
+  $('grid').innerHTML=L.map(x=>K.phone(x)).join('');K.mount($('grid'));$('cnt').textContent=L.length+' تصميم'};
+ $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;show(b.dataset.f);const g=$('gal').getBoundingClientRect().top;if(g<0)scrollBy({top:g-60,behavior:'smooth'})};
+ show('all');
+ $('st').innerHTML=K.steps.map(([n,t,p],i)=>`<div><b>${i+1}</b><h3>${t}</h3><p>${p}</p></div>`).join('');
+ const card=([n,p,f,t])=>`<div class="pc${t==1?' top':''}${/التفاعلية/.test(n)?' vipp':''}">${t?`<span class="tg">${t==2?'جديد':'الأكثر طلباً'}</span>`:''}<h3>${n}</h3><div class="p">${p} <small>دينار</small></div><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+ const sp=i=>{$('pr').innerHTML=(i?K.plans2:K.plans).map(card).join('');$('seg').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i))};
+ $('seg').onclick=e=>{const b=e.target.closest('button');if(b)sp(+b.dataset.p)};sp(0);
+ $('wa').href=$('fwa').href=K.wa();
+}
+</script>
+</body>
+</html>
