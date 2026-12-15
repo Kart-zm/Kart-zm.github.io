@@ -237,3 +237,4 @@
 - بالصفحة الرئيسية تحت الأعراس (معاينة view=1). زر صفحة التجهيز صار "🎬 فيديو ستوري".
 - (تحديث) تصاميم العرس صارت ورد وزخرفة عربية بدل المناظر: SCN.wed (نقشة star/lattice/zellige/damask بتختفي بالنص، إطار arch/border/scallop، باقات ورد rose2/bouquet حسب th.bq). شعار لكل تصميم drawEmblem/EMB: rings ذبلتين، heart، star8، hearts2، wreath، mihrab، medallion. Royal Night فيه فوانيس معلّقة. الأسماء الجديدة: Ivory Rings, Blush Heart, Royal Night, Burgundy, Sage Wreath, Lilac Mihrab, Peach Medallion (نفس المفاتيح w_*).
 - سعر فيديو العرس والخطوبة 15 دينار (plans2، عليه شارة جديد).
+- (تحديث) الذبلتين والقلبين أكبر والحروف جوّاهم، الشعار أكبر بالنهاية، والـ & بين الاسمين صغيرة بخطين وإلها مسافة (الاسمين 190px على 690 و1000).
