@@ -2,7 +2,7 @@
 const M=require('./make.js');const {record,outro,build,soundsOf,tap,cap,scroll,BASE,TMP,OV}=M;const path=require('path');
 const BD=[['birthday-cake','Cake'],['birthday','Balloons'],['birthday-gold','Gold'],['birthday-space','Space'],['birthday-hero','Super Hero'],['birthday-pixel','Pixel World'],['birthday-doodle','Doodles'],['birthday-forest','Mushroom Forest'],['birthday-castle','Princess Castle'],['birthday-dino','Dinosaurs'],['birthday-cars','Race Cars'],['birthday-mermaid','Mermaid']];
 const R={};
-const BD_OUT=['دعوة عيد ميلاد بتتحرك وبتغنّي 🎂','بـ <b>10</b> دنانير بس'];
+const BD_OUT=['دعوة عيد ميلاد بتتحرك وبتغنّي 🎂',''];// بدون أسعار بالفيديوهات
 
 // عيد ميلاد: الظرف مسكّر ← كبسة ← الدعوة بحركتها وموسيقاها ← نزول ← بطاقة كرت
 const bdayKey=k=>'bday-'+(k==='birthday'?'balloons':k.replace('birthday-',''));
@@ -23,7 +23,7 @@ async function tune(kind){if(tunes[kind])return tunes[kind];
  return tunes[kind]=m.sounds.find(s=>s.file).file}
 
 // كشف الجنس: التوقّع ← 3 كبسات عالبالون ← بينفجر وبيطلع الجواب
-const RV_OUT=['كشف جنس المولود 🎈<br>الضيوف بيتوقّعوا وبيفجّروا البالون','بـ <b>10</b> دنانير'];
+const RV_OUT=['كشف جنس المولود 🎈<br>الضيوف بيتوقّعوا وبيفجّروا البالون',''];
 for(const x of ['g','b'])R['reveal-'+(x==='g'?'girl':'boy')]=async name=>{
  const D={t:'عندنا خبر حلو 👶',n:'أحمد و سارة',p:'قرّبت الفرحة، وحابين تعرفوا معنا',x,bn:x==='g'?'لين':'آدم'};
  const i='j'+Buffer.from(JSON.stringify(D)).toString('base64url');
@@ -45,7 +45,7 @@ async function storyFrames(k,dir,sec,start=0){fs.rmSync(dir,{recursive:true,forc
  for(let i=0;i<n;i++){const d=await p.evaluate(t=>{draw(Math.min(t,DUR));return document.getElementById('cv').toDataURL('image/jpeg',.93)},start+i/M.FPS);
   fs.writeFileSync(path.join(dir,`f${String(i).padStart(5,'0')}.jpg`),Buffer.from(d.split(',')[1],'base64'))}
  await b.close();return {dir,n,sounds:[]}}
-const ST_OUT=['فيديو ستوري لإعلان المولود 👶<br>بالاسم والتاريخ والدعاء','بـ <b>10</b> دنانير'];
+const ST_OUT=['فيديو ستوري لإعلان المولود 👶<br>بالاسم والتاريخ والدعاء',''];
 for(const [k,n] of ST)R['story-'+k]=async name=>{
  const s={meta:await storyFrames(k,path.join(TMP,name),13)};const o=await outro('story',...ST_OUT,'light');
  build(name,[s,o],[{file:await tune('box'),at:0,loop:true,vol:.9,fin:.3}])};
@@ -68,13 +68,51 @@ R['envelopes']=async name=>{const segs=[];
    await cap(p,i===0?'دعوتك بظرف مختوم 💌<small>'+n+'</small>':n);await R.play(i===0?1500:500);await tap(p,R,'#env');await R.play(i===0?2200:1700);
    if(i===ENV.length-1)await R.play(1500)}});
   segs.push({meta:m})}
- segs.push(await outro('env','دعوات إلكترونية بتنفتح من الظرف 💌<br>أعراس · خطوبات · أعياد ميلاد · تخرّج','من <b>7</b> دنانير'));
+ segs.push(await outro('env','دعوات إلكترونية بتنفتح من الظرف 💌<br>أعراس · خطوبات · أعياد ميلاد · تخرّج',''));
  build(name,segs,[{file:await tune('box'),at:0,loop:true,vol:1,fin:.3}])};
 
 // مونتاج: تصاميم فيديو المولود الأربعة
 R['story-all']=async name=>{const segs=[];
  for(const [i,[k]] of ST.entries()){const m=await storyFrames(k,path.join(TMP,name+'-'+i),i===0?7.5:2.8,i===0?0:6.2);segs.push({meta:m})}
  segs.push(await outro('story',...ST_OUT,'light'));build(name,segs,[{file:await tune('box'),at:0,loop:true,vol:.9,fin:.3}])};
+
+// أعراس وتخرّج: نفس فكرة عيد الميلاد، والموسيقى (لحن علبة كرت) من الدعوة نفسها
+const MU='j'+Buffer.from(JSON.stringify({mu:'box',l:2})).toString('base64url');
+const WED=[['ivory','Ivory'],['olive','Olive'],['noir','Royal'],['midnight','Midnight'],['blush','Blush']];
+const GR=[['grad-tawjihi','Tawjihi'],['graduation','Burgundy'],['grad-rose','Rose Gold'],['grad-diploma','Diploma']];
+const WED_OUT=['دعوة زفاف بتنفتح من الظرف 💌<br>الأسماء والعدّاد والموقع وتأكيد الحضور',''];
+const GR_OUT=['دعوة تخرّج تليق بالنجاح 🎓<br>توجيهي · جامعة · ماجستير',''];
+const invite=(k,n,title,out,key)=>async name=>{
+ const seg=await record({url:`${BASE}/${k}/?i=${MU}`,out:path.join(TMP,name),init:OV,run:async(p,R)=>{
+  await cap(p,title+'<small>'+n+' · من كرت</small>');await R.play(2200);
+  await tap(p,R,'#env');await R.play(900);await cap(p,'');await R.play(3800);
+  await scroll(p,7000,1);await R.play(7800)}});
+ const s={meta:seg};const o=await outro(key,...out);build(name,[s,o],soundsOf(s,0,{until:undefined}))};
+for(const [k,n] of WED)R['wed-'+n.toLowerCase()]=invite(k,n,'دعوة زفاف 💍',WED_OUT,'wed');
+for(const [k,n] of GR)R['grad-'+n.toLowerCase().replace(' ','-')]=invite(k,n,'دعوة تخرّج 🎓',GR_OUT,'grad');
+
+// التصاميم التفاعلية VIP: كل وحدة بحركتها (طرق، كشط، شموع، هدية، طاقية، ختم...)
+const VIP_OUT=['دعوة تفاعلية VIP ✨<br>الضيف بيلعب فيها قبل ما تنكشف',''];
+const drag=async(p,R,sel)=>{const b=await p.evaluate(s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.left,r.top,r.width,r.height]},sel);
+ // الكشط دايرة: بنبلّش من النص وبنمشي زقزاق جوّا المربع اللي بقلبها
+ const cx=b[0]+b[2]/2,cy=b[1]+b[3]/2,h=b[2]*.36;await p.mouse.move(cx,cy);await p.mouse.down();
+ for(let k=0;k<=16;k++){await p.mouse.move(cx+(k%2?h:-h),cy-h+2*h*(k/16),{steps:3});await R.play(34)}
+ await p.mouse.up()};
+const VIP={
+ door:['Damascene Door','دعوة زفاف 💍',async(p,R)=>{await R.play(1800);await cap(p,'');await tap(p,R,'#knock');await R.play(6500);await scroll(p,6000,.8);await R.play(6600)}],
+ scratch:['Scratch & Reveal','احفظوا الموعد 💍',async(p,R)=>{await R.play(1600);await cap(p,'');for(const i of [0,1,2]){await drag(p,R,`#sc${i} canvas`);await R.play(300)}await R.play(3500);await scroll(p,5000,.8);await R.play(5400)}],
+ ticket:['Boarding Pass','دعوة زفاف ✈️',async(p,R)=>{await R.play(4200);await cap(p,'');await scroll(p,3500,.55);await R.play(3800);await tap(p,R,'#board').catch(()=>{});await R.play(4000);await scroll(p,3000,1);await R.play(3300)}],
+ story:['Story','دعوة زفاف 💍',async(p,R)=>{await R.play(2200);await cap(p,'');await R.play(14000)}],
+ candles:['Make a Wish','عيد ميلاد 🎂',async(p,R)=>{await R.play(1600);await cap(p,'');const n=await p.evaluate(()=>document.querySelectorAll('.wick').length);
+  for(let i=0;i<n;i++){await tap(p,R,`.wick[data-i="${i}"]`);await R.play(450)}await R.play(4800);await scroll(p,5000,.8);await R.play(5400)}],
+ gift:['Surprise Gift','عيد ميلاد 🎁',async(p,R)=>{await R.play(1600);await cap(p,'');for(let i=0;i<3;i++){await tap(p,R,'#box');await R.play(700)}await R.play(4800);await scroll(p,5000,.8);await R.play(5400)}],
+ cap:['Cap Toss','تخرّج 🎓',async(p,R)=>{await R.play(1800);await cap(p,'');await tap(p,R,'#capw');await R.play(5500);await scroll(p,5000,.8);await R.play(5400)}],
+ scroll:['The Scroll','تخرّج 🎓',async(p,R)=>{await R.play(1800);await cap(p,'');await tap(p,R,'#seal');await R.play(3200);
+  if(await p.evaluate(()=>{const g=document.getElementById('go');return g&&!g.hidden}))await tap(p,R,'#go');await R.play(3500);await scroll(p,5000,.8);await R.play(5400)}]};
+for(const [k,[n,title,run]] of Object.entries(VIP))R['vip-'+k]=async name=>{
+ const seg=await record({url:`${BASE}/lab/${k}/`,out:path.join(TMP,name),init:OV,run:async(p,R)=>{await p.addStyleTag({content:'.demo{display:none!important}'});await cap(p,title+'<small>'+n+' · VIP · من كرت</small>');await run(p,R)}});
+ const s={meta:seg};const o=await outro('vip',...VIP_OUT);
+ build(name,[s,o],[{file:await tune(/عيد ميلاد/.test(title)?'hb':'box'),at:0,loop:true,vol:.8,fin:.4},...soundsOf(s,0,{vol:1})])};
 
 module.exports=R;
 if(require.main===module)(async()=>{let a=process.argv.slice(2);if(a[0]==='all')a=Object.keys(R);if(a[0]==='list'){console.log(Object.keys(R).join('\n'));return}
