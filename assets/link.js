@@ -5,8 +5,11 @@ window.KART=(()=>{
   ['birthday-cake','Cake','bg'],['birthday','Balloons','bg'],['birthday-gold','Gold (رقم العمر)','bg'],['birthday-space','Space','bb'],
   ['birthday-hero','Super Hero','bb'],['birthday-pixel','Pixel World','bb'],['birthday-doodle','Doodles','bg'],['birthday-forest','Mushroom Forest','bb'],['birthday-castle','Princess Castle','bg'],
   ['birthday-dino','Dinosaurs','bb'],['birthday-cars','Race Cars','bb'],['birthday-mermaid','Mermaid','bg'],
-  ['grad-tawjihi','Tawjihi','t'],['graduation','Burgundy','g'],['grad-rose','Rose Gold','g'],['grad-diploma','Diploma','g']];
- const GROUPS=[['أعراس وخطوبات',['noir','ivory','olive','midnight','blush']],['أعياد ميلاد',['birthday-cake','birthday','birthday-gold','birthday-space','birthday-hero','birthday-pixel','birthday-doodle','birthday-forest','birthday-castle','birthday-dino','birthday-cars','birthday-mermaid']],['تخرّج',['grad-tawjihi','graduation','grad-rose','grad-diploma']]];
+  ['grad-tawjihi','Tawjihi','t'],['graduation','Burgundy','g'],['grad-rose','Rose Gold','g'],['grad-diploma','Diploma','g'],
+  // التفاعلية (lab/): العنصر الرابع = الجملة الافتتاحية الخاصة بالتصميم
+  ['lab/door','Damascus Door','w','على صوت النافورة وريحة الياسمين، ندعوكم لحضور حفل زفاف'],['lab/scratch','Scratch & Reveal','e','عندنا خبر حلو، وبدنا تكونوا أول الناس'],
+  ['lab/ticket','Boarding Pass','w','تذكرتك جاهزة لأجمل رحلة'],['lab/story','Story','w','يتشرّفون بدعوتكم لحضور حفل زفافهم']];
+ const GROUPS=[['أعراس وخطوبات',['noir','ivory','olive','midnight','blush','lab/door','lab/scratch','lab/ticket','lab/story']],['أعياد ميلاد',['birthday-cake','birthday','birthday-gold','birthday-space','birthday-hero','birthday-pixel','birthday-doodle','birthday-forest','birthday-castle','birthday-dino','birthday-cars','birthday-mermaid']],['تخرّج',['grad-tawjihi','graduation','grad-rose','grad-diploma']]];
  // المناسبة: [الاسم، نوع الدعوة، الجملة الافتتاحية، نص العدّاد، شخص واحد؟]
  const OCC={
   w:['زفاف','دعوة زفاف','يتشرّفون بدعوتكم لحضور حفل الزفاف','باقي على الفرح',0],

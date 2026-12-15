@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دعوة رحلة العمر</title>
 <meta name="claude:search" content="دعوة عرس إلكترونية على شكل بطاقة صعود طائرة اسمها رحلة العمر: من مطار العزوبية إلى القفص الذهبي، فيها أسماء العروسين كركاب، والبوابة هي القاعة، والمقعد باسم الضيف، وطائرة تطير على مسار منقّط، وكود باركود، وعند قطع الكعب يظهر تأكيد الحجز والحضور. سماء زرقاء وغيوم.">
+<meta property="og:title" content="دعوتك وصلت 💌">
+<meta property="og:description" content="اضغط لفتح الدعوة وتأكيد الحضور">
+<meta property="og:image" content="https://kart-zm.github.io/brand/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -73,7 +77,7 @@ input[type=text]{width:100%;font:16px "IBM Plex Sans Arabic",sans-serif;padding:
 <body>
 <div class="clouds" aria-hidden="true" id="clouds"></div>
 <main>
- <div class="top"><p>تذكرتك جاهزة لأجمل رحلة</p><h1>رحلة العمر</h1></div>
+ <div class="top"><p data-to hidden style="font-weight:700"></p><p data-f="p">تذكرتك جاهزة لأجمل رحلة</p><h1>رحلة العمر</h1></div>
  <article class="pass">
   <div class="head"><b>طيران كرت</b><span>BOARDING PASS</span></div>
   <div class="route">
@@ -82,12 +86,12 @@ input[type=text]{width:100%;font:16px "IBM Plex Sans Arabic",sans-serif;padding:
     <svg class="plane" id="plane" viewBox="0 0 24 24"><g transform="translate(24 0) scale(-1 1)"><path d="M2 13l8-1 5-8h3l-3 8 5 0 2-3h2l-1 4 1 4h-2l-2-3h-5l3 8h-3l-5-8-8-1z" fill="#ff6a4d"/></g></svg></div>
    <div class="city"><b>LUV</b><small>القفص الذهبي</small></div>
   </div>
-  <div class="who"><small>الركّاب</small><p>زيد و ميرا</p></div>
+  <div class="who"><small>الركّاب</small><p data-f="who">زيد و ميرا</p></div>
   <div class="grid">
-   <div><small>التاريخ</small><b>السبت 21/8/2027</b></div>
-   <div><small>الصعود</small><b>7:30 مساءً</b></div>
-   <div><small>الرحلة</small><b dir="ltr">KR 2108</b></div>
-   <div class="w2"><small>البوابة</small><b>قاعة السحاب، عمّان</b></div>
+   <div><small>التاريخ</small><b data-f="wdmy">السبت 21/8/2027</b></div>
+   <div><small>الصعود</small><b data-f="time">7:30 مساءً</b></div>
+   <div><small>الرحلة</small><b dir="ltr" data-f="flight">KR 2108</b></div>
+   <div class="w2"><small>البوابة</small><b data-f="place">قاعة السحاب، عمّان</b></div>
    <div><small>المقعد</small><b id="seat">ضيف شرف</b></div>
    <div class="w2"><small>المسافر</small><b id="pax">أنت</b></div>
    <div><small>الدرجة</small><b>VIP</b></div>
@@ -95,7 +99,7 @@ input[type=text]{width:100%;font:16px "IBM Plex Sans Arabic",sans-serif;padding:
   <div class="tear"><i></i></div>
   <div class="stub" id="stub">
    <div class="bar" id="bar" aria-hidden="true"></div>
-   <p class="code">KART · ZM · 21082027</p>
+   <p class="code" data-f="code">KART · ZM · 21082027</p>
    <button id="board">اقطع التذكرة وأكّد حجزك</button>
   </div>
  </article>
@@ -105,13 +109,16 @@ input[type=text]{width:100%;font:16px "IBM Plex Sans Arabic",sans-serif;padding:
   <p>اكتب اسمك وخلينا نحجزلك مكانك</p>
   <form id="f"><label for="nm">الاسم</label><input type="text" id="nm" required placeholder="اكتب اسمك"><div style="height:12px"></div><button type="submit">تأكيد الصعود</button></form>
   <p class="ok" id="ok"></p>
-  <a class="map" href="https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%85%D8%A7%D9%86" target="_blank" rel="noopener">موقع البوابة على الخريطة</a>
+  <a class="map" data-map href="https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%85%D8%A7%D9%86" target="_blank" rel="noopener">موقع البوابة على الخريطة</a>
  </section>
 
  <p class="cdt">باقي على الإقلاع</p>
  <div class="cd"><div><b id="dd">0</b><small>يوم</small></div><div><b id="hh">0</b><small>ساعة</small></div><div><b id="mm">0</b><small>دقيقة</small></div><div><b id="ss">0</b><small>ثانية</small></div></div>
  <p class="demo">نموذج تجريبي من مختبر كرت: الأسماء والمكان والتاريخ وهمية.</p>
 </main>
+<script src="../../assets/link.js?v=39b1411e"></script>
+<script src="../../assets/api.js?v=0e91be07"></script>
+<script src="../../assets/lab.js?v=7f1983a3"></script>
 <script>
 {
  const $=id=>document.getElementById(id);
@@ -122,9 +129,9 @@ input[type=text]{width:100%;font:16px "IBM Plex Sans Arabic",sans-serif;padding:
  const lay=()=>{const b=$('path'),w=b.clientWidth,h=b.clientHeight,d=`M${w-8} ${h-14} Q ${w/2} -6 8 ${h-14}`;$('ps').setAttribute('viewBox',`0 0 ${w} ${h}`);$('pp').setAttribute('d',d);$('pe').setAttribute('cx',8);$('pe').setAttribute('cy',h-14);const o=$('ps').querySelector('circle');o.setAttribute('cx',w-8);o.setAttribute('cy',h-14);$('plane').style.offsetPath=`path("${d}")`};
  lay();const ro=new ResizeObserver(lay);ro.observe($('path'));
  $('board').onclick=()=>{$('stub').classList.add('gone');setTimeout(()=>{$('stub').remove();document.querySelector('.tear').style.marginBottom='0'},1100);$('conf').classList.add('on');setTimeout(()=>$('conf').scrollIntoView({behavior:'smooth',block:'center'}),500)};
- $('f').addEventListener('submit',e=>{e.preventDefault();const n=$('nm').value.trim();$('seat').textContent='محجوز ✓';$('pax').textContent=n;$('ok').textContent=`تم حجز مقعدك يا ${n}، نشوفك على متن الرحلة!`;$('ok').classList.add('on');$('f').style.display='none'});
+ $('f').addEventListener('submit',e=>{e.preventDefault();const n=$('nm').value.trim();$('seat').textContent='محجوز ✓';$('pax').textContent=n;$('ok').textContent=`تم حجز مقعدك يا ${n}، نشوفك على متن الرحلة!`;window.LAB&&LAB.rsvp($('ok'),n,true,'map');$('ok').classList.add('on');$('f').style.display='none'});
  const when=new Date(2027,7,21,19,30);
- const tick=()=>{let s=Math.max(0,Math.floor((when-new Date())/1000));$('dd').textContent=Math.floor(s/86400);s%=86400;$('hh').textContent=Math.floor(s/3600);s%=3600;$('mm').textContent=Math.floor(s/60);$('ss').textContent=s%60};
+ const tick=()=>{let s=Math.max(0,Math.floor(((window.LAB_WHEN||when)-new Date())/1000));$('dd').textContent=Math.floor(s/86400);s%=86400;$('hh').textContent=Math.floor(s/3600);s%=3600;$('mm').textContent=Math.floor(s/60);$('ss').textContent=s%60};
  tick();setInterval(tick,1000);
 }
 </script>
