@@ -2,7 +2,7 @@
 const M=require('./make.js');const {record,outro,build,soundsOf,tap,cap,scroll,BASE,TMP,OV}=M;const path=require('path');
 const BD=[['birthday-cake','Cake'],['birthday','Balloons'],['birthday-gold','Gold'],['birthday-space','Space'],['birthday-hero','Super Hero'],['birthday-pixel','Pixel World'],['birthday-doodle','Doodles'],['birthday-forest','Mushroom Forest'],['birthday-castle','Princess Castle'],['birthday-dino','Dinosaurs'],['birthday-cars','Race Cars'],['birthday-mermaid','Mermaid']];
 const R={};
-const BD_OUT=['دعوة عيد ميلاد بتتحرك وبتغنّي 🎂<br>12 تصميم للولاد والبنات','بـ <b>7</b> دنانير بس'];
+const BD_OUT=['دعوة عيد ميلاد بتتحرك وبتغنّي 🎂','بـ <b>7</b> دنانير بس'];
 
 // عيد ميلاد: الظرف مسكّر ← كبسة ← الدعوة بحركتها وموسيقاها ← نزول ← بطاقة كرت
 const bdayKey=k=>'bday-'+(k==='birthday'?'balloons':k.replace('birthday-',''));
