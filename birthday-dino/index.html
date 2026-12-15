@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوتك وصلت 💌</title>
+<meta name="claude:search" content="نموذج دعوة عيد ميلاد إلكترونية للأطفال بطابع الديناصورات، فيها ديناصور أخضر لطيف برقبة طويلة وبركان وبيضة وأوراق نخيل، وظرف مختوم ينفتح عند الضغط، واسم الطفل بخط عريض وعدّاد تنازلي وموقع وتأكيد حضور.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="كرت">
+<meta property="og:title" content="دعوتك وصلت 💌">
+<meta property="og:description" content="اضغط لفتح الدعوة وتأكيد الحضور">
+<meta property="og:image" content="https://kart-zm.github.io/birthday-dino/og.jpg?v=0">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/invite.css?v=923c0e5a">
+<style>
+:root{color-scheme:light;--bg:#f4f8e9;--ink:#2f3a1f;--soft:#6f7b58;--accent:#f2852d;--foil:linear-gradient(135deg,#7cc24f,#3f8f2a);--card:#ffffff;--line:#dfe8c9;--stage:linear-gradient(180deg,#fde8c4 0,#e9f3d4 70%,#cfe3a8 100%);--env:#7cc24f;--env2:#6cb43f;--env3:#8ad05c;--paper:#fff;--seal:radial-gradient(circle at 40% 35%,#ffb15e,#f2852d);--seal-ink:#fff;--env-line:#fff;--f-title:Lalezar,sans-serif;--f-body:"Readex Pro",Tahoma,sans-serif;--w-body:300;--w-title:400;--btn:#f2852d;--btn-ink:#fff;--r:20px;--f-num:Lalezar,sans-serif;--names:clamp(62px,19vw,100px);}
+body{background:linear-gradient(180deg,#fde8c4 0,#f4f8e9 420px)}.fam{color:var(--ink);font-size:17px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const DINO=(()=>{const lf=(x,y,a,s)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 0 C20 -14 50 -14 70 0 C50 -4 20 -4 0 0Z" fill="#3f8f2a"/>${[12,24,36,48,60].map(t=>`<path d="M${t} -3 l-6 -9 M${t} -3 l-4 8" stroke="#3f8f2a" stroke-width="5" stroke-linecap="round"/>`).join('')}</g>`;
+return `<svg class="orn" viewBox="0 0 280 210"><path d="M18 120 L52 58 L66 66 L76 56 L110 120Z" fill="#b5835a"/><path d="M52 58 L60 70 L66 64 L72 70 L76 56 L66 50Z" fill="#f2852d"/><circle cx="58" cy="40" r="7" fill="#d9d2c4"/><circle cx="70" cy="30" r="9" fill="#e6e0d4"/>
+<ellipse cx="140" cy="198" rx="120" ry="8" fill="#cfe3a8"/>
+<path d="M82 150 C58 156 36 148 20 134 C34 160 58 172 92 168Z" fill="#6cc04a"/>
+${[96,116,160,176].map(x=>`<rect x="${x}" y="164" width="18" height="32" rx="8" fill="#5aae3c"/>`).join('')}
+<ellipse cx="136" cy="150" rx="62" ry="36" fill="#6cc04a"/><ellipse cx="140" cy="164" rx="44" ry="16" fill="#b9e39a"/>
+<path d="M168 136 C180 112 186 84 196 62 L216 70 C206 94 198 122 192 150Z" fill="#6cc04a"/><ellipse cx="210" cy="60" rx="22" ry="15" fill="#6cc04a"/>
+<circle cx="216" cy="55" r="3.5" fill="#2f3a1f"/><circle cx="217" cy="54" r="1.2" fill="#fff"/><path d="M212 67 q8 5 16 -2" stroke="#2f3a1f" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="222" cy="64" r="3" fill="#ff9fb0" opacity=".7"/>
+${[[92,124],[112,114],[134,110],[156,114],[176,122],[190,96],[198,78]].map(([x,y])=>`<path d="M${x-7} ${y+4} L${x} ${y-9} L${x+7} ${y+4}Z" fill="#f2852d"/>`).join('')}
+<circle cx="118" cy="140" r="6" fill="#5aae3c"/><circle cx="146" cy="132" r="5" fill="#5aae3c"/><circle cx="160" cy="150" r="4" fill="#5aae3c"/>
+<g transform="translate(244 176)"><path d="M-16 4 C-16 -20 -6 -30 0 -30 C6 -30 16 -20 16 4 C16 18 -16 18 -16 4Z" fill="#fff6e2"/><path d="M-16 -4 l7 -6 6 6 6 -6 6 6 7 -6" stroke="#d8c7a4" stroke-width="2" fill="none"/><circle cx="-6" cy="6" r="3" fill="#a6d98a"/><circle cx="6" cy="-14" r="2.5" fill="#a6d98a"/></g>
+<circle cx="250" cy="34" r="16" fill="#ffd166"/><g stroke="#ffd166" stroke-width="3" stroke-linecap="round"><path d="M250 8 v-6"/><path d="M226 34 h-6"/><path d="M232 16 l-4 -4"/><path d="M268 16 l4 -4"/></g></svg>`})();
+window.INVITE={
+ "type": "دعوة عيد ميلاد",
+ "pre": "تعالوا نستكشف عالم الديناصورات بعيد ميلاده",
+ "name": "عمر",
+ "families": "يتمّ عامه الخامس",
+ "date": "2027-05-14T16:30",
+ "venue": "حديقة المغامرات",
+ "address": "عمّان، الجاردنز",
+ "mapQuery": "الجاردنز عمان",
+ "cdLabel": "باقي على المغامرة",
+ "demo": true,
+ "wa": ""
+};
+window.INVITE.ornament=DINO;
+</script>
+<script src="../assets/api.js?v=923c0e5a"></script>
+<script src="../assets/invite.js?v=923c0e5a"></script>
+</body>
+</html>

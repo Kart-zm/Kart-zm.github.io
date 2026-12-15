@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوتك وصلت 💌</title>
+<meta name="claude:search" content="نموذج دعوة عيد ميلاد إلكترونية للأطفال بطابع سيارات السباق، فيها سيارة سباق زرقا وأعلام مربعات وحلبة بخطوط بيضا على خلفية إسفلت غامقة، وظرف مختوم ينفتح عند الضغط، واسم الطفل بخط عريض وعدّاد تنازلي وموقع وتأكيد حضور.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="كرت">
+<meta property="og:title" content="دعوتك وصلت 💌">
+<meta property="og:description" content="اضغط لفتح الدعوة وتأكيد الحضور">
+<meta property="og:image" content="https://kart-zm.github.io/birthday-cars/og.jpg?v=0">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/invite.css?v=923c0e5a">
+<style>
+:root{color-scheme:dark;--bg:#23272f;--ink:#ffffff;--soft:#a9b0bd;--accent:#ffcc00;--foil:linear-gradient(135deg,#ffe14d,#ffb300);--card:#2d323c;--line:#3c4250;--stage:linear-gradient(180deg,#2c313b 0 78%,#fff 78% 79%,#3a3f4a 79%);--env:#2f80ed;--env2:#2872d6;--env3:#3d8ef5;--paper:#fff;--seal:radial-gradient(circle at 40% 35%,#ffe14d,#ffb300);--seal-ink:#23272f;--env-line:#fff;--f-title:Lalezar,sans-serif;--f-body:"Readex Pro",Tahoma,sans-serif;--w-body:300;--w-title:400;--btn:#ffcc00;--btn-ink:#23272f;--r:10px;--f-num:Lalezar,sans-serif;--names:clamp(62px,19vw,100px);}
+body{background:repeating-linear-gradient(135deg,#ffffff06 0 14px,transparent 14px 28px),#23272f}.fam{color:var(--ink);font-size:17px}h1{font-style:italic}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const CAR=(()=>{const fl=(x,y,a)=>{let c='';for(let i=0;i<5;i++)for(let j=0;j<3;j++)c+=`<rect x="${i*8}" y="${j*8}" width="8" height="8" fill="${(i+j)%2?'#111':'#fff'}"/>`;return `<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-3" y="0" width="3" height="70" fill="#c9ced8"/>${c}</g>`};
+const wh=x=>`<circle cx="${x}" cy="156" r="19" fill="#111"/><circle cx="${x}" cy="156" r="9" fill="#c9ced8"/><circle cx="${x}" cy="156" r="3" fill="#111"/>`;
+return `<svg class="orn" viewBox="0 0 280 210"><rect x="0" y="170" width="280" height="30" fill="#3a3f4a"/><g fill="#fff">${[0,1,2,3,4,5].map(i=>`<rect x="${i*52+6}" y="183" width="30" height="4" rx="2"/>`).join('')}</g>
+${fl(46,20,-14)}${fl(226,24,10)}
+<g stroke="#ffcc00" stroke-width="4" stroke-linecap="round"><path d="M8 118 h30"/><path d="M2 134 h26"/><path d="M14 150 h20"/></g>
+<path d="M44 158 L50 132 C60 124 92 120 112 118 L142 98 C152 92 186 92 200 98 L224 118 C244 120 256 128 260 142 L260 158Z" fill="#2f80ed"/><path d="M118 118 L146 102 C154 98 170 98 176 102 L176 118Z M182 118 V102 C192 102 200 104 206 110 L214 118Z" fill="#bfe6ff"/>
+<path d="M50 140 H258" stroke="#fff" stroke-width="6"/><path d="M50 148 H258" stroke="#ffcc00" stroke-width="3"/><circle cx="150" cy="132" r="13" fill="#fff"/><path d="M150 123 l2.6 5.6 6 .6 -4.6 4 1.4 6 -5.4 -3.2 -5.4 3.2 1.4 -6 -4.6 -4 6 -.6z" fill="#2f80ed"/><rect x="252" y="128" width="8" height="6" rx="2" fill="#ffcc00"/><path d="M44 130 h-10 v12 h10" fill="#1e5fb8"/>
+${wh(92)}${wh(218)}</svg>`})();
+window.INVITE={
+ "type": "دعوة عيد ميلاد",
+ "pre": "جاهزين للانطلاق؟ بيدعوكم على سباق عيد ميلاده",
+ "name": "سند",
+ "families": "يتمّ عامه السادس",
+ "date": "2027-06-04T17:00",
+ "venue": "حلبة الكارتينج",
+ "address": "عمّان، طريق المطار",
+ "mapQuery": "كارتينج عمان",
+ "cdLabel": "باقي على الانطلاق",
+ "demo": true,
+ "wa": ""
+};
+window.INVITE.ornament=CAR;
+</script>
+<script src="../assets/api.js?v=923c0e5a"></script>
+<script src="../assets/invite.js?v=923c0e5a"></script>
+</body>
+</html>

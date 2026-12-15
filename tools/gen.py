@@ -289,6 +289,78 @@ return `<svg class="orn" viewBox="0 0 280 210"><ellipse cx="140" cy="198" rx="12
   date='2027-04-30T16:00',venue='قاعة الحكايات',address='عمّان، أم أذينة',mapQuery='أم أذينة عمان',cdLabel='باقي على الحفلة',demo=True,wa=''),
  post='window.INVITE.ornament=CASTLE;')
 
+themes['birthday-dino']=dict(
+ title='عيد ميلاد الديناصورات', scheme='light',
+ search='نموذج دعوة عيد ميلاد إلكترونية للأطفال بطابع الديناصورات، فيها ديناصور أخضر لطيف برقبة طويلة وبركان وبيضة وأوراق نخيل، وظرف مختوم ينفتح عند الضغط، واسم الطفل بخط عريض وعدّاد تنازلي وموقع وتأكيد حضور.',
+ fonts='family=Lalezar&family=Readex+Pro:wght@300;400;600',
+ vars=v({'bg':'#f4f8e9','ink':'#2f3a1f','soft':'#6f7b58','accent':'#f2852d','foil':'linear-gradient(135deg,#7cc24f,#3f8f2a)','card':'#ffffff','line':'#dfe8c9',
+  'stage':'linear-gradient(180deg,#fde8c4 0,#e9f3d4 70%,#cfe3a8 100%)','env':'#7cc24f','env2':'#6cb43f','env3':'#8ad05c','paper':'#fff','seal':'radial-gradient(circle at 40% 35%,#ffb15e,#f2852d)','seal-ink':'#fff','env-line':'#fff',
+  'f-title':'Lalezar,sans-serif','f-body':'"Readex Pro",Tahoma,sans-serif','w-body':'300','w-title':'400','btn':'#f2852d','btn-ink':'#fff','r':'20px','f-num':'Lalezar,sans-serif','names':'clamp(62px,19vw,100px)'}),
+ extra='body{background:linear-gradient(180deg,#fde8c4 0,#f4f8e9 420px)}.fam{color:var(--ink);font-size:17px}',
+ pre=r"""const DINO=(()=>{const lf=(x,y,a,s)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 0 C20 -14 50 -14 70 0 C50 -4 20 -4 0 0Z" fill="#3f8f2a"/>${[12,24,36,48,60].map(t=>`<path d="M${t} -3 l-6 -9 M${t} -3 l-4 8" stroke="#3f8f2a" stroke-width="5" stroke-linecap="round"/>`).join('')}</g>`;
+return `<svg class="orn" viewBox="0 0 280 210"><path d="M18 120 L52 58 L66 66 L76 56 L110 120Z" fill="#b5835a"/><path d="M52 58 L60 70 L66 64 L72 70 L76 56 L66 50Z" fill="#f2852d"/><circle cx="58" cy="40" r="7" fill="#d9d2c4"/><circle cx="70" cy="30" r="9" fill="#e6e0d4"/>
+<ellipse cx="140" cy="198" rx="120" ry="8" fill="#cfe3a8"/>
+<path d="M82 150 C58 156 36 148 20 134 C34 160 58 172 92 168Z" fill="#6cc04a"/>
+${[96,116,160,176].map(x=>`<rect x="${x}" y="164" width="18" height="32" rx="8" fill="#5aae3c"/>`).join('')}
+<ellipse cx="136" cy="150" rx="62" ry="36" fill="#6cc04a"/><ellipse cx="140" cy="164" rx="44" ry="16" fill="#b9e39a"/>
+<path d="M168 136 C180 112 186 84 196 62 L216 70 C206 94 198 122 192 150Z" fill="#6cc04a"/><ellipse cx="210" cy="60" rx="22" ry="15" fill="#6cc04a"/>
+<circle cx="216" cy="55" r="3.5" fill="#2f3a1f"/><circle cx="217" cy="54" r="1.2" fill="#fff"/><path d="M212 67 q8 5 16 -2" stroke="#2f3a1f" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="222" cy="64" r="3" fill="#ff9fb0" opacity=".7"/>
+${[[92,124],[112,114],[134,110],[156,114],[176,122],[190,96],[198,78]].map(([x,y])=>`<path d="M${x-7} ${y+4} L${x} ${y-9} L${x+7} ${y+4}Z" fill="#f2852d"/>`).join('')}
+<circle cx="118" cy="140" r="6" fill="#5aae3c"/><circle cx="146" cy="132" r="5" fill="#5aae3c"/><circle cx="160" cy="150" r="4" fill="#5aae3c"/>
+<g transform="translate(244 176)"><path d="M-16 4 C-16 -20 -6 -30 0 -30 C6 -30 16 -20 16 4 C16 18 -16 18 -16 4Z" fill="#fff6e2"/><path d="M-16 -4 l7 -6 6 6 6 -6 6 6 7 -6" stroke="#d8c7a4" stroke-width="2" fill="none"/><circle cx="-6" cy="6" r="3" fill="#a6d98a"/><circle cx="6" cy="-14" r="2.5" fill="#a6d98a"/></g>
+<circle cx="250" cy="34" r="16" fill="#ffd166"/><g stroke="#ffd166" stroke-width="3" stroke-linecap="round"><path d="M250 8 v-6"/><path d="M226 34 h-6"/><path d="M232 16 l-4 -4"/><path d="M268 16 l4 -4"/></g></svg>`})();""",
+ cfg=dict(type='دعوة عيد ميلاد',pre='تعالوا نستكشف عالم الديناصورات بعيد ميلاده',name='عمر',families='يتمّ عامه الخامس',
+  date='2027-05-14T16:30',venue='حديقة المغامرات',address='عمّان، الجاردنز',mapQuery='الجاردنز عمان',cdLabel='باقي على المغامرة',demo=True,wa=''),
+ post='window.INVITE.ornament=DINO;')
+
+themes['birthday-cars']=dict(
+ title='عيد ميلاد السيارات', scheme='dark',
+ search='نموذج دعوة عيد ميلاد إلكترونية للأطفال بطابع سيارات السباق، فيها سيارة سباق زرقا وأعلام مربعات وحلبة بخطوط بيضا على خلفية إسفلت غامقة، وظرف مختوم ينفتح عند الضغط، واسم الطفل بخط عريض وعدّاد تنازلي وموقع وتأكيد حضور.',
+ fonts='family=Lalezar&family=Readex+Pro:wght@300;400;600',
+ vars=v({'bg':'#23272f','ink':'#ffffff','soft':'#a9b0bd','accent':'#ffcc00','foil':'linear-gradient(135deg,#ffe14d,#ffb300)','card':'#2d323c','line':'#3c4250',
+  'stage':'linear-gradient(180deg,#2c313b 0 78%,#fff 78% 79%,#3a3f4a 79%)','env':'#2f80ed','env2':'#2872d6','env3':'#3d8ef5','paper':'#fff','seal':'radial-gradient(circle at 40% 35%,#ffe14d,#ffb300)','seal-ink':'#23272f','env-line':'#fff',
+  'f-title':'Lalezar,sans-serif','f-body':'"Readex Pro",Tahoma,sans-serif','w-body':'300','w-title':'400','btn':'#ffcc00','btn-ink':'#23272f','r':'10px','f-num':'Lalezar,sans-serif','names':'clamp(62px,19vw,100px)'}),
+ extra='body{background:repeating-linear-gradient(135deg,#ffffff06 0 14px,transparent 14px 28px),#23272f}.fam{color:var(--ink);font-size:17px}h1{font-style:italic}',
+ pre=r"""const CAR=(()=>{const fl=(x,y,a)=>{let c='';for(let i=0;i<5;i++)for(let j=0;j<3;j++)c+=`<rect x="${i*8}" y="${j*8}" width="8" height="8" fill="${(i+j)%2?'#111':'#fff'}"/>`;return `<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-3" y="0" width="3" height="70" fill="#c9ced8"/>${c}</g>`};
+const wh=x=>`<circle cx="${x}" cy="156" r="19" fill="#111"/><circle cx="${x}" cy="156" r="9" fill="#c9ced8"/><circle cx="${x}" cy="156" r="3" fill="#111"/>`;
+return `<svg class="orn" viewBox="0 0 280 210"><rect x="0" y="170" width="280" height="30" fill="#3a3f4a"/><g fill="#fff">${[0,1,2,3,4,5].map(i=>`<rect x="${i*52+6}" y="183" width="30" height="4" rx="2"/>`).join('')}</g>
+${fl(46,20,-14)}${fl(226,24,10)}
+<g stroke="#ffcc00" stroke-width="4" stroke-linecap="round"><path d="M8 118 h30"/><path d="M2 134 h26"/><path d="M14 150 h20"/></g>
+<path d="M44 158 L50 132 C60 124 92 120 112 118 L142 98 C152 92 186 92 200 98 L224 118 C244 120 256 128 260 142 L260 158Z" fill="#2f80ed"/><path d="M118 118 L146 102 C154 98 170 98 176 102 L176 118Z M182 118 V102 C192 102 200 104 206 110 L214 118Z" fill="#bfe6ff"/>
+<path d="M50 140 H258" stroke="#fff" stroke-width="6"/><path d="M50 148 H258" stroke="#ffcc00" stroke-width="3"/><circle cx="150" cy="132" r="13" fill="#fff"/><path d="M150 123 l2.6 5.6 6 .6 -4.6 4 1.4 6 -5.4 -3.2 -5.4 3.2 1.4 -6 -4.6 -4 6 -.6z" fill="#2f80ed"/><rect x="252" y="128" width="8" height="6" rx="2" fill="#ffcc00"/><path d="M44 130 h-10 v12 h10" fill="#1e5fb8"/>
+${wh(92)}${wh(218)}</svg>`})();""",
+ cfg=dict(type='دعوة عيد ميلاد',pre='جاهزين للانطلاق؟ بيدعوكم على سباق عيد ميلاده',name='سند',families='يتمّ عامه السادس',
+  date='2027-06-04T17:00',venue='حلبة الكارتينج',address='عمّان، طريق المطار',mapQuery='كارتينج عمان',cdLabel='باقي على الانطلاق',demo=True,wa=''),
+ post='window.INVITE.ornament=CAR;')
+
+themes['birthday-mermaid']=dict(
+ title='عيد ميلاد الحوريات', scheme='light',
+ search='نموذج دعوة عيد ميلاد إلكترونية للبنات بطابع حوريات البحر، فيها حورية بذيل فيروزي قاعدة على صخرة تحت البحر مع فقاعات وصدف ونجمة بحر وأعشاب، وظرف مختوم ينفتح عند الضغط، واسم الطفلة بخط مرح وعدّاد تنازلي وموقع وتأكيد حضور.',
+ fonts='family=Lemonada:wght@500;700&family=Readex+Pro:wght@300;400;600',
+ vars=v({'bg':'#eefaf9','ink':'#1f4b5c','soft':'#5f8a98','accent':'#2ec4b6','foil':'linear-gradient(135deg,#7be0d6,#2ea8c4,#b28be6)','card':'#ffffff','line':'#cdeeee',
+  'stage':'linear-gradient(180deg,#bff0ee,#7cc8e0 60%,#5aa7d6)','env':'#b9a3ec','env2':'#c7b4f1','env3':'#ab93e6','paper':'#fff','seal':'radial-gradient(circle at 40% 35%,#ffd6e6,#f497b9)','seal-ink':'#fff','env-line':'#fff',
+  'f-title':'Lemonada,sans-serif','f-body':'"Readex Pro",Tahoma,sans-serif','w-body':'300','w-title':'700','btn':'#1f4b5c','btn-ink':'#fff','r':'22px','f-num':'"Readex Pro",sans-serif','names':'clamp(52px,15vw,84px)'}),
+ extra='body{background:radial-gradient(circle at 12% 18%,transparent 5px,#ffffff99 6px,transparent 7px),radial-gradient(circle at 86% 28%,transparent 8px,#ffffff99 9px,transparent 10px),radial-gradient(circle at 70% 8%,transparent 4px,#ffffffaa 5px,transparent 6px),linear-gradient(180deg,#c6f1ef 0,#eefaf9 420px)}.fam{color:var(--ink);font-size:17px}',
+ pre=r"""const MER=(()=>{const bub=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffffff55" stroke="#fff" stroke-width="1.5"/><circle cx="${x-r/3}" cy="${y-r/3}" r="${r/4}" fill="#fff"/>`;
+const sw=(x,c)=>`<path d="M${x} 200 C${x-10} 170 ${x+12} 150 ${x} 120 C${x+16} 146 ${x-4} 170 ${x+8} 200Z" fill="${c}"/>`;
+return `<svg class="orn" viewBox="0 0 280 210"><defs><linearGradient id="tl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fd1c2"/><stop offset="1" stop-color="#2a8fc0"/></linearGradient></defs>
+${sw(22,'#4fb88a')}${sw(36,'#6fcf97')}${sw(250,'#4fb88a')}${sw(262,'#6fcf97')}
+<path d="M70 200 C76 168 110 150 150 152 C192 154 214 174 218 200Z" fill="#9fb3c8"/><path d="M96 200 C100 180 126 168 150 170 C170 172 186 182 190 200Z" fill="#b8c9da"/>
+<path d="M128 70 C108 74 104 110 112 134 L122 132 C118 110 120 86 134 78Z" fill="#7a4a2e"/>
+<path d="M130 106 h22 l4 30 h-30z" fill="#f6c9a8"/><path d="M128 112 c4 -6 10 -6 12 0 c2 -6 8 -6 12 0 c0 6 -24 6 -24 0Z" fill="#f497b9"/>
+<path d="M128 112 C116 124 112 136 118 146" stroke="#f6c9a8" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M154 112 C166 120 170 130 166 140" stroke="#f6c9a8" stroke-width="7" stroke-linecap="round" fill="none"/>
+<circle cx="141" cy="88" r="17" fill="#f6c9a8"/><path d="M124 86 C124 64 158 62 160 84 C152 76 138 74 124 86Z" fill="#7a4a2e"/><path d="M158 82 C168 96 166 116 158 128 L152 122 C158 110 158 96 154 88Z" fill="#7a4a2e"/>
+<circle cx="135" cy="90" r="2.4" fill="#1f4b5c"/><circle cx="147" cy="90" r="2.4" fill="#1f4b5c"/><path d="M137 97 q4 4 8 0" stroke="#1f4b5c" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="131" cy="95" r="3" fill="#f497b9" opacity=".6"/><circle cx="151" cy="95" r="3" fill="#f497b9" opacity=".6"/>
+<path d="M156 70 l3 -6 3 6 3 -6 3 6 v4 h-12z" fill="#ffd166" transform="rotate(14 162 70)"/>
+<path d="M126 134 C120 158 136 170 166 170 C190 170 206 164 216 154 L222 150 C226 164 214 178 196 182 C168 190 130 186 122 160 C120 150 122 140 126 134Z M156 134 L126 134" fill="url(#tl)"/><path d="M126 134 h30 C162 150 180 158 216 154 C200 166 180 170 166 170 C136 170 120 158 126 134Z" fill="url(#tl)"/>
+<path d="M214 156 C226 140 244 136 256 140 C246 148 238 156 234 164 C244 168 254 178 256 190 C242 186 228 176 220 166Z" fill="#b28be6"/>
+<path d="M140 150 q6 6 12 0 M158 158 q6 6 12 0 M178 162 q6 6 12 0" stroke="#ffffff88" stroke-width="2" fill="none"/>
+<path d="M60 186 l4 -10 4 10 10 1 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6z" fill="#ff9f6b"/><path d="M226 196 c0 -14 22 -14 22 0z" fill="#f7b9d0"/><path d="M237 196 v-12 M231 196 l3 -11 M243 196 l-3 -11" stroke="#e58fb0" stroke-width="1.5"/>
+${bub(200,40,8)}${bub(214,70,5)}${bub(82,46,6)}${bub(70,80,4)}${bub(224,104,3.5)}</svg>`})();""",
+ cfg=dict(type='دعوة عيد ميلاد',pre='الحورية الصغيرة بتدعوكم تحت البحر بعيد ميلادها',name='سلمى',families='عيد ميلادها السابع',
+  date='2027-07-09T17:00',venue='نادي المسبح الأزرق',address='عمّان، مرج الحمام',mapQuery='مرج الحمام عمان',cdLabel='باقي على الحفلة',demo=True,wa=''),
+ post='window.INVITE.ornament=MER;')
+
 # ===== تخرّج إضافي =====
 themes['grad-diploma']=dict(
  title='تخرّج الشهادة', scheme='light',
