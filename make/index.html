@@ -132,6 +132,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 <div class="side">
  <div class="phone"><iframe id="pv" title="معاينة"></iframe></div>
  <div class="card" style="margin-top:16px"><h2>رابط الدعوة</h2>
+  <div class="btns" style="margin:0 0 10px"><button class="b" type="button" id="svB">💾 احفظ بدعواتي</button></div>
   <p class="note" id="svS" style="margin:0 0 8px"></p>
   <div class="out" id="link">…</div>
   <div class="btns"><button class="b" id="cp">انسخ</button><a class="b o" id="op" target="_blank">افتح</a></div>
@@ -212,15 +213,16 @@ const upd=()=>{clearTimeout(t);t=setTimeout(async()=>{const s=$('s').value,o=dat
  if(L!==last){last=L;$('pv').src=L+'#open'}
  localStorage.setItem('kart-make',JSON.stringify({s,o,id:ST.id}));
  if(!ready())$('svS').innerHTML='⚠️ الدعوة مش محفوظة على حسابك: <a href="#set" onclick="document.getElementById(\'set\').open=true">اكتب كلمة سر كرت بـ ⚙️ إعدادات كرت</a>';
- else{if($('svS').textContent.includes('مش محفوظة'))$('svS').textContent='';if(dirty)saveMine({s,n:o.n||[o.g,o.b].filter(Boolean).join(' و '),d:o.d,L,S,G:GL,o})}},350)};
+ else{if($('svS').textContent.includes('مش محفوظة'))$('svS').textContent='';if(dirty)saveMine({s,n:o.n||[o.g,o.b].filter(Boolean).join(' و '),d:o.d,L,S,G:GL,o},saveNow?0:1500);saveNow=false}},350)};
 // الحفظ على الحساب (جدول Kart)
-let svT,MINE=[];
+let svT,MINE=[],saveNow=false;
+$('svB').onclick=()=>{if(!ready()){alert('اكتب كلمة سر كرت بـ ⚙️ إعدادات كرت أول، وبعدين احفظ');$('set').open=true;$('pass').focus();return}dirty=true;saveNow=true;upd()};
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const saveMine=x=>{clearTimeout(svT);$('svS').textContent='عم نحفظ على حسابك…';svT=setTimeout(async()=>{if(!ST.id)ST.id=nid();
+const saveMine=(x,w=1500)=>{clearTimeout(svT);$('svS').textContent='عم نحفظ على حسابك…';svT=setTimeout(async()=>{if(!ST.id)ST.id=nid();
  const id=ST.id;try{await kartCall({a:'save',pass:$('pass').value,id,...x});dirty=false;$('svS').textContent='محفوظة على حسابك ✓';
   const r=MINE.find(m=>m.id===id);if(r)Object.assign(r,{s:x.s,n:x.n,d:x.d,o:x.o,t:Date.now()});else MINE.unshift({id,s:x.s,n:x.n,d:x.d,o:x.o,t:Date.now()});
   MINE.sort((a,b)=>b.t-a.t);drawMine();localStorage.setItem('kart-make',JSON.stringify({s:x.s,o:x.o,id}))}
- catch(e){$('svS').textContent='⚠️ ما انحفظت على حسابك: '+(e.message==='unknown'?'لازم تحدّث سكربت الخادم':e.message)}},1500)};
+ catch(e){$('svS').textContent='⚠️ ما انحفظت على حسابك: '+(e.message==='unknown'?'لازم تحدّث سكربت الخادم':e.message)}},w)};
 const dname=s=>(DESIGNS.find(d=>d[0]===s)||[,s])[1];
 const drawMine=()=>{const q=$('mineQ').value.trim(),L=MINE.filter(m=>!q||String(m.n).includes(q));$('mineN').textContent=MINE.length?'('+MINE.length+')':'';
  $('mineL').innerHTML=L.length?L.map(m=>`<button type="button" data-id="${m.id}" class="${m.id===ST.id?'on':''}"><b></b><small>${dname(m.s)} · ${String(m.d||'').split('T')[0]}</small></button>`).join(''):'<p class="note">'+(MINE.length?'ما في نتيجة':'لسا ما في دعوات محفوظة')+'</p>';
