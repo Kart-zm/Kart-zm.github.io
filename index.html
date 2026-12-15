@@ -126,6 +126,37 @@ nav{background:#f8f3ecd9;border-bottom:1px solid var(--line)}
 .order{background:linear-gradient(135deg,#efe7ff,#ffe3ec);border:1px solid var(--line)}
 .order p{color:var(--soft)}
 .bar{background:#ffffffe6;box-shadow:0 16px 36px #231d2b26}
+
+/* ===== معرض: كل تصميم ببرواز ===== */
+.grid{gap:34px 14px}
+.grid .kph{position:relative;text-align:center;isolation:isolate}
+/* ضو من فوق على الحيط */
+.grid .kph:before{content:"";position:absolute;z-index:-1;left:-12%;right:-12%;top:-34px;height:62%;background:radial-gradient(ellipse 50% 60% at 50% 0,#fff3d1 0,#fff3d100 75%);pointer-events:none}
+.fm{display:block;position:relative;padding:8px;border-radius:4px;
+ background:linear-gradient(115deg,#f6e2a4 0%,#b88a36 18%,#f3d995 34%,#9c7026 52%,#e9c87a 70%,#a77a2e 86%,#f2db9c 100%);background-size:220% 220%;
+ box-shadow:inset 0 1px 0 #fff9,inset 0 -1px 0 #5a3f1266,inset 0 0 0 1px #8c642055,0 2px 0 #7a5a20,0 18px 26px -12px #231d2b80,0 38px 50px -30px #231d2b66;transition:transform .35s}
+.fm:after{content:"";position:absolute;inset:5px;border:1px solid #6e4e1a66;border-radius:2px;pointer-events:none;box-shadow:inset 0 0 0 1px #fff4d455}
+@media(prefers-reduced-motion:no-preference){.fm{animation:gilt 7s ease-in-out infinite}.grid .kph:nth-child(2n) .fm{animation-delay:-3.5s}.grid .kph:nth-child(3n) .fm{animation-delay:-1.7s}}
+@keyframes gilt{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.mat{display:block;position:relative;padding:14px 11px;border-radius:1px;background:radial-gradient(ellipse at 50% 30%,#fffdf8,#f4ecdc);box-shadow:inset 0 2px 7px #5a3f1238,inset 0 0 0 1px #d9b26466}
+.cn{position:absolute;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23a8792b' stroke-linecap='round'%3E%3Cpath d='M3 41V14C3 8 8 3 14 3h27' stroke-width='1.4'/%3E%3Cpath d='M8 41V17c0-5 4-9 9-9h24' stroke-width='.7' opacity='.7'/%3E%3Cpath d='M14 14c0-5 7-6 8-1s-4 6-5 3' stroke-width='1.1'/%3E%3Cpath d='M14 14c-5 0-6 7-1 8s6-4 3-5' stroke-width='1.1'/%3E%3Ccircle cx='14' cy='14' r='1.8' fill='%23a8792b' stroke='none'/%3E%3Cpath d='M26 3.5c2 2 4 2 6 0M3.5 26c2 2 2 4 0 6' stroke-width='.9'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;z-index:1}
+.cn:nth-child(1){top:3px;right:3px;transform:scaleX(-1)}.cn:nth-child(2){top:3px;left:3px}
+.cn:nth-child(3){bottom:3px;right:3px;transform:scale(-1,-1)}.cn:nth-child(4){bottom:3px;left:3px;transform:scaleY(-1)}
+.grid .kfr{border-radius:22px;padding:5px;box-shadow:0 0 0 1px #00000014,0 10px 18px #231d2b40}
+.grid .kfr>div{border-radius:18px}
+/* VIP: كرتونة مخمل نبيذي */
+.kph.vip .mat{background:radial-gradient(ellipse at 50% 25%,#5a1a2c,#2a0a14 80%);box-shadow:inset 0 2px 8px #000a,inset 0 0 0 1px #c9a05266}
+.kph.vip .cn{filter:brightness(1.5) saturate(1.2)}
+.kph.vip .fm{background-image:linear-gradient(115deg,#fff0bd 0%,#c9952f 18%,#ffe6a0 34%,#a8761f 52%,#f6d27a 70%,#b3812a 86%,#fff0bd 100%)}
+/* لوحة النحاس */
+.plq{position:relative;display:inline-block;max-width:100%;margin-top:14px;padding:6px 16px 7px;border-radius:3px;background:linear-gradient(180deg,#f4e0a6,#cfa552 55%,#a97f32);box-shadow:inset 0 1px 0 #fffb,inset 0 -1px 0 #6e4e1a55,0 2px 0 #7a5a20,0 8px 14px -6px #231d2b66}
+.plq:before,.plq:after{content:"";position:absolute;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c8,#8c6420 70%);box-shadow:0 0 0 .5px #5a3f12}
+.plq:before{right:5px}.plq:after{left:5px}
+.grid .kph .plq b{margin:0;font:700 15px/1.3 Tajawal;color:#3a2a0e;text-shadow:0 1px 0 #fff6}
+.grid .kph .plq small{color:#5a4218;font-size:11.5px;line-height:1.35;text-shadow:0 1px 0 #fff5}
+.grid .kph em{margin-top:8px}
+.grid .kph:hover .fm{transform:translateY(-4px)}.grid .kph:active .fm{transform:scale(.98)}
+.fan .fm,.fan .mat{display:contents}.fan .cn,.fan .plq{display:none}
 </style>
 </head>
 <body>
@@ -176,7 +207,7 @@ nav{background:#f8f3ecd9;border-bottom:1px solid var(--line)}
 
 <div class="bar"><a class="btn" href="#gal">اختار تصميمك</a><a class="btn wa" id="fwa" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a></div>
 
-<script src="assets/home-data.js?v=ae738cf0"></script>
+<script src="assets/home-data.js?v=060dbf02"></script>
 <script>
 {
  const $=id=>document.getElementById(id),K=KD;
