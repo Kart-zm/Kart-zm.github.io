@@ -67,7 +67,7 @@ BODY = """<main id="inv">
  {age}
  <div class="date"><p><b data-f="wday">{wday}</b><span data-f="month">{month}</span></p><div class="d" data-f="day">{day}</div><p><b data-f="year">{year}</b><span data-f="time">{time}</span></p></div>
  <p class="cdt" data-f="c">{cdt}</p>
- <div class="cd"><div><b id="dd">0</b><small>يوم</small></div><div><b id="hh">0</b><small>ساعة</small></div><div><b id="mm">0</b><small>دقيقة</small></div><div><b id="ss">0</b><small>ثانية</small></div></div>
+ <div class="cd" dir="ltr"><div><b id="dd">0</b><small>Days</small></div><div><b id="hh">0</b><small>Hours</small></div><div><b id="mm">0</b><small>Minutes</small></div><div><b id="ss">0</b><small>Seconds</small></div></div>
  <section data-opt hidden><blockquote><span data-f="q"></span><small data-opt data-f="r"></small></blockquote></section>
  <section><h2>المكان</h2><p class="v" data-f="v">{venue}</p><p class="a" data-f="a">{addr}</p><a class="btn" data-map href="https://www.google.com/maps/search/?api=1&amp;query={mapq}" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></section>
  <section><h2>{rsvp_t}</h2>
