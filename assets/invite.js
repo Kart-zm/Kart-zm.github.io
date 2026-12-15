@@ -144,7 +144,8 @@
   ok.append(t,p);
   const song=yes&&$('song')?$('song').value.trim():'';
   if(C.event&&window.kartCall&&KART_API)kartCall({a:'rsvp',e:C.event,n:name,s:yes?'yes':'no',c:yes?n:0,m:song?'🎵 '+song:''}).catch(()=>{});
-  if(C.wa){const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';
+  // الرد بينحفظ بصفحة الردود؛ زر الواتساب بس للدعوات اللي ما إلها صفحة ردود
+  if(C.wa&&!C.event){const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';
    a.href='https://wa.me/'+C.wa+'?text='+encodeURIComponent((yes?'تأكيد حضور: ':'اعتذار: ')+name+(yes?' — عدد الأشخاص: '+n:'')+(song?'\n🎵 بدي أسمع: '+song:''));
    a.textContent='أرسل الرد على واتساب';ok.append(a)}
   ok.classList.add('on');$('f').style.display='none'});

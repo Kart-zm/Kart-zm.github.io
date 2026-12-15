@@ -150,10 +150,10 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
   <div class="out" id="slink">…</div>
   <div class="btns"><button class="b o" id="cps">انسخ</button><a class="b g" id="toc" target="_blank">ابعثها للزبون واتساب</a></div>
   <p class="note">من صفحة الإرسال الزبون بيبعث رسالة وحدة لكل معازيمه بكبسة، وإذا بده بيعمل دعوة باسم كل شخص.</p>
-  <div id="gbox" class="hide"><h2 style="margin-top:16px">قائمة الردود والألبوم <small class="tagp">الملكية</small></h2>
+  <div id="gbox" class="hide"><h2 style="margin-top:16px">صفحة الردود <small class="tagp">لكل الباقات</small></h2>
    <div class="out" id="glink">…</div>
    <div class="btns"><button class="b o" id="cpg">انسخ</button><a class="b o" id="opg" target="_blank">افتح</a></div>
-   <p class="note">للزبون بس: فيها مين أكّد ومين اعتذر وعدد الأشخاص، وصور الألبوم.</p></div>
+   <p class="note">للزبون بس: فيها مين أكّد ومين اعتذر وعدد الأشخاص (وصور الألبوم بالملكية).</p></div>
  </div>
 </div>
 </div>
@@ -198,7 +198,7 @@ const ready=()=>!!(KART_API&&$('pass').value);
 const checkSrv=()=>{document.querySelector('.srv').classList.toggle('hide',ready());$('srvS').textContent=KART_API?'الخادم مركّب ✓':'الخادم مش مركّب لسا'};
 const ensureEvent=async()=>{if(ST.e)return ST.e;const r=await kartCall({a:'new',pass:$('pass').value});ST.e=r.e;EV[r.e]=r.k;localStorage.setItem('kart-events',JSON.stringify(EV));return ST.e};
 const planUI=()=>{const p=plan();document.querySelector('.prem').classList.toggle('hide',p<2&&!isLab());document.querySelector('.phbox').classList.toggle('hide',isLab());document.querySelector('.capbox').classList.toggle('hide',p!==2);document.querySelector('.muf').classList.toggle('hide',$('mu').value!=='file');
- if(p>=3&&!ST.e&&ready())ensureEvent().then(upd).catch(e=>alert('ما زبط تجهيز قائمة الردود: '+e.message))};
+ if(!birth()&&!ST.e&&ready())ensureEvent().then(upd).catch(e=>alert('ما زبط تجهيز قائمة الردود: '+e.message))};
 $('pl').onchange=()=>{planUI();upd()};
 const showPh=()=>{$('phS').innerHTML=ST.ph?`<img src="${kartImg(ST.ph,200)}" referrerpolicy="no-referrer" alt=""> الصورة مرفوعة ✓`:'';$('phX').classList.toggle('hide',!ST.ph)};
 const showMu=()=>{$('muS').textContent=ST.mu&&!['box','bday','hb'].includes(ST.mu)?'الأغنية مرفوعة ✓':''};
@@ -227,9 +227,9 @@ const fill=(s,o)=>{drawSel(gOf(s),s);const occ=Object.keys(OCC).find(k=>OCC[k][1
 let t,last='';
 const upd=()=>{clearTimeout(t);t=setTimeout(async()=>{const s=$('s').value,o=data(),i=await pack(o),L=invite(s,i),S=sendPage(s,i);
  $('link').textContent=L;$('op').href=L;$('slink').textContent=S;
- const K=ST.e&&EV[ST.e],GL=o.l>=3&&K?`${KART.root}guests/?k=${K}&s=${encodeURIComponent(s)}&i=${i}`:'';
+ const K=ST.e&&EV[ST.e],GL=!birth()&&K?`${KART.root}guests/?k=${K}&s=${encodeURIComponent(s)}&i=${i}`:'';
  $('gbox').classList.toggle('hide',!GL);$('glink').textContent=GL;$('opg').href=GL;
- const msg=`أهلاً 🌸\nدعوتك جاهزة، هاي شكلها:\n${L}\n\nومن هاي الصفحة بتبعث الدعوة لمعازيمك:\n${S}`+(GL?`\n\nوهون بتشوف مين أكّد حضوره، وصور ألبوم الحفلة (احتفظ فيه لإلك بس):\n${GL}`:'');
+ const msg=`أهلاً 🌸\nدعوتك جاهزة، هاي شكلها:\n${L}\n\nومن هاي الصفحة بتبعث الدعوة لمعازيمك:\n${S}`+(GL?`\n\nوهون بتشوف مين أكّد حضوره ومين اعتذر${o.l>=3?'، وصور ألبوم الحفلة':''} (احتفظ فيه لإلك بس):\n${GL}`:'');
  $('toc').href='https://wa.me/'+(o.w||'')+'?text='+encodeURIComponent(msg);
  if(L!==last){last=L;$('pv').src=L+'#open'}
  localStorage.setItem('kart-make',JSON.stringify({s,o,id:ST.id}));ogQueue(s,o);

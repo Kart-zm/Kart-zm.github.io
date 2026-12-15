@@ -10,7 +10,7 @@
  const LAB=window.LAB={C:null,F:null,
   rsvp(ok,name,yes=true,cls='btn'){const C=LAB.C;if(!C)return;const sg=document.getElementById('song'),song=yes&&sg?sg.value.trim():'';
    if(C.e&&window.kartCall&&window.KART_API)kartCall({a:'rsvp',e:C.e,n:name,s:yes?'yes':'no',c:yes?1:0,m:song?'🎵 '+song:''}).catch(()=>{});
-   if(C.w){const a=document.createElement('a');a.className=cls;a.target='_blank';a.rel='noopener';a.style.marginTop='12px';
+   if(C.w&&!C.e){const a=document.createElement('a');a.className=cls;a.target='_blank';a.rel='noopener';a.style.marginTop='12px';
     a.href='https://wa.me/'+C.w+'?text='+encodeURIComponent((yes?'تأكيد حضور: ':'اعتذار: ')+name+(song?'\n🎵 بدي أسمع: '+song:''));a.textContent='أرسل الرد على واتساب';
     ok.append(document.createElement('br'),a)}}};
  const go=async()=>{
