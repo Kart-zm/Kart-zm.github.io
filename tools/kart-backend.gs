@@ -26,6 +26,9 @@ function handle_(p) {
   try {
     switch (p.a) {
       case 'ping': return { ok: true };
+      case 'auth': admin_(p); return { ok: true };
+      case 'save': admin_(p); return saveInvite_(p);
+      case 'invites': admin_(p); return invites_();
       case 'new': admin_(p); return newEvent_();
       case 'upload': admin_(p); event_(p.e); return { ok: true, id: save_(p.e, p.kind || 'file', p) };
       case 'rsvp': return rsvp_(p);
@@ -97,4 +100,31 @@ function albumAdd_(p) {
   if (!/^image\//.test(p.mime || '')) throw new Error('صور بس');
   if (albumIds_(ev).length >= MAX_ALBUM) throw new Error('الألبوم امتلى');
   return { ok: true, id: save_(p.e, 'album', p) };
+}
+
+// دعوات صاحب كرت: بتنحفظ بالجدول عشان تبيّن على كل أجهزته
+const INV_HEAD = ['الرقم', 'آخر تعديل', 'التصميم', 'الاسم', 'التاريخ', 'رابط الدعوة', 'صفحة الإرسال', 'الردود والألبوم', 'البيانات'];
+function saveInvite_(p) {
+  const id = String(p.id || '').replace(/[^a-z0-9]/gi, '').slice(0, 20);
+  if (!id) throw new Error('no id');
+  const clip = (x, n) => String(x || '').slice(0, n);
+  const row = [id, new Date(), clip(p.s, 40), clip(p.n, 120), clip(p.d, 40), clip(p.L, 4000), clip(p.S, 4000), clip(p.G, 4000), clip(JSON.stringify(p.o || {}), 20000)];
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+  const sh = sheet_('الدعوات', INV_HEAD), ids = sh.getRange(1, 1, Math.max(1, sh.getLastRow()), 1).getValues();
+  for (let i = 1; i < ids.length; i++) if (String(ids[i][0]) === id) { sh.getRange(i + 1, 1, 1, row.length).setValues([row]); return { ok: true }; }
+  sh.appendRow(row);
+  return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+function invites_() {
+  const rows = sheet_('الدعوات', INV_HEAD).getDataRange().getValues(), out = [];
+  for (let i = rows.length - 1; i >= 1 && out.length < 500; i--) {
+    let o = {}; try { o = JSON.parse(rows[i][8]); } catch (_) {}
+    out.push({ id: String(rows[i][0]), t: new Date(rows[i][1]).getTime(), s: rows[i][2], n: rows[i][3], d: rows[i][4], o: o });
+  }
+  out.sort((a, b) => b.t - a.t);
+  const ev = sheet_('المناسبات', ['الرمز', 'مفتاح الزبون', 'المجلد', 'التاريخ']).getDataRange().getValues(), keys = {};
+  for (let i = 1; i < ev.length; i++) keys[ev[i][0]] = ev[i][1];
+  return { ok: true, rows: out, keys: keys };
 }

@@ -57,16 +57,23 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
  body.pv .pvx{display:block;position:fixed;top:14px;left:14px;z-index:60;padding:10px 16px}
  body.pv .pvb{display:none}
 }
+.mlist{display:grid;gap:8px;margin-top:10px;max-height:420px;overflow:auto}.mlist button{display:flex;justify-content:space-between;gap:10px;text-align:start;width:100%;padding:11px 13px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff08;color:inherit;font:inherit;cursor:pointer}.mlist button.on{border-color:#d8b56a}.mlist b{font-weight:600}.mlist small{opacity:.65;white-space:nowrap}
 </style>
 </head>
 <body>
-<script src="../assets/gate.js?v=3"></script>
+<script src="../assets/gate.js?v=4"></script>
 <header><h1>جهّز دعوة</h1><p>عبّي معلومات الزبون، بتشوف الدعوة بتتغير قدامك، وبالآخر بتاخذ الرابط جاهز.</p><button class="b newc" type="button" id="newc">➕ زبون جديد</button> <a class="b newc" href="../story/" style="text-decoration:none">🎬 فيديو مولود</a> <a class="b newc" href="../reveal/make/" style="text-decoration:none">🎈 كشف جنس</a></header>
 <div class="wrap">
 <form id="f" autocomplete="off" onsubmit="return false">
  <div class="tip">عندك رابط دعوة قديم وبدك تعدّل عليه؟ الصقه هون:
   <input id="load" dir="ltr" placeholder="https://kart-zm.github.io/noir/?i=...">
  </div>
+
+ <details class="card" id="mine"><summary><h2>📂 دعواتي <small id="mineN"></small></h2></summary>
+  <p class="note" style="margin:0 0 10px">كل دعوة بتجهزها بتنحفظ على حسابك لحالها، وبتبيّن هون على كل أجهزتك. اكبس على وحدة لتكمّل عليها.</p>
+  <input id="mineQ" placeholder="دوّر بالاسم…">
+  <div id="mineL" class="mlist"></div>
+ </details>
 
  <div class="card"><h2><i>1</i>التصميم والمناسبة</h2>
   <div class="row">
@@ -109,7 +116,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
  </div>
 
  <details class="card" id="set"><summary><h2>⚙️ إعدادات كرت</h2></summary>
-  <label>كلمة سر كرت <small>(نفس اللي حطيتها بالخادم، بتنحفظ على جهازك)</small><input id="pass" type="password" autocomplete="off"></label>
+  <label>كلمة سر كرت <small>(نفس اللي حطيتها بالخادم)</small><input id="pass" type="password" autocomplete="off"></label>
   <p class="note" id="srvS"></p>
  </details>
 </form>
@@ -119,6 +126,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 <div class="side">
  <div class="phone"><iframe id="pv" title="معاينة"></iframe></div>
  <div class="card" style="margin-top:16px"><h2>رابط الدعوة</h2>
+  <p class="note" id="svS" style="margin:0 0 8px"></p>
   <div class="out" id="link">…</div>
   <div class="btns"><button class="b" id="cp">انسخ</button><a class="b o" id="op" target="_blank">افتح</a></div>
   <h2 style="margin-top:16px">صفحة الإرسال للزبون</h2>
@@ -150,11 +158,12 @@ $('s').onchange=()=>{setOcc(DESIGNS.find(d=>d[0]===$('s').value)[2]);if($('s').v
 $('occ').onchange=()=>{setOcc($('occ').value);upd()};
 
 // الباقة والخادم
-const ST={e:'',ph:'',mu:''};
+const ST={e:'',ph:'',mu:'',id:''};let dirty=false;
 const EV=(()=>{try{return JSON.parse(localStorage.getItem('kart-events'))||{}}catch(_){return{}}})();
 const plan=()=>+$('pl').value;
 $('pass').value=localStorage.getItem('kart-pass')||'';
-$('pass').oninput=()=>{localStorage.setItem('kart-pass',$('pass').value);checkSrv()};
+$('pass').oninput=()=>{localStorage.setItem('kart-pass',$('pass').value);checkSrv();loadMine()};
+addEventListener('kart-unlock',()=>{$('pass').value=localStorage.getItem('kart-pass')||'';checkSrv();loadMine()});
 const ready=()=>!!(KART_API&&$('pass').value);
 const checkSrv=()=>{document.querySelector('.srv').classList.toggle('hide',ready());$('srvS').textContent=KART_API?'الخادم مركّب ✓':'الخادم مش مركّب لسا'};
 const ensureEvent=async()=>{if(ST.e)return ST.e;const r=await kartCall({a:'new',pass:$('pass').value});ST.e=r.e;EV[r.e]=r.k;localStorage.setItem('kart-events',JSON.stringify(EV));return ST.e};
@@ -165,10 +174,10 @@ const showPh=()=>{$('phS').innerHTML=ST.ph?`<img src="${kartImg(ST.ph,200)}" ref
 const showMu=()=>{$('muS').textContent=ST.mu&&!['box','bday','hb'].includes(ST.mu)?'الأغنية مرفوعة ✓':''};
 const upload=async(file,kind,stEl,b64)=>{if(!ready()){alert('لازم تكتب كلمة سر كرت بالإعدادات تحت، والخادم يكون مركّب');$('set').open=true;return null}
  stEl.textContent='عم نرفع…';try{const e=await ensureEvent();const data=await b64(file);const r=await kartCall({a:'upload',pass:$('pass').value,e,kind,name:file.name,mime:kind==='photo'?'image/jpeg':(file.type||'audio/mpeg'),data});return r.id}catch(err){stEl.textContent='ما زبط: '+err.message;return null}};
-$('phF').onchange=async e=>{const f=e.target.files[0];if(!f)return;const id=await upload(f,'photo',$('phS'),x=>kartShrink(x,1400,.86));e.target.value='';if(id){ST.ph=id;showPh();upd()}};
-$('phX').onclick=()=>{ST.ph='';showPh();upd()};
+$('phF').onchange=async e=>{const f=e.target.files[0];if(!f)return;const id=await upload(f,'photo',$('phS'),x=>kartShrink(x,1400,.86));e.target.value='';if(id){ST.ph=id;dirty=true;showPh();upd()}};
+$('phX').onclick=()=>{ST.ph='';dirty=true;showPh();upd()};
 $('mu').onchange=()=>{planUI();if(['box','bday','hb'].includes($('mu').value))ST.mu=$('mu').value;else if($('mu').value==='')ST.mu='';showMu();upd()};
-$('muF').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>10*1024*1024){$('muS').textContent='الملف أكبر من 10 ميغا';return}const id=await upload(f,'music',$('muS'),kartB64);e.target.value='';if(id){ST.mu=id;showMu();upd()}};
+$('muF').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>10*1024*1024){$('muS').textContent='الملف أكبر من 10 ميغا';return}const id=await upload(f,'music',$('muS'),kartB64);e.target.value='';if(id){ST.mu=id;dirty=true;showMu();upd()}};
 
 const data=()=>{const s=single(),o={k:$('k').value.trim(),p:$('p').value.trim(),f:$('f2').value.trim(),d:($('dt').value||'2027-06-25')+'T'+($('tm').value||'20:00'),v:$('v').value.trim(),a:$('a').value.trim(),m:$('m').value.trim(),q:$('q').value.trim(),r:$('r').value.trim(),w:phone($('w').value),c:$('c').value.trim()};
  if(birth()){o.md='birth';delete o.v;delete o.a;delete o.m}
@@ -191,18 +200,35 @@ const upd=()=>{clearTimeout(t);t=setTimeout(async()=>{const s=$('s').value,o=dat
  const msg=`أهلاً 🌸\nدعوتك جاهزة، هاي شكلها:\n${L}\n\nومن هاي الصفحة بتبعث الدعوة لمعازيمك:\n${S}`+(GL?`\n\nوهون بتشوف مين أكّد حضوره، وصور ألبوم الحفلة (احتفظ فيه لإلك بس):\n${GL}`:'');
  $('toc').href='https://wa.me/'+(o.w||'')+'?text='+encodeURIComponent(msg);
  if(L!==last){last=L;$('pv').src=L+'#open'}
- localStorage.setItem('kart-make',JSON.stringify({s,o}))},350)};
-$('f').addEventListener('input',upd);
+ localStorage.setItem('kart-make',JSON.stringify({s,o,id:ST.id}));
+ if(dirty&&ready())saveMine({s,n:o.n||[o.g,o.b].filter(Boolean).join(' و '),d:o.d,L,S,G:GL,o})},350)};
+// الحفظ على الحساب (جدول Kart)
+let svT,MINE=[];
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const saveMine=x=>{clearTimeout(svT);$('svS').textContent='عم نحفظ على حسابك…';svT=setTimeout(async()=>{if(!ST.id)ST.id=nid();
+ const id=ST.id;try{await kartCall({a:'save',pass:$('pass').value,id,...x});dirty=false;$('svS').textContent='محفوظة على حسابك ✓';
+  const r=MINE.find(m=>m.id===id);if(r)Object.assign(r,{s:x.s,n:x.n,d:x.d,o:x.o,t:Date.now()});else MINE.unshift({id,s:x.s,n:x.n,d:x.d,o:x.o,t:Date.now()});
+  MINE.sort((a,b)=>b.t-a.t);drawMine();localStorage.setItem('kart-make',JSON.stringify({s:x.s,o:x.o,id}))}
+ catch(e){$('svS').textContent='⚠️ ما انحفظت على حسابك: '+(e.message==='unknown'?'لازم تحدّث سكربت الخادم':e.message)}},1500)};
+const dname=s=>(DESIGNS.find(d=>d[0]===s)||[,s])[1];
+const drawMine=()=>{const q=$('mineQ').value.trim(),L=MINE.filter(m=>!q||String(m.n).includes(q));$('mineN').textContent=MINE.length?'('+MINE.length+')':'';
+ $('mineL').innerHTML=L.length?L.map(m=>`<button type="button" data-id="${m.id}" class="${m.id===ST.id?'on':''}"><b></b><small>${dname(m.s)} · ${String(m.d||'').split('T')[0]}</small></button>`).join(''):'<p class="note">'+(MINE.length?'ما في نتيجة':'لسا ما في دعوات محفوظة')+'</p>';
+ $('mineL').querySelectorAll('button').forEach((b,i)=>b.querySelector('b').textContent=L[i].n||'—')};
+$('mineQ').oninput=drawMine;
+$('mineL').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=MINE.find(x=>x.id===b.dataset.id);if(!m||!m.o||!m.s)return;
+ fill(m.s,m.o);ST.id=m.id;dirty=false;$('svS').textContent='محفوظة على حسابك ✓';drawMine();upd();scrollTo({top:0,behavior:'smooth'})};
+const loadMine=async()=>{if(!ready())return;try{const r=await kartCall({a:'invites',pass:$('pass').value});MINE=r.rows||[];Object.assign(EV,r.keys||{});localStorage.setItem('kart-events',JSON.stringify(EV));drawMine();upd()}catch(e){$('mineL').innerHTML='<p class="note"></p>';$('mineL').firstChild.textContent='⚠️ '+(e.message==='unknown'?'لازم تحدّث سكربت الخادم (الخطوات بـ PROGRESS.md)':e.message)}};
+$('f').addEventListener('input',e=>{if(!e.target.closest('#mine,#set')){dirty=true;upd()}});
 $('cp').onclick=e=>copy($('link').textContent,e.target);
 $('cps').onclick=e=>copy($('slink').textContent,e.target);
 $('cpg').onclick=e=>copy($('glink').textContent,e.target);
-$('load').addEventListener('input',async e=>{try{const u=new URL(e.target.value.trim()),i=u.searchParams.get('i');let s=u.searchParams.get('s')||u.pathname.split('/').filter(Boolean).pop();if(!i||!DESIGNS.some(d=>d[0]===s))return;fill(s,await unpack(i));e.target.value='';upd()}catch(_){}});
+$('load').addEventListener('input',async e=>{try{const u=new URL(e.target.value.trim()),i=u.searchParams.get('i');let s=u.searchParams.get('s')||u.pathname.split('/').filter(Boolean).pop();if(!i||!DESIGNS.some(d=>d[0]===s))return;fill(s,await unpack(i));ST.id='';dirty=true;e.target.value='';upd()}catch(_){}});
 
 // البداية: آخر مسودّة أو مثال
 $('newc').onclick=()=>{if(confirm('بدك تبلش دعوة جديدة لزبون جديد؟ المعلومات الحالية بتنمسح من الصفحة (روابط الزبون القديم بتضل شغالة).')){localStorage.removeItem('kart-make');location.reload()}};
 (()=>{let saved;try{saved=JSON.parse(localStorage.getItem('kart-make'))}catch(_){}
- if(saved&&saved.s){fill(saved.s,saved.o)}else{$('s').value='noir';setOcc('w');$('g').value='يوسف';$('b').value='ريم';$('v').value='قاعة القصر';$('a').value='عمّان، عبدون';$('dt').value='2027-06-25';$('tm').value='19:30'}
- checkSrv();planUI();layout();upd()})();
+ if(saved&&saved.s){fill(saved.s,saved.o);ST.id=saved.id||''}else{$('s').value='noir';setOcc('w');$('g').value='يوسف';$('b').value='ريم';$('v').value='قاعة القصر';$('a').value='عمّان، عبدون';$('dt').value='2027-06-25';$('tm').value='19:30'}
+ checkSrv();planUI();layout();upd();loadMine()})();
 </script>
 </body>
 </html>
