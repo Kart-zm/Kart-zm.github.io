@@ -1,7 +1,7 @@
 /* كرت — محرّك الدعوة. كل صفحة دعوة بتعرّف window.INVITE وبعدين بتحمّل هاد الملف */
 {
  /* معلومات الزبون بتيجي من الرابط (?i=...) وبتغطي على المعلومات التجريبية */
- const KEYS={k:'type',p:'pre',g:'groom',b:'bride',n:'name',f:'families',d:'date',v:'venue',a:'address',m:'map',q:'quote',r:'quoteBy',w:'wa',c:'cdLabel',y:'age',l:'plan',e:'event',ph:'photo',mu:'music'};
+ const KEYS={k:'type',p:'pre',g:'groom',b:'bride',n:'name',f:'families',d:'date',v:'venue',a:'address',m:'map',q:'quote',r:'quoteBy',w:'wa',c:'cdLabel',y:'age',l:'plan',e:'event',ph:'photo',mu:'music',md:'mode',wt:'weight',ln:'length'};
  const fromB64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
  const unpack=async s=>{let u=fromB64(s.slice(1));if(s[0]==='z')u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());return JSON.parse(new TextDecoder().decode(u))};
  const run=C=>{
@@ -17,6 +17,7 @@
  const who=single?C.name:`${C.groom} و ${C.bride}`;
  const initials=C.initials||(single?C.name[0]:((C.groom||' ')[0]+'·'+(C.bride||' ')[0]));
  const album=!!(C.event&&C.plan>=3&&window.kartCall&&KART_API),party=new Date()>=new Date(when-12*3600e3);
+ const B=C.mode==='birth';
  const map=C.map||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.mapQuery||C.address||''));
 
  if(!C.demo)document.title=`${C.type||'دعوة'} · ${who}`;
@@ -32,7 +33,7 @@
    <span class="e-flap"></span>
    <span class="e-seal"><span>${esc(C.seal||initials)}</span></span>
   </button>
-  <p class="hint"><i></i>اضغط لفتح الدعوة</p>
+  <p class="hint"><i></i>${esc(C.hint||'اضغط لفتح الدعوة')}</p>
  </div>
  <main id="inv">
   <header>
@@ -41,23 +42,37 @@
    <h1 class="rv">${single?`<span class="foil">${esc(C.name)}</span>`:`<span class="foil">${esc(C.groom)}</span><span class="and">و</span><span class="foil">${esc(C.bride)}</span>`}</h1>
    ${C.families?`<p class="fam rv">${esc(C.families)}</p>`:''}
   </header>
+  ${B?`<p class="cd-t rv born">${esc(C.bornLabel||'تاريخ الولادة')}</p>`:''}
   <div class="date rv">
    <p><b>${fmt({weekday:'long'})}</b>${fmt({month:'long'})}</p>
    <div class="day foil">${D}</div>
    <p><b>${Y}</b>${time}</p>
   </div>
+  ${B&&(C.weight||C.length)?`<section class="rv"><div class="cd stats">${C.weight?`<div><small>الوزن</small><b>${esc(C.weight)}</b><small>كغ</small></div>`:''}${C.length?`<div><small>الطول</small><b>${esc(C.length)}</b><small>سم</small></div>`:''}</div></section>`:''}
   <section class="rv">
-   <p class="cd-t">${when>new Date()?esc(C.cdLabel||'باقي على الفرح'):'اليوم الموعود'}</p>
+   <p class="cd-t">${B?esc(C.cdLabel||'عمره هلّق'):when>new Date()?esc(C.cdLabel||'باقي على الفرح'):'اليوم الموعود'}</p>
    <div class="cd"><div><b id="dd">0</b><small>يوم</small></div><div><b id="hh">0</b><small>ساعة</small></div><div><b id="mm">0</b><small>دقيقة</small></div><div><b id="ss">0</b><small>ثانية</small></div></div>
   </section>
   ${C.quote?`<section class="rv"><blockquote>${esc(C.quote)}${C.quoteBy?`<small>${esc(C.quoteBy)}</small>`:''}</blockquote></section>`:''}
-  <section class="venue rv">
+  ${B&&!C.venue?'':`<section class="venue rv">
    <h2 class="foil">المكان</h2>
    <p class="v">${esc(C.venue)}</p>
    <p class="a">${esc(C.address)}</p>
    <a class="btn" href="${esc(map)}" target="_blank" rel="noopener">افتح الموقع على الخريطة</a>
-  </section>
-  <section class="rv">
+  </section>`}
+  ${B?`<section class="rv">
+   <h2 class="foil">${esc(C.congratsTitle||'شاركونا الفرحة')}</h2>
+   <form id="f">
+    <label for="nm">الاسم</label>
+    <input type="text" id="nm" placeholder="اكتب اسمك" required value="${esc(to||'')}">
+    <label for="msg">التهنئة</label>
+    <div class="chips">${['مبروك، يتربّى بعزّكم','الحمد لله على السلامة','الله يخليلكم إياه'].map(t=>`<button type="button" class="chip">${t}</button>`).join('')}</div>
+    <textarea id="msg" rows="3" placeholder="اكتب تهنئتك…"></textarea>
+    <div style="height:18px"></div>
+    <button type="submit">أرسل التهنئة</button>
+   </form>
+   <div class="done" id="ok"></div>
+  </section>`:`<section class="rv">
    <h2 class="foil">تأكيد الحضور</h2>
    <form id="f">
     <label for="nm">الاسم</label>
@@ -70,7 +85,7 @@
     <button type="submit">أرسل التأكيد</button>
    </form>
    <div class="done" id="ok"></div>
-  </section>
+  </section>`}
   ${album?`<section class="album rv"><h2 class="foil">ألبوم الحفلة</h2>
    <p class="a" id="alT">${party?'شاركونا صوركم من الحفلة، وشوفوا صور الكل هون':'بعد الحفلة بتقدروا تشاركونا صوركم هون'}</p>
    ${party?'<label class="btn up">📷 أضف صورك<input type="file" id="alF" accept="image/*" multiple hidden></label><p class="a" id="alS"></p>':''}
@@ -96,12 +111,23 @@
   });
  }
 
- const tick=()=>{let s=Math.max(0,Math.floor((when-new Date())/1000));
+ const tick=()=>{let s=Math.max(0,Math.floor((B?new Date()-when:when-new Date())/1000));
   $('dd').textContent=Math.floor(s/86400);s%=86400;
   $('hh').textContent=Math.floor(s/3600);s%=3600;
   $('mm').textContent=Math.floor(s/60);$('ss').textContent=s%60};
  tick();setInterval(tick,1000);
 
+ if(B){
+  document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{$('msg').value=c.textContent;$('msg').focus()});
+  $('f').addEventListener('submit',e=>{e.preventDefault();
+   const name=$('nm').value.trim(),msg=$('msg').value.trim()||'مبروك، يتربّى بعزّكم',ok=$('ok');ok.textContent='';
+   const t=document.createElement('strong');t.className='foil';t.textContent=`شكراً ${name} ❤`;
+   const p=document.createElement('div');p.style.fontSize='14px';p.textContent=C.wa?'اكبس الزر لتوصل تهنئتك على الواتساب':'وصلت تهنئتك';
+   ok.append(t,p);
+   if(C.wa){const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';
+    a.href='https://wa.me/'+C.wa+'?text='+encodeURIComponent(`تهنئة من ${name} 🤍\n${msg}`);a.textContent='أرسل التهنئة على واتساب';ok.append(a)}
+   ok.classList.add('on');$('f').style.display='none'});
+ }else{
  let n=1;
  $('plus').onclick=()=>{if(n<15)$('n').textContent=++n};
  $('minus').onclick=()=>{if(n>1)$('n').textContent=--n};
@@ -116,6 +142,7 @@
    a.href='https://wa.me/'+C.wa+'?text='+encodeURIComponent((yes?'تأكيد حضور: ':'اعتذار: ')+name+(yes?' — عدد الأشخاص: '+n:''));
    a.textContent='أرسل الرد على واتساب';ok.append(a)}
   ok.classList.add('on');$('f').style.display='none'});
+ }
 
  if(album){
   const G=$('alG');

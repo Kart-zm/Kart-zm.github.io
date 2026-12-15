@@ -60,7 +60,7 @@ details[open] summary h2{margin-bottom:8px!important}details[open] summary h2:af
 </head>
 <body>
 <div class="wrap" id="app"><p class="err">…</p></div>
-<script src="../assets/link.js?v=217cf143"></script>
+<script src="../assets/link.js?v=f8198701"></script>
 <script>
 const {DESIGNS,unpack,phone,invite,who,esc,copy}=KART;
 const $=id=>document.getElementById(id);
@@ -78,11 +78,12 @@ const parse=t=>t.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l
  let o;try{if(!I||!DESIGNS.some(d=>d[0]===S))throw 0;o=await unpack(I)}catch(_){$('app').innerHTML='<p class="err">الرابط ناقص أو غلط. اطلب الرابط من جديد من كرت.</p>';return}
  const W=who(o),when=new Date(o.d),PL=o.l||3,CAP=PL===2?(+o.x||80):Infinity;
  const day=isNaN(when)?'':new Intl.DateTimeFormat('ar-JO-u-nu-latn',{weekday:'long',day:'numeric',month:'long'}).format(when);
- const DEF_MSG=`أهلاً {الاسم} 🌸\nيسعدنا دعوتكم لحضور ${o.k?o.k.replace(/^دعوة\s*/,''):'مناسبة'} ${W}${day?' يوم '+day:''}.\nتفاصيل الدعوة وتأكيد الحضور من هون:\n{الرابط}`;
+ const BR=o.md==='birth';
+ const DEF_MSG=BR?`أهلاً {الاسم} 🤍\nحبينا نشارككم فرحتنا بقدوم ${W} 👶\nشوفوا الخبر الحلو من هون:\n{الرابط}`:`أهلاً {الاسم} 🌸\nيسعدنا دعوتكم لحضور ${o.k?o.k.replace(/^دعوة\s*/,''):'مناسبة'} ${W}${day?' يوم '+day:''}.\nتفاصيل الدعوة وتأكيد الحضور من هون:\n{الرابط}`;
  $('app').innerHTML=`
- <div class="top"><small>${esc(o.k||'دعوة')}</small><h1>${esc(W)}</h1><p>ابعث دعوتك لمعازيمك</p></div>
+ <div class="top"><small>${esc(o.k||'دعوة')}</small><h1>${esc(W)}</h1><p>${BR?'شارك الخبر الحلو مع حبايبك':'ابعث دعوتك لمعازيمك'}</p></div>
  <div class="card hero"><h2><i>1</i>رسالة وحدة للكل</h2>
-  <p class="h">أسهل طريقة: بتبعث نفس الرسالة لكل الناس، وكل واحد بيكتب اسمه لما يأكّد حضوره، والتأكيد بيوصلك على الواتساب.</p>
+  <p class="h">${BR?'أسهل طريقة: بتبعث نفس الرسالة لكل الناس، وكل واحد بيقدر يبعتلك تهنئة من الرابط على الواتساب.':'أسهل طريقة: بتبعث نفس الرسالة لكل الناس، وكل واحد بيكتب اسمه لما يأكّد حضوره، والتأكيد بيوصلك على الواتساب.'}</p>
   <div class="big"><button class="b g" id="share">📤 ابعث الدعوة</button><button class="b o" id="gen">انسخ الرسالة</button></div>
   <ul class="tips">
    <li>بالواتساب بتقدر تختار <b>كذا شخص مرة وحدة</b> وتبعثلهم سوا.</li>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خبر حلو 🤍</title>
+<meta name="claude:search" content="نموذج إعلان مولودة جديدة إلكتروني لبنت بالوردي الناعم والذهبي، فيه إكليل ورود وأوراق خضراء، وظرف وردي مختوم ينفتح عند الضغط، واسم المولودة بخط أنيق وتاريخ ولادتها ووزنها وطولها وعدّاد عمرها ورسالة تهنئة على الواتساب.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="كرت">
+<meta property="og:title" content="خبر حلو 🤍">
+<meta property="og:description" content="اضغط لتشوف المولود الجديد وتبارك">
+<meta property="og:image" content="https://kart-zm.github.io/baby-blossom/og.jpg?v=fd17b12a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/invite.css?v=d082f434">
+<style>
+:root{color-scheme:light;--bg:#fff8f6;--ink:#5a3943;--soft:#9a7880;--accent:#d98aa1;--foil:linear-gradient(135deg,#f0b3c4,#d07d97 55%,#c99a63);--card:#ffffff;--line:#f4dfe3;--stage:radial-gradient(ellipse at 50% 40%,#fde9ee,#f6d5dd 75%);--env:#f3c3cf;--env2:#f7d2db;--env3:#eeb3c3;--paper:#fff;--seal:radial-gradient(circle at 40% 35%,#f1d9a8,#c99a63);--seal-ink:#fff;--env-line:#fff;--f-title:"El Messiri",serif;--f-body:"Readex Pro",Tahoma,sans-serif;--w-body:300;--btn:linear-gradient(135deg,#e7a2b6,#c97591);--btn-ink:#fff;--r:18px;--f-num:"Readex Pro",sans-serif;--names:clamp(60px,18vw,96px);}
+body{background:linear-gradient(180deg,#fde9ee 0,#fff8f6 420px)}.fam{color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const WREATH=(()=>{let s='';const R=78;
+for(let i=0;i<28;i++){const a=i/28*Math.PI*2,x=R*Math.cos(a),y=R*Math.sin(a),d=a*180/Math.PI+90+(i%2?28:-28);s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="11" ry="4.6" fill="${i%2?'#a9cfa6':'#8dbb8f'}" transform="rotate(${d.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}
+const fl=(x,y,r,c)=>{let p='';for(let k=0;k<5;k++){const a=k/5*Math.PI*2;p+=`<circle cx="${(x+r*Math.cos(a)).toFixed(1)}" cy="${(y+r*Math.sin(a)).toFixed(1)}" r="${r*.85}" fill="${c}"/>`}return p+`<circle cx="${x}" cy="${y}" r="${r*.6}" fill="#f6d68f"/>`};
+[[0,1],[45,.8],[90,1.15],[135,.8],[180,1],[225,.8],[270,1.15],[315,.8]].forEach(([deg,k],j)=>{const a=deg*Math.PI/180;s+=fl(R*Math.cos(a),R*Math.sin(a),7*k,j%2?'#f7c6d3':'#e895ad')});
+for(let i=0;i<16;i++){const a=(i+.5)/16*Math.PI*2,r=R+(i%2?13:-13);s+=`<circle cx="${(r*Math.cos(a)).toFixed(1)}" cy="${(r*Math.sin(a)).toFixed(1)}" r="2" fill="#fff" stroke="#efc7d1" stroke-width=".8"/>`}
+return `<svg class="orn" viewBox="-110 -110 220 220" style="width:min(58%,220px)">${s}<defs><linearGradient id="cg" x2="0" y2="1"><stop offset="0" stop-color="#f6dca2"/><stop offset="1" stop-color="#c99a63"/></linearGradient></defs><path d="M-26 10 L-30 -16 L-14 -2 L0 -24 L14 -2 L30 -16 L26 10Z" fill="url(#cg)"/><rect x="-27" y="10" width="54" height="8" rx="3" fill="url(#cg)"/><circle cx="0" cy="-26" r="4" fill="#e895ad"/><circle cx="-30" cy="-18" r="3" fill="#e895ad"/><circle cx="30" cy="-18" r="3" fill="#e895ad"/><circle cx="0" cy="4" r="3.2" fill="#fff"/></svg>`})();
+window.INVITE={
+ "mode": "birth",
+ "type": "أهلاً بالأميرة الصغيرة",
+ "pre": "بكل حب وامتنان لله، نعلن قدوم ابنتنا",
+ "hint": "اضغط لتفتح الخبر الحلو",
+ "bornLabel": "شرّفت الدنيا",
+ "cdLabel": "عمرها هلّق",
+ "congratsTitle": "باركولنا",
+ "weight": "3.1",
+ "length": "49",
+ "quote": "اللهم اجعلها قرّة عين لوالديها، وأنبتها نباتاً حسناً",
+ "quoteBy": "",
+ "demo": true,
+ "wa": "",
+ "name": "ليا",
+ "families": "بنت محمد ورنا",
+ "date": "2026-12-11T19:05"
+};
+window.INVITE.ornament=WREATH;
+</script>
+<script src="../assets/api.js?v=d082f434"></script>
+<script src="../assets/invite.js?v=d082f434"></script>
+</body>
+</html>

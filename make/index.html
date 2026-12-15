@@ -79,15 +79,16 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 
  <div class="card"><h2><i>2</i>الأسماء</h2>
   <div class="row couple"><label>اسم العريس<input id="g"></label><label>اسم العروس<input id="b"></label></div>
-  <div class="single"><label>اسم صاحب المناسبة<input id="n"></label></div>
-  <label>سطر تحت الأسماء <small>(اختياري: أسماء الأهل، التخصص، الجامعة…)</small><input id="f2"></label>
+  <div class="single"><label><span id="nL">اسم صاحب المناسبة</span><input id="n"></label></div>
+  <label>سطر تحت الأسماء <small id="fL">(اختياري: أسماء الأهل، التخصص، الجامعة…)</small><input id="f2"></label>
   <label class="agebox">العمر <small>(الرقم الكبير بتصميم الذهبي)</small><input id="y" inputmode="numeric" maxlength="3"></label>
  </div>
 
- <div class="card"><h2><i>3</i>الموعد والمكان</h2>
-  <div class="row"><label>التاريخ<input id="dt" type="date"></label><label>الساعة<input id="tm" type="time"></label></div>
-  <div class="row"><label>اسم القاعة / المكان<input id="v"></label><label>المنطقة<input id="a" placeholder="عمّان، خلدا"></label></div>
-  <label>رابط الموقع من خرائط Google <small>(اختياري: إذا فاضي بندوّر على اسم المكان)</small><input id="m" dir="ltr" placeholder="https://maps.app.goo.gl/..."></label>
+ <div class="card"><h2><i>3</i><span id="h3">الموعد والمكان</span></h2>
+  <div class="row"><label><span id="dL">التاريخ</span><input id="dt" type="date"></label><label><span id="tL">الساعة</span><input id="tm" type="time"></label></div>
+  <div class="row birthbox"><label>الوزن <small>(كغ)</small><input id="wt" inputmode="decimal" placeholder="3.4"></label><label>الطول <small>(سم، اختياري)</small><input id="ln" inputmode="decimal" placeholder="50"></label></div>
+  <div class="venuebox"><div class="row"><label>اسم القاعة / المكان<input id="v"></label><label>المنطقة<input id="a" placeholder="عمّان، خلدا"></label></div>
+  <label>رابط الموقع من خرائط Google <small>(اختياري: إذا فاضي بندوّر على اسم المكان)</small><input id="m" dir="ltr" placeholder="https://maps.app.goo.gl/..."></label></div>
   <label>نص العدّاد<input id="c"></label>
  </div>
 
@@ -132,7 +133,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 </div>
 </div>
 <script src="../assets/api.js?v=4a298219"></script>
-<script src="../assets/link.js?v=217cf143"></script>
+<script src="../assets/link.js?v=f8198701"></script>
 <script>
 const {DESIGNS,GROUPS,OCC,pack,unpack,phone,invite,sendPage,who,copy}=KART;
 const $=id=>document.getElementById(id);
@@ -141,7 +142,10 @@ $('s').innerHTML=GROUPS.map(([t,ids])=>`<optgroup label="${t}">${ids.map(id=>`<o
 $('occ').innerHTML=Object.entries(OCC).map(([k,o])=>`<option value="${k}">${o[0]}</option>`).join('');
 const single=()=>!!OCC[$('occ').value][4];
 const setOcc=k=>{const o=OCC[k];$('occ').value=k;$('k').value=o[1];$('p').value=o[2];$('c').value=o[3];layout()};
-const layout=()=>{const s=single();document.querySelector('.couple').classList.toggle('hide',s);document.querySelector('.single').classList.toggle('hide',!s);document.querySelector('.agebox').classList.toggle('hide',$('s').value!=='birthday-gold')};
+const birth=()=>OCC[$('occ').value][5]==='birth';
+const layout=()=>{const s=single(),B=birth();document.querySelector('.birthbox').classList.toggle('hide',!B);document.querySelector('.venuebox').classList.toggle('hide',B);
+ $('h3').textContent=B?'الولادة':'الموعد والمكان';$('dL').textContent=B?'تاريخ الولادة':'التاريخ';$('tL').textContent=B?'ساعة الولادة':'الساعة';$('nL').textContent=B?'اسم المولود':'اسم صاحب المناسبة';$('fL').textContent=B?'(مثلاً: ابن أحمد وسارة)':'(اختياري: أسماء الأهل، التخصص، الجامعة…)';
+ document.querySelector('.couple').classList.toggle('hide',s);document.querySelector('.single').classList.toggle('hide',!s);document.querySelector('.agebox').classList.toggle('hide',$('s').value!=='birthday-gold')};
 $('s').onchange=()=>{setOcc(DESIGNS.find(d=>d[0]===$('s').value)[2]);upd()};
 $('occ').onchange=()=>{setOcc($('occ').value);upd()};
 
@@ -167,6 +171,7 @@ $('mu').onchange=()=>{planUI();if($('mu').value==='box')ST.mu='box';else if($('m
 $('muF').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>10*1024*1024){$('muS').textContent='الملف أكبر من 10 ميغا';return}const id=await upload(f,'music',$('muS'),kartB64);e.target.value='';if(id){ST.mu=id;showMu();upd()}};
 
 const data=()=>{const s=single(),o={k:$('k').value.trim(),p:$('p').value.trim(),f:$('f2').value.trim(),d:($('dt').value||'2027-06-25')+'T'+($('tm').value||'20:00'),v:$('v').value.trim(),a:$('a').value.trim(),m:$('m').value.trim(),q:$('q').value.trim(),r:$('r').value.trim(),w:phone($('w').value),c:$('c').value.trim()};
+ if(birth()){o.md='birth';o.wt=$('wt').value.trim();o.ln=$('ln').value.trim();delete o.v;delete o.a;delete o.m}
  if(s)o.n=$('n').value.trim()||'—';else{o.g=$('g').value.trim()||'—';o.b=$('b').value.trim()||'—'}
  if($('s').value==='birthday-gold')o.y=$('y').value.replace(/\D/g,'').slice(0,3);
  const p=plan();o.l=p;if(p===2&&+$('x').value&&+$('x').value!==80)o.x=+$('x').value;if(ST.e)o.e=ST.e;if(p>=2&&ST.ph)o.ph=ST.ph;if(p>=2&&ST.mu)o.mu=ST.mu;
@@ -174,7 +179,7 @@ const data=()=>{const s=single(),o={k:$('k').value.trim(),p:$('p').value.trim(),
  return o};
 const fill=(s,o)=>{$('s').value=s;const occ=Object.keys(OCC).find(k=>OCC[k][1]===o.k&&!!OCC[k][4]===!!o.n)||DESIGNS.find(d=>d[0]===s)[2];$('occ').value=occ;
  const [d,t]=(o.d||'').split('T');$('dt').value=d||'';$('tm').value=t||'';
- for(const[id,k]of[['k','k'],['p','p'],['g','g'],['b','b'],['n','n'],['f2','f'],['v','v'],['a','a'],['m','m'],['q','q'],['r','r'],['c','c'],['y','y']])$(id).value=o[k]||'';
+ for(const[id,k]of[['wt','wt'],['ln','ln'],['k','k'],['p','p'],['g','g'],['b','b'],['n','n'],['f2','f'],['v','v'],['a','a'],['m','m'],['q','q'],['r','r'],['c','c'],['y','y']])$(id).value=o[k]||'';
  $('w').value=o.w?('0'+o.w.replace(/^962/,'')):'';
  $('pl').value=o.l||1;$('x').value=o.x||80;ST.e=o.e||'';ST.ph=o.ph||'';ST.mu=o.mu||'';$('mu').value=!ST.mu?'':ST.mu==='box'?'box':'file';showPh();showMu();planUI();layout()};
 
