@@ -1,5 +1,5 @@
 /* كرت — الاتصال بالخادم (Google Apps Script). رابط الخادم بينحط هون بعد التركيب */
-const KART_SERVER='';
+const KART_SERVER='https://script.google.com/macros/s/AKfycbzrRzqBkYVlzG5VuhTdCD1019H7z1tkOYnTe3VVK-y-ZuraCFyC8dmQH8nzeQKhzD_0dA/exec';
 // localStorage 'kart-api' للتجربة بس
 window.KART_API=localStorage.getItem('kart-api')||KART_SERVER;
 window.kartCall=async(o)=>{
