@@ -1,5 +1,6 @@
 // صورة المعاينة بالواتساب للتصاميم التفاعلية (lab/<التصميم>/og.jpg) 1200×630:
 // شاشة البداية تبعت التصميم (بدون الأسماء التجريبية) جوّا تلفون، وجنبها "دعوتك وصلت".
+// وكمان og-base.jpg: نفس الشي بدون كتابة، صفحة التجهيز بترسم عليه أسماء الزبون (صورة الواتساب لكل دعوة).
 // التشغيل: python3 -m http.server 8765 (من مجلد المشروع) وبعدين node tools/og-lab.js [اسم التصميم]
 // وبعدين python3 tools/lab_pages.py && python3 tools/gen.py (لرقم نسخة الصورة)
 const {chromium}=require('playwright');const {execFileSync}=require('child_process');const fs=require('fs');
@@ -26,5 +27,9 @@ const TMP=process.env.TMPDIR||'/tmp';
   </style></head><body><div class="ph"><span class="vip">VIP</span><img src="${img}"></div><div class="t"><p>اضغط لفتح الدعوة</p><h1>دعوتك وصلت</h1><b>${D[d]} ✨</b><div class="k">كرت</div></div></body></html>`);
   await card.evaluate(()=>document.fonts.ready);await card.waitForTimeout(500);
   const out=`${TMP}/og-lab-${d}-card.png`;await card.screenshot({path:out});
-  execFileSync('python3',['-c',`from PIL import Image;Image.open('${out}').convert('RGB').save('lab/${d}/og.jpg',quality=84,optimize=True,progressive=True)`]);console.log(d)}
+  execFileSync('python3',['-c',`from PIL import Image;Image.open('${out}').convert('RGB').save('lab/${d}/og.jpg',quality=84,optimize=True,progressive=True)`]);
+  // og-base.jpg: نفس الكرت بس التلفون عاليمين والشمال فاضي، صفحة التجهيز بتكتب عليه أسماء الزبون
+  await card.evaluate(()=>{document.querySelector('.t').remove();Object.assign(document.body.style,{justifyContent:'flex-start',paddingRight:'150px',boxSizing:'border-box'})});
+  await card.waitForTimeout(200);await card.screenshot({path:out});
+  execFileSync('python3',['-c',`from PIL import Image;Image.open('${out}').convert('RGB').save('lab/${d}/og-base.jpg',quality=86,optimize=True,progressive=True)`]);console.log(d)}
  await b.close()})();
