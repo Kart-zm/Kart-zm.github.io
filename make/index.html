@@ -241,7 +241,7 @@ let svT,MINE=[],saveNow=false;
 // ورقمها بيروح بالرابط (og) وخادم كرت على Cloudflare بيحطها بالمعاينة. بتشتغل بس إذا SHARE مركّب بـ link.js
 let ogSig='',ogT;
 const sigOf=(s,o)=>JSON.stringify([s,o.k,o.g,o.b,o.n,o.d]);
-const ogDraw=async(s,o)=>{const W=1200,H=630,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+const ogDraw=async(s,o)=>{if(s.startsWith('lab/'))return ogLab(s,o);const W=1200,H=630,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
  // خلفية: صورة التصميم مغبّشة (بتصغيرها كثير وتكبيرها، بتشتغل على كل الجوالات) عشان تبيّن ألوانه بس
  const im=new Image();im.src=`../${s}/og.jpg`;x.fillStyle='#0b0908';x.fillRect(0,0,W,H);
  try{await im.decode();const t=document.createElement('canvas');t.width=48;t.height=25;const tx=t.getContext('2d');tx.drawImage(im,0,0,48,25);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(t,-40,-40,W+80,H+80)}catch(_){}
@@ -257,6 +257,21 @@ const ogDraw=async(s,o)=>{const W=1200,H=630,c=document.createElement('canvas');
  if(Y){const w=new Date(Y,M-1,D),f=k=>new Intl.DateTimeFormat('ar-JO-u-nu-latn',k).format(w);x.fillStyle='#f2e8d5';x.font='700 34px Tajawal';x.fillText(`${f({weekday:'long'})} ${D} ${f({month:'long'})} ${Y}`,W/2,420)}
  x.fillStyle='#c99a45';x.fillRect(W/2-60,470,120,2);
  x.fillStyle='#f2e8d5cc';x.font='500 28px Tajawal';x.fillText('اضغط لفتح الدعوة 💌',W/2,530);
+ return c.toDataURL('image/jpeg',.86).split(',')[1]};
+// التفاعلية: نفس كرت التصميم (التلفون والـVIP) وعالشمال أسماء الزبون
+const ogLab=async(s,o)=>{const W=1200,H=630,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const im=new Image();im.src=`../${s}/og-base.jpg?v=2`;x.fillStyle='#0b0908';x.fillRect(0,0,W,H);try{await im.decode();x.drawImage(im,0,0,W,H)}catch(_){}
+ await Promise.all(['700 100px "Aref Ruqaa"','500 30px Tajawal','700 30px Tajawal'].map(f=>document.fonts.load(f).catch(()=>{})));
+ x.direction='rtl';x.textAlign='center';x.textBaseline='middle';const cx=430,mw=640;
+ const gold=x.createLinearGradient(cx-320,0,cx+320,0);gold.addColorStop(0,'#f6e3a8');gold.addColorStop(.45,'#c99a45');gold.addColorStop(.6,'#f0d28a');gold.addColorStop(1,'#b8893a');
+ const who=o.n||[o.g,o.b].filter(Boolean).join(' و ');
+ x.fillStyle='#f2e8d5cc';x.font='500 30px Tajawal';x.fillText(o.k||'دعوة',cx,150);
+ let fs=100;do{x.font=`700 ${fs}px "Aref Ruqaa"`;fs-=4}while(x.measureText(who).width>mw&&fs>36);
+ x.fillStyle=gold;x.fillText(who,cx,270);
+ const [dp]=(o.d||'').split('T'),[Y,M,D]=dp.split('-').map(Number);
+ if(Y){const w=new Date(Y,M-1,D),f=k=>new Intl.DateTimeFormat('ar-JO-u-nu-latn',k).format(w);x.fillStyle='#f2e8d5';x.font='700 30px Tajawal';x.fillText(`${f({weekday:'long'})} ${D} ${f({month:'long'})} ${Y}`,cx,385)}
+ x.fillStyle='#c99a45';x.fillRect(cx-60,430,120,2);
+ x.font='700 28px Tajawal';const t='اضغط لفتح الدعوة ✨',tw=x.measureText(t).width+60;x.strokeStyle='#c99a45';x.lineWidth=2;x.beginPath();x.roundRect(cx-tw/2,475,tw,62,31);x.stroke();x.fillStyle='#f0d28a';x.fillText(t,cx,507);
  return c.toDataURL('image/jpeg',.86).split(',')[1]};
 const ogQueue=(s,o)=>{if(!KART.SHARE||!ready()||birth())return;const sig=sigOf(s,o);if(sig===ogSig)return;clearTimeout(ogT);$('ogS').textContent='🖼️ عم نجهّز صورة الواتساب…';
  ogT=setTimeout(async()=>{ogSig=sig;try{const e=await ensureEvent(),data=await ogDraw(s,o);
