@@ -31,7 +31,8 @@ window.KD=(()=>{
  // كل تصميم معلّق مثل لوحة بمعرض: برواز ذهبي، كرتونة عاجية جوّاته بزخرفة بالزوايا، والتلفون بالنص، وتحته لوحة نحاس فيها الاسم
  const phone=(x,cls='')=>`<a class="kph ${cls}${x.v?' vip':''}" href="${x.href}" target="_blank" rel="noopener"><span class="fm"><span class="mat"><i class="cn"></i><i class="cn"></i><i class="cn"></i><i class="cn"></i><div class="kfr">${x.v?'<span class="kvip">VIP</span>':''}<div><iframe data-src="${x.src}" title="${x.n}" tabindex="-1"></iframe></div></div></span></span><span class="plq"><b>${x.n}</b><small>${x.s}</small></span>${x.v?'<em>تفاعلية · 35 دينار</em>':''}</a>`;
  const ro=new ResizeObserver(es=>es.forEach(e=>{const f=e.target.firstChild;if(f)f.style.transform=`scale(${e.target.clientWidth/400})`}));
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const f=e.target;if(!f.src)f.src=f.dataset.src;io.unobserve(f)}}),{rootMargin:'300px'});
- const mount=root=>root.querySelectorAll('.kfr>div').forEach(b=>{ro.observe(b);const f=b.querySelector('iframe');if(f&&!f.src)io.observe(f)});
+ // التصاميم الحية بتنحمّل لما تقرب عالشاشة وبتنشال لما تبعد، عشان متصفح الإنستغرام ما يمتلي ذاكرة ويعمل reload
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const f=e.target;if(e.isIntersecting){if(!f.dataset.on){f.dataset.on=1;f.src=f.dataset.src}}else if(f.dataset.on){delete f.dataset.on;f.src='about:blank'}}),{rootMargin:'150px 0px'});
+ const mount=root=>root.querySelectorAll('.kfr>div').forEach(b=>{ro.observe(b);const f=b.querySelector('iframe');if(f&&!f.dataset.ob){f.dataset.ob=1;io.observe(f)}});
  return {WA,wa,cats,steps,plans,plans2,phone,mount};
 })();
