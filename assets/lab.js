@@ -8,10 +8,10 @@
 (()=>{
  const q=new URLSearchParams(location.search),I=q.get('i'),to=q.get('to');
  const LAB=window.LAB={C:null,F:null,
-  rsvp(ok,name,yes=true,cls='btn'){const C=LAB.C;if(!C)return;
-   if(C.e&&window.kartCall&&window.KART_API)kartCall({a:'rsvp',e:C.e,n:name,s:yes?'yes':'no',c:yes?1:0}).catch(()=>{});
+  rsvp(ok,name,yes=true,cls='btn'){const C=LAB.C;if(!C)return;const sg=document.getElementById('song'),song=yes&&sg?sg.value.trim():'';
+   if(C.e&&window.kartCall&&window.KART_API)kartCall({a:'rsvp',e:C.e,n:name,s:yes?'yes':'no',c:yes?1:0,m:song?'🎵 '+song:''}).catch(()=>{});
    if(C.w){const a=document.createElement('a');a.className=cls;a.target='_blank';a.rel='noopener';a.style.marginTop='12px';
-    a.href='https://wa.me/'+C.w+'?text='+encodeURIComponent((yes?'تأكيد حضور: ':'اعتذار: ')+name);a.textContent='أرسل الرد على واتساب';
+    a.href='https://wa.me/'+C.w+'?text='+encodeURIComponent((yes?'تأكيد حضور: ':'اعتذار: ')+name+(song?'\n🎵 بدي أسمع: '+song:''));a.textContent='أرسل الرد على واتساب';
     ok.append(document.createElement('br'),a)}}};
  const go=async()=>{
   if(!I)return;
@@ -39,5 +39,13 @@
     removeEventListener('click',first,true);removeEventListener('touchend',first,true)};
    addEventListener('click',first,true);addEventListener('touchend',first,true)}}
  };
- LAB.ready=new Promise(r=>{const s=()=>go().catch(()=>{}).then(r);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',s):s()});
+ /* أعراس: خانة "شو حابب تسمع بالحفلة؟" بفورم التأكيد، بنفس شكل خانة الاسم */
+ const songField=()=>{const f=document.getElementById('f'),nm=document.getElementById('nm');if(!f||!nm||document.getElementById('song'))return;
+  const o=LAB.C;if(o?!(o.g&&o.b):!/\/lab\/(door|scratch|ticket|story)\//.test(location.pathname))return;
+  const lb=f.querySelector('label[for="nm"]'),w=document.createElement('div');w.id='songW';w.style.marginTop='10px';
+  if(lb){const l=lb.cloneNode(false);l.htmlFor='song';l.textContent='🎵 شو حابب تسمع بالحفلة؟ (اختياري)';w.append(l)}
+  const i=nm.cloneNode(false);i.id='song';i.required=false;i.value='';i.maxLength=120;i.placeholder='اسم الأغنية أو المغنّي';i.removeAttribute('name');if(!lb){i.setAttribute('aria-label','شو حابب تسمع بالحفلة؟');i.placeholder='🎵 شو حابب تسمع بالحفلة؟ (اختياري)'}w.append(i);
+  const sub=f.querySelector('button[type=submit],button:not([type])');sub?sub.before(w):f.append(w);
+  const no=document.getElementById('no'),yes=document.getElementById('yes');if(no&&yes){const s=()=>w.hidden=no.checked;no.addEventListener('change',s);yes.addEventListener('change',s)}};
+ LAB.ready=new Promise(r=>{const s=()=>go().catch(()=>{}).then(()=>{try{songField()}catch(_){}r()});document.readyState==='loading'?document.addEventListener('DOMContentLoaded',s):s()});
 })();

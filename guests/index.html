@@ -49,6 +49,7 @@ input[type=search]{width:100%;background:#0e0d0a;border:1px solid var(--line);co
 .grid img{width:100%;height:100%;object-fit:cover;display:block}
 .foot{text-align:center;color:#6f6654;font-size:12px;margin-top:20px}.foot a{color:var(--gold);text-decoration:none}
 .hide{display:none!important}
+.r .sg{display:block;color:var(--gold);opacity:.95}
 </style>
 </head>
 <body>
@@ -84,8 +85,8 @@ const q=new URLSearchParams(location.search),K=q.get('k'),S=q.get('s'),I=q.get('
   const all=[...m.values()].sort((a,b)=>b.t-a.t),Y=all.filter(r=>r.s==='yes'),N=all.filter(r=>r.s==='no');
   $('tP').textContent=Y.reduce((s,r)=>s+(+r.c||0),0);$('tY').textContent=Y.length;$('tN').textContent=N.length;
   const qs=$('qs').value.trim(),L=all.filter(r=>(f==='all'||r.s===f)&&(!qs||r.n.includes(qs)));
-  $('list').innerHTML=L.length?L.map(r=>`<div class="r"><div class="n"><b>${esc(r.n)}</b><small>${fmt(r.t)}${r.ch?' · غيّر رده':''}</small></div><span class="st ${r.s}">${r.s==='yes'?'جاي · '+r.c+(r.c==1?' شخص':' أشخاص'):'معتذر'}</span></div>`).join(''):`<p class="empty">${rows.length?'ما في نتائج':'لسا ما وصل ولا رد. أول ما حدا يأكّد بيطلع هون.'}</p>`;
-  const txt=`ردود ${o.k||'الدعوة'} ${W}\nجايين: ${Y.length} (${$('tP').textContent} شخص) · معتذرين: ${N.length}\n\n✅ جايين:\n${Y.map(r=>`- ${r.n} (${r.c})`).join('\n')||'-'}\n\n❌ معتذرين:\n${N.map(r=>'- '+r.n).join('\n')||'-'}`;
+  $('list').innerHTML=L.length?L.map(r=>`<div class="r"><div class="n"><b>${esc(r.n)}</b><small>${fmt(r.t)}${r.ch?' · غيّر رده':''}</small>${r.m?`<small class="sg">${esc(r.m)}</small>`:''}</div><span class="st ${r.s}">${r.s==='yes'?'جاي · '+r.c+(r.c==1?' شخص':' أشخاص'):'معتذر'}</span></div>`).join(''):`<p class="empty">${rows.length?'ما في نتائج':'لسا ما وصل ولا رد. أول ما حدا يأكّد بيطلع هون.'}</p>`;
+  const txt=`ردود ${o.k||'الدعوة'} ${W}\nجايين: ${Y.length} (${$('tP').textContent} شخص) · معتذرين: ${N.length}\n\n✅ جايين:\n${Y.map(r=>`- ${r.n} (${r.c})`).join('\n')||'-'}\n\n❌ معتذرين:\n${N.map(r=>'- '+r.n).join('\n')||'-'}${Y.some(r=>r.m)?'\n\n🎵 الأغاني اللي طلبوها:\n'+Y.filter(r=>r.m).map(r=>`- ${String(r.m).replace(/^🎵 /,'')} (${r.n})`).join('\n'):''}`;
   $('wa').href='https://wa.me/?text='+encodeURIComponent(txt);$('cp').onclick=e=>copy(txt,e.target)};
  const load=async()=>{$('ref').textContent='…';
   try{rows=(await kartCall({a:'list',e:o.e,k:K})).rows;draw()}catch(e){$('list').innerHTML=`<p class="empty">ما قدرنا نجيب الردود: ${esc(e.message)}</p>`}

@@ -80,6 +80,8 @@
     <div class="opts"><label><input type="radio" name="a" id="yes" checked> سأحضر</label><label><input type="radio" name="a" id="no"> أعتذر</label></div>
     <label>عدد الأشخاص</label>
     <div class="cnt"><button type="button" id="minus" aria-label="أقل">−</button><output id="n">1</output><button type="button" id="plus" aria-label="أكثر">+</button></div>
+    ${single?'':`<div class="song" id="songW"><label for="song">🎵 شو حابب تسمع بالحفلة؟ <small>(اختياري)</small></label>
+    <input type="text" id="song" maxlength="120" placeholder="اسم الأغنية أو المغنّي"></div>`}
     <div style="height:18px"></div>
     <button type="submit">أرسل التأكيد</button>
    </form>
@@ -132,6 +134,7 @@
  }else{
  let n=1;
  $('plus').onclick=()=>{if(n<15)$('n').textContent=++n};
+ if($('songW')){const sw=()=>$('songW').hidden=$('no').checked;$('yes').onchange=$('no').onchange=sw}
  $('minus').onclick=()=>{if(n>1)$('n').textContent=--n};
  $('f').addEventListener('submit',e=>{e.preventDefault();
   const name=$('nm').value.trim(),yes=$('yes').checked,ok=$('ok');ok.textContent='';
@@ -139,9 +142,10 @@
   const p=document.createElement('div');p.style.fontSize='14px';
   p.textContent=yes?(n==1?'تم تسجيل حضور شخص واحد.':n==2?'تم تسجيل حضور شخصين.':`تم تسجيل حضور ${n} أشخاص.`):'تم تسجيل اعتذارك.';
   ok.append(t,p);
-  if(C.event&&window.kartCall&&KART_API)kartCall({a:'rsvp',e:C.event,n:name,s:yes?'yes':'no',c:yes?n:0}).catch(()=>{});
+  const song=yes&&$('song')?$('song').value.trim():'';
+  if(C.event&&window.kartCall&&KART_API)kartCall({a:'rsvp',e:C.event,n:name,s:yes?'yes':'no',c:yes?n:0,m:song?'🎵 '+song:''}).catch(()=>{});
   if(C.wa){const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';
-   a.href='https://wa.me/'+C.wa+'?text='+encodeURIComponent((yes?'تأكيد حضور: ':'اعتذار: ')+name+(yes?' — عدد الأشخاص: '+n:''));
+   a.href='https://wa.me/'+C.wa+'?text='+encodeURIComponent((yes?'تأكيد حضور: ':'اعتذار: ')+name+(yes?' — عدد الأشخاص: '+n:'')+(song?'\n🎵 بدي أسمع: '+song:''));
    a.textContent='أرسل الرد على واتساب';ok.append(a)}
   ok.classList.add('on');$('f').style.display='none'});
  }

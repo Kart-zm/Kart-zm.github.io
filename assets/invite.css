@@ -175,3 +175,6 @@ body.locked .frm{opacity:0}
  .shown .frm:before,.shown .frm:after{clip-path:inset(0 0 0 0)}
 }
 .frm~.mus,.mus{top:max(24px,calc(env(safe-area-inset-top) + 16px));left:max(24px,calc(env(safe-area-inset-left) + 16px))}
+
+/* الأغنية اللي بدهم يسمعوها بالحفلة (أعراس) */
+.song{margin-top:4px}.song label small{opacity:.7;font-weight:400}.song[hidden]{display:none}
