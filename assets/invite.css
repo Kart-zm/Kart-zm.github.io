@@ -109,3 +109,46 @@ textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .chips .chip{min-height:0;padding:7px 12px;font-size:13px;font-weight:500;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
 .chips .chip:hover{border-color:var(--accent)}
+/* حركة رسومات أعياد الميلاد */
+svg.orn{overflow:visible}
+.orn [class^="a-"],.orn [class*=" a-"]{transform-box:fill-box;transform-origin:center;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.orn .a-bob{animation-name:aBob;animation-duration:3.2s}
+.orn .a-tw{animation-name:aTw;animation-duration:2.4s}
+.orn .a-pulse{animation-name:aPulse;animation-duration:1.4s}
+.orn .a-flick{transform-origin:50% 100%;animation-name:aFlick;animation-duration:.5s}
+.orn .a-sway{transform-origin:50% 100%;animation-name:aSway;animation-duration:3.4s}
+.orn .a-spin{animation-name:aSpin;animation-duration:.45s;animation-timing-function:linear}
+.orn .a-slow{animation-name:aSpin;animation-duration:14s;animation-timing-function:linear}
+.orn .a-road{transform-box:view-box;animation-name:aRoad;animation-duration:.5s;animation-timing-function:linear}
+.orn .a-fly{animation-name:aFly;animation-duration:2.6s}
+.orn .a-zoom{animation-name:aZoom;animation-duration:.6s}
+.orn .a-drift{animation-name:aDrift;animation-duration:7s;animation-direction:alternate}
+.orn .a-rise{animation-name:aRise;animation-duration:3.6s;animation-timing-function:ease-in}
+.orn .a-blink{animation-name:aBlink;animation-duration:2.2s}
+.orn .a-wave{transform-origin:0 50%;animation-name:aWave;animation-duration:1s}
+.orn .a-wag{transform-origin:100% 30%;animation-name:aWag;animation-duration:1.8s}
+.orn .a-nod{transform-origin:20% 100%;animation-name:aNod;animation-duration:2.6s}
+.orn .a-bump{animation-name:aBump;animation-duration:.4s}
+.orn .a-cruise{animation-name:aCruise;animation-duration:5s}
+.orn .a-swish{transform-origin:0 0;animation-name:aSwish;animation-duration:2.4s}
+.orn .a-squish{transform-origin:50% 100%;animation-name:aSquish;animation-duration:3s}
+@keyframes aBob{50%{transform:translateY(-9px)}}
+@keyframes aTw{50%{opacity:.2;transform:scale(.55)}}
+@keyframes aPulse{50%{transform:scale(1.12)}}
+@keyframes aFlick{0%,100%{transform:scale(1,1)}33%{transform:scale(.88,1.12) skewX(3deg)}66%{transform:scale(1.06,.92) skewX(-3deg)}}
+@keyframes aSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes aSpin{to{transform:rotate(360deg)}}
+@keyframes aRoad{to{transform:translateX(-52px)}}
+@keyframes aFly{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(10px,-12px) rotate(-3deg)}}
+@keyframes aZoom{0%{transform:translateX(0);opacity:1}100%{transform:translateX(-22px);opacity:0}}
+@keyframes aDrift{to{transform:translateX(24px)}}
+@keyframes aRise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-60px) scale(1.1);opacity:0}}
+@keyframes aBlink{0%,100%{opacity:1;transform:translate(0,0)}50%{opacity:.15;transform:translate(4px,-6px)}}
+@keyframes aWave{0%,100%{transform:skewY(0) scaleX(1)}50%{transform:skewY(8deg) scaleX(.9)}}
+@keyframes aWag{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
+@keyframes aNod{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}
+@keyframes aBump{50%{transform:translateY(-2.5px)}}
+@keyframes aCruise{0%,100%{transform:translateX(-14px)}50%{transform:translateX(14px)}}
+@keyframes aSwish{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+@keyframes aSquish{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.95)}}
+@media (prefers-reduced-motion:reduce){.orn *{animation:none!important}}

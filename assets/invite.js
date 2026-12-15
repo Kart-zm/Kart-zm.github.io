@@ -155,7 +155,7 @@
 
  /* الموسيقى: 'box' = لحن علبة موسيقى من كرت، غير هيك = ملف من Drive */
  function MUSIC(m){
-  if(!m)return{start(){}};
+  if(!m||m==='0')return{start(){}};
   let on=false,audio,ctx,timer;
   const btn=document.createElement('button');btn.className='mus';btn.type='button';btn.setAttribute('aria-label','الموسيقى');btn.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>';document.body.append(btn);
   const box=()=>{ctx=new (window.AudioContext||window.webkitAudioContext)();const out=ctx.createGain();out.gain.value=.16;out.connect(ctx.destination);
@@ -168,7 +168,20 @@
      note(c[[0,1,2,1,0,1,2,1][i]]-12,next,1.6,.5);
      if(i%2===0)note(mel[(Math.floor(step/2))%16],next,2.2,.42);
      next+=B;step++}},100)};
-  const go=()=>{if(m==='box'){if(!ctx)box();else ctx.resume()}else{if(!audio){audio=new Audio(window.kartFile?kartFile(m):m);audio.loop=true}audio.play().catch(()=>{})}on=true;btn.classList.add('on')};
+  /* أغنية عيد ميلاد سعيد (لحن ملكية عامة) بصوت علبة موسيقى */
+  const bday=()=>{ctx=new (window.AudioContext||window.webkitAudioContext)();const out=ctx.createGain();out.gain.value=.18;out.connect(ctx.destination);
+   const hz=n=>440*Math.pow(2,(n-69)/12);
+   const note=(n,t,d,v)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=hz(n);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05);
+    const o2=ctx.createOscillator(),g2=ctx.createGain();o2.frequency.value=hz(n)*4;g2.gain.setValueAtTime(v*.08,t);g2.gain.exponentialRampToValueAtTime(.0001,t+d*.4);o2.connect(g2).connect(out);o2.start(t);o2.stop(t+d)};
+   const M=[[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],[67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],[67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,2],[77,.75],[77,.25],[76,1],[72,1],[74,1],[72,3]];
+   const CH=[[48,52,55],[43,47,50],[43,47,50],[48,52,55],[48,52,55],[41,45,48],[43,47,50],[48,52,55]];
+   const B=.42,LEN=27;let ev=[],bt=0;for(const[n,d]of M){ev.push([bt,n,d]);bt+=d}
+   CH.forEach((c,i)=>{const at=1+i*3;c.forEach((n,j)=>ev.push([at+j*.5,n+12,2.2,1]))});ev.sort((a,b)=>a[0]-b[0]);
+   let start=ctx.currentTime+.15,idx=0;
+   timer=setInterval(()=>{while(true){const e=ev[idx];const t=start+e[0]*B;if(t>ctx.currentTime+.6)break;
+     if(e[3])note(e[1],t,e[2]*B,.22);else note(e[1],t,Math.max(e[2]*B*1.6,.5),.5);
+     idx++;if(idx>=ev.length){idx=0;start+=LEN*B}}},100)};
+  const go=()=>{if(m==='box'||m==='bday'){if(!ctx)(m==='bday'?bday:box)();else ctx.resume()}else{if(!audio){audio=new Audio(window.kartFile?kartFile(m):m);audio.loop=true}audio.play().catch(()=>{})}on=true;btn.classList.add('on')};
   const stop=()=>{if(ctx)ctx.suspend();if(audio)audio.pause();on=false;btn.classList.remove('on')};
   btn.onclick=()=>on?stop():go();
   return{start:go};

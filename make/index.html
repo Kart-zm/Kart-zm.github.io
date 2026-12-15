@@ -103,7 +103,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
   <label>صورة العرسان أو صاحب المناسبة <small>(اختياري)</small><input type="file" id="phF" accept="image/*"></label>
   <div class="upl"><span id="phS"></span><button class="b o s hide" type="button" id="phX">شيل الصورة</button></div>
   <label class="capbox">عدد الأسماء بالدعوة باسم الشخص <small>(بالمميزة: 80، وبتقدر تزيده حسب الاتفاق)</small><input id="x" type="number" min="1" inputmode="numeric" value="80"></label>
-  <label>الموسيقى<select id="mu"><option value="">بدون موسيقى</option><option value="box">لحن كرت الهادئ (علبة موسيقى)</option><option value="file">أغنية من الزبون (ملف MP3)</option></select></label>
+  <label>الموسيقى<select id="mu"><option value="">بدون موسيقى</option><option value="bday">أغنية عيد ميلاد سعيد 🎂</option><option value="box">لحن كرت الهادئ (علبة موسيقى)</option><option value="file">أغنية من الزبون (ملف MP3)</option></select></label>
   <label class="muf hide">ملف الأغنية <small>(MP3، أقل من 10 ميغا)</small><input type="file" id="muF" accept="audio/*"></label>
   <div class="upl"><span id="muS"></span></div>
  </div>
@@ -133,7 +133,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 </div>
 </div>
 <script src="../assets/api.js?v=4a298219"></script>
-<script src="../assets/link.js?v=7a038cf7"></script>
+<script src="../assets/link.js?v=cf371452"></script>
 <script>
 const {DESIGNS,GROUPS,OCC,pack,unpack,phone,invite,sendPage,who,copy}=KART;
 const $=id=>document.getElementById(id);
@@ -146,7 +146,7 @@ const birth=()=>OCC[$('occ').value][5]==='birth';
 const layout=()=>{const s=single(),B=birth();document.querySelector('.venuebox').classList.toggle('hide',B);
  $('h3').textContent=B?'الولادة':'الموعد والمكان';$('dL').textContent=B?'تاريخ الولادة':'التاريخ';$('tL').textContent=B?'ساعة الولادة':'الساعة';$('nL').textContent=B?'اسم المولود':'اسم صاحب المناسبة';$('fL').textContent=B?'(مثلاً: ابن أحمد وسارة)':'(اختياري: أسماء الأهل، التخصص، الجامعة…)';
  document.querySelector('.couple').classList.toggle('hide',s);document.querySelector('.single').classList.toggle('hide',!s);document.querySelector('.agebox').classList.toggle('hide',$('s').value!=='birthday-gold')};
-$('s').onchange=()=>{setOcc(DESIGNS.find(d=>d[0]===$('s').value)[2]);upd()};
+$('s').onchange=()=>{setOcc(DESIGNS.find(d=>d[0]===$('s').value)[2]);if($('s').value.startsWith('birthday')&&!ST.mu){ST.mu='bday';$('mu').value='bday';showMu()}upd()};
 $('occ').onchange=()=>{setOcc($('occ').value);upd()};
 
 // الباقة والخادم
@@ -162,26 +162,26 @@ const planUI=()=>{const p=plan();document.querySelector('.prem').classList.toggl
  if(p>=3&&!ST.e&&ready())ensureEvent().then(upd).catch(e=>alert('ما زبط تجهيز قائمة الردود: '+e.message))};
 $('pl').onchange=()=>{planUI();upd()};
 const showPh=()=>{$('phS').innerHTML=ST.ph?`<img src="${kartImg(ST.ph,200)}" referrerpolicy="no-referrer" alt=""> الصورة مرفوعة ✓`:'';$('phX').classList.toggle('hide',!ST.ph)};
-const showMu=()=>{$('muS').textContent=ST.mu&&ST.mu!=='box'?'الأغنية مرفوعة ✓':''};
+const showMu=()=>{$('muS').textContent=ST.mu&&ST.mu!=='box'&&ST.mu!=='bday'?'الأغنية مرفوعة ✓':''};
 const upload=async(file,kind,stEl,b64)=>{if(!ready()){alert('لازم تكتب كلمة سر كرت بالإعدادات تحت، والخادم يكون مركّب');$('set').open=true;return null}
  stEl.textContent='عم نرفع…';try{const e=await ensureEvent();const data=await b64(file);const r=await kartCall({a:'upload',pass:$('pass').value,e,kind,name:file.name,mime:kind==='photo'?'image/jpeg':(file.type||'audio/mpeg'),data});return r.id}catch(err){stEl.textContent='ما زبط: '+err.message;return null}};
 $('phF').onchange=async e=>{const f=e.target.files[0];if(!f)return;const id=await upload(f,'photo',$('phS'),x=>kartShrink(x,1400,.86));e.target.value='';if(id){ST.ph=id;showPh();upd()}};
 $('phX').onclick=()=>{ST.ph='';showPh();upd()};
-$('mu').onchange=()=>{planUI();if($('mu').value==='box')ST.mu='box';else if($('mu').value==='')ST.mu='';showMu();upd()};
+$('mu').onchange=()=>{planUI();if($('mu').value==='box'||$('mu').value==='bday')ST.mu=$('mu').value;else if($('mu').value==='')ST.mu='';showMu();upd()};
 $('muF').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>10*1024*1024){$('muS').textContent='الملف أكبر من 10 ميغا';return}const id=await upload(f,'music',$('muS'),kartB64);e.target.value='';if(id){ST.mu=id;showMu();upd()}};
 
 const data=()=>{const s=single(),o={k:$('k').value.trim(),p:$('p').value.trim(),f:$('f2').value.trim(),d:($('dt').value||'2027-06-25')+'T'+($('tm').value||'20:00'),v:$('v').value.trim(),a:$('a').value.trim(),m:$('m').value.trim(),q:$('q').value.trim(),r:$('r').value.trim(),w:phone($('w').value),c:$('c').value.trim()};
  if(birth()){o.md='birth';delete o.v;delete o.a;delete o.m}
  if(s)o.n=$('n').value.trim()||'—';else{o.g=$('g').value.trim()||'—';o.b=$('b').value.trim()||'—'}
  if($('s').value==='birthday-gold')o.y=$('y').value.replace(/\D/g,'').slice(0,3);
- const p=plan();o.l=p;if(p===2&&+$('x').value&&+$('x').value!==80)o.x=+$('x').value;if(ST.e)o.e=ST.e;if(p>=2&&ST.ph)o.ph=ST.ph;if(p>=2&&ST.mu)o.mu=ST.mu;
+ const p=plan();o.l=p;if(p===2&&+$('x').value&&+$('x').value!==80)o.x=+$('x').value;if(ST.e)o.e=ST.e;if(p>=2&&ST.ph)o.ph=ST.ph;if(p>=2&&ST.mu)o.mu=ST.mu;else if(p>=2&&$('s').value.startsWith('birthday'))o.mu='0';
  for(const k of['m','w','y'])if(!o[k])delete o[k];
  return o};
 const fill=(s,o)=>{$('s').value=s;const occ=Object.keys(OCC).find(k=>OCC[k][1]===o.k&&!!OCC[k][4]===!!o.n)||DESIGNS.find(d=>d[0]===s)[2];$('occ').value=occ;
  const [d,t]=(o.d||'').split('T');$('dt').value=d||'';$('tm').value=t||'';
  for(const[id,k]of[['k','k'],['p','p'],['g','g'],['b','b'],['n','n'],['f2','f'],['v','v'],['a','a'],['m','m'],['q','q'],['r','r'],['c','c'],['y','y']])$(id).value=o[k]||'';
  $('w').value=o.w?('0'+o.w.replace(/^962/,'')):'';
- $('pl').value=o.l||1;$('x').value=o.x||80;ST.e=o.e||'';ST.ph=o.ph||'';ST.mu=o.mu||'';$('mu').value=!ST.mu?'':ST.mu==='box'?'box':'file';showPh();showMu();planUI();layout()};
+ $('pl').value=o.l||1;$('x').value=o.x||80;ST.e=o.e||'';ST.ph=o.ph||'';ST.mu=o.mu||'';$('mu').value=!ST.mu||ST.mu==='0'?'':ST.mu==='box'||ST.mu==='bday'?ST.mu:'file';if(ST.mu==='0')ST.mu='';showPh();showMu();planUI();layout()};
 
 let t,last='';
 const upd=()=>{clearTimeout(t);t=setTimeout(async()=>{const s=$('s').value,o=data(),i=await pack(o),L=invite(s,i),S=sendPage(s,i);
