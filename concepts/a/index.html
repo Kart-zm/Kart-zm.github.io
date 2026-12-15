@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>كرت · نموذج أ: الظرف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070605;--ink:#f4ecdc;--soft:#a99c8b;--line:#2a221a;--g1:#f3dfa6;--g2:#c9a052;--g3:#806024;--wine:#4a0c1c;--foil:linear-gradient(135deg,#f3dfa6 0%,#c9a052 45%,#f0d28a 60%,#806024 100%)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:300 17px/1.8 Tajawal,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+.gold{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+a{color:inherit}
+
+/* ===== المقدمة: ظرف بينفتح ===== */
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#2a0d16 0,#0b0706 60%,#050403);transition:opacity .9s,visibility .9s}
+#intro.gone{opacity:0;visibility:hidden}
+.iw{text-align:center;width:min(360px,86vw)}
+.iw p{margin:0;color:var(--soft);font-size:15px;letter-spacing:.5px}
+.iw h1{margin:4px 0 30px;font:700 46px/1.2 "Aref Ruqaa",serif}
+.envl{position:relative;width:100%;aspect-ratio:1.45;perspective:900px}
+.eb{position:absolute;inset:0;background:linear-gradient(#1c1611,#0e0b09);border:1px solid #6b5330;border-radius:6px;box-shadow:0 40px 80px #000c}
+.ecard{position:absolute;inset:8% 7% 10%;background:#0d0b09;border:1.5px solid var(--g2);display:grid;place-items:center;text-align:center;transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .5s;z-index:1}
+.ecard b{display:block;font:700 54px/1 "Aref Ruqaa",serif}.ecard span{font-size:13px;color:var(--soft)}
+.efront{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to top right,#1a1511 50%,transparent 50.4%) left/50.2% 100% no-repeat,linear-gradient(to top left,#1a1511 50%,transparent 50.4%) right/50.2% 100% no-repeat;border-radius:6px}
+.eflap{position:absolute;inset:0 0 auto;height:60%;z-index:3;transform-origin:top;transition:transform .8s cubic-bezier(.5,0,.3,1),z-index 0s .4s;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(#211a13,#15110d);border-top:1px solid #6b5330}
+.eflap:after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%,50% calc(100% - 2px),calc(100% - 3px) 1px,3px 1px,50% calc(100% - 2px));background:var(--foil);opacity:.8}
+.seal{position:absolute;z-index:4;left:50%;top:60%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 38% 32%,#b02c47,#4f0b1b 70%);box-shadow:0 6px 18px #000a,inset 0 0 0 5px #3d0815,inset 0 0 0 6px #c45a6f44;font:700 34px/74px "Aref Ruqaa",serif;color:#f0d28a;transition:transform .5s,opacity .5s}
+.seal:after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1.5px solid #c9a05288;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{from{transform:scale(.8);opacity:1}to{transform:scale(1.4);opacity:0}}
+.open .seal{transform:scale(.3);opacity:0}
+.open .eflap{transform:rotateX(180deg);z-index:0}
+.open .ecard{transform:translateY(-62%)}
+.skip{margin-top:34px;background:none;border:0;color:var(--soft);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+
+/* ===== الصفحة ===== */
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px max(5vw,16px);background:#070605cc;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font:700 34px/1 "Aref Ruqaa",serif;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 28px;border-radius:999px;background:var(--foil);color:#1a1206;font:700 16px Tajawal,sans-serif;text-decoration:none;box-shadow:0 10px 30px #c9a05233}
+.btn.s{min-height:40px;padding:0 18px;font-size:14px}
+.btn.gh{background:none;color:var(--g1);border:1px solid var(--g3);box-shadow:none}
+.hero{text-align:center;padding:56px 20px 30px;background:radial-gradient(ellipse at 50% 0,#3a0e1b 0,transparent 65%)}
+.hero .k{font:400 20px "Aref Ruqaa",serif;margin:0}
+.hero h2{font:700 clamp(44px,9vw,76px)/1.15 "Aref Ruqaa",serif;margin:6px 0 14px}
+.hero p{color:var(--soft);max-width:40ch;margin:0 auto 26px}
+.hero .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;margin-top:40px;mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.marq div{display:flex;gap:36px;width:max-content;animation:mq 30s linear infinite;color:var(--soft);font-size:15px;white-space:nowrap}
+.marq b{color:var(--g1);font-weight:500}
+@keyframes mq{to{transform:translateX(50%)}}
+
+/* التبويبات + كاروسيل بتلفون بالنص كبير */
+.gal{padding:56px 0 30px}
+.tabs{position:sticky;top:64px;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none;background:linear-gradient(#070605 70%,#07060500)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1px solid #c9a05240;background:#ffffff06;color:var(--ink);border-radius:999px;padding:9px 16px;font:500 15px Tajawal,sans-serif;cursor:pointer}
+.tabs button.on{background:var(--foil);color:#1a1206;border-color:transparent;font-weight:700}
+.gh2{text-align:center;padding:18px 20px 0}
+.gh2 h3{font:700 clamp(32px,6vw,46px)/1.2 "Aref Ruqaa",serif;margin:0}
+.gh2 p{color:var(--soft);margin:4px auto 0;max-width:46ch;font-size:16px}
+.flow{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px calc(50vw - 110px) 20px;scrollbar-width:none}
+.flow::-webkit-scrollbar{display:none}
+.kph{flex:none;width:220px;scroll-snap-align:center;text-align:center;text-decoration:none;transition:transform .45s,opacity .45s,filter .45s;transform:scale(.84);opacity:.45;filter:saturate(.6)}
+.kph.c{transform:none;opacity:1;filter:none}
+.kfr{position:relative;aspect-ratio:9/19;border-radius:38px;padding:9px;background:linear-gradient(160deg,#5a4626,#17120c 38%,#2e2416 70%,#4a3a22);box-shadow:0 0 0 1px #6b5330,0 0 0 6px #0c0a08,0 34px 70px #000c}
+.kfr>div{width:100%;height:100%;border-radius:30px;overflow:hidden;position:relative;background:#111}
+.kfr iframe{position:absolute;top:0;right:0;width:400px;height:1300px;border:0;transform-origin:top right;pointer-events:none}
+.kvip{position:absolute;top:-11px;left:50%;transform:translateX(-50%);z-index:2;padding:5px 16px;border-radius:999px;background:linear-gradient(135deg,#f6e3a8,#c99a45 50%,#8a6424);color:#1a1206;font:800 12px/1 Tajawal;letter-spacing:3px;box-shadow:0 4px 14px #0008}
+.kph b{display:block;font:700 24px "Aref Ruqaa",serif;margin-top:16px;color:var(--g1)}
+.kph small{display:block;color:var(--soft);font-size:14px}
+.kph em{display:block;font-style:normal;font-size:12px;color:#d4b06a}
+.dots{display:flex;justify-content:center;gap:6px}
+.dots i{width:6px;height:6px;border-radius:9px;background:#ffffff26;transition:width .3s,background .3s}
+.dots i.on{width:22px;background:var(--g2)}
+.cta-d{text-align:center;margin-top:18px}
+
+/* الخطوات */
+.sec{padding:70px max(5vw,20px);max-width:1000px;margin:0 auto}
+.sec h3.t{font:700 clamp(32px,6vw,46px)/1.2 "Aref Ruqaa",serif;text-align:center;margin:0 0 30px}
+.tl{position:relative;display:grid;gap:26px;padding-inline-start:34px}
+.tl:before{content:"";position:absolute;inset:6px auto 6px 9px;right:9px;width:1px;background:linear-gradient(var(--g2),transparent)}
+.tl div{position:relative}
+.tl div:before{content:"";position:absolute;right:-31px;top:8px;width:12px;height:12px;transform:rotate(45deg);background:var(--foil);box-shadow:0 0 0 5px var(--bg)}
+.tl h4{margin:0;font:700 21px Amiri,serif;color:var(--g1)}.tl p{margin:0;color:var(--soft);font-size:16px}
+
+/* الأسعار */
+.ptabs{display:flex;justify-content:center;gap:6px;margin:0 auto 26px;padding:5px;border:1px solid var(--line);border-radius:999px;width:max-content}
+.ptabs button{border:0;background:none;color:var(--soft);padding:8px 18px;border-radius:999px;font:500 15px Tajawal;cursor:pointer}.ptabs button.on{background:#c9a05222;color:var(--g1)}
+.plans{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px 10px;scrollbar-width:none}
+.plans::-webkit-scrollbar{display:none}
+.pl{flex:none;width:min(290px,80vw);scroll-snap-align:center;border:1px solid var(--line);border-radius:24px;padding:28px 24px;background:linear-gradient(180deg,#15110e,#0b0908);position:relative}
+.pl.top{border:1.5px solid transparent;background:linear-gradient(180deg,#1c1411,#0b0908) padding-box,var(--foil) border-box}
+.pl .tag{position:absolute;top:-13px;right:22px;background:var(--foil);color:#1a1206;border-radius:999px;padding:2px 14px;font-size:13px;font-weight:700}
+.pl h4{margin:0;font:700 26px "Aref Ruqaa",serif}
+.pl .p{font:700 58px/1 Amiri,serif;margin:14px 0 6px}.pl .p small{font:400 16px Tajawal;color:var(--soft)}
+.pl ul{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
+.pl li{padding:4px 0;display:flex;gap:10px;align-items:baseline;font-size:15.5px}
+.pl li:before{content:"";flex:none;width:6px;height:6px;transform:rotate(45deg);background:var(--g2)}
+.order{text-align:center;padding:80px 20px 120px;background:radial-gradient(ellipse at 50% 100%,#3a0e1b 0,transparent 65%);border-top:1px solid var(--line)}
+.order h3{font:700 clamp(40px,8vw,64px)/1.2 "Aref Ruqaa",serif;margin:0}
+.order p{color:var(--soft);margin:6px 0 24px}
+.fwa{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:18px;z-index:60;width:54px;height:54px;display:grid;place-items:center;background:#25d366;border-radius:50%;box-shadow:0 10px 30px #0008}
+.fwa svg{width:28px;height:28px}
+@media(prefers-reduced-motion:reduce){.marq div{animation:none}}
+</style>
+</head>
+<body class="lock">
+
+<div id="intro">
+ <div class="iw">
+  <p>من كرت، إلك</p>
+  <h1 class="gold">دعوتك وصلت</h1>
+  <div class="envl" id="envl">
+   <div class="eb"></div>
+   <div class="ecard"><div><span>لكل فرحة</span><b class="gold">كرت</b><span>يليق فيها</span></div></div>
+   <div class="efront"></div>
+   <div class="eflap"></div>
+   <button class="seal" id="seal" aria-label="افتح الظرف">ك</button>
+  </div>
+  <button class="skip" id="skip">ادخل مباشرة</button>
+ </div>
+</div>
+
+<nav><a class="logo gold" href="#">كرت</a><a class="btn s" href="#order">اطلب دعوتك</a></nav>
+
+<header class="hero">
+ <p class="k gold">دعوات إلكترونية فاخرة</p>
+ <h2>لكل فرحة<br><span class="gold">كرت يليق فيها</span></h2>
+ <p>رابط واحد بيوصل ضيوفكم بظرف مختوم: الأسماء بخط عربي، عدّاد لليوم المنتظر، الموقع، وتأكيد حضور بيوصلكم عالواتساب.</p>
+ <div class="row"><a class="btn" href="#gal">شوف التصاميم</a><a class="btn gh" href="#order">اطلب دعوتك</a></div>
+ <div class="marq" aria-hidden="true"><div id="mq"></div></div>
+</header>
+
+<section class="gal" id="gal">
+ <div class="tabs" id="tabs"></div>
+ <div class="gh2"><h3 id="gt"></h3><p id="gs"></p></div>
+ <div class="flow" id="flow"></div>
+ <div class="dots" id="dots"></div>
+ <div class="cta-d"><a class="btn gh s" id="pick" target="_blank" rel="noopener">بدي هاد التصميم</a></div>
+</section>
+
+<section class="sec">
+ <h3 class="t">من الطلب <span class="gold">للضيوف</span></h3>
+ <div class="tl" id="tl"></div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+ <h3 class="t">الأسعار</h3>
+ <div class="ptabs" id="ptabs"><button class="on" data-p="0">الأعراس</button><button data-p="1">باقي المناسبات</button></div>
+ <div class="plans" id="plans"></div>
+</section>
+
+<section class="order" id="order">
+ <h3>اطلب <span class="gold">كرتك</span></h3>
+ <p>ابعتلنا نوع المناسبة والتاريخ والتصميم اللي عجبك.</p>
+ <a class="btn" id="wa" target="_blank" rel="noopener">راسلنا على واتساب</a>
+</section>
+<a class="fwa" id="fwa" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+<script src="../kart-data.js"></script>
+<script>
+{
+ const $=id=>document.getElementById(id),K=KD;
+ // المقدمة
+ const intro=$('intro'),done=()=>{intro.classList.add('gone');document.body.classList.remove('lock');sessionStorage.setItem('kart-intro','1')};
+ if(sessionStorage.getItem('kart-intro')||location.hash==='#skip'){intro.remove();document.body.classList.remove('lock')}
+ else{$('seal').onclick=()=>{$('envl').classList.add('open');setTimeout(done,1900)};$('skip').onclick=done}
+
+ $('mq').innerHTML=Array(2).fill(['⏱ <b>جاهزة بنفس اليوم</b>','✎ <b>تعديلات مجانية</b>','📱 <b>على كل الجوالات</b>','✓ <b>تأكيد الحضور عالواتس</b>','🎵 <b>موسيقى وصور</b>','✨ <b>تصاميم تفاعلية VIP</b>'].join('<span>◆</span>')).join('<span>◆</span>');
+
+ // المعرض
+ let cur=0;
+ $('tabs').innerHTML=K.cats.map((c,i)=>`<button data-i="${i}">${c.e} ${c.t}</button>`).join('');
+ const flow=$('flow');
+ const show=i=>{cur=i;const c=K.cats[i];
+  $('tabs').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i));
+  $('gt').textContent=c.t;$('gs').textContent=c.sub;
+  flow.innerHTML=c.items.map(x=>K.phone(x)).join('');K.mount(flow);
+  $('dots').innerHTML=c.items.map(()=>'<i></i>').join('');
+  flow.scrollLeft=0;requestAnimationFrame(center)};
+ const center=()=>{const q=flow.getBoundingClientRect(),m=q.left+q.width/2;let best=0,bd=1e9;
+  [...flow.children].forEach((p,j)=>{const r=p.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-m);if(d<bd){bd=d;best=j}});
+  [...flow.children].forEach((p,j)=>p.classList.toggle('c',j===best));
+  [...$('dots').children].forEach((d,j)=>d.classList.toggle('on',j===best));
+  const it=K.cats[cur].items[best];$('pick').href=K.wa('مرحبا، بدي دعوة من كرت، تصميم '+it.n)};
+ flow.addEventListener('scroll',()=>requestAnimationFrame(center),{passive:true});
+ $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}};
+ show(0);
+
+ $('tl').innerHTML=K.steps.map(([n,t,p])=>`<div><h4>${t}</h4><p>${p}</p></div>`).join('');
+ const plan=(arr)=>arr.map(([n,p,f,t])=>`<div class="pl${t==1?' top':''}">${t?`<span class="tag">${t==2?'جديد':'الأكثر طلباً'}</span>`:''}<h4${t==1?' class="gold"':''}>${n}</h4><div class="p"><span class="gold">${p}</span> <small>دينار</small></div><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+ const sp=i=>{$('plans').innerHTML=plan(i?K.plans2:K.plans);$('ptabs').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i));$('plans').scrollLeft=0};
+ $('ptabs').onclick=e=>{const b=e.target.closest('button');if(b)sp(+b.dataset.p)};sp(0);
+ $('wa').href=$('fwa').href=K.wa();
+}
+</script>
+</body>
+</html>
