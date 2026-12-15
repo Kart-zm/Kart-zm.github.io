@@ -104,9 +104,6 @@ body.locked .mus{display:none}
 .album .grid p{grid-column:1/-1}
 /* إعلان المولود */
 .born{margin-bottom:-6px}
-.cd.stats{grid-template-columns:repeat(auto-fit,minmax(0,1fr));max-width:340px;margin:auto}
-.cd.stats div{padding:14px 8px}
-.cd.stats b{font-size:34px;margin:2px 0}
 textarea{width:100%;box-sizing:border-box;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:var(--r,14px);padding:12px 14px;font:inherit;font-size:15px;resize:vertical}
 textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}

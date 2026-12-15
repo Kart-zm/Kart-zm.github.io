@@ -245,13 +245,13 @@ return `<svg class="orn" viewBox="0 0 280 190"><defs><linearGradient id="rg" x1=
 
 # ===== إعلان مولود =====
 BABY_BOY=dict(mode='birth',type='أهلاً بالأمير الصغير',pre='بكل حب وامتنان لله، نعلن قدوم ابننا',hint='اضغط لتفتح الخبر الحلو',bornLabel='شرّف الدنيا',
-  cdLabel='عمره هلّق',congratsTitle='باركولنا',weight='3.4',length='51',quote='ربّ هب لي من لدنك ذريةً طيبة',quoteBy='سورة آل عمران',demo=True,wa='')
-BABY_GIRL=dict(BABY_BOY,type='أهلاً بالأميرة الصغيرة',pre='بكل حب وامتنان لله، نعلن قدوم ابنتنا',bornLabel='شرّفت الدنيا',cdLabel='عمرها هلّق',weight='3.1',length='49',
+  cdLabel='عمره هلّق',congratsTitle='باركولنا',quote='ربّ هب لي من لدنك ذريةً طيبة',quoteBy='سورة آل عمران',demo=True,wa='')
+BABY_GIRL=dict(BABY_BOY,type='أهلاً بالأميرة الصغيرة',pre='بكل حب وامتنان لله، نعلن قدوم ابنتنا',bornLabel='شرّفت الدنيا',cdLabel='عمرها هلّق',
   quote='اللهم اجعلها قرّة عين لوالديها، وأنبتها نباتاً حسناً',quoteBy='')
 
 themes['baby-moon']=dict(
  title='مولود القمر', scheme='dark',
- search='نموذج إعلان مولود جديد إلكتروني لولد بالكحلي والذهبي، فيه قمر نائم ونجوم معلقة وغيمة، وظرف كحلي مختوم ينفتح عند الضغط، واسم المولود وتاريخ ولادته ووزنه وطوله وعدّاد عمره ورسالة تهنئة على الواتساب.',
+ search='نموذج إعلان مولود جديد إلكتروني لولد بالكحلي والذهبي، فيه قمر نائم ونجوم معلقة وغيمة، وظرف كحلي مختوم ينفتح عند الضغط، واسم المولود وتاريخ ولادته وعدّاد عمره ورسالة تهنئة على الواتساب.',
  fonts='family=Lemonada:wght@500;700&family=Readex+Pro:wght@300;400;600',
  vars=v({'bg':'#0f1a31','ink':'#eef2ff','soft':'#a5b0cc','accent':'#e9c97a','foil':'linear-gradient(135deg,#fff3c9,#e9c97a 50%,#c39a45)','card':'#16233f','line':'#283a62',
   'stage':'radial-gradient(ellipse at 50% 35%,#1f3360,#0b1426 72%)','env':'#1b2b50','env2':'#172544','env3':'#22355f','paper':'#f6f1e3','seal':'radial-gradient(circle at 40% 35%,#f3dc98,#b98d3c)','seal-ink':'#1b2b50',
@@ -271,7 +271,7 @@ ${[[100,20],[180,16],[246,150],[16,120],[80,190]].map(([x,y])=>`<circle cx="${x}
 
 themes['baby-clouds']=dict(
  title='مولود الغيوم', scheme='light',
- search='نموذج إعلان مولود جديد إلكتروني لولد بالأزرق السماوي، فيه منطاد هوائي بين الغيوم، وظرف أزرق مختوم ينفتح عند الضغط، واسم المولود بخط مرح وتاريخ ولادته ووزنه وطوله وعدّاد عمره ورسالة تهنئة على الواتساب.',
+ search='نموذج إعلان مولود جديد إلكتروني لولد بالأزرق السماوي، فيه منطاد هوائي بين الغيوم، وظرف أزرق مختوم ينفتح عند الضغط، واسم المولود بخط مرح وتاريخ ولادته وعدّاد عمره ورسالة تهنئة على الواتساب.',
  fonts='family=Marhey:wght@500;700&family=Readex+Pro:wght@300;400;600',
  vars=v({'bg':'#f4f9ff','ink':'#22405f','soft':'#6f88a3','accent':'#5aa2e6','foil':'linear-gradient(135deg,#7cc0f5,#3f86d4)','card':'#ffffff','line':'#d9e8f7',
   'stage':'linear-gradient(180deg,#cfe7fb,#f4f9ff)','env':'#a9d3f5','env2':'#bfdef8','env3':'#94c6f0','paper':'#fff','seal':'radial-gradient(circle at 40% 35%,#ffe3a1,#f5b94a)','seal-ink':'#fff','env-line':'#fff',
@@ -290,7 +290,7 @@ return `<svg class="orn" viewBox="0 0 280 220">${cloud(6,128,1.1,'#ffffff')}${cl
 
 themes['baby-blossom']=dict(
  title='مولودة الورد', scheme='light',
- search='نموذج إعلان مولودة جديدة إلكتروني لبنت بالوردي الناعم والذهبي، فيه إكليل ورود وأوراق خضراء، وظرف وردي مختوم ينفتح عند الضغط، واسم المولودة بخط أنيق وتاريخ ولادتها ووزنها وطولها وعدّاد عمرها ورسالة تهنئة على الواتساب.',
+ search='نموذج إعلان مولودة جديدة إلكتروني لبنت بالوردي الناعم والذهبي، فيه إكليل ورود وأوراق خضراء، وظرف وردي مختوم ينفتح عند الضغط، واسم المولودة بخط أنيق وتاريخ ولادتها وعدّاد عمرها ورسالة تهنئة على الواتساب.',
  fonts='family=El+Messiri:wght@500;700&family=Readex+Pro:wght@300;400;600',
  vars=v({'bg':'#fff8f6','ink':'#5a3943','soft':'#9a7880','accent':'#d98aa1','foil':'linear-gradient(135deg,#f0b3c4,#d07d97 55%,#c99a63)','card':'#ffffff','line':'#f4dfe3',
   'stage':'radial-gradient(ellipse at 50% 40%,#fde9ee,#f6d5dd 75%)','env':'#f3c3cf','env2':'#f7d2db','env3':'#eeb3c3','paper':'#fff','seal':'radial-gradient(circle at 40% 35%,#f1d9a8,#c99a63)','seal-ink':'#fff','env-line':'#fff',
@@ -307,7 +307,7 @@ return `<svg class="orn" viewBox="-110 -110 220 220" style="width:min(58%,220px)
 
 themes['baby-butterfly']=dict(
  title='مولودة الفراشات', scheme='light',
- search='نموذج إعلان مولودة جديدة إلكتروني لبنت بالليلكي والوردي، فيه فراشات ولمعات، وظرف ليلكي مختوم ينفتح عند الضغط، واسم المولودة بخط مرح وتاريخ ولادتها ووزنها وطولها وعدّاد عمرها ورسالة تهنئة على الواتساب.',
+ search='نموذج إعلان مولودة جديدة إلكتروني لبنت بالليلكي والوردي، فيه فراشات ولمعات، وظرف ليلكي مختوم ينفتح عند الضغط، واسم المولودة بخط مرح وتاريخ ولادتها وعدّاد عمرها ورسالة تهنئة على الواتساب.',
  fonts='family=Marhey:wght@500;700&family=Readex+Pro:wght@300;400;600',
  vars=v({'bg':'#faf6fe','ink':'#47375f','soft':'#8a7aa3','accent':'#b08ae0','foil':'linear-gradient(135deg,#c9a6f2,#a77ee0 50%,#ef9fc4)','card':'#ffffff','line':'#ebe0f7',
   'stage':'linear-gradient(160deg,#efe4fc,#fde6f1)','env':'#d8c2f5','env2':'#e3d2f8','env3':'#ccb1f0','paper':'#fff','seal':'radial-gradient(circle at 40% 35%,#ffc1dc,#ec7fb0)','seal-ink':'#fff','env-line':'#fff',
