@@ -3,8 +3,9 @@ window.KART=(()=>{
  const DESIGNS=[
   ['noir','Royal','w'],['ivory','Ivory','w'],['olive','Olive','w'],['midnight','Midnight','e'],['blush','Blush','w'],
   ['birthday-cake','Cake','bg'],['birthday','Balloons','bg'],['birthday-gold','Gold (رقم العمر)','bg'],['birthday-space','Space','bb'],
+  ['birthday-hero','Super Hero','bb'],['birthday-pixel','Pixel World','bb'],['birthday-doodle','Doodles','bg'],['birthday-forest','Mushroom Forest','bb'],['birthday-castle','Princess Castle','bg'],
   ['grad-tawjihi','Tawjihi','t'],['graduation','Burgundy','g'],['grad-rose','Rose Gold','g'],['grad-diploma','Diploma','g']];
- const GROUPS=[['أعراس وخطوبات',['noir','ivory','olive','midnight','blush']],['أعياد ميلاد',['birthday-cake','birthday','birthday-gold','birthday-space']],['تخرّج',['grad-tawjihi','graduation','grad-rose','grad-diploma']]];
+ const GROUPS=[['أعراس وخطوبات',['noir','ivory','olive','midnight','blush']],['أعياد ميلاد',['birthday-cake','birthday','birthday-gold','birthday-space','birthday-hero','birthday-pixel','birthday-doodle','birthday-forest','birthday-castle']],['تخرّج',['grad-tawjihi','graduation','grad-rose','grad-diploma']]];
  // المناسبة: [الاسم، نوع الدعوة، الجملة الافتتاحية، نص العدّاد، شخص واحد؟]
  const OCC={
   w:['زفاف','دعوة زفاف','يتشرّفون بدعوتكم لحضور حفل الزفاف','باقي على الفرح',0],

@@ -70,6 +70,7 @@ h2{font:700 clamp(32px,4.5vw,50px)/1.2 "Aref Ruqaa",serif;margin:0;text-align:ce
 .inter{background:radial-gradient(ellipse at 50% 0,#3a0e1b 0,var(--bg) 65%);border-bottom:1px solid var(--line)}
 .badge{display:flex;justify-content:center;align-items:center;gap:10px;margin:0 0 10px;color:var(--g1);font-weight:700;font-size:18px}
 .badge span{background:var(--foil);color:#1a1206;padding:1px 12px;font-size:14px}
+.edit{display:inline-block;margin:0 0 26px;padding:10px 16px;border:1px solid var(--line);border-inline-start:3px solid var(--g1);background:#ffffff08;color:var(--ink);font-size:16px;line-height:1.8}
 .newb{background:var(--foil);color:#1a1206;padding:1px 10px;font:700 14px Tajawal,sans-serif;vertical-align:middle}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:20px;align-items:stretch}
 .pl{border:1px solid var(--line);padding:34px 30px;display:flex;flex-direction:column;background:var(--bg2);position:relative}
@@ -105,6 +106,7 @@ footer .logo{font-size:28px;display:block;margin-bottom:4px}
   <p class="kick gold">دعوات إلكترونية فاخرة</p>
   <h1>دعوة تليق <span class="gold">بليلة العمر</span></h1>
   <p class="d">كرت أنيق برابط واحد: أسماؤكم بخط عربي رفيع، عدّاد لليوم المنتظر، موقع القاعة، وتأكيد حضور يصلكم على الواتساب.</p>
+  <p class="edit">✏️ إمكانية إضافة أو تعديل أي إشي بالكرت: الأسماء، النصوص، الألوان، الصور، الموسيقى، وكل التفاصيل حسب طلبكم.</p>
   <a class="btn" href="#order">اطلب دعوتك</a><a class="btn ghost" href="#designs">شاهد التصاميم</a>
  </div>
  <svg class="env" viewBox="0 0 600 470" role="img" aria-label="ظرف أسود بختم شمع يخرج منه كرت دعوة">
@@ -215,7 +217,7 @@ footer .logo{font-size:28px;display:block;margin-bottom:4px}
  // رقم واتساب المشروع بالصيغة الدولية بدون + (مثلاً 9627xxxxxxxx)
  const WA='962793300700';
  const designs=[['ivory','Ivory','أبيض وذهب الشمبانيا'],['olive','Olive','أخضر زيتون وذهبي'],['noir','Royal','أسود وذهبي'],['midnight','Midnight','كحلي وفضي لؤلؤي'],['blush','Blush','دافئ وعصري']];
- const designs2=[['birthday-cake','Cake','باستيل ناعم'],['birthday','Balloons','مرح وملوّن'],['birthday-gold','Gold','للكبار، أسود وذهبي'],['birthday-space','Space','للأولاد، صاروخ ونجوم']];
+ const designs2=[['birthday-cake','Cake','باستيل ناعم'],['birthday','Balloons','مرح وملوّن'],['birthday-gold','Gold','للكبار، أسود وذهبي'],['birthday-space','Space','للأولاد، صاروخ ونجوم'],['birthday-hero','Super Hero','بطل طاير بعباية حمرا'],['birthday-pixel','Pixel World','مكعبات وبكسل للاعبين'],['birthday-doodle','Doodles','شخابيط أقلام ملوّنة'],['birthday-forest','Mushroom Forest','غابة سحرية ويراعات'],['birthday-castle','Princess Castle','قصر وردي للأميرات']];
  const designs3=[['grad-tawjihi','Tawjihi','أزرق وأصفر'],['graduation','Burgundy','عنابي وذهبي'],['grad-rose','Rose Gold','أسود وذهبي وردي'],['grad-diploma','Diploma','أبيض وكحلي']];
  const designs5=[['moon','Moon','للولد · كحلي وذهبي'],['clouds','Clouds','للولد · أزرق سماوي'],['blossom','Blossom','للبنت · وردي وذهبي'],['butterfly','Butterfly','للبنت · ليلكي ووردي']];
  const designs4=[['lab/door','Damascene Door','يُطرق وينفتح',''],['lab/scratch','Scratch & Reveal','للخطوبة وحفظ الموعد',''],['lab/ticket','Boarding Pass','تذكرة طيارة للعرس',''],['lab/story','Story','قصتكم شاشة ورا شاشة','']];
@@ -241,10 +243,10 @@ footer .logo{font-size:28px;display:block;margin-bottom:4px}
   ['التفاعلية',35,['تصميم تفاعلي من اختياركم (4 تصاميم)','نصوص وقصة خاصة فيكم','كل ما في الملكية'],2]];
  document.getElementById('plans').innerHTML=plans.map(([n,p,f,t])=>`<div class="pl${t?' top':''}">${t?`<span class="tag">${t==2?'جديد':'الأكثر طلباً'}</span>`:''}<h3${t?' class="gold"':''}>${n}</h3><div class="pr"><span class="gold">${p}</span> <small>دينار</small></div><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
  const plans2=[
-  ['أعياد الميلاد',7,['تصميم من تصاميم أعياد الميلاد','الاسم والعمر والتاريخ والمكان','عدّاد تنازلي وموقع على الخريطة','تأكيد حضور على الواتساب','رابط واحد بتبعثه لكل المعازيم'],0],
-  ['التخرّج والتوجيهي',7,['تصميم من تصاميم التخرّج والتوجيهي','الاسم والتخصص والتاريخ والمكان','عدّاد تنازلي وموقع على الخريطة','تأكيد حضور على الواتساب','رابط واحد بتبعثه لكل المعازيم'],0],
+  ['أعياد الميلاد',7,['تصميم من تصاميم أعياد الميلاد','الاسم والعمر والتاريخ والمكان','صورة صاحب المناسبة','موسيقى ترافق الدعوة','عدّاد تنازلي وموقع على الخريطة','تأكيد حضور على الواتساب','رابط واحد بتبعثه لكل المعازيم'],0],
+  ['التخرّج والتوجيهي',7,['تصميم من تصاميم التخرّج والتوجيهي','الاسم والتخصص والتاريخ والمكان','صورة صاحب المناسبة','موسيقى ترافق الدعوة','عدّاد تنازلي وموقع على الخريطة','تأكيد حضور على الواتساب','رابط واحد بتبعثه لكل المعازيم'],0],
   ['فيديو مولود',5,['فيديو ستوري جاهز مع موسيقى','اسم المولود ويوم ولادته ودعاء','4 تصاميم للولد والبنت','بتنشروه على الواتساب والإنستغرام'],2],
-  ['فيديو + صورة',7,['كل ما في فيديو المولود','صورة بنفس التصميم للبروفايل والحالة'],0]];
+  ['فيديو المولود + صورة',7,['كل ما في فيديو المولود','صورة بنفس التصميم للبروفايل والحالة'],0]];
  document.getElementById('plans2').innerHTML=plans2.map(([n,p,f,t])=>`<div class="pl${t?' top':''}">${t?`<span class="tag">${t==2?'جديد':'الأكثر طلباً'}</span>`:''}<h3${t?' class="gold"':''}>${n}</h3><div class="pr"><span class="gold">${p}</span> <small>دينار</small></div><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
  const wa=document.getElementById('wa');

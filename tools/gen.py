@@ -199,6 +199,96 @@ return `<svg class="orn" viewBox="0 0 280 210"><ellipse cx="140" cy="196" rx="96
   date='2027-02-12T16:00',venue='كافيه وحديقة الياسمين',address='عمّان، عبدون',mapQuery='عبدون عمان',cdLabel='باقي على الحفلة',demo=True,wa=''),
  post='window.INVITE.ornament=CAKE;')
 
+# ===== أعياد ميلاد بشخصيات وألعاب (رسومات أصلية) =====
+themes['birthday-hero']=dict(
+ title='عيد ميلاد البطل الخارق', scheme='dark',
+ search='نموذج دعوة عيد ميلاد إلكترونية للأطفال بطابع الأبطال الخارقين، فيها بطل صغير طاير بعباية حمرا وشعار برق وانفجار كوميكس أصفر، وظرف مختوم ينفتح عند الضغط، واسم الطفل بخط عريض وعدّاد تنازلي وموقع وتأكيد حضور.',
+ fonts='family=Lalezar&family=Readex+Pro:wght@300;400;600',
+ vars=v({'bg':'#1a2a78','ink':'#ffffff','soft':'#b8c3f0','accent':'#ffd23f','foil':'linear-gradient(135deg,#ffe066,#ffb703)','card':'#22359a','line':'#3448b0',
+  'stage':'radial-gradient(circle at 50% 30%,#2f49c4,#101b57 75%)','env':'#e63946','env2':'#d62f3c','env3':'#f04452','paper':'#fff','seal':'radial-gradient(circle at 40% 35%,#ffe066,#ffb703)','seal-ink':'#1a2a78','env-line':'#ffd23f',
+  'f-title':'Lalezar,sans-serif','f-body':'"Readex Pro",Tahoma,sans-serif','w-body':'300','w-title':'400','btn':'#e63946','btn-ink':'#fff','r':'14px','f-num':'Lalezar,sans-serif','names':'clamp(62px,19vw,100px)'}),
+ extra='body{background:radial-gradient(#ffffff14 1.2px,transparent 1.6px) 0 0/14px 14px,linear-gradient(180deg,#22389e 0,#1a2a78 420px)}.fam{color:var(--ink);font-size:17px}h1{text-shadow:3px 3px 0 #e63946}',
+ pre=r"""const HERO=(()=>{const N=18,P=[];for(let i=0;i<N*2;i++){const r=i%2?62:98,a=Math.PI*i/N;P.push((140+r*Math.cos(a)).toFixed(1)+','+(108+r*0.78*Math.sin(a)).toFixed(1))}
+return `<svg class="orn" viewBox="0 0 280 210"><polygon points="${P.join(' ')}" fill="#ffd23f" stroke="#1a1206" stroke-width="3" stroke-linejoin="round"/><g stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"><path d="M30 150 h46"/><path d="M18 168 h40"/><path d="M40 186 h34"/></g>
+<g transform="rotate(-24 140 110)"><path d="M118 96 C88 92 60 110 40 140 C70 134 92 138 112 126 Z" fill="#e63946" stroke="#1a1206" stroke-width="3" stroke-linejoin="round"/><path d="M110 92 h66 a16 16 0 0 1 0 32 h-66 a16 16 0 0 1 0 -32Z" fill="#2f5bd3" stroke="#1a1206" stroke-width="3"/><path d="M96 98 h-30 a8 8 0 0 0 0 16 h30Z" fill="#2f5bd3" stroke="#1a1206" stroke-width="3"/><rect x="58" y="98" width="14" height="16" rx="5" fill="#e63946" stroke="#1a1206" stroke-width="3"/><path d="M176 98 h28 a8 8 0 0 1 0 16 h-28Z" fill="#2f5bd3" stroke="#1a1206" stroke-width="3"/><circle cx="212" cy="106" r="9" fill="#f2c29b" stroke="#1a1206" stroke-width="3"/><circle cx="196" cy="84" r="18" fill="#f2c29b" stroke="#1a1206" stroke-width="3"/><path d="M178 80 q18 -26 36 0 q-6 -6 -18 -5 q-12 -1 -18 5Z" fill="#3a2414"/><path d="M180 84 h32 v8 h-32Z" fill="#e63946" stroke="#1a1206" stroke-width="2"/><circle cx="190" cy="88" r="2.2" fill="#fff"/><circle cx="204" cy="88" r="2.2" fill="#fff"/><circle cx="144" cy="108" r="12" fill="#ffd23f" stroke="#1a1206" stroke-width="3"/><path d="M147 99 l-8 11 h6 l-3 8 l9 -12 h-6z" fill="#e63946"/></g>
+<g fill="#fff"><path d="M236 40 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"/><path d="M44 46 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/></g></svg>`})();""",
+ cfg=dict(type='دعوة عيد ميلاد',pre='البطل الخارق بيدعوكم على عيد ميلاده',name='زين',families='يتمّ عامه الخامس',
+  date='2027-04-16T16:30',venue='صالة الأبطال للألعاب',address='عمّان، خلدا',mapQuery='خلدا عمان',cdLabel='باقي على المهمة',demo=True,wa=''),
+ post='window.INVITE.ornament=HERO;')
+
+themes['birthday-pixel']=dict(
+ title='عيد ميلاد عالم البكسل', scheme='light',
+ search='نموذج دعوة عيد ميلاد إلكترونية للأطفال بطابع ألعاب المكعبات والبكسل، فيها مكعب عشب وتراب وشجرة وغيوم وقلوب مربعة على سماء زرقاء، وظرف مختوم ينفتح عند الضغط، واسم الطفل بخط عريض وعدّاد تنازلي وموقع وتأكيد حضور.',
+ fonts='family=Lalezar&family=Readex+Pro:wght@300;400;600',
+ vars=v({'bg':'#e9f6ff','ink':'#2b2118','soft':'#6b5a48','accent':'#4caf2f','foil':'linear-gradient(180deg,#6fd13c 0 50%,#3f9a22 50%)','card':'#ffffff','line':'#cfe3c4',
+  'stage':'linear-gradient(180deg,#7cc7ff 0 80%,#5fb83a 80% 85%,#8a5a35 85%)','env':'#8a5a35','env2':'#7a4e2d','env3':'#9c6a40','paper':'#fff','seal':'#5fb83a','seal-ink':'#fff','env-line':'#5fb83a',
+  'f-title':'Lalezar,sans-serif','f-body':'"Readex Pro",Tahoma,sans-serif','w-body':'400','w-title':'400','btn':'#4caf2f','btn-ink':'#fff','r':'0px','f-num':'Lalezar,sans-serif','names':'clamp(62px,19vw,100px)'}),
+ extra='body{background:linear-gradient(180deg,#8fd0ff 0,#e9f6ff 420px)}.fam{color:var(--ink);font-size:17px}h1{text-shadow:4px 4px 0 #2b211826}.cd div,.btn,button{box-shadow:4px 4px 0 #2b211833}',
+ pre=r"""const PIX=(()=>{const S=7,px=(x,y,c,w=1,h=1)=>`<rect x="${x*S}" y="${y*S}" width="${w*S}" height="${h*S}" fill="${c}"/>`;let o='';
+const cl=(x,y)=>px(x,y,'#fff',6,2)+px(x+1,y-1,'#fff',3,1)+px(x+7,y+1,'#fff',2,1);o+=cl(2,3)+cl(29,1);
+o+=px(31,8,'#ffd23f',4,4)+px(32,7,'#ffd23f',2,1)+px(32,12,'#ffd23f',2,1)+px(30,9,'#ffd23f',1,2)+px(35,9,'#ffd23f',1,2);
+const G=['#5fb83a','#6fd13c','#4ea52e'],D=['#8a5a35','#9c6a40','#74492a','#a8784c'];
+for(let i=0;i<10;i++)for(let j=0;j<3;j++)o+=px(15+i,13+j,G[(i*3+j*5)%3]);
+for(let i=0;i<10;i++)for(let j=3;j<11;j++)o+=px(15+i,13+j,j==3&&(i%3==1)?G[1]:D[(i*7+j*3)%4]);
+o+=px(15,24,'#00000022',10,0.3);
+o+=px(5,18,'#7a4e2d',2,7)+px(2,12,'#3f9a22',8,6)+px(3,11,'#4caf2f',6,1)+px(3,13,'#2f7d18',2,2)+px(7,15,'#2f7d18',2,2);
+const hrt=(x,y,c)=>px(x,y,c,2,1)+px(x+3,y,c,2,1)+px(x-1,y+1,c,7,2)+px(x,y+3,c,5,1)+px(x+1,y+4,c,3,1)+px(x+2,y+5,c,1,1);
+o+=hrt(29,17,'#e63946')+hrt(32,23,'#ff6b8b');
+o+=px(0,27,'#5fb83a',40,1)+px(0,28,'#8a5a35',40,2);
+return `<svg class="orn" viewBox="0 0 280 210" shape-rendering="crispEdges">${o}</svg>`})();""",
+ cfg=dict(type='دعوة عيد ميلاد',pre='بيدعوكم تبنوا معه أحلى يوم بعيد ميلاده',name='كرم',families='يتمّ عامه الثامن',
+  date='2027-06-11T17:00',venue='بيت المكعبات للألعاب',address='عمّان، الصويفية',mapQuery='الصويفية عمان',cdLabel='باقي على اللعب',demo=True,wa=''),
+ post='window.INVITE.ornament=PIX;')
+
+themes['birthday-doodle']=dict(
+ title='عيد ميلاد الشخابيط', scheme='light',
+ search='نموذج دعوة عيد ميلاد إلكترونية للأطفال بطابع رسومات الأقلام الملوّنة على ورقة دفتر، فيها شمس وبالون ونجمة وقلب مرسومين بخط إيد، وظرف مختوم ينفتح عند الضغط، واسم الطفل بخط مرح وعدّاد تنازلي وموقع وتأكيد حضور.',
+ fonts='family=Marhey:wght@500;700&family=Readex+Pro:wght@300;400;600',
+ vars=v({'bg':'#fffdf5','ink':'#2d3a6b','soft':'#6c769c','accent':'#ff6b4a','foil':'linear-gradient(135deg,#ff6b4a,#ff9f1c)','card':'#ffffff','line':'#e7e3d3',
+  'stage':'repeating-linear-gradient(180deg,#fffdf5 0 30px,#cfe0f5 30px 31px)','env':'#ffd166','env2':'#ffc94a','env3':'#ffdb85','paper':'#fff','seal':'radial-gradient(circle at 40% 35%,#ff8a6b,#ff6b4a)','seal-ink':'#fff','env-line':'#2d3a6b',
+  'f-title':'Marhey,sans-serif','f-body':'"Readex Pro",Tahoma,sans-serif','w-body':'300','w-title':'700','btn':'#2d3a6b','btn-ink':'#fff','r':'18px 6px 18px 6px','f-num':'Marhey,sans-serif','names':'clamp(58px,17vw,92px)'}),
+ extra='body{background:linear-gradient(90deg,transparent 34px,#ff9d9d55 34px 36px,transparent 36px),repeating-linear-gradient(180deg,#fffdf5 0 30px,#dce7f5 30px 31px)}.fam{color:var(--ink);font-size:17px}.cd div{border:2px dashed #2d3a6b55}',
+ pre=r"""const DOOD=`<svg class="orn" viewBox="0 0 280 210"><defs><filter id="cr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></defs><g filter="url(#cr)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+<circle cx="56" cy="52" r="22" stroke="#ffb703"/><path d="M50 46 q2 -3 4 0 M60 46 q2 -3 4 0 M50 58 q7 6 14 0" stroke="#ffb703" stroke-width="3.5"/><g stroke="#ffb703"><path d="M56 18 v-8"/><path d="M56 86 v8"/><path d="M22 52 h-8"/><path d="M90 52 h8"/><path d="M32 28 l-6 -6"/><path d="M80 76 l6 6"/><path d="M80 28 l6 -6"/><path d="M32 76 l-6 6"/></g>
+<path d="M200 30 c-22 0 -30 22 -24 40 c5 14 16 22 24 26 c8 -4 19 -12 24 -26 c6 -18 -2 -40 -24 -40Z" stroke="#ff6b4a" fill="#ff6b4a33"/><path d="M200 96 l-5 7 h10z M200 103 c-6 14 10 22 0 36 c-8 12 4 20 -2 34" stroke="#2d3a6b" stroke-width="3"/>
+<path d="M240 120 l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2z" stroke="#3a86ff" fill="#3a86ff33"/>
+<path d="M60 160 c-10 -14 -30 -4 -20 12 c6 10 20 18 20 18 s14 -8 20 -18 c10 -16 -10 -26 -20 -12Z" stroke="#ff4d8d" fill="#ff4d8d33"/>
+<path d="M110 186 c10 -12 20 12 30 0 s20 12 30 0 s20 12 30 0" stroke="#2ec4b6"/><path d="M118 40 c4 -10 16 -10 16 0 s-12 10 -12 0 s8 -16 20 -8" stroke="#8338ec" stroke-width="4"/></g></svg>`;""",
+ cfg=dict(type='دعوة عيد ميلاد',pre='رسمتلكم دعوة بإيدي على عيد ميلادي',name='ليان',families='عيد ميلادها السادس',
+  date='2027-03-26T16:00',venue='مرسم ألوان للأطفال',address='عمّان، الجبيهة',mapQuery='الجبيهة عمان',cdLabel='باقي على الحفلة',demo=True,wa=''),
+ post='window.INVITE.ornament=DOOD;')
+
+themes['birthday-forest']=dict(
+ title='عيد ميلاد غابة الفطر', scheme='dark',
+ search='نموذج دعوة عيد ميلاد إلكترونية للأطفال بطابع غابة سحرية، فيها فطر بقبعات حمرا ونقط بيضا وعشب ويراعات مضيئة على خلفية خضرا غامقة، وظرف مختوم ينفتح عند الضغط، واسم الطفل بخط مرح وعدّاد تنازلي وموقع وتأكيد حضور.',
+ fonts='family=Lemonada:wght@500;700&family=Readex+Pro:wght@300;400;600',
+ vars=v({'bg':'#173628','ink':'#f4f1df','soft':'#aac2ac','accent':'#ffd166','foil':'linear-gradient(135deg,#ffe08a,#f4a259)','card':'#1f4533','line':'#2d5a43',
+  'stage':'radial-gradient(circle at 50% 35%,#2a5a40,#0f261b 75%)','env':'#c8423b','env2':'#b5372f','env3':'#d6534b','paper':'#fff','seal':'radial-gradient(circle at 40% 35%,#ffe08a,#f4a259)','seal-ink':'#173628','env-line':'#fff',
+  'f-title':'Lemonada,sans-serif','f-body':'"Readex Pro",Tahoma,sans-serif','w-body':'300','w-title':'700','btn':'#ffd166','btn-ink':'#173628','r':'20px','f-num':'"Readex Pro",sans-serif','names':'clamp(52px,15vw,84px)'}),
+ extra='body{background:radial-gradient(3px 3px at 15% 25%,#ffe58a,transparent),radial-gradient(2px 2px at 85% 15%,#ffe58a,transparent),radial-gradient(3px 3px at 70% 45%,#ffe58a99,transparent),radial-gradient(2px 2px at 25% 60%,#ffe58a,transparent),#173628}.fam{color:var(--ink);font-size:17px}',
+ pre=r"""const MUSH=(()=>{const m=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 0 q-2 -26 2 -34 h24 q4 8 2 34 q-14 6 -28 0Z" fill="#f4ecd8"/><path d="M-6 -12 a3 4 0 1 0 0.1 0 M6 -12 a3 4 0 1 0 0.1 0" fill="#3b2a1a"/><path d="M-48 -30 C-46 -70 46 -70 48 -30 C30 -22 -30 -22 -48 -30Z" fill="${c}"/><g fill="#fff"><circle cx="-24" cy="-44" r="7"/><circle cx="4" cy="-54" r="6"/><circle cx="28" cy="-40" r="7"/><circle cx="-4" cy="-34" r="4"/></g></g>`;
+const gr=x=>`<path d="M${x} 196 q4 -16 2 -26 q6 10 4 26 q6 -14 10 -20 q-2 12 -2 20Z" fill="#3f8a4e"/>`;
+const ff=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r*3}" fill="#ffe58a" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r}" fill="#ffe58a"/>`;
+return `<svg class="orn" viewBox="0 0 280 210"><ellipse cx="140" cy="198" rx="130" ry="10" fill="#0f261b"/>${m(150,194,1.25,'#d6453c')}${m(72,196,.8,'#f4a259')}${m(214,196,.65,'#d6453c')}${[30,52,100,190,240,258].map(gr).join('')}${ff(40,60,3)}${ff(240,52,3.5)}${ff(110,30,2.5)}${ff(200,110,2.5)}${ff(30,130,2)}${ff(258,140,2)}</svg>`})();""",
+ cfg=dict(type='دعوة عيد ميلاد',pre='تعالوا معنا على مغامرة بالغابة السحرية بعيد ميلاده',name='يوسف',families='يتمّ عامه الرابع',
+  date='2027-05-21T16:30',venue='حديقة الغابة',address='عمّان، دابوق',mapQuery='دابوق عمان',cdLabel='باقي على المغامرة',demo=True,wa=''),
+ post='window.INVITE.ornament=MUSH;')
+
+themes['birthday-castle']=dict(
+ title='عيد ميلاد قصر الأميرة', scheme='light',
+ search='نموذج دعوة عيد ميلاد إلكترونية للبنات بطابع قصر الأميرة، فيها قصر وردي بأبراج وأعلام ونجوم ذهبية وتاج، وظرف ليلكي مختوم ينفتح عند الضغط، واسم الطفلة بخط عربي أنيق وعدّاد تنازلي وموقع وتأكيد حضور.',
+ fonts='family=El+Messiri:wght@500;700&family=Readex+Pro:wght@300;400;600',
+ vars=v({'bg':'#fbf3fb','ink':'#5b3566','soft':'#97789f','accent':'#d4a24c','foil':'linear-gradient(135deg,#e6c27a,#c48c3a,#f3dca0)','card':'#ffffff','line':'#efdcef',
+  'stage':'linear-gradient(170deg,#f3e0fb,#fde6ef)','env':'#d9b8ec','env2':'#e4c8f2','env3':'#ceaae6','paper':'#fff','seal':'radial-gradient(circle at 40% 35%,#f3dca0,#c48c3a)','seal-ink':'#fff','env-line':'#fff',
+  'f-title':'"El Messiri",serif','f-body':'"Readex Pro",Tahoma,sans-serif','w-body':'300','w-title':'700','btn':'#5b3566','btn-ink':'#fff','r':'22px','f-num':'"El Messiri",serif','names':'clamp(58px,17vw,92px)'}),
+ extra='body{background:radial-gradient(2px 2px at 20% 18%,#d4a24c,transparent),radial-gradient(2px 2px at 78% 10%,#d4a24c,transparent),radial-gradient(1.5px 1.5px at 60% 30%,#d4a24c,transparent),linear-gradient(180deg,#f1def9 0,#fbf3fb 420px)}.fam{color:var(--ink);font-size:17px}',
+ pre=r"""const CASTLE=(()=>{const tw=(x,w,h,c)=>`<rect x="${x-w/2}" y="${196-h}" width="${w}" height="${h}" fill="${c}"/><path d="M${x-w/2-6} ${196-h} L${x} ${196-h-w*1.2} L${x+w/2+6} ${196-h}Z" fill="#b57bd6"/><path d="M${x} ${196-h-w*1.2} v-16" stroke="#c48c3a" stroke-width="2"/><path d="M${x} ${196-h-w*1.2-16} l14 5 -14 5Z" fill="#ff8fb7"/><rect x="${x-4}" y="${196-h+14}" width="8" height="12" rx="4" fill="#5b3566" opacity=".5"/>`;
+const st=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 -8 l2.4 5.6 5.6 2.4 -5.6 2.4 -2.4 5.6 -2.4 -5.6 -5.6 -2.4 5.6 -2.4z" fill="#d4a24c"/>`;
+return `<svg class="orn" viewBox="0 0 280 210"><ellipse cx="140" cy="198" rx="120" ry="7" fill="#efdcef"/>${tw(70,30,96,'#f6c6dc')}${tw(210,30,96,'#f6c6dc')}<rect x="88" y="104" width="104" height="92" fill="#fbd6e6"/><path d="M88 104 h104 v-8 h-10 v8 h-12 v-8 h-12 v8 h-12 v-8 h-12 v8 h-12 v-8 h-12 v8 h-12 v-8 h-10Z" fill="#f6c6dc"/>${tw(140,36,128,'#f8cfe2')}<path d="M124 196 v-30 a16 16 0 0 1 32 0 v30Z" fill="#b57bd6"/><circle cx="140" cy="140" r="9" fill="#fff" stroke="#c48c3a" stroke-width="2"/><path d="M134 142 l3 -6 3 4 3 -4 3 6Z" fill="#c48c3a"/>${st(30,40,1.4)}${st(250,60,1.2)}${st(250,150,.9)}${st(28,140,1)}${st(100,30,.8)}${st(186,24,.9)}</svg>`})();""",
+ cfg=dict(type='دعوة عيد ميلاد',pre='الأميرة الصغيرة بتدعوكم على قصرها بعيد ميلادها',name='ميرا',families='عيد ميلادها الخامس',
+  date='2027-04-30T16:00',venue='قاعة الحكايات',address='عمّان، أم أذينة',mapQuery='أم أذينة عمان',cdLabel='باقي على الحفلة',demo=True,wa=''),
+ post='window.INVITE.ornament=CASTLE;')
+
 # ===== تخرّج إضافي =====
 themes['grad-diploma']=dict(
  title='تخرّج الشهادة', scheme='light',
