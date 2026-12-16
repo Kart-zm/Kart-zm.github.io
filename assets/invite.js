@@ -10,6 +10,7 @@
  const [dPart,tPart='19:00']=(C.date||'2027-06-25T19:30').split('T');
  const [Y,M,D]=dPart.split('-').map(Number),[h,mi]=tPart.split(':').map(Number);
  const when=new Date(Y,M-1,D,h,mi);
+ const p2=n=>String(n).padStart(2,'0'),DMY=`${p2(D)}/${p2(M)}/${Y}`;
  const fmt=o=>new Intl.DateTimeFormat('ar-JO-u-nu-latn',o).format(when);
  const hr=h%12||12,ampm=h<12?'صباحاً':'مساءً';
  const time=`${hr}:${String(mi).padStart(2,'0')} ${ampm}`;
@@ -27,8 +28,8 @@
  app.innerHTML=`
  <div class="stage" id="stage">
   ${to?`<p class="to">إلى<b>${esc(to)}</b></p>`:`<p class="to">${esc(C.type||'دعوة')}<b>${esc(who)}</b></p>`}
-  ${RIB?`<div class="scr rib" id="rib" role="button" tabindex="0" aria-label="فك الشريطة لفتح الدعوة"><div class="scr-in"><small>${esc(C.type||'دعوة')}</small><b class="foil">${esc(who)}</b><span>${fmt({day:'numeric',month:'long',year:'numeric'})}</span></div><i class="rb rv1"></i><i class="rb rv2"></i><i class="rb rh1"></i><i class="rb rh2"></i><svg class="bow" viewBox="0 0 120 90" aria-hidden="true"><path class="tl" d="M54 50 L40 88 L49 82 L54 89 L60 54Z M66 50 L80 86 L71 81 L66 89 L60 54Z"/><path d="M60 44 C44 20 14 10 8 26 C2 42 30 56 60 46Z M60 44 C76 20 106 10 112 26 C118 42 90 56 60 46Z"/><path class="sh" d="M56 44 C42 30 22 22 16 28 C26 26 42 34 56 44Z M64 44 C78 30 98 22 104 28 C94 26 78 34 64 44Z"/><rect x="51" y="36" width="18" height="18" rx="6"/><rect class="sh2" x="54" y="38" width="6" height="14" rx="3"/></svg></div>
-  <p class="hint"><i></i>اسحب الشريطة 🎀</p>`:SCR?`<div class="scr" id="scr"><div class="scr-in"><small>${esc(C.type||'دعوة')}</small><b class="foil">${esc(who)}</b><span>${fmt({day:'numeric',month:'long',year:'numeric'})}</span></div><canvas id="scC" aria-label="اكشط لفتح الدعوة"></canvas></div>
+  ${RIB?`<div class="scr rib" id="rib" role="button" tabindex="0" aria-label="فك الشريطة لفتح الدعوة"><div class="scr-in"><small>${esc(C.type||'دعوة')}</small><b class="foil">${esc(who)}</b><span dir="ltr">${DMY}</span></div><i class="rb rv1"></i><i class="rb rv2"></i><i class="rb rh1"></i><i class="rb rh2"></i><svg class="bow" viewBox="0 0 120 90" aria-hidden="true"><path class="tl" d="M54 50 L40 88 L49 82 L54 89 L60 54Z M66 50 L80 86 L71 81 L66 89 L60 54Z"/><path d="M60 44 C44 20 14 10 8 26 C2 42 30 56 60 46Z M60 44 C76 20 106 10 112 26 C118 42 90 56 60 46Z"/><path class="sh" d="M56 44 C42 30 22 22 16 28 C26 26 42 34 56 44Z M64 44 C78 30 98 22 104 28 C94 26 78 34 64 44Z"/><rect x="51" y="36" width="18" height="18" rx="6"/><rect class="sh2" x="54" y="38" width="6" height="14" rx="3"/></svg></div>
+  <p class="hint"><i></i>اسحب الشريطة 🎀</p>`:SCR?`<div class="scr" id="scr"><div class="scr-in"><small>${esc(C.type||'دعوة')}</small><b class="foil">${esc(who)}</b><span dir="ltr">${DMY}</span></div><canvas id="scC" aria-label="اكشط لفتح الدعوة"></canvas></div>
   <p class="hint"><i></i>اكشط الذهب بإصبعك ✨</p>`:`<button class="env" id="env" aria-label="افتح الدعوة">
    <span class="e-back"></span>
    <span class="e-letter"><span class="foil">${esc(who)}</span></span>
@@ -49,9 +50,9 @@
   </header>
   ${B?`<p class="cd-t rv born">${esc(C.bornLabel||'تاريخ الولادة')}</p>`:''}
   <div class="date rv">
-   <p><b>${fmt({weekday:'long'})}</b>${fmt({month:'long'})}</p>
-   <div class="day foil">${D}</div>
-   <p><b>${Y}</b>${time}</p>
+   <p><b>${fmt({weekday:'long'})}</b></p>
+   <div class="day foil" dir="ltr">${DMY}</div>
+   <p>الساعة ${time}</p>
   </div>
   <section class="rv">
    <p class="cd-t">${B?esc(C.cdLabel||'عمره هلّق'):when>new Date()?esc(C.cdLabel||'باقي على الفرح'):'اليوم الموعود'}</p>
@@ -173,7 +174,7 @@
 
  /* تذكرة دخول QR: بتطلع للضيف بعد ما يأكّد، وبتنمسح عالباب من صفحة door/ */
  function ticket(box,tk){const d=document.createElement('div');d.className='tk';
-  d.innerHTML=`<small>تذكرة دخول</small><div class="tkq" id="tkq"></div><b>${esc(tk.n)}</b><span>${tk.k==1?'شخص واحد':tk.k==2?'شخصين':tk.k+' أشخاص'} · ${fmt({day:'numeric',month:'long'})} · ${time}</span><p>اعرض هاي التذكرة عالباب يوم ${esc(C.type&&C.type.includes('زفاف')?'الفرح':'الحفلة')}</p><button type="button" class="btn" id="tkS">احفظ التذكرة صورة</button>`;box.append(d);
+  d.innerHTML=`<small>تذكرة دخول</small><div class="tkq" id="tkq"></div><b>${esc(tk.n)}</b><span>${tk.k==1?'شخص واحد':tk.k==2?'شخصين':tk.k+' أشخاص'} · <bdi>${DMY}</bdi> · ${time}</span><p>اعرض هاي التذكرة عالباب يوم ${esc(C.type&&C.type.includes('زفاف')?'الفرح':'الحفلة')}</p><button type="button" class="btn" id="tkS">احفظ التذكرة صورة</button>`;box.append(d);
   const val='KART1|'+C.event+'|'+tk.c;
   const draw=()=>{const q=qrcode(0,'M');q.addData(val);q.make();$('tkq').innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true});
    $('tkS').onclick=()=>{const N=q.getModuleCount(),cv=document.createElement('canvas');cv.width=900;cv.height=1300;const x=cv.getContext('2d'),cs=getComputedStyle(document.body),ac=cs.getPropertyValue('--accent').trim()||'#c99a45';
@@ -181,7 +182,7 @@
     x.font='500 34px Tajawal,sans-serif';x.fillText('تذكرة دخول',450,130);x.font='700 60px "Aref Ruqaa",serif';x.fillText(who,450,220);
     const S=560,cell=S/(N+4),ox=170,oy=280;x.fillStyle='#fff';x.fillRect(ox,oy,S,S);x.fillStyle='#111';for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(q.isDark(r,c))x.fillRect(ox+(c+2)*cell,oy+(r+2)*cell,cell+.5,cell+.5);
     x.fillStyle='#3a2c1c';x.font='700 52px Tajawal,sans-serif';x.fillText(tk.n,450,940);x.font='400 34px Tajawal,sans-serif';x.fillText((tk.k==1?'شخص واحد':tk.k==2?'شخصين':tk.k+' أشخاص'),450,1000);
-    x.fillText(fmt({weekday:'long',day:'numeric',month:'long'})+' · '+time,450,1060);if(C.venue)x.fillText(C.venue,450,1115);x.fillStyle=ac;x.font='500 26px Tajawal,sans-serif';x.fillText('كرت · kart-zm.github.io',450,1215);
+    x.fillText(fmt({weekday:'long'})+' '+DMY+' · '+time,450,1060);if(C.venue)x.fillText(C.venue,450,1115);x.fillStyle=ac;x.font='500 26px Tajawal,sans-serif';x.fillText('كرت · kart-zm.github.io',450,1215);
     cv.toBlob(async b=>{const f=new File([b],'kart-ticket.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(_){}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kart-ticket.png';a.click()},'image/png')}};
   if(window.qrcode)draw();else{const sc=document.createElement('script');sc.src='../assets/qr.js?v=1';sc.onload=draw;document.head.append(sc)}}
 

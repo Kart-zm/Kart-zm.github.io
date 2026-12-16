@@ -257,7 +257,7 @@ const ogDraw=async(s,o)=>{if(s.startsWith('lab/'))return ogLab(s,o);const W=1200
  let fs=110;do{x.font=`700 ${fs}px "Aref Ruqaa"`;fs-=4}while(x.measureText(who).width>1060&&fs>40);
  x.fillStyle=gold;x.fillText(who,W/2,290);
  const [dp,tp='19:00']=(o.d||'').split('T'),[Y,M,D]=dp.split('-').map(Number);
- if(Y){const w=new Date(Y,M-1,D),f=k=>new Intl.DateTimeFormat('ar-JO-u-nu-latn',k).format(w);x.fillStyle='#f2e8d5';x.font='700 34px Tajawal';x.fillText(`${f({weekday:'long'})} ${D} ${f({month:'long'})} ${Y}`,W/2,420)}
+ if(Y){const w=new Date(Y,M-1,D),f=k=>new Intl.DateTimeFormat('ar-JO-u-nu-latn',k).format(w);x.fillStyle='#f2e8d5';x.font='700 34px Tajawal';x.fillText(`${f({weekday:'long'})} ${String(D).padStart(2,'0')}/${String(M).padStart(2,'0')}/${Y}`,W/2,420)}
  x.fillStyle='#c99a45';x.fillRect(W/2-60,470,120,2);
  x.fillStyle='#f2e8d5cc';x.font='500 28px Tajawal';x.fillText('اضغط لفتح الدعوة 💌',W/2,530);
  return c.toDataURL('image/jpeg',.86).split(',')[1]};
@@ -272,7 +272,7 @@ const ogLab=async(s,o)=>{const W=1200,H=630,c=document.createElement('canvas');c
  let fs=100;do{x.font=`700 ${fs}px "Aref Ruqaa"`;fs-=4}while(x.measureText(who).width>mw&&fs>36);
  x.fillStyle=gold;x.fillText(who,cx,270);
  const [dp]=(o.d||'').split('T'),[Y,M,D]=dp.split('-').map(Number);
- if(Y){const w=new Date(Y,M-1,D),f=k=>new Intl.DateTimeFormat('ar-JO-u-nu-latn',k).format(w);x.fillStyle='#f2e8d5';x.font='700 30px Tajawal';x.fillText(`${f({weekday:'long'})} ${D} ${f({month:'long'})} ${Y}`,cx,385)}
+ if(Y){const w=new Date(Y,M-1,D),f=k=>new Intl.DateTimeFormat('ar-JO-u-nu-latn',k).format(w);x.fillStyle='#f2e8d5';x.font='700 30px Tajawal';x.fillText(`${f({weekday:'long'})} ${String(D).padStart(2,'0')}/${String(M).padStart(2,'0')}/${Y}`,cx,385)}
  x.fillStyle='#c99a45';x.fillRect(cx-60,430,120,2);
  x.font='700 28px Tajawal';const t='اضغط لفتح الدعوة ✨',tw=x.measureText(t).width+60;x.strokeStyle='#c99a45';x.lineWidth=2;x.beginPath();x.roundRect(cx-tw/2,475,tw,62,31);x.stroke();x.fillStyle='#f0d28a';x.fillText(t,cx,507);
  return c.toDataURL('image/jpeg',.86).split(',')[1]};
