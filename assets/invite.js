@@ -31,7 +31,7 @@
  const PST=C.poster,PH=(PST&&PST.hide)||[];
  const posterVal=k=>{const en=new Intl.DateTimeFormat('en-GB',{weekday:'long'}).format(when);
   return {names:single?C.name:`${C.groom||''} & ${C.bride||''}`,name:C.name||C.groom,groom:C.groom,bride:C.bride,en:C.en,dmy:DMY,wday:fmt({weekday:'long'}),wdmy:`${fmt({weekday:'long'})} ${DMY}`,wdmyEn:`${en}, ${DMY}`,
-   time:`الساعة ${time}`,timeEn:`${p2(hr)}:${p2(mi)} ${h<12?'AM':'PM'}`,venue:C.venue,address:C.address,place:[C.venue,C.address].filter(Boolean).join(' – '),age:C.age,pre:C.pre}[k]};
+   time:`الساعة ${time}`,timeEn:`${p2(hr)}:${p2(mi)} ${h<12?'AM':'PM'}`,venue:C.venue,address:C.address,place:[C.venue,C.address].filter(Boolean).join(' – '),age:C.age,pre:C.pre,prename:[C.pre,C.name].filter(Boolean).join(' ')}[k]};
  const posterHTML=(id='pst',cl='rv')=>`<div class="pst ${cl}${PST.video?' pvid':''}" id="${id}" style="aspect-ratio:${PST.w}/${PST.h}">${PST.video?`<video src="${PST.video}" poster="${PST.img||''}" muted playsinline webkit-playsinline preload="auto" aria-hidden="true"></video><i class="psnd" aria-hidden="true">🔊</i>`:`<canvas width="${PST.w}" height="${PST.h}" aria-hidden="true"></canvas>`}${(PST.slots||[]).map((o,i)=>{const v=o.t!=null?o.t:posterVal(o.f);if(!v)return'';
   return `<div class="pst-s${o.late?' late':''}${o.kf?' kf':''}" data-i="${i}" dir="${o.ltr?'ltr':'auto'}" data-s="${o.s}" style="left:${o.x}%;top:${o.y}%;width:${o.w||80}%;font:${o.wt||700} ${o.s}cqw/1.25 ${(o.font||'var(--f-title)').replace(/"/g,"'")};${o.g?`background:${o.g};-webkit-background-clip:text;background-clip:text;color:transparent`:`color:${o.c||'var(--ink)'}`};${o.st||''}">${esc(v)}</div>`}).join('')}</div>`;
  app.innerHTML=`
@@ -236,7 +236,7 @@
  };
 
  /* محرّك الصورة المتحركة: فريمات (GIF مقسوم) بتنمزج ببعض، عناصر معلّقة بتتمرجح، لمعات، شموع، وأشياء بتطير */
- function pfit(el){return el.clientWidth&&el.querySelectorAll('.pst-s').forEach(t=>{t.style.fontSize=t.dataset.s+'cqw';let k=0;while((t.scrollWidth>t.clientWidth+1||t.scrollHeight>t.clientHeight+1)&&k++<30)t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)*.94)+'px'})}
+ function pfit(el){return el.clientWidth&&el.querySelectorAll('.pst-s').forEach(t=>{t.style.fontSize=t.dataset.s+'cqw';let k=0;while((t.scrollWidth>t.clientWidth+1||(t.style.height&&t.scrollHeight>t.clientHeight+1))&&k++<30)t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)*.94)+'px'})}
  /* تصميم فيديو: الفيديو بيشتغل وفوقه الكلام، وكل سطر بيمشي مع مكانه بالفيديو (kf: [فريم,x,y,سكيل x,سكيل y,شفافية,ضباب]) */
  function videoRun(el,P,loop){const v=el.querySelector('video'),fps=P.fps||24,W=P.w,H=P.h;
   const S=[...el.querySelectorAll('.pst-s.kf')].map(t=>({t,k:P.slots[+t.dataset.i].kf,fl:P.slots[+t.dataset.i].fl||''}));
