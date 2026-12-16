@@ -138,7 +138,8 @@ R['baby-new']=async name=>{const segs=[],snd=[];let t=0;const push=(m,from,to)=>
 // ريل الأعراس: بدون نصوص شرح وبدون موسيقى (الصوت بيتحط من إنستغرام). عنوان ذهبي ← أحلى التصاميم ← بطاقة كرت
 const WD=o=>J({k:'دعوة زفاف',p:'يتشرّفون بدعوتكم لحضور حفل الزفاف',c:'باقي على الفرح',d:'2027-06-25T20:00',v:'فندق الرويال',a:'عمّان',l:2,mu:'0',...o});
 R['wed-new']=async name=>{const segs=[];const push=(m,from,to)=>segs.push({meta:m,from,to});
- push(await record({url:`${BASE}/tools/promo/intro.html?h=${encodeURIComponent('ليلة العمر')}&en=THE%20WEDDING`,out:path.join(TMP,name+'-in'),w:540,h:960,run:async(p,R)=>{await R.play(3000)}}));
+ // مقدمة خاصة بالأعراس (wed-intro.html): خاتمين بيتشابكوا ولمعة و"ليلة العمر" بتنكتب
+ push(await record({url:`${BASE}/tools/promo/wed-intro.html`,out:path.join(TMP,name+'-in'),w:540,h:960,run:async(p,R)=>{await p.evaluate(()=>document.getAnimations().forEach(a=>{if(a.effect&&a.effect.getTiming().iterations!==Infinity)a.currentTime=0}));await R.play(3900)}}));
  const SH=[['wed-lily',{g:'سلطان',b:'ليلى',en:'Sultan & Laila'},'#pcard',4300],['save-date',{g:'كرم',b:'جود',en:'Karam & Joud'},'#pcard',3800],
   ['andalus',{g:'زيد',b:'سارة'},'#env',4200],['noir',{g:'يوسف',b:'ريم'},'#env',5600]];
  for(const [i,[k,o,sel,ms]] of SH.entries())push(await record({url:`${BASE}/${k}/?i=${WD(o)}`,out:path.join(TMP,name+'-'+i),init:OV,run:async(p,R)=>{await R.play(900);await tap(p,R,sel);await R.play(ms)}}));
