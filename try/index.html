@@ -51,11 +51,11 @@ input,select,textarea{display:block;width:100%;margin-top:4px;border:1px solid v
    <div class="card"><h2><i>1</i>المناسبة والتصميم</h2><div class="cat" id="cat"></div><p class="dsn" id="dsn"></p><div class="ds" id="ds"></div></div>
    <div class="card"><h2><i>2</i>الأسماء</h2>
     <label><span id="ol">نوع المناسبة</span><select id="occ"></select></label>
-    <label>الجملة فوق الاسم <small>(عدّلها زي ما بدك)</small><input id="pp" maxlength="120"></label>
+    <label class="ppb">الجملة فوق الاسم <small>(عدّلها زي ما بدك)</small><input id="pp" maxlength="120"></label>
+    <label class="lnb hide">الكلام اللي بيطلع بالفيديو <small>(اكتب كل جملة بسطر لحاله، وبالفيديو بتطلع جملة جملة)</small><textarea id="ln" rows="4" maxlength="240" placeholder="أهلاً ميرا&#10;نوّرتِ دنيتنا&#10;الله يحفظك يا أختي"></textarea></label>
     <div class="row couple"><label>اسم العريس<input id="g" placeholder="مثلاً: يوسف" maxlength="40"></label><label>اسم العروس<input id="b" placeholder="مثلاً: ريم" maxlength="40"></label></div>
     <label class="single hide"><span id="nl">الاسم</span><input id="n" placeholder="مثلاً: لين" maxlength="40"></label>
     <label class="enb hide"><span id="enl">الأسماء بالإنجليزي (بتنكتب على التصميم)</span><input id="en" dir="ltr" placeholder="Yousef &amp; Reem" maxlength="60"></label>
-    <label class="lnb hide">الكلام اللي بيطلع بالفيديو <small>(كل سطر لحاله، بيطلعوا ورا بعض. إذا فاضي: الجملة فوق الاسم + الاسم)</small><textarea id="ln" rows="4" maxlength="240" placeholder="أهلاً ميرا&#10;نوّرتِ دنيتنا&#10;الله يحفظك يا أختي"></textarea></label>
     <label class="ageb hide">العمر<input id="y" inputmode="numeric" placeholder="مثلاً: 5" maxlength="3"></label>
     <label><span id="fl">أسماء الأهل (اختياري)</span><input id="fm" placeholder="نجل السيد … · كريمة السيد …" maxlength="140"></label>
    </div>
@@ -105,7 +105,7 @@ $('cat').innerHTML=CATS.map(c=>`<button type="button" data-c="${c.id}">${c.t}</b
 const d0=new Date(Date.now()+60*864e5);$('dt').value=d0.toISOString().slice(0,10);
 const single=()=>!!OCC[$('occ').value][4],birth=()=>OCC[$('occ').value][5]==='birth';
 const layout=()=>{const s1=single(),B=birth();document.querySelector('.couple').classList.toggle('hide',s1);document.querySelector('.single').classList.toggle('hide',!s1);
- document.querySelector('.enb').classList.toggle('hide',!EN.includes(S));{const sis=S==='baby-sister';$('enl').textContent=sis?'الجملة على فستان الأخت (سطرين قصار)':'الأسماء بالإنجليزي (بتنكتب على التصميم)';$('en').dir=sis?'rtl':'ltr';$('en').placeholder=sis?'أقبل أخي ورفيق دربي':'Yousef & Reem';$('en').maxLength=sis?40:60}document.querySelector('.ageb').classList.toggle('hide',!AGE.includes(S));document.querySelector('.lnb').classList.toggle('hide',!LNS.includes(S));
+ document.querySelector('.enb').classList.toggle('hide',!EN.includes(S));{const sis=S==='baby-sister';$('enl').textContent=sis?'الجملة على فستان الأخت (سطرين قصار)':'الأسماء بالإنجليزي (بتنكتب على التصميم)';$('en').dir=sis?'rtl':'ltr';$('en').placeholder=sis?'أقبل أخي ورفيق دربي':'Yousef & Reem';$('en').maxLength=sis?40:60}document.querySelector('.ageb').classList.toggle('hide',!AGE.includes(S));document.querySelector('.lnb').classList.toggle('hide',!LNS.includes(S));document.querySelector('.ppb').classList.toggle('hide',LNS.includes(S));if(LNS.includes(S)&&!lnE)$('ln').value=dLn();
  document.querySelector('.vb').classList.toggle('hide',B||!$('shv').checked);document.querySelector('.shw').classList.toggle('hide',B);$('wt').textContent=B?'تاريخ الولادة':'الموعد والمكان';
   $('ol').textContent=C.id==='newborn'?'بطاقة تهنئة ولا دعوة لحفلة؟':'نوع المناسبة';
  $('nl').textContent=C.id==='newborn'?'اسم المولود':C.id==='grad'?'اسم الخرّيج/ة':'اسم صاحب/ة الحفلة';$('fl').textContent=C.ph;$('fm').placeholder=C.fp||'نجل السيد … · كريمة السيد …';
@@ -117,6 +117,8 @@ const setCat=c=>{C=c;$('occ').innerHTML=c.occ.map(o=>`<option value="${o}">${OCC
  $('dsn').textContent=ks.length+' تصميم'+(ks.some(isSt)?' · 🎬 = فيديو ستوري بموسيقاه':'')+(ks.some(isLab)?' · VIP = تفاعلي':'');
  if(!list(c).includes(S))setS(list(c)[0]);mark();layout()};
 let ppE=false,muE=false;$('pp').addEventListener('input',()=>ppE=!!$('pp').value.trim());
+let lnE=false;$('ln').addEventListener('input',()=>lnE=!!$('ln').value.trim());const dLn=()=>['تبارك الله ما شاء الله',`أهلاً ${$('n').value.trim()||'ميرا'}`,'الله يحفظك يا أحلى أخت'].join('\n');
+$('n').addEventListener('input',()=>{if(LNS.includes(S)&&!lnE)$('ln').value=dLn()});
 let dtE=false;$('dt').addEventListener('input',()=>dtE=true);
 const OPT=['bg','bb','bn'],dflt=()=>{if(!dtE){const B=OCC[$('occ').value][5]==='birth';$('dt').value=new Date(Date.now()+(B?-7:60)*864e5).toISOString().slice(0,10);if(B)$('tm').value='09:00';else if($('tm').value==='09:00')$('tm').value='20:00'}$('shv').checked=$('shr').checked=!OPT.includes($('occ').value);if(!ppE)$('pp').value=(NM[S]&&NM[S][3])||OCC[$('occ').value][2];if(!muE)$('mu').value=['bg','bb'].includes($('occ').value)?'bday':''};
 const setS=k=>{S=k;const o=NM[k]&&NM[k][2];if(C.occ.includes(o))$('occ').value=o;dflt();layout()};
