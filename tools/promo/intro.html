@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@500;700;800&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<style>
+/* مقدمة فخمة للريلز: ?a=سطر صغير فوق &h=العنوان &s=تحت (بيتسجّل بـ rec.js) */
+html,body{margin:0;height:100%}
+body{width:540px;height:960px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#2b2116 0%,#110d09 58%,#050403 100%);color:#f3ead8;font-family:Tajawal,sans-serif;text-align:center;position:relative}
+.ring{position:absolute;left:50%;top:44%;width:430px;height:430px;margin:-215px 0 0 -215px;border-radius:50%;border:1.5px solid #d8ac4f66;animation:ring 2.2s cubic-bezier(.2,.8,.2,1) both}
+.ring.b{width:470px;height:470px;margin:-235px 0 0 -235px;border-color:#d8ac4f33;animation-delay:.15s}
+.glow{position:absolute;left:50%;top:44%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(#e8c77e40,transparent 65%);animation:pulse 3s ease-in-out infinite}
+.box{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:70px}
+.a{font:700 22px Tajawal;letter-spacing:.5px;color:#f6e3a6;border:1px solid #d8ac4f99;border-radius:999px;padding:6px 20px;animation:up .8s .2s both}
+h1{font:700 86px/1.15 "Aref Ruqaa",serif;margin:18px 10px 0;background:linear-gradient(90deg,#b8862d,#fff2c6 45%,#d8ac4f 60%,#b8862d);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:zoom 1.2s .45s cubic-bezier(.2,1,.3,1) both,shine 2.6s 1.2s linear infinite;filter:drop-shadow(0 6px 22px #000)}
+.en{font:600 26px "Cormorant Garamond",serif;letter-spacing:8px;color:#e8c77e;margin-top:6px;animation:up .8s .9s both}
+.s{font:500 24px/1.6 Tajawal;margin:22px 40px 0;color:#fff;opacity:.92;animation:up .8s 1.2s both}
+.line{width:0;height:1.5px;margin:20px auto 0;background:linear-gradient(90deg,transparent,#e8c77e,transparent);animation:line 1s 1s both}
+i.st{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff6d6;box-shadow:0 0 12px 3px #f6e3a6;opacity:0;animation:tw 2.4s ease-in-out infinite}
+@keyframes up{0%{transform:translateY(26px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes zoom{0%{transform:scale(1.6);opacity:0;letter-spacing:20px}100%{transform:none;opacity:1;letter-spacing:0}}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes ring{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.7}}
+@keyframes line{to{width:260px}}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
+</style></head><body>
+<div class="glow"></div><div class="ring"></div><div class="ring b"></div>
+<div class="box"><div class="a" id="a"></div><h1 id="h"></h1><div class="en" id="en"></div><div class="line"></div><div class="s" id="s"></div></div>
+<script>
+const q=new URLSearchParams(location.search);
+for(const k of ['a','h','en','s'])document.getElementById(k).innerHTML=q.get(k)||'';
+for(let i=0;i<34;i++){const e=document.createElement('i');e.className='st';e.style.left=(Math.sin(i*12.9898)*43758.5453%1+1)%1*100+'%';e.style.top=(Math.sin(i*78.233)*12345.678%1+1)%1*100+'%';e.style.animationDelay=(i%9)*.27+'s';const z=2+i%4*1.5;e.style.width=e.style.height=z+'px';document.body.append(e)}
+</script>
+</body></html>
