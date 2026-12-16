@@ -302,7 +302,7 @@ const TH={
  r_env:{...MREV('eng'),label:'Wax Seal',rev:'env',emb:'hearts2',bg:['#3d0f1b','#12040a'],env:['#7d1b2e','#561020','#e9d6c4'],rib:['#f6d2d2','#c98a90','#8e4a52'],wax:['#c22a3e','#6e0a18'],paper:['#fcf8ef','#efe3cd'],ink:'#4a2a2e',soft:'#8a6466',ink2:'#8a1c32',ink3:'#d06a7e',crest:'#c9a35e',foil:['#b48a42','#f0d394','#fff5dc'],line:'#c9a35e',pt:['#a8243c','#e07a8a','#f3d7b0'],demo:['فارس','جود']},
  r_scroll:{...MREV('wed'),label:'Royal Scroll',rev:'scroll',bg:['#145150','#051c1b'],paper:['#f6ebcf','#e3cf9f'],tas:'#0f4a47',ink:'#3b2a18',soft:'#7a6040',ink2:'#155a54',ink3:'#5fa79c',crest:'#b8955a',foil:['#a07a35','#ecd08c','#fff4d6'],line:'#b8955a',demo:['زيد','','آل العمري']},
  r_relief:{...MREV('men'),label:'Ivory Relief',rev:'relief',bg:['#f1ece5','#e6ddd1'],ink:'#3f3a36',soft:'#7d746b',ink2:'#4e463f',ink3:'#a39789',crest:'#a99d8f',foil:['#9c8f80','#d8cfc3','#fbf8f3'],line:'#a99d8f',demo:['زيد','سارة']},
- r_fawn:{...MREV('bday'),dur:19,label:'Little Gazelle',rev:'fawn',emb:'heart',bq:[[120,120,380],[540,40,360],[960,120,380],[110,1880,360],[980,1880,380]],rp:[['#fff0f3','#f6b8c8','#c9607e'],['#ffe4ea','#ee9cb2','#b84d6c'],['#ffffff','#f6dfe4','#d6a2b0']],lf:[['#b9c7a8','#7f9270'],['#cfd9c0','#93a685']],pt:['#f8c4d2','#ffffff','#f3a6bb'],bf:['#f4a7bb','#f9cdd8'],env:['#fdeef2','#f7d3dd','#fff7f9','#e7a9b9'],wax:['#d6456a','#9e2546'],paper:['#fffafb','#fbe9ee'],bg:['#fffafa','#fbe8ec'],ink:'#5a3640',soft:'#9a6f7a',ink2:'#c0577a',ink3:'#f3a9bd',crest:'#d993a8',foil:['#c08a5a','#ecc79a','#fff3e4'],line:'#d993a8',demo:['جوري','','بعيد ميلادها الأول']},
+ r_fawn:{...MREV('bday'),dur:19,label:'Little Gazelle',rev:'fawn',emb:'heart',bq:[[120,120,380],[540,40,360],[960,120,380],[110,1880,360],[980,1880,380]],rp:[['#fff0f3','#f6b8c8','#c9607e'],['#ffe4ea','#ee9cb2','#b84d6c'],['#ffffff','#f6dfe4','#d6a2b0']],lf:[['#b9c7a8','#7f9270'],['#cfd9c0','#93a685']],pt:['#f8c4d2','#ffffff','#f3a6bb'],bf:['#fff6dc','#f4e2a8'],env:['#fdeef2','#f7d3dd','#fff7f9','#e7a9b9'],wax:['#d6456a','#9e2546'],paper:['#fffdf6','#f7efdf'],bg:['#7d9a52','#3f5a2a'],ink:'#5a3640',soft:'#9a6f7a',ink2:'#c0577a',ink3:'#f3a9bd',crest:'#d993a8',foil:['#c08a5a','#ecc79a','#fff3e4'],line:'#d993a8',demo:['جوري','','بعيد ميلادها الأول']},
  r_kids:{...MREV('wed'),label:'Little Angels',rev:'kids',bq:[[90,1900,420],[990,1900,420],[540,1940,300]],rp:[['#fff3f5','#f7c6d2','#d68aa0'],['#ffffff','#f6e2e2','#d9b0b0'],['#fde6ea','#f2b3c2','#c07489']],lf:[['#c4cfb4','#8c9c7d'],['#d6dec8','#9daa8e']],pt:['#f8c9d4','#ffffff','#f6dfe4'],rib:['#fde1e8','#f2adbf','#cc7d93'],paper:['#fffaf3','#f8ead9'],bg:['#fdeee6','#efd6cf'],ink:'#4f3b33',soft:'#8f7466','ink2':'#b9607c',ink3:'#f0b6c5',crest:'#c9a46a',foil:['#a7813d','#e8cc8c','#fff6dc'],line:'#c9a46a',demo:['زيد','سارة']},
  rainbow:{...GIRL,top:'أهلاً بقوس قزحنا',label:'Rainbow',bg:['#ffeef5','#efedff'],ink:'#4d3f5e',soft:'#8c7fa0',foil:['#e46f9a','#f2a65a','#5fbfb2'],line:'#f0a3bd',ft:"'Reem Kufi Fun'",fx:'hearts',demo:['ميرا','بنت حسام وروان']}};
 const IMG={};
@@ -838,24 +838,24 @@ const miniEnv=(cx,cy,w,fo,seal,th)=>{const h=w*.66,x0=cx-w/2,y0=cy-h/2;
 const floralBg=(th)=>rbg('bg',x=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,th.bg[0]);g.addColorStop(1,th.bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);const R=rnd(5);
  for(let i=0;i<26;i++){const px=R()*W,py=R()*H,r=120+R()*260,b=x.createRadialGradient(px,py,0,px,py,r);b.addColorStop(0,`rgba(246,190,205,${.08+R()*.12})`);b.addColorStop(1,'rgba(246,190,205,0)');x.fillStyle=b;x.fillRect(px-r,py-r,2*r,2*r)}grain(x,.18)});
 const garland=(th)=>rbg('fl',x=>{const R=rnd(9);th.bq.forEach(([cx,cy,w])=>bouquet(x,R,cx,cy,w,th))});
-const FAWN=new Image();
-REV.fawn=(t,tf,th)=>{c.drawImage(floralBg(th),0,0);const ga=ap(t,0,1.2);c.globalAlpha=ga;c.drawImage(garland(th),0,0);c.globalAlpha=1;
- petals(c,tf,10,th.pt);bflies(c,tf,5,th.bf,ga*(1-.85*ap(t,8.2,.8)));
+const FAWN=new Image(),FOREST=new Image(),eo0=k=>1-Math.pow(1-k,3);
+REV.fawn=(t,tf,th)=>{const ga=ap(t,0,1.2),z=1.07-.07*ez(cl(t/14));if(FOREST.width){c.save();c.translate(W*.3,H*.75);c.scale(z,z);c.translate(-W*.3,-H*.75);c.drawImage(FOREST,0,0,W,H);c.restore()}else{c.fillStyle='#6f8f4a';c.fillRect(0,0,W,H)}
+ const sun=c.createRadialGradient(W*.85,H*.12,0,W*.85,H*.12,H*.7);sun.addColorStop(0,`rgba(255,236,180,${.28+.06*Math.sin(tf*.8)})`);sun.addColorStop(1,'rgba(255,236,180,0)');c.fillStyle=sun;c.fillRect(0,0,W,H);dustL(c,tf,30,'#fff3c4',.8);bflies(c,tf,4,th.bf,ga*(1-.85*ap(t,8.2,.8)));
  // الغزالة (صورة حقيقية) جاية من الشمال ماشية وبتمها الظرف، وبعدين بتقعد بالزاوية تحت
- const wk=ez(cl((t-.4)/2.6)),go=ez(cl((t-4.9)/1.3)),gw=lerp(680,330,go),gx=lerp(lerp(-420,540,wk),250,go),gy=lerp(1800,1900,go),bob=wk<1?Math.abs(Math.sin(tf*5.5))*14:Math.sin(tf*1.6)*2,
+ const wk=ez(cl((t-.4)/2.8)),go=ez(cl((t-4.7)/2)),gw=lerp(570,470,go),gx=lerp(lerp(-380,560,wk),540,go),gy=lerp(1450,1905,go),bob=wk<1?Math.abs(Math.sin(tf*5.5))*14:Math.sin(tf*1.6)*2,
   gh=gw*FAWN.height/(FAWN.width||1),mx=gx-gw/2+gw*.872,my=gy-bob-gh+gh*.385,tilt=wk<1?Math.sin(tf*5.5)*.025:Math.sin(tf*1.2)*.01;
- const eo=ez(cl((t-4.9)/1.1)),ew=lerp(170,620,eo),ecx=lerp(mx-10,540,eo),ecy=lerp(my+ew*.66*.5+4,880,eo);
+ const eo=ez(cl((t-4.9)/1.1)),eo2=eo0(cl((t-4.9)/.8)),ew=lerp(170,620,eo),ecx=lerp(mx-10,540,eo),ecy=lerp(my+ew*.66*.5+4,760,eo2);
  const fo=ez(cl((t-6.4)/.7)),rise=ez(cl((t-7)/1)),grow=ez(cl((t-8)/1)),ea=1-ap(t,8,.9);
  if(FAWN.width){c.save();c.globalAlpha=.16;c.fillStyle='#5a2a35';c.beginPath();c.ellipse(gx,gy-6,gw*.46,gw*.05,0,0,7);c.fill();c.restore();
   c.save();c.translate(gx,gy-bob);c.rotate(tilt);c.drawImage(FAWN,-gw/2,-gh,gw,gh);c.restore()}
  const E=miniEnv(ecx,ecy+ap(t,8,1)*900,ew,fo,ap(t,6,.5),th);
  if(t<4.9){c.save();c.translate(ecx,ecy-ew*.33);c.rotate(-.12+Math.sin(tf*5.5)*.04);c.translate(-ecx,-(ecy-ew*.33));E.back();E.front();c.restore()}
  else{if(ea>0){c.save();c.globalAlpha=ea;E.back();c.restore()}
-  if(t>6.8){const cw=lerp(ew*.9,820,grow),ch=lerp(ew*.62,1420,grow),cy0=lerp(lerp(E.y0+30,E.y0-ew*.45,rise),250,grow);c.save();if(grow<1){c.beginPath();c.rect(0,0,W,E.y0+E.h*.6+grow*2000);c.clip()}paperCard(c,W/2-cw/2,cy0,cw,ch,th);c.restore()}
+  if(t>6.8){const cw=lerp(ew*.9,840,grow),ch=lerp(ew*.62,1090,grow),cy0=lerp(lerp(E.y0+30,E.y0-ew*.45,rise),120,grow);c.save();if(grow<1){c.beginPath();c.rect(0,0,W,E.y0+E.h*.6+grow*2000);c.clip()}paperCard(c,W/2-cw/2,cy0,cw,ch,th);c.restore()}
   if(ea>0){c.save();c.globalAlpha=ea;E.front();c.restore()}if(t>6&&t<6.8)for(let i=0;i<16;i++){const R=rnd(i*7+2),a=R()*6.3,d=(t-6)*(200+R()*200);c.globalAlpha=1-(t-6)/.8;c.fillStyle=th.pt[i%3];c.beginPath();c.arc(ecx+Math.cos(a)*d,E.y0+E.h*.56+Math.sin(a)*d,4+R()*5,0,7);c.fill()}c.globalAlpha=1}
  // بعد ما يكبر الكرت، الغزالة بتنرسم قدّامه
  if(t>8&&FAWN.width){c.save();c.translate(gx,gy-bob);c.rotate(tilt);c.drawImage(FAWN,-gw/2,-gh,gw,gh);c.restore()}
- if(t>8.6){drawEmblem(c,W/2,370,.72,(t-8.6)/1.4,cl((t-9)/1),th);cardText(t,9,{x:190,y:480,w:700,h:900},th)}};
+ if(t>8.6){drawEmblem(c,W/2,235,.6,(t-8.6)/1.4,cl((t-9)/1),th);cardText(t,9,{x:170,y:320,w:740,h:860},th)}};
 // كيوبيد صغار بيفتحوا مخطوطة
 const rod=(x0,x1,y,th)=>{const g=c.createLinearGradient(0,y-16,0,y+16);g.addColorStop(0,th.foil[2]);g.addColorStop(.5,th.foil[1]);g.addColorStop(1,th.foil[0]);c.save();c.shadowColor='rgba(80,40,30,.3)';c.shadowBlur=14;c.shadowOffsetY=6;c.fillStyle=g;c.fillRect(x0,y-15,x1-x0,30);c.restore();
  c.save();c.beginPath();c.rect(x0,y-15,x1-x0,30);c.clip();c.fillStyle=th.rib[1];for(let px=x0-60;px<x1;px+=46){c.beginPath();c.moveTo(px,y+15);c.lineTo(px+20,y+15);c.lineTo(px+44,y-15);c.lineTo(px+24,y-15);c.fill()}c.restore();
@@ -992,7 +992,7 @@ $('img').onclick=()=>{recording=true;drawCard(CD());cv.toBlob(b=>{recording=fals
 /* ===== البداية ===== */
 (async()=>{let st={};try{st=JSON.parse(localStorage.getItem('kart-story'))||{}}catch(_){}
  const qk=P.get('d');const k0=TH[qk]?qk:P.get('o')==='r'?'r_key':P.get('o')==='w'?'w_arch':P.get('o')==='b'?'meadow':TH[st.K]?st.K:'moon';
- await Promise.all((EMBED?[k0]:Object.keys(TH)).filter(k=>ORN[k]).map(loadOrn).concat(Object.keys(SPR).map(loadSpr),new Promise(r=>{FAWN.onload=FAWN.onerror=r;FAWN.src='../assets/r/fawn.webp'})));
+ await Promise.all((EMBED?[k0]:Object.keys(TH)).filter(k=>ORN[k]).map(loadOrn).concat(Object.keys(SPR).map(loadSpr),new Promise(r=>{FAWN.onload=FAWN.onerror=r;FAWN.src='../assets/r/fawn.webp'}),new Promise(r=>{FOREST.onload=FOREST.onerror=r;FOREST.src='../assets/r/forest.jpg'})));
  // لازم نحمّل الحروف العربية من كل خط (غوغل بيقسم الخط لأجزاء، وبدون هيك بينرسم الاسم بخط بديل أكبر وبتفوت الحروف ببعض)
  const AR='ابتثجحخدذرزسشصضطظعغفقكلمنهويةىءآأإؤئ ًٌٍَُِّ 0123456789 · ،';
  const fonts=['Lemonada','Marhey','El Messiri','Reem Kufi Fun','Reem Kufi','Aref Ruqaa','Amiri','Readex Pro'].flatMap(f=>[400,700].map(w=>document.fonts.load(`${w} 80px "${f}"`,AR).catch(()=>{}))).concat([document.fonts.load(`40px "Great Vibes"`,'ABCDEFGHIJKLMNOPQRSTUVWXYZ&Hello World')]);
