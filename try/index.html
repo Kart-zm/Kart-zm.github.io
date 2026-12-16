@@ -15,6 +15,7 @@
 :root{--bg:#f8f3ec;--card:#fff;--ink:#231d2b;--soft:#7a7186;--line:#e9e0d4;--foil:linear-gradient(135deg,#d9b264 0%,#b0832f 45%,#e8c77e 60%,#9b6f25 100%)}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.7 Tajawal,sans-serif}
 .wrap{max-width:1040px;margin:auto;padding:18px 16px 60px}
+.home{position:sticky;top:8px;z-index:20;display:inline-flex;align-items:center;gap:4px;margin:4px 0 0;padding:8px 14px;border-radius:999px;background:#fffdf9ee;border:1px solid var(--line);box-shadow:0 4px 14px #0001;color:var(--ink);font:700 14px Tajawal;text-decoration:none;backdrop-filter:blur(6px)}
 .top{text-align:center;margin:6px 0 18px}.top a{font:700 30px/1 "Aref Ruqaa",serif;text-decoration:none;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
 .top h1{font:700 clamp(28px,6vw,40px)/1.3 "Aref Ruqaa",serif;margin:10px 0 4px}.top p{color:var(--soft)}
 .lay{display:grid;gap:18px}@media(min-width:860px){.lay{grid-template-columns:1fr 380px;align-items:start}.pvw{position:sticky;top:14px}}
@@ -45,6 +46,7 @@ input,select,textarea{display:block;width:100%;margin-top:4px;border:1px solid v
 </head>
 <body>
 <div class="wrap">
+ <a class="home" href="../">→ الصفحة الرئيسية</a>
  <div class="top"><a href="../">كرت</a><h1>جرّب دعوتك باسمك ببلاش</h1><p>عرس، عيد ميلاد، تخرّج أو مولود: اختاروا المناسبة والتصميم واكتبوا الأسماء والتاريخ، وشوفوا دعوتكم جاهزة. الرابط بيشتغل 48 ساعة عشان تفرجوها لأهلكم، وإذا عجبتكم منفعّلها.</p></div>
  <div class="lay">
   <form id="f" autocomplete="off">
@@ -97,7 +99,7 @@ const POSTER=['wed-lily','save-date','baby-gold','baby-bunny','baby-girl','baby-
 const IT={};const kOf=x=>x.d==='story'?'story:'+new URLSearchParams(x.href.split('?')[1]).get('d'):x.d;
 const list=c=>{const g=(window.KD&&KD.cats.find(z=>z.id===c.id))||{items:[]};return g.items.map(x=>{const k=kOf(x);IT[k]=x;return k}).filter(k=>/^story:/.test(k)||NM[k])};
 const isSt=k=>/^story:/.test(k),isLab=k=>/^lab\//.test(k),SK={w:'wed',e:'eng',kk:'kat',h:'wed',bg:'bday',bb:'bday',g:'grad',t:'grad',nb:'baby',bn:'baby'};
-const thumb=k=>isSt(k)?'../'+IT[k].img:`../${k}/og.jpg`,tname=k=>(IT[k]&&IT[k].n)||NM[k][1];
+const thumb=k=>isSt(k)?'../'+IT[k].img:`../${k}/thumb.jpg?v=1`,tname=k=>(IT[k]&&IT[k].n)||NM[k][1];
 const qc=new URLSearchParams(location.search).get('c');
 const qd=new URLSearchParams(location.search).get('d');
 let C=CATS.find(c=>qd&&list(c).includes(qd))||CATS.find(c=>c.id===qc)||CATS[0],S=qd&&list(C).includes(qd)?qd:list(C)[0],OP='';const PV=(()=>{const k='kart-try-pv';let v=+localStorage.getItem(k);if(!v||v<Date.now()+3600e3){v=Date.now()+48*3600e3;localStorage.setItem(k,v)}return v})();
