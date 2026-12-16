@@ -70,7 +70,11 @@ const q=new URLSearchParams(location.search),K=q.get('k'),S=q.get('s'),I=q.get('
   <input type="search" id="qs" placeholder="دوّر على اسم">
   <div class="tabs"><button class="on" data-f="all">الكل</button><button data-f="yes">جايين</button><button data-f="no">معتذرين</button></div>
   <div id="list"><p class="empty">عم نجيب الردود…</p></div>
-  <div class="btns" style="margin-top:12px"><a class="b g" id="wa" target="_blank" rel="noopener">ابعث القائمة على واتساب</a><button class="b" id="cp">انسخ القائمة</button></div>
+  <div class="btns" style="margin-top:12px"><a class="b g" id="wa" target="_blank" rel="noopener">ابعث القائمة على واتساب</a><button class="b" id="cp">انسخ القائمة</button><button class="b" id="xl">⬇ ملف Excel</button></div>
+ </div>
+ <div class="card"><h2>🎟️ يوم الحفلة: مسح التذاكر عالباب</h2>
+  <p class="empty" style="text-align:start;padding:0 0 10px">كل ضيف بيأكّد حضوره بتطلعله تذكرة فيها رمز QR. افتح صفحة الباب على تلفون اللي واقف عالباب، وبيمسح التذاكر بالكاميرا وبتعرف مين وصل.</p>
+  <div class="btns"><a class="b" id="door" target="_blank" rel="noopener">افتح صفحة الباب</a><button class="b" id="dcp">انسخ رابطها</button></div>
  </div>
  <div class="card ${o.l>=3?'':'hide'}"><h2>ألبوم الحفلة<span class="sp"></span><span id="ac" style="color:var(--mute);font-size:13px"></span></h2>
   <p class="empty" style="text-align:start;padding:0 0 10px">المعازيم بيرفعوا صورهم من الدعوة نفسها، من يوم الحفلة. اضغط على أي صورة لتفتحها بحجمها الكامل وتحفظها.</p>
@@ -87,9 +91,11 @@ const q=new URLSearchParams(location.search),K=q.get('k'),S=q.get('s'),I=q.get('
   const qs=$('qs').value.trim(),L=all.filter(r=>(f==='all'||r.s===f)&&(!qs||r.n.includes(qs)));
   $('list').innerHTML=L.length?L.map(r=>`<div class="r"><div class="n"><b>${esc(r.n)}</b><small>${fmt(r.t)}${r.ch?' · غيّر رده':''}</small>${r.m?`<small class="sg">${esc(r.m)}</small>`:''}</div><span class="st ${r.s}">${r.s==='yes'?'جاي · '+r.c+(r.c==1?' شخص':' أشخاص'):'معتذر'}</span></div>`).join(''):`<p class="empty">${rows.length?'ما في نتائج':'لسا ما وصل ولا رد. أول ما حدا يأكّد بيطلع هون.'}</p>`;
   const txt=`ردود ${o.k||'الدعوة'} ${W}\nجايين: ${Y.length} (${$('tP').textContent} شخص) · معتذرين: ${N.length}\n\n✅ جايين:\n${Y.map(r=>`- ${r.n} (${r.c})`).join('\n')||'-'}\n\n❌ معتذرين:\n${N.map(r=>'- '+r.n).join('\n')||'-'}${Y.some(r=>r.m)?'\n\n🎵 الأغاني اللي طلبوها:\n'+Y.filter(r=>r.m).map(r=>`- ${String(r.m).replace(/^🎵 /,'')} (${r.n})`).join('\n'):''}`;
-  $('wa').href='https://wa.me/?text='+encodeURIComponent(txt);$('cp').onclick=e=>copy(txt,e.target)};
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(txt);$('cp').onclick=e=>copy(txt,e.target);
+  $('xl').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',csv='\ufeff'+[['الاسم','الرد','العدد','ملاحظة','الوقت'].map(q).join(','),...all.map(r=>[r.n,r.s==='yes'?'جاي':'معتذر',r.s==='yes'?r.c:0,r.m,fmt(r.t)].map(q).join(','))].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='ردود-'+W+'.csv';a.click()}};
+ const DL=new URL('../door/?e='+encodeURIComponent(o.e)+'&k='+encodeURIComponent(K)+'&w='+encodeURIComponent(W),location.href).href;$('door').href=DL;$('dcp').onclick=e=>copy(DL,e.target);
  const load=async()=>{$('ref').textContent='…';
-  try{rows=(await kartCall({a:'list',e:o.e,k:K})).rows;draw()}catch(e){$('list').innerHTML=`<p class="empty">ما قدرنا نجيب الردود: ${esc(e.message)}</p>`}
+  try{rows=(await kartCall({a:'list',e:o.e,k:K})).rows.map(r=>({...r,m:String(r.m||'').replace(/\s*#T:\w+/,'').trim()}));draw()}catch(e){$('list').innerHTML=`<p class="empty">ما قدرنا نجيب الردود: ${esc(e.message)}</p>`}
   if(o.l>=3)kartCall({a:'album',e:o.e}).then(r=>{$('ac').textContent=r.ids.length?r.ids.length+' صورة':'';$('al').innerHTML=r.ids.length?r.ids.map(id=>`<a href="${esc(kartImg(id,2400))}" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(kartImg(id,500))}" alt=""></a>`).join(''):'<p class="empty" style="grid-column:1/-1">لسا ما في صور</p>'}).catch(()=>{});
   $('ref').textContent='↻ حدّث'};
  $('qs').oninput=draw;

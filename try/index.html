@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كرت · جرّب دعوتك ببلاش</title>
+<meta name="description" content="اكتب أسماءكم وتاريخ الفرح، وشوفوا دعوتكم جاهزة ببلاش لمدة 48 ساعة قبل ما تطلبوها.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="كرت">
+<meta property="og:title" content="جرّب دعوتك باسمك ببلاش ✨"><meta property="og:description" content="شوف دعوتك جاهزة بأسمائكم قبل ما تطلبها">
+<meta property="og:image" content="https://kart-zm.github.io/brand/og.jpg?v=ebfa9fff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#f8f3ec;--card:#fff;--ink:#231d2b;--soft:#7a7186;--line:#e9e0d4;--foil:linear-gradient(135deg,#d9b264 0%,#b0832f 45%,#e8c77e 60%,#9b6f25 100%)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.7 Tajawal,sans-serif}
+.wrap{max-width:1040px;margin:auto;padding:18px 16px 60px}
+.top{text-align:center;margin:6px 0 18px}.top a{font:700 30px/1 "Aref Ruqaa",serif;text-decoration:none;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top h1{font:700 clamp(28px,6vw,40px)/1.3 "Aref Ruqaa",serif;margin:10px 0 4px}.top p{color:var(--soft)}
+.lay{display:grid;gap:18px}@media(min-width:860px){.lay{grid-template-columns:1fr 380px;align-items:start}.pvw{position:sticky;top:14px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 6px 20px #231d2b08}
+.card h2{font-size:16px;margin-bottom:10px;display:flex;gap:8px;align-items:center}.card h2 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--foil);display:grid;place-items:center;font-size:13px;color:#1a1206}
+label{display:block;font-size:13.5px;color:var(--soft);margin-bottom:10px}
+input,select{display:block;width:100%;margin-top:4px;border:1px solid var(--line);background:#fffdf9;border-radius:12px;padding:10px 12px;font:500 16px Tajawal;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ds{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.ds button{border:2px solid transparent;border-radius:12px;padding:0;overflow:hidden;cursor:pointer;background:#eee;aspect-ratio:3/4;position:relative}
+.ds button img{width:100%;height:100%;object-fit:cover;display:block}.ds button span{position:absolute;inset:auto 0 0;font:700 11px Tajawal;background:#000a;color:#fff;padding:3px}
+.ds button.on{border-color:#b0832f;box-shadow:0 0 0 3px #b0832f33}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:8px}.op button{border:1px solid var(--line);background:#fffdf9;border-radius:12px;padding:10px;font:700 14px Tajawal;cursor:pointer;color:var(--ink)}.op button.on{border-color:#b0832f;background:#fbf1dc}
+.phone{width:100%;max-width:360px;margin:auto;aspect-ratio:9/18.5;border-radius:34px;border:10px solid #1d1822;overflow:hidden;background:#000;box-shadow:0 20px 50px #231d2b33}
+.phone iframe{width:100%;height:100%;border:0;display:block}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:14px;background:var(--foil);color:#1a1206;font:800 16px Tajawal;text-decoration:none;border:0;cursor:pointer;width:100%;margin-top:10px}
+.btn.gl{background:#fff;border:1px solid var(--line);font-weight:700}.btn.wa{background:#25d366;color:#fff}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:8px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a href="../">كرت</a><h1>جرّب دعوتك باسمك ببلاش</h1><p>اكتبوا أسماءكم وتاريخ الفرح، وشوفوا دعوتكم جاهزة. الرابط بيشتغل 48 ساعة عشان تفرجوها لأهلكم، وإذا عجبتكم منفعّلها.</p></div>
+ <div class="lay">
+  <form id="f" autocomplete="off">
+   <div class="card"><h2><i>1</i>اختاروا التصميم</h2><div class="ds" id="ds"></div></div>
+   <div class="card"><h2><i>2</i>المناسبة والأسماء</h2>
+    <label>المناسبة<select id="occ"><option value="w">زفاف</option><option value="e">خطوبة</option><option value="kk">كتب كتاب</option></select></label>
+    <div class="row"><label>اسم العريس<input id="g" placeholder="مثلاً: يوسف" maxlength="40"></label><label>اسم العروس<input id="b" placeholder="مثلاً: ريم" maxlength="40"></label></div>
+    <label>أسماء الأهل (اختياري)<input id="fm" placeholder="نجل السيد … · كريمة السيد …" maxlength="140"></label>
+   </div>
+   <div class="card"><h2><i>3</i>الموعد والمكان</h2>
+    <div class="row"><label>التاريخ<input type="date" id="dt"></label><label>الساعة<input type="time" id="tm" value="20:00"></label></div>
+    <div class="row"><label>القاعة<input id="v" placeholder="اسم القاعة" maxlength="60"></label><label>المنطقة<input id="a" placeholder="مثلاً: عمّان، عبدون" maxlength="80"></label></div>
+   </div>
+   <div class="card"><h2><i>4</i>شاشة البداية</h2><div class="op" id="op"><button type="button" class="on" data-o="">💌 ظرف بينفتح</button><button type="button" data-o="scratch">✨ اكشط الذهب</button></div></div>
+  </form>
+  <div class="pvw">
+   <div class="phone"><iframe id="pv" title="معاينة الدعوة"></iframe></div>
+   <button class="btn gl" id="re" type="button">▶ شوفها من الأول</button>
+   <a class="btn" id="open" target="_blank" rel="noopener">افتح دعوتي وابعثها لأهلي</a>
+   <a class="btn wa" id="wa" target="_blank" rel="noopener">عجبتني، بدي أفعّلها 💬</a>
+   <p class="note">رابط المعاينة عليه علامة "معاينة" وبيخلص بعد 48 ساعة. بعد التفعيل بتصير الدعوة دائمة، وفيها تأكيد حضور وتذكرة دخول لكل ضيف.</p>
+  </div>
+ </div>
+</div>
+<script src="../assets/link.js?v=2b37a53d"></script>
+<script>
+const {pack,invite,OCC}=KART,$=id=>document.getElementById(id);
+const D=[['noir','Royal'],['ivory','Ivory'],['olive','Olive'],['midnight','Midnight'],['blush','Blush']];
+let S='ivory',OP='';const PV=(()=>{const k='kart-try-pv';let v=+localStorage.getItem(k);if(!v||v<Date.now()+3600e3){v=Date.now()+48*3600e3;localStorage.setItem(k,v)}return v})();
+$('ds').innerHTML=D.map(([k,n])=>`<button type="button" data-k="${k}"><img src="../${k}/og.jpg" alt="" loading="lazy" onerror="this.remove()"><span>${n}</span></button>`).join('');
+const d0=new Date(Date.now()+60*864e5);$('dt').value=d0.toISOString().slice(0,10);
+const mark=()=>{document.querySelectorAll('#ds button').forEach(b=>b.classList.toggle('on',b.dataset.k===S));document.querySelectorAll('#op button').forEach(b=>b.classList.toggle('on',b.dataset.o===OP))};
+$('ds').onclick=e=>{const b=e.target.closest('button');if(b){S=b.dataset.k;mark();upd()}};
+$('op').onclick=e=>{const b=e.target.closest('button');if(b){OP=b.dataset.o;mark();upd(true)}};
+let L='',t;
+const upd=(fromStart)=>{clearTimeout(t);t=setTimeout(async()=>{const oc=OCC[$('occ').value],o={k:oc[1],p:oc[2],g:$('g').value.trim()||'يوسف',b:$('b').value.trim()||'ريم',d:($('dt').value||'2027-06-25')+'T'+($('tm').value||'20:00'),v:$('v').value.trim()||'قاعة الأفراح',a:$('a').value.trim()||'عمّان',c:oc[3],l:1,pv:PV};
+ const f=$('fm').value.trim();if(f)o.f=f;if(OP)o.op=OP;
+ L=invite(S,await pack(o));$('open').href=L;
+ $('wa').href='https://wa.me/962793300700?text='+encodeURIComponent(`مرحبا 🌸 جرّبت دعوة على موقع كرت وعجبتني، بدي أفعّلها:\n${L}`);
+ $('pv').src=L+(fromStart===true||OP?'':'#open')},400)};
+$('re').onclick=()=>{$('pv').src=L+'&_='+Date.now()};
+$('f').addEventListener('input',upd);mark();upd();
+</script>
+</body>
+</html>

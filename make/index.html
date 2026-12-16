@@ -88,6 +88,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
    <label>المناسبة<select id="occ"></select></label>
   </div>
   <label>الباقة<select id="pl"><option value="1">الأساسية · 10</option><option value="2">المميزة · 15</option><option value="3">الملكية · 25</option><option value="4">التفاعلية · 35</option></select></label>
+  <div class="row"><label>شاشة البداية<select id="opn"><option value="">الظرف</option><option value="scratch">اكشط الذهب ✨</option></select></label><label>رابط معاينة للزبون<select id="pvc"><option value="">لا، دعوة كاملة</option><option value="1">معاينة 48 ساعة (عليها علامة)</option></select></label></div>
   <label>عنوان الظرف (نوع الدعوة)<input id="k"></label>
   <label>الجملة الافتتاحية<textarea id="p" rows="2"></textarea></label>
  </div>
@@ -188,7 +189,7 @@ $('pvr').onclick=()=>{$('pv').src=$('link').textContent+'&_='+Date.now()};
 $('op').insertAdjacentHTML('afterend',' <button class="b o" type="button" id="pvr2">▶ من الأول</button>');$('pvr2').onclick=$('pvr').onclick;
 
 // الباقة والخادم
-const ST={e:'',ph:'',mu:'',id:'',og:''};let dirty=false;
+const ST={e:'',ph:'',mu:'',id:'',og:'',pv:0};let dirty=false;
 const EV=(()=>{try{return JSON.parse(localStorage.getItem('kart-events'))||{}}catch(_){return{}}})();
 const plan=()=>+$('pl').value;
 $('pass').value=localStorage.getItem('kart-pass')||'';
@@ -216,13 +217,15 @@ const data=()=>{const s=single(),o={k:$('k').value.trim(),p:$('p').value.trim(),
  const p=plan();o.l=p;if(p===2&&+$('x').value&&+$('x').value!==80)o.x=+$('x').value;if(ST.e)o.e=ST.e;if(ST.og)o.og=ST.og;if(p>=2&&ST.ph)o.ph=ST.ph;if(p>=2&&ST.mu)o.mu=ST.mu;else if(p>=2&&$('s').value.startsWith('birthday'))o.mu='0';
  if($('s').value==='lab/story')for(const k of['sa','sb','sc','sd']){const v=$(k).value.trim();if(v)o[k]=v}
  if(isLab())delete o.ph;
+ if(!isLab()&&$('opn').value)o.op=$('opn').value;
+ if($('pvc').value){if(!ST.pv)ST.pv=Date.now()+48*3600e3;o.pv=ST.pv}else ST.pv=0;
  for(const k of['m','w','y'])if(!o[k])delete o[k];
  return o};
 const fill=(s,o)=>{drawSel(gOf(s),s);const occ=Object.keys(OCC).find(k=>OCC[k][1]===o.k&&!!OCC[k][4]===!!o.n)||DESIGNS.find(d=>d[0]===s)[2];$('occ').value=occ;
  const [d,t]=(o.d||'').split('T');$('dt').value=d||'';$('tm').value=t||'';
  for(const[id,k]of[['sa','sa'],['sb','sb'],['sc','sc'],['sd','sd'],['k','k'],['p','p'],['g','g'],['b','b'],['n','n'],['f2','f'],['v','v'],['a','a'],['m','m'],['q','q'],['r','r'],['c','c'],['y','y']])$(id).value=o[k]||'';
  $('w').value=o.w?('0'+o.w.replace(/^962/,'')):'';
- $('pl').value=o.l||1;$('x').value=o.x||80;ST.e=o.e||'';ST.og=o.og||'';ogSig=o.og?sigOf(s,o):'';ST.ph=o.ph||'';ST.mu=o.mu||'';$('mu').value=!ST.mu||ST.mu==='0'?'':['box','bday','hb'].includes(ST.mu)?ST.mu:'file';if(ST.mu==='0')ST.mu='';showPh();showMu();planUI();layout()};
+ $('pl').value=o.l||1;$('x').value=o.x||80;ST.e=o.e||'';ST.og=o.og||'';ogSig=o.og?sigOf(s,o):'';ST.ph=o.ph||'';ST.mu=o.mu||'';$('opn').value=o.op||'';ST.pv=o.pv||0;$('pvc').value=o.pv?'1':'';$('mu').value=!ST.mu||ST.mu==='0'?'':['box','bday','hb'].includes(ST.mu)?ST.mu:'file';if(ST.mu==='0')ST.mu='';showPh();showMu();planUI();layout()};
 
 let t,last='';
 const upd=()=>{clearTimeout(t);t=setTimeout(async()=>{const s=$('s').value,o=data(),i=await pack(o),L=invite(s,i),S=sendPage(s,i);
