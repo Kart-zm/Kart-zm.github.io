@@ -1,7 +1,7 @@
 /* كرت — محرّك الدعوة. كل صفحة دعوة بتعرّف window.INVITE وبعدين بتحمّل هاد الملف */
 {
  /* معلومات الزبون بتيجي من الرابط (?i=...) وبتغطي على المعلومات التجريبية */
- const KEYS={k:'type',p:'pre',g:'groom',b:'bride',n:'name',f:'families',d:'date',v:'venue',a:'address',m:'map',q:'quote',r:'quoteBy',w:'wa',c:'cdLabel',y:'age',l:'plan',e:'event',ph:'photo',mu:'music',md:'mode',pv:'preview',op:'opening',en:'en',hv:'hideVenue',hr:'hideRsvp'};
+ const KEYS={k:'type',p:'pre',g:'groom',b:'bride',n:'name',f:'families',d:'date',v:'venue',a:'address',m:'map',q:'quote',r:'quoteBy',w:'wa',c:'cdLabel',y:'age',l:'plan',e:'event',ph:'photo',mu:'music',md:'mode',pv:'preview',op:'opening',en:'en',hv:'hideVenue',hr:'hideRsvp',ln:'lines'};
  const fromB64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
  const unpack=async s=>{let u=fromB64(s.slice(1));if(s[0]==='z')u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());return JSON.parse(new TextDecoder().decode(u))};
  const run=C=>{
@@ -32,8 +32,9 @@
  const posterVal=k=>{const en=new Intl.DateTimeFormat('en-GB',{weekday:'long'}).format(when);
   return {names:single?C.name:`${C.groom||''} & ${C.bride||''}`,name:C.name||C.groom,groom:C.groom,bride:C.bride,en:C.en,dmy:DMY,wday:fmt({weekday:'long'}),wdmy:`${fmt({weekday:'long'})} ${DMY}`,wdmyEn:`${en}, ${DMY}`,
    time:`الساعة ${time}`,timeEn:`${p2(hr)}:${p2(mi)} ${h<12?'AM':'PM'}`,venue:C.venue,address:C.address,place:[C.venue,C.address].filter(Boolean).join(' – '),age:C.age,pre:C.pre,prename:[C.pre,C.name].filter(Boolean).join(' ')}[k]};
- const posterHTML=(id='pst',cl='rv')=>`<div class="pst ${cl}${PST.video?' pvid':''}" id="${id}" style="aspect-ratio:${PST.w}/${PST.h}">${PST.video?`<video src="${PST.video}" poster="${PST.img||''}" muted playsinline webkit-playsinline preload="auto" aria-hidden="true"></video><i class="psnd" aria-hidden="true">🔊</i>`:`<canvas width="${PST.w}" height="${PST.h}" aria-hidden="true"></canvas>`}${(PST.slots||[]).map((o,i)=>{const v=o.t!=null?o.t:posterVal(o.f);if(!v)return'';
-  return `<div class="pst-s${o.late?' late':''}${o.kf?' kf':''}" data-i="${i}" dir="${o.ltr?'ltr':'auto'}" data-s="${o.s}" style="left:${o.x}%;top:${o.y}%;width:${o.w||80}%;font:${o.wt||700} ${o.s}cqw/1.25 ${(o.font||'var(--f-title)').replace(/"/g,"'")};${o.g?`background:${o.g};-webkit-background-clip:text;background-clip:text;color:transparent`:`color:${o.c||'var(--ink)'}`};${o.st||''}">${esc(v)}</div>`}).join('')}</div>`;
+ const posterHTML=(id='pst',cl='rv')=>`<div class="pst ${cl}${PST.video?' pvid':''}" id="${id}" style="aspect-ratio:${PST.w}/${PST.h}">${PST.video?`<video src="${PST.video}" poster="${PST.img||''}" muted playsinline webkit-playsinline preload="auto" aria-hidden="true"></video><i class="psnd" aria-hidden="true">🔊</i>`:`<canvas width="${PST.w}" height="${PST.h}" aria-hidden="true"></canvas>`}${(PST.slots||[]).map((o,i)=>{const LN=o.seq?String(C.lines||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6):[];if(LN.length)return LN.map((t,q)=>slotHTML({...o,t},i,` data-q="${q}" data-n="${LN.length}"`)).join('');return slotHTML(o,i,'')}).join('')}</div>`;
+ const slotHTML=(o,i,ex)=>{const v=o.t!=null?o.t:posterVal(o.f);if(!v)return'';
+  return `<div class="pst-s${o.late?' late':''}${o.kf?' kf':''}" data-i="${i}"${ex} dir="${o.ltr?'ltr':'auto'}" data-s="${o.s}" style="left:${o.x}%;top:${o.y}%;width:${o.w||80}%;font:${o.wt||700} ${o.s}cqw/1.25 ${(o.font||'var(--f-title)').replace(/"/g,"'")};${o.g?`background:${o.g};-webkit-background-clip:text;background-clip:text;color:transparent`:`color:${o.c||'var(--ink)'}`};${o.st||''}">${esc(v)}</div>`};
  app.innerHTML=`
  <div class="stage" id="stage">
   ${CARD&&!to?'':to?`<p class="to">إلى<b>${esc(to)}</b></p>`:`<p class="to">${esc(C.type||'دعوة')}<b>${esc(who)}</b></p>`}
@@ -239,9 +240,11 @@
  function pfit(el){return el.clientWidth&&el.querySelectorAll('.pst-s').forEach(t=>{t.style.fontSize=t.dataset.s+'cqw';let k=0;while((t.scrollWidth>t.clientWidth+1||(t.style.height&&t.scrollHeight>t.clientHeight+1))&&k++<30)t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)*.94)+'px'})}
  /* تصميم فيديو: الفيديو بيشتغل وفوقه الكلام، وكل سطر بيمشي مع مكانه بالفيديو (kf: [فريم,x,y,سكيل x,سكيل y,شفافية,ضباب]) */
  function videoRun(el,P,loop){const v=el.querySelector('video'),fps=P.fps||24,W=P.w,H=P.h;
-  const S=[...el.querySelectorAll('.pst-s.kf')].map(t=>({t,k:P.slots[+t.dataset.i].kf,fl:P.slots[+t.dataset.i].fl||''}));
+  const S=[...el.querySelectorAll('.pst-s.kf')].map(t=>{const o=P.slots[+t.dataset.i];return{t,k:o.kf,fl:o.fl||'',sq:t.dataset.n?[+t.dataset.q,+t.dataset.n,o.seq]:null}});
   const at=(k,f)=>{if(f<=k[0][0])return k[0];for(let i=1;i<k.length;i++)if(f<=k[i][0]){const a=k[i-1],b=k[i],u=(f-a[0])/(b[0]-a[0]);return a.map((x,j)=>x+(((b[j]??x)-x)*u))}return k[k.length-1]};
-  const put=()=>{const f=v.currentTime*fps+1;for(const{t,k,fl}of S){const[,x,y,sx=1,sy=1,o=1,b=0]=at(k,f);
+  const put=()=>{const f=v.currentTime*fps+1;for(const{t,k,fl,sq}of S){let[,x,y,sx=1,sy=1,o=1,b=0]=at(k,f);
+    /* أكثر من سطر: كل سطر إله دور، بيطلع وبعدين بيختفي وبيجي اللي بعده، والأخير بيضل */
+    if(sq){const[q,n,[f0,fd]]=sq,D=(v.duration||P.dur||10)*fps,sp=(D-f0)/n,a=f0+q*sp,e=a+sp,c=u=>Math.max(0,Math.min(1,u)),i1=c((f-a)/fd);o=i1*(q<n-1?c((e-f)/fd):1);y+=(1-i1)*10}
     t.style.left=x/W*100+'%';t.style.top=y/H*100+'%';t.style.transform=`translate(-50%,-50%) scale(${sx},${sy})`;t.style.opacity=o;t.style.filter=((b>.1?`blur(${b}px) `:'')+fl)||''}};
   const tick=()=>{put();if(!v.paused&&!v.ended)requestAnimationFrame(tick)};
   v.addEventListener('play',()=>{el.classList.remove('pdone');requestAnimationFrame(tick)});v.addEventListener('seeked',put);v.addEventListener('loadeddata',put);
@@ -306,7 +309,7 @@
  (async()=>{
   const C=Object.assign({},window.INVITE||{});
   const i=new URLSearchParams(location.search).get('i');
-  if(i){try{const o=await unpack(i);for(const[k,v]of Object.entries(KEYS))if(k in o)C[v]=o[k];C.demo=false;if(!('en'in o))C.en='';if(!('hv'in o))C.hideVenue=false;if(!('md'in o))C.mode='';if(!('hr'in o))C.hideRsvp=false;if(o.md==='birth'&&!('v'in o)){C.venue='';C.address=''}if(!C.name)delete C.name;if(!C.map)C.mapQuery=[C.venue,C.address].filter(Boolean).join(' ')}catch(e){console.warn('رابط الدعوة غير صالح',e)}}
+  if(i){try{const o=await unpack(i);for(const[k,v]of Object.entries(KEYS))if(k in o)C[v]=o[k];C.demo=false;if(!('en'in o)&&!(C.poster&&C.poster.video))C.en='';if(!('ln'in o))C.lines='';if(!('hv'in o))C.hideVenue=false;if(!('md'in o))C.mode='';if(!('hr'in o))C.hideRsvp=false;if(o.md==='birth'&&!('v'in o)){C.venue='';C.address=''}if(!C.name)delete C.name;if(!C.map)C.mapQuery=[C.venue,C.address].filter(Boolean).join(' ')}catch(e){console.warn('رابط الدعوة غير صالح',e)}}
   if(typeof C.ornament==='function')C.ornament=C.ornament(C);
   run(C);
  })();

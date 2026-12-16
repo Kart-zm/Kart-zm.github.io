@@ -21,7 +21,7 @@ body{background:var(--bg);color:var(--ink);font:400 16px/1.7 Tajawal,sans-serif}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 6px 20px #231d2b08}
 .card h2{font-size:16px;margin-bottom:10px;display:flex;gap:8px;align-items:center}.card h2 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--foil);display:grid;place-items:center;font-size:13px;color:#1a1206}
 label{display:block;font-size:13.5px;color:var(--soft);margin-bottom:10px}
-input,select{display:block;width:100%;margin-top:4px;border:1px solid var(--line);background:#fffdf9;border-radius:12px;padding:10px 12px;font:500 16px Tajawal;color:var(--ink)}
+input,select,textarea{display:block;width:100%;margin-top:4px;border:1px solid var(--line);background:#fffdf9;border-radius:12px;padding:10px 12px;font:500 16px Tajawal;color:var(--ink)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;align-items:start;gap:8px}
 .ds button{border:2px solid transparent;border-radius:12px;padding:0;overflow:hidden;cursor:pointer;background:#eee;position:relative;display:block;width:100%;height:auto;min-height:0}.ds button::before{content:'';display:block;padding-top:133%}
@@ -55,6 +55,7 @@ input,select{display:block;width:100%;margin-top:4px;border:1px solid var(--line
     <div class="row couple"><label>اسم العريس<input id="g" placeholder="مثلاً: يوسف" maxlength="40"></label><label>اسم العروس<input id="b" placeholder="مثلاً: ريم" maxlength="40"></label></div>
     <label class="single hide"><span id="nl">الاسم</span><input id="n" placeholder="مثلاً: لين" maxlength="40"></label>
     <label class="enb hide"><span id="enl">الأسماء بالإنجليزي (بتنكتب على التصميم)</span><input id="en" dir="ltr" placeholder="Yousef &amp; Reem" maxlength="60"></label>
+    <label class="lnb hide">الكلام اللي بيطلع بالفيديو <small>(كل سطر لحاله، بيطلعوا ورا بعض. إذا فاضي: الجملة فوق الاسم + الاسم)</small><textarea id="ln" rows="4" maxlength="240" placeholder="أهلاً ميرا&#10;نوّرتِ دنيتنا&#10;الله يحفظك يا أختي"></textarea></label>
     <label class="ageb hide">العمر<input id="y" inputmode="numeric" placeholder="مثلاً: 5" maxlength="3"></label>
     <label><span id="fl">أسماء الأهل (اختياري)</span><input id="fm" placeholder="نجل السيد … · كريمة السيد …" maxlength="140"></label>
    </div>
@@ -91,7 +92,7 @@ const CATS=[
  {id:'grad',t:'🎓 تخرّج',g:'تخرّج',occ:['g','t'],def:['سارة'],ph:'سطر تحت الاسم (اختياري)',fp:'مثلاً: بكالوريوس هندسة · الجامعة الأردنية'},
  {id:'newborn',t:'👶 New Born',g:'New Born',occ:['bn','nb'],def:['آدم'],ph:'سطر تحت الاسم (اختياري)',fp:'مثلاً: الحمد لله على السلامة'}];
 const NM=Object.fromEntries(KART.DESIGNS.map(d=>[d[0],d]));
-const POSTER=['wed-lily','save-date','baby-gold','baby-bunny','baby-girl','baby-boy','baby-sister','baby-brother','birthday-princess','birthday-trex'],EN=['wed-lily','save-date','baby-sister'],VID=['baby-sister','baby-brother'],AGE=['birthday-gold'];
+const POSTER=['wed-lily','save-date','baby-gold','baby-bunny','baby-girl','baby-boy','baby-sister','baby-brother','birthday-princess','birthday-trex'],EN=['wed-lily','save-date','baby-sister'],VID=['baby-sister','baby-brother'],LNS=['baby-brother'],AGE=['birthday-gold'];
 /* كل تصاميم القسم زي الصفحة الرئيسية بالزبط: دعوات عادية، تفاعلية (lab/)، وفيديوهات ستوري (story:المفتاح) */
 const IT={};const kOf=x=>x.d==='story'?'story:'+new URLSearchParams(x.href.split('?')[1]).get('d'):x.d;
 const list=c=>{const g=(window.KD&&KD.cats.find(z=>z.id===c.id))||{items:[]};return g.items.map(x=>{const k=kOf(x);IT[k]=x;return k}).filter(k=>/^story:/.test(k)||NM[k])};
@@ -104,7 +105,7 @@ $('cat').innerHTML=CATS.map(c=>`<button type="button" data-c="${c.id}">${c.t}</b
 const d0=new Date(Date.now()+60*864e5);$('dt').value=d0.toISOString().slice(0,10);
 const single=()=>!!OCC[$('occ').value][4],birth=()=>OCC[$('occ').value][5]==='birth';
 const layout=()=>{const s1=single(),B=birth();document.querySelector('.couple').classList.toggle('hide',s1);document.querySelector('.single').classList.toggle('hide',!s1);
- document.querySelector('.enb').classList.toggle('hide',!EN.includes(S));{const sis=S==='baby-sister';$('enl').textContent=sis?'الجملة على فستان الأخت (سطرين قصار)':'الأسماء بالإنجليزي (بتنكتب على التصميم)';$('en').dir=sis?'rtl':'ltr';$('en').placeholder=sis?'أقبل أخي ورفيق دربي':'Yousef & Reem';$('en').maxLength=sis?40:60}document.querySelector('.ageb').classList.toggle('hide',!AGE.includes(S));
+ document.querySelector('.enb').classList.toggle('hide',!EN.includes(S));{const sis=S==='baby-sister';$('enl').textContent=sis?'الجملة على فستان الأخت (سطرين قصار)':'الأسماء بالإنجليزي (بتنكتب على التصميم)';$('en').dir=sis?'rtl':'ltr';$('en').placeholder=sis?'أقبل أخي ورفيق دربي':'Yousef & Reem';$('en').maxLength=sis?40:60}document.querySelector('.ageb').classList.toggle('hide',!AGE.includes(S));document.querySelector('.lnb').classList.toggle('hide',!LNS.includes(S));
  document.querySelector('.vb').classList.toggle('hide',B||!$('shv').checked);document.querySelector('.shw').classList.toggle('hide',B);$('wt').textContent=B?'تاريخ الولادة':'الموعد والمكان';
   $('ol').textContent=C.id==='newborn'?'بطاقة تهنئة ولا دعوة لحفلة؟':'نوع المناسبة';
  $('nl').textContent=C.id==='newborn'?'اسم المولود':C.id==='grad'?'اسم الخرّيج/ة':'اسم صاحب/ة الحفلة';$('fl').textContent=C.ph;$('fm').placeholder=C.fp||'نجل السيد … · كريمة السيد …';
@@ -132,6 +133,8 @@ const upd=(fromStart)=>{clearTimeout(t);t=setTimeout(async()=>{const oc=OCC[$('o
  if(birth())o.md='birth';else{if($('shv').checked){o.v=$('v').value.trim()||(C.id==='weddings'?'قاعة الأفراح':'قاعة الاحتفالات');o.a=$('a').value.trim()||'عمّان'}else o.hv=1;if(!$('shr').checked)o.hr=1}
  o.f=$('fm').value.trim();
  if(EN.includes(S)&&$('en').value.trim())o.en=$('en').value.trim();
+ if(S==='baby-brother'&&birth())o.c='عمرها هلّق';
+ if(LNS.includes(S)){const ln=$('ln').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6).join('\n');if(ln)o.ln=ln}
  const mu=$('mu').value;o.mu=!mu?'0':mu==='mine'?'box':mu;
  if(AGE.includes(S))o.y=$('y').value.replace(/\D/g,'').slice(0,3)||'5';
  if(!isSt(S)&&!isLab(S)&&OP)o.op=OP;if(isSt(S)){o.sk=SK[$('occ').value];delete o.mu}if(VID.includes(S))o.mu='0';
