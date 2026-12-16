@@ -135,6 +135,18 @@ R['baby-new']=async name=>{const segs=[],snd=[];let t=0;const push=(m,from,to)=>
  const o=await outro('babynew2',' ','');push(o.meta,o.from,o.to);
  build(name,segs,[{file:path.join(M.ROOT,'assets/kart-lullaby.m4a'),at:0,vol:1,fin:.4},...snd])};
 
+// ريل الأعراس: بدون نصوص شرح وبدون موسيقى (الصوت بيتحط من إنستغرام). عنوان ذهبي ← أحلى التصاميم ← بطاقة كرت
+const WD=o=>J({k:'دعوة زفاف',p:'يتشرّفون بدعوتكم لحضور حفل الزفاف',c:'باقي على الفرح',d:'2027-06-25T20:00',v:'فندق الرويال',a:'عمّان',l:2,mu:'0',...o});
+R['wed-new']=async name=>{const segs=[];const push=(m,from,to)=>segs.push({meta:m,from,to});
+ push(await record({url:`${BASE}/tools/promo/intro.html?h=${encodeURIComponent('ليلة العمر')}&en=THE%20WEDDING`,out:path.join(TMP,name+'-in'),w:540,h:960,run:async(p,R)=>{await R.play(3000)}}));
+ const SH=[['wed-lily',{g:'سلطان',b:'ليلى',en:'Sultan & Laila'},'#pcard',4300],['save-date',{g:'كرم',b:'جود',en:'Karam & Joud'},'#pcard',3800],
+  ['andalus',{g:'زيد',b:'سارة'},'#env',4200],['noir',{g:'يوسف',b:'ريم'},'#env',5600]];
+ for(const [i,[k,o,sel,ms]] of SH.entries())push(await record({url:`${BASE}/${k}/?i=${WD(o)}`,out:path.join(TMP,name+'-'+i),init:OV,run:async(p,R)=>{await R.play(900);await tap(p,R,sel);await R.play(ms)}}));
+ push(await record({url:`${BASE}/lab/door/?i=${WD({g:'عمر',b:'لانا'})}`,out:path.join(TMP,name+'-door'),init:OV,run:async(p,R)=>{await p.addStyleTag({content:'.demo{display:none!important}'});await R.play(1500);await tap(p,R,'#knock');await R.play(6200)}}));
+ for(const [i,[k,st]] of [['w_arch',10],['r_fawn',13.8]].entries())push(await storyFrames(k,path.join(TMP,name+'-s'+i),3.4,st));
+ const o=await outro('babynew2',' ','');push(o.meta,o.from,o.to);
+ build(name,segs,[])};
+
 module.exports=R;
 if(require.main===module)(async()=>{let a=process.argv.slice(2);if(a[0]==='all')a=Object.keys(R);if(a[0]==='list'){console.log(Object.keys(R).join('\n'));return}
  for(const n of a){if(!R[n]){console.log('مش موجود:',n);continue}const t=Date.now();await R[n](n);console.log('  ('+((Date.now()-t)/1000|0)+'s)')}})();
