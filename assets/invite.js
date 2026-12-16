@@ -119,6 +119,26 @@
  const $=id=>document.getElementById(id);
  if(PST)posterRun($('pst'),PST);
  if(CARD&&location.hash!=='#open')posterRun($('pst0'),PST,1);
+ /* تصاميم الصور: الدعوة شاشة وحدة على قد الجوال. البطاقة بالنص، وتحتها التاريخ والعدّاد وأزرار،
+    والتفاصيل (المكان، تأكيد الحضور، التهاني، الألبوم) بتطلع بلوح من تحت لما تنكبس */
+ if(PST){document.body.classList.add('pmode');
+  const inv=$('inv'),hd=inv.querySelector('header'),ps=$('pst');
+  const sh=document.createElement('div');sh.className='psh';sh.innerHTML='<div class="psh-in"><button type="button" class="psh-x" aria-label="سكّر">✕</button><div class="psh-c"></div></div>';
+  const pc=sh.querySelector('.psh-c');[...inv.children].filter(e=>e!==hd).forEach(e=>pc.append(e));document.body.append(sh);
+  const sec=q=>{const e=pc.querySelector(q);return e&&(e.closest('section')||e)};
+  const R=sec('#f'),V=pc.querySelector('.venue'),WS=$('wsh'),AL=pc.querySelector('.album');
+  const bar=document.createElement('div');bar.className='pbar';
+  bar.innerHTML=`<p class="pinfo"><b>${fmt({weekday:'long'})} <bdi>${DMY}</bdi></b> · ${time}</p><p class="pcd" id="pcd"></p><div class="pbtn">${R?`<button type="button" data-go="r" class="on">${B?'💌 باركولنا':'✅ تأكيد الحضور'}</button>`:''}${V?`<a href="${esc(map)}" target="_blank" rel="noopener">📍 الموقع</a>`:''}${WS?'<button type="button" data-go="w" hidden>💌 التهاني</button>':''}${AL?'<button type="button" data-go="a">📷 الألبوم</button>':''}<button type="button" data-go="d">التفاصيل</button></div>`;
+  hd.after(bar);
+  const open=k=>{sh.classList.add('on');const t={r:R,w:WS,a:AL}[k];requestAnimationFrame(()=>{const c=sh.querySelector('.psh-in');c.scrollTop=t?t.offsetTop-12:0})};
+  bar.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)open(b.dataset.go)});
+  sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('.psh-x'))sh.classList.remove('on')});
+  if(WS)new MutationObserver(()=>{const b=bar.querySelector('[data-go=w]');if(b)b.hidden=WS.hidden}).observe(WS,{attributes:true,attributeFilter:['hidden']});
+  const cd=$('pcd'),tick=()=>{let d=when-new Date();if(B)d=-d;if(d<0){cd.textContent=B?'':'اليوم الموعود 🤍';return}const D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,Mi=Math.floor(d/6e4)%60;
+   cd.textContent=(B?'عمره ':((C.cdLabel||'باقي')+' '))+(D?`${D} يوم و ${H} ساعة`:`${H} ساعة و ${Mi} دقيقة`)};tick();setInterval(tick,30000);
+  const fitP=()=>{const r=PST.w/PST.h;ps.style.width='40px';const other=hd.offsetHeight-ps.offsetHeight,avH=innerHeight-bar.offsetHeight-other-34,avW=hd.clientWidth;
+   ps.style.width=Math.max(160,Math.min(avW,avH*r,520))+'px'};
+  fitP();addEventListener('resize',fitP);(document.fonts?document.fonts.ready:Promise.resolve()).then(fitP)}
  const music=MUSIC(C.music);
  document.querySelectorAll('.rv').forEach((e,i)=>e.style.transitionDelay=Math.min(i,6)*0.12+'s');
  const reveal=()=>requestAnimationFrame(()=>document.body.classList.add('shown'));
