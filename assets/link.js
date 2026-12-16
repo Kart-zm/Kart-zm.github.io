@@ -1,10 +1,11 @@
 /* كرت — أدوات مشتركة لصفحة تجهيز الدعوة وصفحة الإرسال */
 window.KART=(()=>{
  const DESIGNS=[
-  ['noir','Royal','w'],['andalus','Andalusia','w'],['min-navy','Minimal Navy','w'],['min-brown','Minimal Mocha','w'],['min-lavender','Minimal Lavender','w'],['min-sage','Minimal Sage','w'],['ivory','Ivory','w'],['olive','Olive','w'],['midnight','Midnight','e'],['blush','Blush','w'],
-  ['birthday-cake','Cake','bg'],['birthday','Balloons','bg'],['birthday-gold','Gold (رقم العمر)','bg'],['birthday-space','Space','bb'],
+  ['noir','Royal','w'],['wed-lily','Lily & Marble','w'],['save-date','Save the Date','w'],['andalus','Andalusia','w'],['min-navy','Minimal Navy','w'],['min-brown','Minimal Mocha','w'],['min-lavender','Minimal Lavender','w'],['min-sage','Minimal Sage','w'],['ivory','Ivory','w'],['olive','Olive','w'],['midnight','Midnight','e'],['blush','Blush','w'],
+  ['birthday-princess','Little Princess','bg'],['birthday-trex','Happy T-Rex','bb'],['birthday-cake','Cake','bg'],['birthday','Balloons','bg'],['birthday-gold','Gold (رقم العمر)','bg'],['birthday-space','Space','bb'],
   ['birthday-hero','Super Hero','bb'],['birthday-pixel','Pixel World','bb'],['birthday-doodle','Doodles','bg'],['birthday-forest','Mushroom Forest','bb'],['birthday-castle','Princess Castle','bg'],
   ['birthday-dino','Dinosaurs','bb'],['birthday-cars','Race Cars','bb'],['birthday-mermaid','Mermaid','bg'],
+  ['baby-gold','Golden Crib','nb'],['baby-bunny','Bunny Crown','nb'],['baby-girl','Welcome Baby Girl','nb'],['baby-boy','Welcome Baby Boy','nb'],
   ['grad-tawjihi','Tawjihi','t'],['graduation','Burgundy','g'],['grad-rose','Rose Gold','g'],['grad-diploma','Diploma','g'],
   // التفاعلية (lab/): العنصر الرابع = الجملة الافتتاحية الخاصة بالتصميم
   ['lab/door','Damascus Door','w','على صوت النافورة وريحة الياسمين، ندعوكم لحضور حفل زفاف'],['lab/scratch','Scratch & Reveal','e','عندنا خبر حلو، وبدنا تكونوا أول الناس'],
@@ -12,7 +13,7 @@ window.KART=(()=>{
   ['lab/candles','Make a Wish','bg','شمعة جديدة وفرحة جديدة، تعالوا نحتفل مع'],['lab/gift','Surprise Gift','bb','أحلى هدية إنكم تكونوا معنا بعيد ميلاد'],
   ['lab/cap','Cap Toss','g','رمينا الطاقية لفوق، وبدنا نحتفل فيكم بتخرّج'],['lab/scroll','The Scroll','g','بكل فخر واعتزاز، ندعوكم لمشاركتنا فرحة تخرّج'],
   ['lab/baby','Hello Baby','nb','بكل فرح وامتنان لله، ندعوكم لمشاركتنا فرحة قدوم']];
- const GROUPS=[['أعراس وخطوبات',['noir','ivory','olive','midnight','blush','andalus','min-navy','min-brown','min-lavender','min-sage','lab/door','lab/scratch','lab/ticket','lab/story']],['أعياد ميلاد',['birthday-cake','birthday','birthday-gold','birthday-space','birthday-hero','birthday-pixel','birthday-doodle','birthday-forest','birthday-castle','birthday-dino','birthday-cars','birthday-mermaid','lab/candles','lab/gift']],['تخرّج',['grad-tawjihi','graduation','grad-rose','grad-diploma','lab/cap','lab/scroll']],['مولود',['lab/baby']]];
+ const GROUPS=[['أعراس وخطوبات',['wed-lily','save-date','noir','ivory','olive','midnight','blush','andalus','min-navy','min-brown','min-lavender','min-sage','lab/door','lab/scratch','lab/ticket','lab/story']],['أعياد ميلاد',['birthday-princess','birthday-trex','birthday-cake','birthday','birthday-gold','birthday-space','birthday-hero','birthday-pixel','birthday-doodle','birthday-forest','birthday-castle','birthday-dino','birthday-cars','birthday-mermaid','lab/candles','lab/gift']],['تخرّج',['grad-tawjihi','graduation','grad-rose','grad-diploma','lab/cap','lab/scroll']],['مولود',['baby-gold','baby-bunny','baby-girl','baby-boy','lab/baby']]];
  // المناسبة: [الاسم، نوع الدعوة، الجملة الافتتاحية، نص العدّاد، شخص واحد؟]
  const OCC={
   w:['زفاف','دعوة زفاف','يتشرّفون بدعوتكم لحضور حفل الزفاف','باقي على الفرح',0],

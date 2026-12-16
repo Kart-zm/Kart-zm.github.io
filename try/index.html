@@ -62,10 +62,10 @@ input,select{display:block;width:100%;margin-top:4px;border:1px solid var(--line
   </div>
  </div>
 </div>
-<script src="../assets/link.js?v=12b8623c"></script>
+<script src="../assets/link.js?v=30c0bf2e"></script>
 <script>
 const {pack,invite,OCC}=KART,$=id=>document.getElementById(id);
-const D=[['noir','Royal'],['ivory','Ivory'],['olive','Olive'],['midnight','Midnight'],['blush','Blush'],['andalus','Andalusia'],['min-navy','Minimal Navy'],['min-brown','Minimal Mocha'],['min-lavender','Minimal Lavender'],['min-sage','Minimal Sage']];
+const D=[['wed-lily','Lily & Marble'],['save-date','Save the Date'],['noir','Royal'],['ivory','Ivory'],['olive','Olive'],['midnight','Midnight'],['blush','Blush'],['andalus','Andalusia'],['min-navy','Minimal Navy'],['min-brown','Minimal Mocha'],['min-lavender','Minimal Lavender'],['min-sage','Minimal Sage']];
 let S='ivory',OP='';const PV=(()=>{const k='kart-try-pv';let v=+localStorage.getItem(k);if(!v||v<Date.now()+3600e3){v=Date.now()+48*3600e3;localStorage.setItem(k,v)}return v})();
 $('ds').innerHTML=D.map(([k,n])=>`<button type="button" data-k="${k}"><img src="../${k}/og.jpg" alt="" loading="lazy" onerror="this.remove()"><span>${n}</span></button>`).join('');
 const d0=new Date(Date.now()+60*864e5);$('dt').value=d0.toISOString().slice(0,10);

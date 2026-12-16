@@ -471,6 +471,88 @@ for key,(nm,col,ar,P) in {
      post='')
 
 
+
+# ===== تصاميم من صور الزبون/صاحب كرت (poster): الصورة بتتحرك، والأسماء والتاريخ بينكتبوا عليها =====
+def _psize(slug):
+    try:
+        from PIL import Image
+        im=Image.open(f'{ROOT}/assets/p/{slug}.webp');return im.size
+    except Exception: return (800,1000)
+GOLD='linear-gradient(180deg,#f8e6a8,#d9b062 55%,#b8893a)'
+BROWN='linear-gradient(180deg,#a8743a,#6e431c)'
+_P={
+ 'wed-lily':dict(occ='w',title='دعوة زفاف الزنبق',name='زنبق ورخام',scheme='light',
+   pal=dict(bg='#f7f1e8',ink='#3a2a1a',soft='#8a7660',accent='#9a6a30',line='#eadfcd',env='#e9dcc6',env2='#f1e6d3',env3='#e2d3b9',seal='radial-gradient(circle at 40% 35%,#f3d996,#b8893a)'),
+   fonts='family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Crimson+Pro:wght@500&family=Readex+Pro:wght@300;400;500;600',ft='Amiri,serif',
+   search='دعوة عرس إلكترونية بخلفية رخام وقنطرة ذهبية وزهور الزنبق الأبيض وخواتم ذهب، فيها اسم العروسين بالعربي والإنجليزي والتاريخ والساعة والمكان، مع بتلات بتطير ولمعة على الخواتم.',
+   cfg=dict(type='دعوة زفاف',groom='أحمد',bride='سارة',en='Ahmed & Sarah',date='2026-12-25T19:00',venue='فندق الرويال',address='عمّان',mapQuery='فندق الرويال عمان'),
+   poster=dict(hide=['pre','h1'],fx='petals',fxn=12,fxc=['#fffdf7','#f8f1e2','#fff'],tw=[[160,912,24],[300,884,22,2],[470,60,16,1],[640,140,14,3],[700,1240,14,4]],
+    slots=[dict(f='names',x=54.5,y=50,w=62,s=12,g=BROWN,font='Amiri,serif'),dict(f='en',x=54.5,y=58.2,w=52,s=6.4,wt='italic 500',c='#6b3a1c',font='"Cormorant Garamond",serif',ltr=1),
+     dict(f='wdmy',x=56.5,y=64.8,w=42,s=4.5,wt=500,c='#3a2a1a',font='"Readex Pro",sans-serif'),dict(f='wdmyEn',x=57,y=69.1,w=42,s=4.4,wt=500,c='#3a2a1a',font='"Crimson Pro",serif',ltr=1),
+     dict(f='time',x=56,y=74.6,w=36,s=4.6,wt=500,c='#3a2a1a',font='"Readex Pro",sans-serif'),dict(f='timeEn',x=53.5,y=78.5,w=30,s=4.4,wt=500,c='#3a2a1a',font='"Crimson Pro",serif',ltr=1),
+     dict(f='venue',x=54,y=83.4,w=40,s=4.6,wt=500,c='#3a2a1a',font='"Readex Pro",sans-serif'),dict(f='address',x=54,y=87.6,w=40,s=3.9,wt=400,c='#5a4630',font='"Readex Pro",sans-serif')])),
+ 'save-date':dict(occ='w',title='احفظوا التاريخ',name='Save the Date',scheme='dark',
+   pal=dict(bg='#0f2a20',ink='#f3ead2',soft='#b9c7b5',accent='#d9b062',line='#2c4a3c',env='#173a2c',env2='#1d4535',env3='#133126',seal='radial-gradient(circle at 40% 35%,#f3d996,#b8893a)'),
+   fonts='family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Crimson+Pro:wght@500&family=Readex+Pro:wght@300;400;600',ft='Amiri,serif',
+   search='بطاقة احفظوا التاريخ Save the Date إلكترونية بلوح أخضر زمردي بإطار ذهبي وشموع بتلمع وخواتم ذهب، فيها اسم العروسين بالعربي والإنجليزي والتاريخ.',
+   cfg=dict(type='احفظوا التاريخ',groom='خالد',bride='ريم',en='Khaled & Reem',date='2027-01-15T19:00',venue='',address=''),
+   poster=dict(hide=['pre','h1'],fx='sparkle',fxn=14,fxc=['rgba(255,214,140,.9)','rgba(255,236,190,.8)'],glow=[[44,742,60],[684,296,56],[736,350,56],[660,130,46]],tw=[[300,820,24],[520,842,20,2],[830,420,16,1],[330,250,14,3]],
+    slots=[dict(f='names',x=54.8,y=50.4,w=52,s=12.4,g=GOLD,font='Amiri,serif'),dict(f='en',x=54.8,y=58.1,w=44,s=6.6,wt=500,g=GOLD,font='"Cormorant Garamond",serif',ltr=1),
+     dict(f='dmy',x=57.6,y=66.6,w=32,s=6,wt=500,g=GOLD,font='"Crimson Pro",serif',ltr=1)])),
+ 'baby-gold':dict(occ='nb',title='ألف مبروك المولود',name='Golden Crib',scheme='light',
+   pal=dict(bg='#f8f2e8',ink='#4a3720',soft='#8b7558',accent='#b08a45',line='#ecdfc8',env='#efe2c9',env2='#f5ebd8',env3='#e7d6b6',seal='radial-gradient(circle at 40% 35%,#f3d996,#b8893a)'),
+   fonts='family=Aref+Ruqaa:wght@400;700&family=Readex+Pro:wght@300;400;600',ft='"Aref Ruqaa",serif',
+   search='دعوة استقبال مولود متحركة بلون كريمي وذهبي، فيها سرير بيتهزهز ودبدوب وبالونات وغيوم وهلال ونجوم بتلمع، ولوحة مكتوب عليها ألف مبروك قدوم المولود الجديد واسم المولود.',
+   cfg=dict(type='استقبال مولود',name='آدم',pre='بكل فرح وامتنان لله، ندعوكم لمشاركتنا فرحة قدوم',date='2027-03-12T17:00',venue='بيت العائلة',address='عمّان',cdLabel='باقي على الاستقبال'),
+   poster=dict(frames=9,fps=1.6,hide=['pre','h1'],tw=[[160,236,30],[764,362,30,2],[196,44,14,1],[740,110,40,3],[110,600,12,4]],
+    slots=[dict(f='name',x=51,y=44.6,w=34,s=8.6,g=BROWN,font='"Aref Ruqaa",serif')])),
+ 'baby-bunny':dict(occ='nb',title='مبارك قدوم المولودة',name='Bunny Crown',scheme='light',
+   pal=dict(bg='#fbf0f3',ink='#5a2238',soft='#9a6a7c',accent='#c25b82',line='#f2d9e2',env='#f4c9d7',env2='#f8d7e2',env3='#efbccd',seal='radial-gradient(circle at 40% 35%,#f8e3a3,#c9973f)'),
+   fonts='family=Aref+Ruqaa:wght@400;700&family=Readex+Pro:wght@300;400;600',ft='"Aref Ruqaa",serif',
+   search='دعوة استقبال مولودة بنت متحركة باللون الوردي، أرنب نايم ماسك قلب وتاج ذهبي ودائرة بتلمع وبيبين جواتها مبارك قدوم المولودة Welcome Baby Girl واسم البنت، مع ورد ونجوم وقلوب معلّقة.',
+   cfg=dict(type='استقبال مولودة',name='جود',pre='بكل فرح وامتنان لله، ندعوكم لمشاركتنا فرحة قدوم',date='2027-03-12T17:00',venue='بيت العائلة',address='عمّان',cdLabel='باقي على الاستقبال'),
+   poster=dict(frames=9,mode='once',fps=1.5,hide=['pre','h1'],tw=[[676,204,26],[654,592,22,2],[580,100,30,1],[640,40,12,3],[30,350,12,4]],
+    slots=[dict(f='name',x=62.6,y=66.3,w=27,s=6.6,g='linear-gradient(180deg,#b0406a,#7a1f44)',font='"Aref Ruqaa",serif',late=1)])),
+ 'baby-girl':dict(occ='nb',title='أهلاً بالمولودة',name='Welcome Baby Girl',scheme='light',
+   pal=dict(bg='#fdf3f5',ink='#5a2238',soft='#9a6a7c',accent='#b4466e',line='#f5dde4',env='#f6cfdb',env2='#f9dce5',env3='#f1c1d0',seal='radial-gradient(circle at 40% 35%,#fff,#f3c6d4)'),
+   fonts='family=Aref+Ruqaa:wght@400;700&family=Readex+Pro:wght@300;400;600',ft='"Aref Ruqaa",serif',
+   search='دعوة استقبال مولودة بنت بالوردي، طوق ورد وفيونكة وردي وأرنب نايم وبوط صغير، مكتوب عليها أهلاً بالمولودة Welcome Baby Girl، مع بتلات ورد بتطير ونجوم بتلمع.',
+   cfg=dict(type='استقبال مولودة',name='لين',pre='بكل فرح وامتنان لله، ندعوكم لمشاركتنا فرحة قدوم',date='2027-03-12T17:00',venue='بيت العائلة',address='عمّان',cdLabel='باقي على الاستقبال'),
+   poster=dict(fx='petals',fxn=12,fxc=['#f9c9d6','#f4b3c6','#fde3ea'],tw=[[660,96,24],[700,150,12,2],[560,120,10,1],[240,200,12,3]])),
+ 'baby-boy':dict(occ='nb',title='أهلاً بالمولود',name='Welcome Baby Boy',scheme='light',
+   pal=dict(bg='#eef4fb',ink='#1c2f4f',soft='#5f7290',accent='#3d6aa8',line='#d8e4f2',env='#bcd2ec',env2='#cbdcf1',env3='#adc6e5',seal='radial-gradient(circle at 40% 35%,#fff,#bcd2ec)'),
+   fonts='family=Aref+Ruqaa:wght@400;700&family=Readex+Pro:wght@300;400;600',ft='"Aref Ruqaa",serif',
+   search='دعوة استقبال مولود ولد بالأزرق، غيمة مكتوب عليها أهلاً بالمولود Welcome Baby مع فيونكة زرقا ودبدوب وهلال بيضحك ونجوم معلّقة بتتمرجح وبتلمع.',
+   cfg=dict(type='استقبال مولود',name='آدم',pre='بكل فرح وامتنان لله، ندعوكم لمشاركتنا فرحة قدوم',date='2027-03-12T17:00',venue='بيت العائلة',address='عمّان',cdLabel='باقي على الاستقبال'),
+   poster=dict(fx='sparkle',fxn=10,fxc=['rgba(255,236,170,.9)','rgba(255,255,255,.8)'],tw=[[226,276,30],[72,480,26,2],[664,208,20,1],[650,808,24,3]],
+    bob=[[490,110,210,220,0,5,5,0,2],[70,280,320,120,3,3,4,1.2]])),
+ 'birthday-princess':dict(occ='bg',title='دعوة عيد ميلاد الأميرة',name='Little Princess',scheme='light',
+   pal=dict(bg='#f6f0fb',ink='#3e2452',soft='#7d6a90',accent='#8a4fb0',line='#e8dcf3',env='#d9c4ee',env2='#e4d3f3',env3='#ceb6e8',seal='radial-gradient(circle at 40% 35%,#ffe7a8,#d9a640)'),
+   fonts='family=Lemonada:wght@500;700&family=Readex+Pro:wght@300;400;600',ft='Lemonada,sans-serif',
+   search='دعوة عيد ميلاد بنت أميرة بالبنفسجي، بنت لابسة تاج وقلعة أميرات وهدايا وفراشة بتطير، مكتوب عليها دعوة عيد ميلاد Birthday Invitation، مع لمعات ونجوم.',
+   cfg=dict(type='دعوة عيد ميلاد',name='لين',pre='تدعوكم لمشاركتها فرحة عيد ميلادها',families='تتمّ عامها الخامس',date='2027-04-23T17:00',venue='حديقة ومطعم الربيع',address='عمّان، خلدا',mapQuery='خلدا عمان',cdLabel='باقي على الحفلة'),
+   poster=dict(fx='sparkle',fxn=14,fxc=['rgba(255,230,250,.9)','rgba(255,240,200,.9)'],tw=[[544,116,26],[104,236,20,2],[216,236,16,1],[440,12,16,3],[150,690,14,4],[540,700,14,5]],
+    bob=[[440,450,130,120,4,7,3.2,0,4]])),
+ 'birthday-trex':dict(occ='bb',title='عيد ميلاد سعيد',name='Happy T-Rex',scheme='light',
+   pal=dict(bg='#eef7ff',ink='#1f2a4a',soft='#5d6b8a',accent='#2f7d32',line='#d6e8f7',env='#9fd27a',env2='#b2dc90',env3='#8cc766',seal='radial-gradient(circle at 40% 35%,#ffe08a,#f2a41c)'),
+   fonts='family=Lemonada:wght@500;700&family=Readex+Pro:wght@300;400;600',ft='Lemonada,sans-serif',
+   search='دعوة عيد ميلاد ولد فيها ديناصور أخضر لابس طاقية حفلة وكيكة بشموع والعة، وبالونات بتطير وقصاصات ملونة، مكتوب عليها عيد ميلاد سعيد Happy Birthday.',
+   cfg=dict(type='دعوة عيد ميلاد',name='كريم',pre='يدعوكم لمشاركته فرحة عيد ميلاده',families='يتمّ عامه الرابع',date='2027-04-23T17:00',venue='حديقة ومطعم الربيع',address='عمّان، خلدا',mapQuery='خلدا عمان',cdLabel='باقي على الحفلة'),
+   poster=dict(fx='confetti',fxn=16,fxc=['#ff6f61','#ffd166','#06d6a0','#4d96ff','#c77dff'],glow=[[512,516,40],[552,492,40],[592,512,40]],tw=[[560,880,14],[300,100,12,2]],
+    bob=[[0,180,150,190,2,6,3.6,0,2],[60,300,140,170,2,7,4.2,1.4,2]])),
+}
+_crop={}
+for key,P in _P.items():
+    W,H=_psize(key);pal=P['pal']
+    pst=dict(P['poster']);pst.update(src=f'../assets/p/{key}.webp?v=2',w=W,h=H//pst.get('frames',1))
+    cfg=dict(P['cfg']);cfg.update(poster=pst,frame=False,demo=True,wa='');cfg.setdefault('mapQuery',cfg.get('address',''))
+    if P['occ']=='nb':cfg.setdefault('families','')
+    themes[key]=dict(title=P['title'],scheme=P['scheme'],search=P['search'],fonts=P['fonts'],
+     vars=v({'bg':pal['bg'],'ink':pal['ink'],'soft':pal['soft'],'accent':pal['accent'],'foil':f"linear-gradient(135deg,{pal['accent']},{pal['ink']})",'card':'#ffffff' if P['scheme']=='light' else '#ffffff0d','line':pal['line'],
+      'stage':f"linear-gradient(170deg,{pal['bg']},{pal['line']})",'env':pal['env'],'env2':pal['env2'],'env3':pal['env3'],'paper':'#ffffff','seal':pal['seal'],'seal-ink':'#fff','env-line':'#ffffff88',
+      'f-title':P['ft'],'f-body':'"Readex Pro",Tahoma,sans-serif','w-body':'300','btn':pal['accent'],'btn-ink':'#fff','r':'16px','f-num':'"Readex Pro",sans-serif','names':'clamp(48px,14vw,76px)'}),
+     extra='main{max-width:520px}header{padding-top:18px}',pre='',cfg=cfg,post='')
+
 for k,t in themes.items():
     if k.startswith('birthday'):t['cfg'].setdefault('music','bday')
     os.makedirs(f'{ROOT}/{k}',exist_ok=True)
