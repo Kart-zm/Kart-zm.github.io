@@ -79,7 +79,8 @@ const NM=Object.fromEntries(KART.DESIGNS.map(d=>[d[0],d]));
 const POSTER=['wed-lily','save-date','baby-gold','baby-bunny','baby-girl','baby-boy','birthday-princess','birthday-trex'],EN=['wed-lily','save-date'],AGE=['birthday-gold'];
 const list=c=>(KART.GROUPS.find(g=>g[0]===c.g)||[0,[]])[1].filter(k=>!k.startsWith('lab/')&&NM[k]);
 const qc=new URLSearchParams(location.search).get('c');
-let C=CATS.find(c=>c.id===qc)||CATS[0],S=list(C)[0],OP='';const PV=(()=>{const k='kart-try-pv';let v=+localStorage.getItem(k);if(!v||v<Date.now()+3600e3){v=Date.now()+48*3600e3;localStorage.setItem(k,v)}return v})();
+const qd=new URLSearchParams(location.search).get('d');
+let C=CATS.find(c=>qd&&list(c).includes(qd))||CATS.find(c=>c.id===qc)||CATS[0],S=qd&&list(C).includes(qd)?qd:list(C)[0],OP='';const PV=(()=>{const k='kart-try-pv';let v=+localStorage.getItem(k);if(!v||v<Date.now()+3600e3){v=Date.now()+48*3600e3;localStorage.setItem(k,v)}return v})();
 $('cat').innerHTML=CATS.map(c=>`<button type="button" data-c="${c.id}">${c.t}</button>`).join('');
 const d0=new Date(Date.now()+60*864e5);$('dt').value=d0.toISOString().slice(0,10);
 const single=()=>!!OCC[$('occ').value][4],birth=()=>OCC[$('occ').value][5]==='birth';
@@ -108,7 +109,7 @@ const upd=(fromStart)=>{clearTimeout(t);t=setTimeout(async()=>{const oc=OCC[$('o
  $('wa').href='https://wa.me/962793300700?text='+encodeURIComponent(`مرحبا 🌸 جرّبت دعوة على موقع كرت وعجبتني، بدي أفعّلها:\n${L}`);
  $('pv').src=L+(fromStart===true||OP?'':'#open')},400)};
 $('re').onclick=()=>{$('pv').src=L+'&_='+Date.now()};
-$('f').addEventListener('input',upd);setCat(C);upd();
+$('f').addEventListener('input',upd);setCat(C);setS(S);mark();upd();
 </script>
 </body>
 </html>
