@@ -5,15 +5,15 @@ window.KART=(()=>{
   ['birthday-princess','Little Princess','bg'],['birthday-trex','Happy T-Rex','bb'],['birthday-cake','Cake','bg'],['birthday','Balloons','bg'],['birthday-gold','Gold (رقم العمر)','bg'],['birthday-space','Space','bb'],
   ['birthday-hero','Super Hero','bb'],['birthday-pixel','Pixel World','bb'],['birthday-doodle','Doodles','bg'],['birthday-forest','Mushroom Forest','bb'],['birthday-castle','Princess Castle','bg'],
   ['birthday-dino','Dinosaurs','bb'],['birthday-cars','Race Cars','bb'],['birthday-mermaid','Mermaid','bg'],
-  ['baby-gold','Golden Crib','nb'],['baby-bunny','Bunny Crown','nb'],['baby-girl','Welcome Baby Girl','nb'],['baby-boy','Welcome Baby Boy','nb'],
+  ['baby-gold','Golden Crib','bn'],['baby-bunny','Bunny Crown','bn'],['baby-girl','Welcome Baby Girl','bn'],['baby-boy','Welcome Baby Boy','bn'],
   ['grad-tawjihi','Tawjihi','t'],['graduation','Burgundy','g'],['grad-rose','Rose Gold','g'],['grad-diploma','Diploma','g'],
   // التفاعلية (lab/): العنصر الرابع = الجملة الافتتاحية الخاصة بالتصميم
   ['lab/door','Damascus Door','w','على صوت النافورة وريحة الياسمين، ندعوكم لحضور حفل زفاف'],['lab/scratch','Scratch & Reveal','e','عندنا خبر حلو، وبدنا تكونوا أول الناس'],
   ['lab/ticket','Boarding Pass','w','تذكرتك جاهزة لأجمل رحلة'],['lab/story','Story','w','يتشرّفون بدعوتكم لحضور حفل زفافهم'],
   ['lab/candles','Make a Wish','bg','شمعة جديدة وفرحة جديدة، تعالوا نحتفل مع'],['lab/gift','Surprise Gift','bb','أحلى هدية إنكم تكونوا معنا بعيد ميلاد'],
   ['lab/cap','Cap Toss','g','رمينا الطاقية لفوق، وبدنا نحتفل فيكم بتخرّج'],['lab/scroll','The Scroll','g','بكل فخر واعتزاز، ندعوكم لمشاركتنا فرحة تخرّج'],
-  ['lab/baby','Hello Baby','nb','بكل فرح وامتنان لله، ندعوكم لمشاركتنا فرحة قدوم']];
- const GROUPS=[['أعراس وخطوبات',['wed-lily','save-date','noir','ivory','olive','midnight','blush','andalus','min-navy','min-brown','min-lavender','min-sage','lab/door','lab/scratch','lab/ticket','lab/story']],['أعياد ميلاد',['birthday-princess','birthday-trex','birthday-cake','birthday','birthday-gold','birthday-space','birthday-hero','birthday-pixel','birthday-doodle','birthday-forest','birthday-castle','birthday-dino','birthday-cars','birthday-mermaid','lab/candles','lab/gift']],['تخرّج',['grad-tawjihi','graduation','grad-rose','grad-diploma','lab/cap','lab/scroll']],['مولود',['baby-gold','baby-bunny','baby-girl','baby-boy','lab/baby']]];
+  ['lab/baby','Hello Baby','bn']];
+ const GROUPS=[['أعراس وخطوبات',['wed-lily','save-date','noir','ivory','olive','midnight','blush','andalus','min-navy','min-brown','min-lavender','min-sage','lab/door','lab/scratch','lab/ticket','lab/story']],['أعياد ميلاد',['birthday-princess','birthday-trex','birthday-cake','birthday','birthday-gold','birthday-space','birthday-hero','birthday-pixel','birthday-doodle','birthday-forest','birthday-castle','birthday-dino','birthday-cars','birthday-mermaid','lab/candles','lab/gift']],['تخرّج',['grad-tawjihi','graduation','grad-rose','grad-diploma','lab/cap','lab/scroll']],['New Born',['baby-gold','baby-bunny','baby-girl','baby-boy','lab/baby']]];
  // المناسبة: [الاسم، نوع الدعوة، الجملة الافتتاحية، نص العدّاد، شخص واحد؟]
  const OCC={
   w:['زفاف','دعوة زفاف','يتشرّفون بدعوتكم لحضور حفل الزفاف','باقي على الفرح',0],
@@ -24,8 +24,8 @@ window.KART=(()=>{
   bb:['عيد ميلاد ولد','دعوة عيد ميلاد','يدعوكم لمشاركته فرحة عيد ميلاده','باقي على الحفلة',1],
   g:['تخرّج','دعوة حفل تخرّج','بكل فخر، ندعوكم لمشاركتنا فرحة تخرّج','باقي على الحفلة',1],
   t:['نجاح التوجيهي','دعوة حفلة نجاح','الفرحة كبيرة، وبدنا نشارككم فيها','باقي على الحفلة',1],
-  nb:['استقبال مولود','دعوة استقبال مولود','بكل فرح وامتنان لله، ندعوكم لمشاركتنا فرحة قدوم','باقي على الاستقبال',1],
-  bn:['إعلان ولادة (بدون حفلة)','إعلان ولادة','بكل حب وامتنان لله، نعلن قدوم','عمره هلّق',1,'birth']};
+  nb:['🎉 دعوة لحفلة استقبال المولود','دعوة استقبال مولود','بكل فرح وامتنان لله، ندعوكم لمشاركتنا فرحة قدوم','باقي على الاستقبال',1],
+  bn:['💌 بطاقة تهنئة بالمولود (بدون حفلة)','بطاقة تهنئة','الحمد لله على السلامة، وألف مبروك قدوم','عمره هلّق',1,'birth']};
  const b64=u=>{let s='';for(const c of u)s+=String.fromCharCode(c);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
  const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
  const pack=async o=>{const j=new TextEncoder().encode(JSON.stringify(o));

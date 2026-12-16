@@ -19,7 +19,7 @@
  const who=single?C.name:`${C.groom} و ${C.bride}`;
  const initials=C.initials||(single?C.name[0]:((C.groom||' ')[0]+'·'+(C.bride||' ')[0]));
  const album=!!(C.event&&C.plan>=3&&window.kartCall&&KART_API),party=new Date()>=new Date(when-12*3600e3);
- const B=C.mode==='birth',SCR=C.opening==='scratch',RIB=C.opening==='ribbon',PV=!!C.preview;
+ const B=C.mode==='birth',DW=B?'البطاقة':'الدعوة',SCR=C.opening==='scratch',RIB=C.opening==='ribbon',PV=!!C.preview;
  const wish=!!(!B&&C.event&&!PV&&window.kartCall&&KART_API);
  const CARD=!!(C.poster&&!SCR&&!RIB);
  const NV=!!C.hideVenue,NR=!!C.hideRsvp&&!B;
@@ -37,10 +37,10 @@
  app.innerHTML=`
  <div class="stage" id="stage">
   ${CARD&&!to?'':to?`<p class="to">إلى<b>${esc(to)}</b></p>`:`<p class="to">${esc(C.type||'دعوة')}<b>${esc(who)}</b></p>`}
-  ${CARD?`<button type="button" class="pcard" id="pcard" style="--pa:${PST.w/PST.h}" aria-label="افتح الدعوة">${posterHTML('pst0','')}<i class="shine"></i></button>
-  <p class="hint"><i></i>${esc(C.hint||'اضغط على البطاقة لفتح الدعوة')}</p>`:RIB?`<div class="scr rib" id="rib" role="button" tabindex="0" aria-label="فك الشريطة لفتح الدعوة"><div class="scr-in"><small>${esc(C.type||'دعوة')}</small><b class="foil">${esc(who)}</b><span dir="ltr">${DMY}</span></div><i class="rb rv1"></i><i class="rb rv2"></i><i class="rb rh1"></i><i class="rb rh2"></i><svg class="bow" viewBox="0 0 120 90" aria-hidden="true"><path class="tl" d="M54 50 L40 88 L49 82 L54 89 L60 54Z M66 50 L80 86 L71 81 L66 89 L60 54Z"/><path d="M60 44 C44 20 14 10 8 26 C2 42 30 56 60 46Z M60 44 C76 20 106 10 112 26 C118 42 90 56 60 46Z"/><path class="sh" d="M56 44 C42 30 22 22 16 28 C26 26 42 34 56 44Z M64 44 C78 30 98 22 104 28 C94 26 78 34 64 44Z"/><rect x="51" y="36" width="18" height="18" rx="6"/><rect class="sh2" x="54" y="38" width="6" height="14" rx="3"/></svg></div>
-  <p class="hint"><i></i>اسحب الشريطة 🎀</p>`:SCR?`<div class="scr" id="scr"><div class="scr-in"><small>${esc(C.type||'دعوة')}</small><b class="foil">${esc(who)}</b><span dir="ltr">${DMY}</span></div><canvas id="scC" aria-label="اكشط لفتح الدعوة"></canvas></div>
-  <p class="hint"><i></i>اكشط الذهب بإصبعك ✨</p>`:`<button class="env" id="env" aria-label="افتح الدعوة">
+  ${CARD?`<button type="button" class="pcard" id="pcard" style="--pa:${PST.w/PST.h}" aria-label="افتح ${DW}">${posterHTML('pst0','')}<i class="shine"></i></button>
+  <p class="hint"><i></i>${esc(C.hint||(B?'اضغط على البطاقة وشوفوا الخبر الحلو 🤍':'اضغط على البطاقة لفتح الدعوة'))}</p>`:RIB?`<div class="scr rib" id="rib" role="button" tabindex="0" aria-label="فك الشريطة لفتح ${DW}"><div class="scr-in"><small>${esc(C.type||'دعوة')}</small><b class="foil">${esc(who)}</b><span dir="ltr">${DMY}</span></div><i class="rb rv1"></i><i class="rb rv2"></i><i class="rb rh1"></i><i class="rb rh2"></i><svg class="bow" viewBox="0 0 120 90" aria-hidden="true"><path class="tl" d="M54 50 L40 88 L49 82 L54 89 L60 54Z M66 50 L80 86 L71 81 L66 89 L60 54Z"/><path d="M60 44 C44 20 14 10 8 26 C2 42 30 56 60 46Z M60 44 C76 20 106 10 112 26 C118 42 90 56 60 46Z"/><path class="sh" d="M56 44 C42 30 22 22 16 28 C26 26 42 34 56 44Z M64 44 C78 30 98 22 104 28 C94 26 78 34 64 44Z"/><rect x="51" y="36" width="18" height="18" rx="6"/><rect class="sh2" x="54" y="38" width="6" height="14" rx="3"/></svg></div>
+  <p class="hint"><i></i>اسحب الشريطة 🎀</p>`:SCR?`<div class="scr" id="scr"><div class="scr-in"><small>${esc(C.type||'دعوة')}</small><b class="foil">${esc(who)}</b><span dir="ltr">${DMY}</span></div><canvas id="scC" aria-label="اكشط لفتح ${DW}"></canvas></div>
+  <p class="hint"><i></i>اكشط الذهب بإصبعك ✨</p>`:`<button class="env" id="env" aria-label="افتح ${DW}">
    <span class="e-back"></span>
    <span class="e-letter"><span class="foil">${esc(who)}</span></span>
    <span class="e-front"></span>
@@ -48,7 +48,7 @@
    <span class="e-flap"></span>
    <span class="e-seal"><span>${esc(C.seal||initials)}</span></span>
   </button>
-  <p class="hint"><i></i>${esc(C.hint||'اضغط لفتح الدعوة')}</p>`}
+  <p class="hint"><i></i>${esc(C.hint||'اضغط لفتح '+DW)}</p>`}
  </div>
  ${C.preview?`<div class="pvw">معاينة فقط · <b>كرت</b><small id="pvh"></small></div><div class="pvm" aria-hidden="true"></div>`:''}
  <main id="inv">
@@ -136,7 +136,7 @@
   sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('.psh-x'))sh.classList.remove('on')});
   if(WS)new MutationObserver(()=>{const b=bar.querySelector('[data-go=w]');if(b)b.hidden=WS.hidden}).observe(WS,{attributes:true,attributeFilter:['hidden']});
   const cd=$('pcd'),tick=()=>{let d=when-new Date();if(B)d=-d;if(d<0){cd.textContent=B?'':'اليوم الموعود 🤍';return}const D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,Mi=Math.floor(d/6e4)%60;
-   cd.textContent=(B?'عمره ':((C.cdLabel||'باقي')+' '))+(D?`${D} يوم و ${H} ساعة`:`${H} ساعة و ${Mi} دقيقة`)};tick();setInterval(tick,30000);
+   cd.textContent=(B?(C.cdLabel||'عمره').replace(/\s*هلّق$/,'')+' ':((C.cdLabel||'باقي')+' '))+(D?`${D} يوم و ${H} ساعة`:`${H} ساعة و ${Mi} دقيقة`)};tick();setInterval(tick,30000);
   const fitP=()=>{const r=PST.w/PST.h;ps.style.width='40px';const other=hd.offsetHeight-ps.offsetHeight,avH=innerHeight-bar.offsetHeight-other-34,avW=hd.clientWidth;
    ps.style.width=Math.max(160,Math.min(avW,avH*r,520))+'px'};
   fitP();addEventListener('resize',fitP);(document.fonts?document.fonts.ready:Promise.resolve()).then(fitP)}
@@ -287,7 +287,7 @@
  (async()=>{
   const C=Object.assign({},window.INVITE||{});
   const i=new URLSearchParams(location.search).get('i');
-  if(i){try{const o=await unpack(i);for(const[k,v]of Object.entries(KEYS))if(k in o)C[v]=o[k];C.demo=false;if(!('en'in o))C.en='';if(!('hv'in o))C.hideVenue=false;if(!('hr'in o))C.hideRsvp=false;if(o.md==='birth'&&!('v'in o)){C.venue='';C.address=''}if(!C.name)delete C.name;if(!C.map)C.mapQuery=[C.venue,C.address].filter(Boolean).join(' ')}catch(e){console.warn('رابط الدعوة غير صالح',e)}}
+  if(i){try{const o=await unpack(i);for(const[k,v]of Object.entries(KEYS))if(k in o)C[v]=o[k];C.demo=false;if(!('en'in o))C.en='';if(!('hv'in o))C.hideVenue=false;if(!('md'in o))C.mode='';if(!('hr'in o))C.hideRsvp=false;if(o.md==='birth'&&!('v'in o)){C.venue='';C.address=''}if(!C.name)delete C.name;if(!C.map)C.mapQuery=[C.venue,C.address].filter(Boolean).join(' ')}catch(e){console.warn('رابط الدعوة غير صالح',e)}}
   if(typeof C.ornament==='function')C.ornament=C.ornament(C);
   run(C);
  })();

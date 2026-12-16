@@ -111,7 +111,7 @@ PAGE = """<!DOCTYPE html>
 <title>{title}</title>
 <meta name="claude:search" content="{search}">
 <meta property="og:title" content="دعوتك وصلت 💌">
-<meta property="og:description" content="اضغط لفتح الدعوة وتأكيد الحضور">
+<meta property="og:description" content="اضغط لفتح البطاقة 🤍">
 <meta property="og:image" content="https://kart-zm.github.io/lab/{slug}/og.jpg?v={ogv}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -357,8 +357,8 @@ BUNDLE_SVG = """<svg viewBox="0 0 200 230" aria-hidden="true"><defs>
 </svg>"""
 BABY_ILL = """<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#fbe9de"/><circle cx="60" cy="64" r="34" fill="#ffe3cf"/><path d="M44 62 q6 6 12 0 M64 62 q6 6 12 0" stroke="#7a5442" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="42" cy="74" r="5.5" fill="#f7a8b0" opacity=".6"/><circle cx="78" cy="74" r="5.5" fill="#f7a8b0" opacity=".6"/><path d="M55 80 q5 4 10 0" stroke="#c9826e" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M58 30 q8 -10 2 -16" stroke="#b98a6a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>"""
 P['baby'] = dict(
- title='دعوة Hello Baby',
- search='دعوة استقبال مولود إلكترونية تفاعلية: سما الفجر بألوان الخوخ والليلكي وغيوم بتتحرك، لقلق أبيض بيطير ومعه لفّة المولود ويحطها على غيمة، يكبس الضيف على اللفّة ثلاث مرات فبتنفك الشريطة وبينفتح القماط وبتطلع صورة المولود بدائرة منوّرة مع اسمه ونجوم وقصاصات، وبعدها دعوة استقبال المولود بالتاريخ والعدّاد والمكان وتأكيد الحضور.',
+ title='Hello Baby · بطاقة تهنئة بالمولود',
+ search='بطاقة تهنئة بالمولود تفاعلية (وبتتحول لدعوة استقبال): سما الفجر بألوان الخوخ والليلكي وغيوم بتتحرك، لقلق أبيض بيطير ومعه لفّة المولود ويحطها على غيمة، يكبس الضيف على اللفّة ثلاث مرات فبتنفك الشريطة وبينفتح القماط وبتطلع صورة المولود بدائرة منوّرة مع اسمه ونجوم وقصاصات، وبعدها دعوة استقبال المولود بالتاريخ والعدّاد والمكان وتأكيد الحضور.',
  fonts='https://fonts.googleapis.com/css2?family=Lemonada:wght@600;700&family=Tajawal:wght@400;500;700&display=swap',
  vars='--bg:#fff8f2;--ink:#4a3a36;--soft:#8f7a72;--acc:#c9826e;--acc2:#a8cdb8;--on:#fff;--on2:#3d5a4a;--card:#fff;--line:#f1dfd3;--gbg:linear-gradient(180deg,#f6d7e6 0%,#fde3d3 45%,#fff3e6 100%);--gink:#5b4440;--fb:Tajawal,Tahoma,sans-serif;--fh:700 clamp(50px,15vw,78px)/1.35 Lemonada,serif;--fh2:700 24px Lemonada,serif;--fh3:700 46px/1 Lemonada,serif;--fq:600 20px/1.8 Lemonada,serif',
  css=r"""
@@ -406,7 +406,7 @@ P['baby'] = dict(
 <svg class="cl c2" style="top:58%;width:100px" viewBox="0 0 80 40"><path d="M6 34 a12 12 0 0 1 14 -14 a16 16 0 0 1 30 -4 a12 12 0 0 1 22 10 a8 8 0 0 1 0 8z"/></svg>
 <svg class="cl c3" style="top:80%;width:160px" viewBox="0 0 80 40"><path d="M6 34 a12 12 0 0 1 14 -14 a16 16 0 0 1 30 -4 a12 12 0 0 1 22 10 a8 8 0 0 1 0 8z"/></svg>
 <p class="to" data-to hidden></p>
-<p class="gs" data-f="k">دعوة استقبال مولود</p>
+<p class="gs" data-f="k">بطاقة تهنئة</p>
 <p class="gt" id="gt">في أمانة وصلت لعندك 🤍</p>
 <div class="stage" id="stage">
  <div class="ray" id="ray"></div>
@@ -419,14 +419,16 @@ P['baby'] = dict(
 <p class="hello" id="hello">أهلاً يا <span data-f="n">يوسف</span></p>
 <p class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i></p>
 <p class="gs" id="hint">اكبس على اللفّة 3 مرات وفكّ الشريطة 🎀</p>
-<button class="tap" id="go" type="button" hidden>افتح الدعوة 💌</button>""",
- body=demo(top='<img class="bph" id="bph" alt="" hidden>', pre='بكل فرح وامتنان لله، ندعوكم لمشاركتنا فرحة قدوم', name='يوسف', fam='ابن أحمد وسارة',
-   wday='الجمعة', month='أيلول', day='17', year='2027', time='6:00 مساءً', venue='بيت العيلة', addr='عمّان، دابوق', mapq='دابوق', cdt='باقي على الاستقبال', rsvp_t='تأكيد الحضور'),
- when="'2027-09-17T18:00'", yes="'يا هلا {n}، المولود بيستناك 🍼'",
+<button class="tap" id="go" type="button" hidden>افتح البطاقة 💌</button>""",
+ body=demo(top='<img class="bph" id="bph" alt="" hidden>', pre='الحمد لله على السلامة، وألف مبروك قدوم', name='يوسف', fam='ابن أحمد وسارة',
+   wday='الثلاثاء', month='كانون الأول', day='01', year='2026', time='9:00 صباحاً', venue='بيت الجد', addr='عمّان، دابوق', mapq='دابوق', cdt='عمره هلّق', rsvp_t='تأكيد الحضور'),
+ when="'2026-12-01T09:00'", yes="'يا هلا {n}، المولود بيستناك 🍼'",
  js=r"""
- window.LAB_HOOK=o=>{if(o.md==='birth'){window.LAB_UP=true;tick();[$('ok'),document.querySelector('[data-map]')].forEach(e=>{const s=e&&e.closest('section');if(s)s.remove()});$('go').textContent='شوف التفاصيل 🤍';$('gt').textContent='في خبر حلو وصل لعندك 🤍';
+ window.LAB_HOOK=o=>{if(o.md!=='birth')$('go').textContent='افتح الدعوة 💌';if(o.md==='birth'){window.LAB_UP=true;tick();[$('ok'),document.querySelector('[data-map]')].forEach(e=>{const s=e&&e.closest('section');if(s)s.remove()});$('go').textContent='شوف التفاصيل 🤍';$('gt').textContent='في خبر حلو وصل لعندك 🤍';
   const pre=document.querySelector('main .cdt');if(pre&&!o.c)pre.textContent='عمره هلّق'}
   if(o.ph&&window.kartImg){const u=kartImg(o.ph,900);[$('hph'),$('bph')].forEach(i=>{i.src=u;i.referrerPolicy='no-referrer';i.hidden=false});$('halo').querySelector('svg').remove()}};
+ /* النموذج (بدون ?i=) بطاقة تهنئة؛ الزبون بيختار دعوة من جهّز/جرّب */
+ if(!new URLSearchParams(location.search).get('i'))LAB_HOOK({md:'birth'});
  const stork=$('stork'),bun=$('bun');let n=0,landed=false;
  const lull=[72,76,79,84,79,76];
  const land=()=>{landed=true;stork.classList.remove('flap')};

@@ -162,7 +162,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 </div>
 </div>
 <script src="../assets/api.js?v=0e91be07"></script>
-<script src="../assets/link.js?v=30c0bf2e"></script>
+<script src="../assets/link.js?v=78954f83"></script>
 <script>
 const {DESIGNS,GROUPS,OCC,pack,unpack,phone,invite,sendPage,who,copy}=KART;
 const $=id=>document.getElementById(id);
@@ -174,7 +174,7 @@ const drawSel=(g,keep)=>{CAT=g;const v=keep||GROUPS[g][1][0];const op=ids=>ids.m
 drawSel(0);
 $('occ').innerHTML=Object.entries(OCC).map(([k,o])=>`<option value="${k}">${o[0]}</option>`).join('');
 const single=()=>!!OCC[$('occ').value][4];
-const OPT=['bg','bb','nb','bn'];const setOcc=k=>{const o=OCC[k];$('shv').checked=$('shr').checked=!OPT.includes(k);$('occ').value=k;$('k').value=o[1];$('p').value=o[2];$('c').value=o[3];layout()};
+const OPT=['bg','bb','bn'];const setOcc=k=>{const o=OCC[k];$('shv').checked=$('shr').checked=!OPT.includes(k);$('occ').value=k;$('k').value=o[1];$('p').value=o[2];$('c').value=o[3];layout()};
 const birth=()=>OCC[$('occ').value][5]==='birth';
 const EN=['wed-lily','save-date'];
 const layout=()=>{const s=single(),B=birth();document.querySelector('.enbox').classList.toggle('hide',!EN.includes($('s').value));document.querySelector('.venuebox').classList.toggle('hide',B||!$('shv').checked);document.querySelector('.shw').classList.toggle('hide',B);

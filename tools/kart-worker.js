@@ -56,7 +56,7 @@ export default {
     if (!u.pathname.startsWith('/send/') && !u.pathname.startsWith('/guests/') && who) {
       const title = (to ? `إلى ${to} · ` : '') + `${o.k || 'دعوة'} · ${who}`;
       html = setMeta(html, 'property', 'og:title', title);
-      html = setMeta(html, 'property', 'og:description', 'اضغط لفتح الدعوة وتأكيد الحضور 💌');
+      html = setMeta(html, 'property', 'og:description', o.md === 'birth' ? 'اضغط وشوفوا الخبر الحلو 🤍' : 'اضغط لفتح الدعوة وتأكيد الحضور 💌');
       html = html.replace(/<title>[^<]*<\/title>/i, `<title>${esc(title)}</title>`);
       if (o.og && /^[\w-]{10,}$/.test(o.og)) {
         const design = u.pathname.replace(/^\/|\/$/g, '').replace(/[^a-z0-9/-]/gi, '');
