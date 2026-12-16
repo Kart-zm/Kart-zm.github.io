@@ -95,6 +95,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 
  <div class="card"><h2><i>2</i>الأسماء</h2>
   <div class="row couple"><label>اسم العريس<input id="g"></label><label>اسم العروس<input id="b"></label></div>
+  <div class="row enbox hide"><label>الأسماء بالإنجليزي (بتنكتب على التصميم)<input id="en" dir="ltr" placeholder="Ahmed &amp; Sarah"></label></div>
   <div class="single"><label><span id="nL">اسم صاحب المناسبة</span><input id="n"></label></div>
   <label>سطر تحت الأسماء <small id="fL">(اختياري: أسماء الأهل، التخصص، الجامعة…)</small><input id="f2"></label>
   <label class="agebox">العمر <small>(بالذهبي الرقم الكبير، وبـ Make a Wish عدد الشموع)</small><input id="y" inputmode="numeric" maxlength="3"></label>
@@ -159,7 +160,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 </div>
 </div>
 <script src="../assets/api.js?v=0e91be07"></script>
-<script src="../assets/link.js?v=12b8623c"></script>
+<script src="../assets/link.js?v=30c0bf2e"></script>
 <script>
 const {DESIGNS,GROUPS,OCC,pack,unpack,phone,invite,sendPage,who,copy}=KART;
 const $=id=>document.getElementById(id);
@@ -173,7 +174,8 @@ $('occ').innerHTML=Object.entries(OCC).map(([k,o])=>`<option value="${k}">${o[0]
 const single=()=>!!OCC[$('occ').value][4];
 const setOcc=k=>{const o=OCC[k];$('occ').value=k;$('k').value=o[1];$('p').value=o[2];$('c').value=o[3];layout()};
 const birth=()=>OCC[$('occ').value][5]==='birth';
-const layout=()=>{const s=single(),B=birth();document.querySelector('.venuebox').classList.toggle('hide',B);
+const EN=['wed-lily','save-date'];
+const layout=()=>{const s=single(),B=birth();document.querySelector('.enbox').classList.toggle('hide',!EN.includes($('s').value));document.querySelector('.venuebox').classList.toggle('hide',B);
  $('h3').textContent=B?'الولادة':'الموعد والمكان';$('dL').textContent=B?'تاريخ الولادة':'التاريخ';$('tL').textContent=B?'ساعة الولادة':'الساعة';$('nL').textContent=B?'اسم المولود':'اسم صاحب المناسبة';$('fL').textContent=B?'(مثلاً: ابن أحمد وسارة)':'(اختياري: أسماء الأهل، التخصص، الجامعة…)';
  document.querySelector('.couple').classList.toggle('hide',s);document.querySelector('.single').classList.toggle('hide',!s);document.querySelector('.agebox').classList.toggle('hide',!['birthday-gold','lab/candles','lab/gift'].includes($('s').value));document.querySelector('.storybox').classList.toggle('hide',$('s').value!=='lab/story')};
 const isLab=()=>$('s').value.startsWith('lab/');
@@ -213,6 +215,7 @@ $('muF').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>10*
 const data=()=>{const s=single(),o={k:$('k').value.trim(),p:$('p').value.trim(),f:$('f2').value.trim(),d:($('dt').value||'2027-06-25')+'T'+($('tm').value||'20:00'),v:$('v').value.trim(),a:$('a').value.trim(),m:$('m').value.trim(),q:$('q').value.trim(),r:$('r').value.trim(),w:phone($('w').value),c:$('c').value.trim()};
  if(birth()){o.md='birth';delete o.v;delete o.a;delete o.m}
  if(s)o.n=$('n').value.trim()||'—';else{o.g=$('g').value.trim()||'—';o.b=$('b').value.trim()||'—'}
+ if(EN.includes($('s').value)&&$('en').value.trim())o.en=$('en').value.trim().slice(0,60);
  if(['birthday-gold','lab/candles','lab/gift'].includes($('s').value))o.y=$('y').value.replace(/\D/g,'').slice(0,3);
  const p=plan();o.l=p;if(p===2&&+$('x').value&&+$('x').value!==80)o.x=+$('x').value;if(ST.e)o.e=ST.e;if(ST.og)o.og=ST.og;if(p>=2&&ST.ph)o.ph=ST.ph;if(p>=2&&ST.mu)o.mu=ST.mu;else if(p>=2&&$('s').value.startsWith('birthday'))o.mu='0';
  if($('s').value==='lab/story')for(const k of['sa','sb','sc','sd']){const v=$(k).value.trim();if(v)o[k]=v}
@@ -225,7 +228,7 @@ const fill=(s,o)=>{drawSel(gOf(s),s);const occ=Object.keys(OCC).find(k=>OCC[k][1
  const [d,t]=(o.d||'').split('T');$('dt').value=d||'';$('tm').value=t||'';
  for(const[id,k]of[['sa','sa'],['sb','sb'],['sc','sc'],['sd','sd'],['k','k'],['p','p'],['g','g'],['b','b'],['n','n'],['f2','f'],['v','v'],['a','a'],['m','m'],['q','q'],['r','r'],['c','c'],['y','y']])$(id).value=o[k]||'';
  $('w').value=o.w?('0'+o.w.replace(/^962/,'')):'';
- $('pl').value=o.l||1;$('x').value=o.x||80;ST.e=o.e||'';ST.og=o.og||'';ogSig=o.og?sigOf(s,o):'';ST.ph=o.ph||'';ST.mu=o.mu||'';$('opn').value=o.op||'';ST.pv=o.pv||0;$('pvc').value=o.pv?'1':'';$('mu').value=!ST.mu||ST.mu==='0'?'':['box','bday','hb'].includes(ST.mu)?ST.mu:'file';if(ST.mu==='0')ST.mu='';showPh();showMu();planUI();layout()};
+ $('pl').value=o.l||1;$('x').value=o.x||80;ST.e=o.e||'';ST.og=o.og||'';ogSig=o.og?sigOf(s,o):'';ST.ph=o.ph||'';ST.mu=o.mu||'';$('opn').value=o.op||'';$('en').value=o.en||'';ST.pv=o.pv||0;$('pvc').value=o.pv?'1':'';$('mu').value=!ST.mu||ST.mu==='0'?'':['box','bday','hb'].includes(ST.mu)?ST.mu:'file';if(ST.mu==='0')ST.mu='';showPh();showMu();planUI();layout()};
 
 let t,last='';
 const upd=()=>{clearTimeout(t);t=setTimeout(async()=>{const s=$('s').value,o=data(),i=await pack(o),L=invite(s,i),S=sendPage(s,i);
