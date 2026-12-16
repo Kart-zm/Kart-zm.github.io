@@ -116,21 +116,23 @@ for(const [k,[n,title,run]] of Object.entries(VIP))R['vip-'+k]=async name=>{
 
 // ريل فخم لتصاميم المولود الجديدة: مقدمة ذهبية ← 4 بطاقات بتنفتح بالاسم ← Hello Baby VIP ← فيديوهات سينمائية ← بطاقة كرت
 const J=o=>'j'+Buffer.from(JSON.stringify(o)).toString('base64url');
-const NB=o=>J({k:'دعوة استقبال مولود',c:'باقي على الاستقبال',d:'2027-01-22T18:00',l:1,hv:1,hr:1,mu:'0',...o});
+// بطاقة تهنئة (md:'birth'): التاريخ = تاريخ الولادة والعدّاد عمره
+const NB=o=>J({k:'بطاقة تهنئة',p:'الحمد لله على السلامة، وألف مبروك قدوم',c:'عمره هلّق',d:'2026-12-09T09:00',md:'birth',l:1,mu:'0',...o});
 R['baby-new']=async name=>{const segs=[],snd=[];let t=0;const push=(m,from,to)=>{const s={meta:m,from,to};segs.push(s);const st=t;t+=((to??m.n)-(from??0))/M.FPS;return [s,st]};
- const intro=await record({url:`${BASE}/tools/promo/intro.html?a=${encodeURIComponent('✨ جديد من كرت')}&h=${encodeURIComponent('أهلاً بالمولود')}&en=WELCOME%20BABY&s=${encodeURIComponent('دعوات بتتحرك · بالاسم والتاريخ<br>وبتوصل لكل الحبايب برابط واحد')}`,out:path.join(TMP,name+'-in'),w:540,h:960,run:async(p,R)=>{await R.play(3300)}});
+ const intro=await record({url:`${BASE}/tools/promo/intro.html?h=${encodeURIComponent('أهلاً بالمولود')}&en=WELCOME%20BABY`,out:path.join(TMP,name+'-in'),w:540,h:960,run:async(p,R)=>{await R.play(3300)}});
  push(intro);
- const PO=[['baby-gold','Golden Crib','آدم','بكل فرح وامتنان لله، نعلن قدوم'],['baby-bunny','Bunny Crown','لين','أهلاً بأحلى أميرة'],['baby-girl','Welcome Baby Girl','جوري','نوّرت دنيانا'],['baby-boy','Welcome Baby Boy','يزن','الحمد لله على السلامة']];
- for(const [i,[k,n,nm,pre]] of PO.entries()){
-  const m=await record({url:`${BASE}/${k}/?i=${NB({n:nm,p:pre,f:'أهل '+nm})}`,out:path.join(TMP,name+'-p'+i),init:OV,run:async(p,R)=>{
-   await cap(p,n+'<small>بطاقة بتتحرك · باسم المولود</small>');await R.play(800);await tap(p,R,'#pcard');const a=R.t();await R.play(k==='baby-bunny'?8700:k==='baby-gold'?4200:2600);return {a}}});
+ // بدون أي نص شرح فوق التصاميم: التصاميم بتحكي عن حالها
+ const PO=[['baby-gold','آدم',0],['baby-bunny','لين',1],['baby-girl','جوري',1],['baby-boy','يزن',0]];
+ for(const [i,[k,nm,girl]] of PO.entries()){
+  const m=await record({url:`${BASE}/${k}/?i=${NB({n:nm,f:'أهل '+nm,...(girl?{c:'عمرها هلّق'}:{})})}`,out:path.join(TMP,name+'-p'+i),init:OV,run:async(p,R)=>{
+   await R.play(800);await tap(p,R,'#pcard');const a=R.t();await R.play(k==='baby-bunny'?8700:k==='baby-gold'?4200:2600);return {a}}});
   push(m)}
- const vb=await record({url:`${BASE}/lab/baby/?i=${NB({n:'سند',p:'بكل فرح وامتنان لله، ندعوكم لمشاركتنا فرحة قدوم',f:'أهل سند',mu:'0'})}`,out:path.join(TMP,name+'-vip'),init:OV,run:async(p,R)=>{
-  await p.addStyleTag({content:'.demo{display:none!important}#__cap{top:auto!important;bottom:15%}'});await cap(p,'Hello Baby · VIP 👑<small>الضيف بيفتح اللفّة بإيده</small>');await R.play(2600);await cap(p,'');
+ const vb=await record({url:`${BASE}/lab/baby/?i=${NB({n:'سند',f:'أهل سند'})}`,out:path.join(TMP,name+'-vip'),init:OV,run:async(p,R)=>{
+  await p.addStyleTag({content:'.demo{display:none!important}'});await R.play(2600);
   for(let i=0;i<3;i++){await tap(p,R,'#bun');await R.play(550)}await R.play(3600)}});
  const [vs,vt]=push(vb);snd.push(...soundsOf(vs,vt,{vol:.9}));
  for(const [i,[k,st]] of [['sakura',5.6],['lanterns',5.6],['meadow',5.6]].entries()){const m=await storyFrames(k,path.join(TMP,name+'-s'+i),2.6,st);push(m)}
- const o=await outro('babynew','دعوات المولود الجديدة 👶<br>بتتحرك · بالاسم · برابط واحد','');push(o.meta,o.from,o.to);
+ const o=await outro('babynew2',' ','');push(o.meta,o.from,o.to);
  build(name,segs,[{file:path.join(M.ROOT,'assets/kart-lullaby.m4a'),at:0,vol:1,fin:.4},...snd])};
 
 module.exports=R;
