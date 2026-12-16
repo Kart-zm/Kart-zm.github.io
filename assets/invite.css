@@ -241,8 +241,8 @@ body.pmode{overflow:hidden;height:100dvh}
 .pmode #inv{height:100dvh;display:flex;flex-direction:column;justify-content:center;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom));overflow:hidden}
 .pmode #inv header{padding-top:0;flex:none}
 .pmode .pst{margin:0 auto 8px;max-width:none}
-.pmode header .pre{font-size:13px;margin:2px 0}
-.pmode header h1{font-size:clamp(30px,9vw,44px)!important;margin:0;line-height:1.3}
+.pmode header .pre{font-size:15px;margin:4px 0 0}
+.pmode header h1{font-size:clamp(40px,12vw,58px)!important;margin:0;line-height:1.25}
 .pmode header h1 .and{font-size:.5em}
 .pmode header .fam{font-size:12px;margin:0}
 .pbar{flex:none;text-align:center}

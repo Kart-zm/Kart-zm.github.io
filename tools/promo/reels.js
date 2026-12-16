@@ -125,7 +125,7 @@ R['baby-new']=async name=>{const segs=[],snd=[];let t=0;const push=(m,from,to)=>
   // اللحظة الفاضية بين ما تختفي البطاقة وتطلع الدعوة بنقصّها (a = لحظة الكبسة)
   const m=await record({url:`${BASE}/${k}/?i=${NB({n:nm,p:pre,f:'أهل '+nm})}`,out:path.join(TMP,name+'-p'+i),init:OV,run:async(p,R)=>{
    await cap(p,n+'<small>بطاقة بتتحرك · باسم المولود</small>');await R.play(800);await tap(p,R,'#pcard');const a=R.t();await R.play(k==='baby-bunny'?8700:k==='baby-gold'?4200:2600);return {a}}});
-  const a=Math.round(m.marks.a*M.FPS);push(m,0,a+16);push(m,a+38)}
+  push(m)}
  const vb=await record({url:`${BASE}/lab/baby/?i=${NB({n:'سند',p:'بكل فرح وامتنان لله، ندعوكم لمشاركتنا فرحة قدوم',f:'أهل سند',mu:'0'})}`,out:path.join(TMP,name+'-vip'),init:OV,run:async(p,R)=>{
   await p.addStyleTag({content:'.demo{display:none!important}#__cap{top:auto!important;bottom:15%}'});await cap(p,'Hello Baby · VIP 👑<small>الضيف بيفتح اللفّة بإيده</small>');await R.play(2600);await cap(p,'');
   for(let i=0;i<3;i++){await tap(p,R,'#bun');await R.play(550)}await R.play(3600)}});

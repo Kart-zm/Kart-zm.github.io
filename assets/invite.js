@@ -149,7 +149,7 @@
   document.body.classList.add('locked');
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const go=d=>{setTimeout(()=>{stage.classList.add('gone');document.body.classList.remove('locked');scrollTo(0,0);reveal()},still?100:d);setTimeout(()=>stage.remove(),still?1000:d+1000)};
-  if(CARD){const K=$('pcard');let done=false;K.addEventListener('click',()=>{if(done)return;done=true;music.start();K.classList.add('go');go(1100)})}
+  if(CARD){const K=$('pcard');let done=false;K.addEventListener('click',()=>{if(done)return;done=true;music.start();K.classList.add('go');go(420)})}
   else if(RIB){const R=$('rib');let x0,y0,done=false;const untie=()=>{if(done)return;done=true;music.start();R.classList.add('untie');go(1300)};
    R.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;music.start()});
    R.addEventListener('pointermove',e=>{if(x0!=null&&Math.hypot(e.clientX-x0,e.clientY-y0)>40)untie()});
