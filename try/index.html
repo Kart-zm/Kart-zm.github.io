@@ -48,6 +48,7 @@ input,select{display:block;width:100%;margin-top:4px;border:1px solid var(--line
    <div class="card"><h2><i>1</i>المناسبة والتصميم</h2><div class="cat" id="cat"></div><div class="ds" id="ds"></div></div>
    <div class="card"><h2><i>2</i>الأسماء</h2>
     <label>نوع المناسبة<select id="occ"></select></label>
+    <label>الجملة فوق الاسم <small>(عدّلها زي ما بدك)</small><input id="pp" maxlength="120"></label>
     <div class="row couple"><label>اسم العريس<input id="g" placeholder="مثلاً: يوسف" maxlength="40"></label><label>اسم العروس<input id="b" placeholder="مثلاً: ريم" maxlength="40"></label></div>
     <label class="single hide"><span id="nl">الاسم</span><input id="n" placeholder="مثلاً: لين" maxlength="40"></label>
     <label class="enb hide">الأسماء بالإنجليزي (بتنكتب على التصميم)<input id="en" dir="ltr" placeholder="Yousef &amp; Reem" maxlength="60"></label>
@@ -96,7 +97,8 @@ const layout=()=>{const s1=single(),B=birth();document.querySelector('.couple').
 const setCat=c=>{C=c;$('occ').innerHTML=c.occ.map(o=>`<option value="${o}">${OCC[o][0]}</option>`).join('');
  $('ds').innerHTML=list(c).map(k=>`<button type="button" data-k="${k}"><img src="../${k}/og.jpg" alt="" loading="lazy" onerror="this.remove()"><span>${NM[k][1]}</span></button>`).join('');
  if(!list(c).includes(S))setS(list(c)[0]);mark();layout()};
-const OPT=['bg','bb','nb','bn'],dflt=()=>{$('shv').checked=$('shr').checked=!OPT.includes($('occ').value)};
+let ppE=false;$('pp').addEventListener('input',()=>ppE=!!$('pp').value.trim());
+const OPT=['bg','bb','nb','bn'],dflt=()=>{$('shv').checked=$('shr').checked=!OPT.includes($('occ').value);if(!ppE)$('pp').value=OCC[$('occ').value][2]};
 const setS=k=>{S=k;const o=NM[k][2];if(C.occ.includes(o))$('occ').value=o;dflt();layout()};
 const mark=()=>{document.querySelectorAll('#cat button').forEach(b=>b.classList.toggle('on',b.dataset.c===C.id));document.querySelectorAll('#ds button').forEach(b=>b.classList.toggle('on',b.dataset.k===S));document.querySelectorAll('#op button').forEach(b=>b.classList.toggle('on',b.dataset.o===OP))};
 $('cat').onclick=e=>{const b=e.target.closest('button');if(b){setCat(CATS.find(c=>c.id===b.dataset.c));upd()}};
@@ -105,7 +107,7 @@ $('op').onclick=e=>{const b=e.target.closest('button');if(b){OP=b.dataset.o;mark
 $('occ').onchange=()=>{dflt();layout();upd()};
 $('shv').onchange=()=>{layout();upd()};
 let L='',t;
-const upd=(fromStart)=>{clearTimeout(t);t=setTimeout(async()=>{const oc=OCC[$('occ').value],o={k:oc[1],p:oc[2],d:($('dt').value||'2027-06-25')+'T'+($('tm').value||'20:00'),c:oc[3],l:1,pv:PV};
+const upd=(fromStart)=>{clearTimeout(t);t=setTimeout(async()=>{const oc=OCC[$('occ').value],o={k:oc[1],p:$('pp').value.trim()||oc[2],d:($('dt').value||'2027-06-25')+'T'+($('tm').value||'20:00'),c:oc[3],l:1,pv:PV};
  if(single())o.n=$('n').value.trim()||C.def[0];else{o.g=$('g').value.trim()||C.def[0];o.b=$('b').value.trim()||C.def[1]}
  if(birth())o.md='birth';else{if($('shv').checked){o.v=$('v').value.trim()||(C.id==='weddings'?'قاعة الأفراح':'قاعة الاحتفالات');o.a=$('a').value.trim()||'عمّان'}else o.hv=1;if(!$('shr').checked)o.hr=1}
  o.f=$('fm').value.trim();if(OP)o.op=OP;
