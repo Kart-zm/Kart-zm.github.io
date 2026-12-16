@@ -62,7 +62,7 @@ const sync=async()=>{if(!SYNC)return;try{const r=(await kartCall({a:'ins',e:E,k:
   // اللي انسجّلوا هون والخادم كان مقطوع: بنبعثهم هلّق
   for(const[n,v]of Object.entries(IN))if(v.p){try{const a=await kartCall({a:'in',e:E,k:K,n,c:v.c,dev:DEV});IN[n]={t:a.t,c:v.c,dev:a.dev||DEV}}catch(_){}}
   save();stats();list();$('sy').textContent='🔗 متزامن مع باقي تلفونات الباب · '+DEV}
- catch(e){if(/unknown/.test(e.message)){SYNC=false;$('sy').textContent='⚠️ الخادم لسا ما تحدّث: كل تلفون بيعرف بس اللي دخلوا من عنده'}else $('sy').textContent='⚠️ النت ضعيف، بنسجّل هون وبنبعث لما يرجع'}};
+ catch(e){if(/unknown/.test(e.message)){SYNC=false;$('sy').textContent=''}else $('sy').textContent='⚠️ النت ضعيف، بنسجّل هون وبنبعث لما يرجع'}};
 const stats=()=>{const Y=G.filter(g=>g.s==='yes');$('sC').textContent=Y.reduce((s,g)=>s+g.c,0);$('sG').textContent=Y.length;$('sA').textContent=Object.values(IN).reduce((s,x)=>s+(x.c||0),0)};
 const fmt=t=>new Intl.DateTimeFormat('ar-JO-u-nu-latn',{hour:'numeric',minute:'2-digit'}).format(new Date(t));
 const list=()=>{const s=$('qs').value.trim(),L=G.filter(g=>g.s==='yes'&&(!s||g.n.includes(s))).slice(0,60);
