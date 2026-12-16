@@ -27,7 +27,7 @@ input,select{display:block;width:100%;margin-top:4px;border:1px solid var(--line
 .ds button{border:2px solid transparent;border-radius:12px;padding:0;overflow:hidden;cursor:pointer;background:#eee;aspect-ratio:3/4;position:relative}
 .ds button img{width:100%;height:100%;object-fit:cover;display:block}.ds button span{position:absolute;inset:auto 0 0;font:700 11px Tajawal;background:#000a;color:#fff;padding:3px}
 .ds button.on{border-color:#b0832f;box-shadow:0 0 0 3px #b0832f33}
-.op{display:grid;grid-template-columns:1fr 1fr;gap:8px}.op button{border:1px solid var(--line);background:#fffdf9;border-radius:12px;padding:10px;font:700 14px Tajawal;cursor:pointer;color:var(--ink)}.op button.on{border-color:#b0832f;background:#fbf1dc}
+.op{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.op button{border:1px solid var(--line);background:#fffdf9;border-radius:12px;padding:10px;font:700 14px Tajawal;cursor:pointer;color:var(--ink)}.op button.on{border-color:#b0832f;background:#fbf1dc}
 .phone{width:100%;max-width:360px;margin:auto;aspect-ratio:9/18.5;border-radius:34px;border:10px solid #1d1822;overflow:hidden;background:#000;box-shadow:0 20px 50px #231d2b33}
 .phone iframe{width:100%;height:100%;border:0;display:block}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:14px;background:var(--foil);color:#1a1206;font:800 16px Tajawal;text-decoration:none;border:0;cursor:pointer;width:100%;margin-top:10px}
@@ -51,7 +51,7 @@ input,select{display:block;width:100%;margin-top:4px;border:1px solid var(--line
     <div class="row"><label>التاريخ<input type="date" id="dt"></label><label>الساعة<input type="time" id="tm" value="20:00"></label></div>
     <div class="row"><label>القاعة<input id="v" placeholder="اسم القاعة" maxlength="60"></label><label>المنطقة<input id="a" placeholder="مثلاً: عمّان، عبدون" maxlength="80"></label></div>
    </div>
-   <div class="card"><h2><i>4</i>شاشة البداية</h2><div class="op" id="op"><button type="button" class="on" data-o="">💌 ظرف بينفتح</button><button type="button" data-o="scratch">✨ اكشط الذهب</button></div></div>
+   <div class="card"><h2><i>4</i>شاشة البداية</h2><div class="op" id="op"><button type="button" class="on" data-o="">💌 ظرف بينفتح</button><button type="button" data-o="scratch">✨ اكشط الذهب</button><button type="button" data-o="ribbon">🎀 شريطة حرير</button></div></div>
   </form>
   <div class="pvw">
    <div class="phone"><iframe id="pv" title="معاينة الدعوة"></iframe></div>
@@ -62,10 +62,10 @@ input,select{display:block;width:100%;margin-top:4px;border:1px solid var(--line
   </div>
  </div>
 </div>
-<script src="../assets/link.js?v=2b37a53d"></script>
+<script src="../assets/link.js?v=12b8623c"></script>
 <script>
 const {pack,invite,OCC}=KART,$=id=>document.getElementById(id);
-const D=[['noir','Royal'],['ivory','Ivory'],['olive','Olive'],['midnight','Midnight'],['blush','Blush']];
+const D=[['noir','Royal'],['ivory','Ivory'],['olive','Olive'],['midnight','Midnight'],['blush','Blush'],['andalus','Andalusia'],['min-navy','Minimal Navy'],['min-brown','Minimal Mocha'],['min-lavender','Minimal Lavender'],['min-sage','Minimal Sage']];
 let S='ivory',OP='';const PV=(()=>{const k='kart-try-pv';let v=+localStorage.getItem(k);if(!v||v<Date.now()+3600e3){v=Date.now()+48*3600e3;localStorage.setItem(k,v)}return v})();
 $('ds').innerHTML=D.map(([k,n])=>`<button type="button" data-k="${k}"><img src="../${k}/og.jpg" alt="" loading="lazy" onerror="this.remove()"><span>${n}</span></button>`).join('');
 const d0=new Date(Date.now()+60*864e5);$('dt').value=d0.toISOString().slice(0,10);

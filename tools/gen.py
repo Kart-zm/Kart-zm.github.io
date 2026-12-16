@@ -407,6 +407,70 @@ return `<svg class="orn" viewBox="0 0 280 190"><defs><linearGradient id="rg" x1=
  post='window.INVITE.ornament=ROSE;')
 
 
+# ليالي أندلسية — كحلي ليلي وفوانيس ذهبية بتتمرجح
+def _lantern(x,y,s,chain,delay):
+    return (f'<g transform="translate({x} {y}) scale({s})"><g class="lant" style="animation-delay:{delay}s">'
+     f'<line x1="0" y1="{-chain}" x2="0" y2="0" stroke="#d9b062" stroke-width="1.2" stroke-dasharray="3 2"/>'
+     '<circle r="34" cy="58" fill="url(#lg)" opacity=".55"/>'
+     '<path d="M-5 0h10l3 8h-16z" fill="#e7c47a"/><path d="M-17 24Q0 0 17 24Z" fill="#c99a45" stroke="#f3d48c" stroke-width=".8"/>'
+     '<path d="M-17 24H17L21 60L12 92H-12L-21 60Z" fill="url(#lb)" stroke="#f3d48c" stroke-width="1.3"/>'
+     '<path d="M0 24V92M-19 60H19M-9 24L-12 92M9 24L12 92" stroke="#b98a3a" stroke-width=".9" fill="none"/>'
+     '<path d="M-12 92H12L6 104H-6Z" fill="#c99a45"/><circle cy="110" r="3" fill="#f3d48c"/></g></g>')
+_LDEF=('<defs><radialGradient id="lb" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#fff4cf"/><stop offset=".45" stop-color="#f4b955"/><stop offset="1" stop-color="#9a5a16"/></radialGradient>'
+       '<radialGradient id="lg"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>'
+       '<linearGradient id="ag" x2="0" y2="1"><stop offset="0" stop-color="#f7e2a6"/><stop offset="1" stop-color="#a67a2e"/></linearGradient></defs>')
+_ARCH=('<svg class="orn" viewBox="0 0 260 250" style="width:min(64%,250px);overflow:visible">'+_LDEF+
+ '<g fill="none" stroke="url(#ag)"><path d="M40 250V120C40 50 82 18 130 6C178 18 220 50 220 120V250" stroke-width="2"/>'
+ '<path d="M54 250V124C54 64 90 34 130 22C170 34 206 64 206 124V250" stroke-width=".8"/>'
+ '<path d="M40 150Q30 146 26 136M220 150Q230 146 234 136M130 6V-2" stroke-width="1.2"/></g>'
+ '<g fill="#d9b062">'+''.join(f'<circle cx="{130+90*__import__("math").cos(a/10*3.1416+3.1416)}" cy="{124-104*__import__("math").sin(a/10*3.1416)}" r="1.8"/>' for a in range(1,10))+'</g>'
+ +_lantern(130,60,.95,52,0)+_lantern(84,96,.62,40,.7)+_lantern(176,96,.62,40,1.3)+'</svg>')
+_STAR="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%23d9b062' stroke-opacity='.09' stroke-width='1'%3E%3Cpath d='M45 15l9 21 21 9-21 9-9 21-9-21-21-9 21-9z'/%3E%3Crect x='30' y='30' width='30' height='30' transform='rotate(45 45 45)'/%3E%3C/g%3E%3C/svg%3E\")"
+_LSINGLE="url(\"data:image/svg+xml,"+__import__('urllib.parse').parse.quote('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -160 80 290">'+_LDEF+_lantern(0,0,1,160,0).replace('class="lant"','')+'</svg>')+"\")"
+themes['andalus']=dict(
+ title='دعوة ليالي أندلسية', scheme='dark',
+ search='نموذج دعوة عرس إلكترونية بطابع أندلسي ليلي بالكحلي والذهبي، فيها قوس أندلسي وفوانيس ذهبية مضيئة بتتمرجح، وأسماء العروسين بخط الرقعة وعدّاد تنازلي وموقع القاعة وتأكيد حضور.',
+ fonts='family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700',
+ vars=v({'bg':'#0a1530','ink':'#f4ead2','soft':'#a9b0c4','accent':'#d9b062','foil':'linear-gradient(135deg,#f7e2a6,#d0a24c 45%,#f3d48c 60%,#9a7330)','card':'#101e40','line':'#24345e',
+  'stage':'radial-gradient(ellipse at 50% 38%,#1d2e5e,#070f25 75%)','env':'#14234a','env2':'#0f1c3d','env3':'#1a2b57','paper':'#0c1834','seal':'radial-gradient(circle at 40% 35%,#f3d48c,#a67a2e)','seal-ink':'#0a1530','env-line':'#d9b062',
+  'f-title':'"Aref Ruqaa",serif','f-body':'Tajawal,Tahoma,sans-serif','w-body':'300','btn':'linear-gradient(135deg,#f7e2a6,#d0a24c 50%,#9a7330)','btn-ink':'#0a1530','r':'8px','r-btn':'8px','f-num':'Tajawal,sans-serif'}),
+ extra=('body{background:'+_STAR+',radial-gradient(ellipse at 50% 0,#1a2a58,#0a1530 60%) fixed}main{max-width:540px}'
+  '.lant{transform-origin:0 -60px;animation:lsw 3.6s ease-in-out infinite alternate}@keyframes lsw{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}'
+  '.stage::before,.stage::after{content:"";position:absolute;top:0;width:70px;height:250px;background:'+_LSINGLE+' center top/contain no-repeat;transform-origin:50% 0;animation:lsw 3.4s ease-in-out infinite alternate;filter:drop-shadow(0 0 18px #ffcf6a66)}'
+  '.stage::before{inset-inline-start:10%}.stage::after{inset-inline-end:10%;height:200px;animation-delay:1.1s}'
+  '@media (prefers-reduced-motion:reduce){.lant,.stage::before,.stage::after{animation:none}}'),
+ pre='',
+ cfg=dict(type='دعوة زفاف',pre='تحت ضوء الفوانيس، يتشرّفون بدعوتكم لحضور حفل زفاف',groom='طارق',bride='ياسمين',families='نجل السيد عادل الرفاعي · كريمة السيد ماهر العبادي',
+  date='2027-08-20T20:00',venue='قصر الأندلس للمناسبات',address='عمّان، طريق المطار',mapQuery='طريق المطار عمان',quote='«وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا»',quoteBy='سورة الروم',demo=True,wa='',ornament=_ARCH),
+ post='')
+
+# مينيمال بأربع ألوان: خطوط رفيعة وغصن ورد مرسوم بخط واحد
+def _minorn(c1,c2):
+    leaf=lambda x,y,a,c:f'<ellipse cx="{x}" cy="{y}" rx="9" ry="3.4" transform="rotate({a} {x} {y})" fill="none" stroke="{c}" stroke-width="1"/>'
+    br=lambda m:(f'<path d="M150 112 C{150+m*40} 104 {150+m*78} 80 {150+m*104} 46" fill="none" stroke="{c1}" stroke-width="1.1"/>'+
+      ''.join(leaf(150+m*(18+i*17),110-i*12-(i*i*.6),m*(-20-i*8),c1) for i in range(5))+
+      f'<g transform="translate({150+m*104} 46)"><circle r="8" fill="none" stroke="{c2}" stroke-width="1.1"/>'+''.join(f'<ellipse rx="5" ry="9" cy="-11" transform="rotate({k*72})" fill="none" stroke="{c2}" stroke-width="1"/>' for k in range(5))+'</g>')
+    return (f'<svg class="orn" viewBox="0 0 300 130" style="width:min(70%,260px)">{br(1)}{br(-1)}'
+            f'<path d="M120 122H180" stroke="{c1}" stroke-width=".8"/><circle cx="150" cy="112" r="3" fill="{c2}"/></svg>')
+for key,(nm,col,ar,P) in {
+  'min-navy':('كحلي ملكي','navy','كحلي ملكي وأبيض',dict(bg='#f6f7fb',ink='#16213f',soft='#6a7390',accent='#2e4374',fl='#7d98d4',env='#22325c',env2='#2b3d6b',env3='#1d2b50',line='#dfe3ee')),
+  'min-brown':('بني دافئ','brown','بني دافئ وبيج',dict(bg='#f7f2ea',ink='#3a291d',soft='#86725f',accent='#8c5c3a',fl='#c49870',env='#8c6a4f',env2='#9b7a5e',env3='#7d5d44',line='#e9dfd0')),
+  'min-lavender':('لافندر','lavender','بنفسجي لافندر ناعم',dict(bg='#f8f5fc',ink='#2f2542',soft='#7d7290',accent='#7a62ac',fl='#b7a2de',env='#b5a3d6',env2='#c3b4df',env3='#a893cc',line='#e8e1f2')),
+  'min-sage':('أخضر ميرمية','sage','أخضر ميرمية هادئ',dict(bg='#f3f5ef',ink='#25301f',soft='#717d68',accent='#5f7a4f',fl='#9db58c',env='#8fa680',env2='#9db38e',env3='#819873',line='#dfe5d6'))}.items():
+    themes[key]=dict(
+     title=f'دعوة {nm}', scheme='light',
+     search=f'نموذج دعوة عرس إلكترونية بسيطة وأنيقة (مينيمال) بلون {ar}، فيها غصن ورد مرسوم بخط رفيع، وأسماء العروسين بخط أميري وعدّاد تنازلي وموقع القاعة وتأكيد حضور.',
+     fonts='family=Amiri:wght@400;700&family=Readex+Pro:wght@300;400;600',
+     vars=v({'bg':P['bg'],'ink':P['ink'],'soft':P['soft'],'accent':P['accent'],'foil':f"linear-gradient(135deg,{P['accent']},{P['ink']})",'card':'#ffffff','line':P['line'],
+      'stage':f"linear-gradient(170deg,{P['bg']},{P['line']})",'env':P['env'],'env2':P['env2'],'env3':P['env3'],'paper':'#ffffff','seal':f"radial-gradient(circle at 40% 35%,#ffffff,{P['line']})",'seal-ink':P['accent'],'env-line':'#ffffff99',
+      'f-title':'Amiri,serif','f-body':'"Readex Pro",Tahoma,sans-serif','w-body':'300','btn':P['accent'],'btn-ink':'#fff','r':'0px','r-btn':'0px','f-num':'"Readex Pro",sans-serif','names':'clamp(52px,15vw,80px)'}),
+     extra='main{max-width:520px}h1 .and{font-family:"Readex Pro",sans-serif;font-weight:300;font-size:.4em}.cd div{background:transparent;border:1px solid var(--line)}',
+     pre='',
+     cfg=dict(type='دعوة زفاف',pre='بكل بساطة وكل الحب، ندعوكم لحضور حفل زفاف',groom='فراس',bride='لانا',families='نجل السيد نزار الحمود · كريمة السيد وليد الخليلي',
+      date='2027-10-08T19:30',venue='حديقة البيت الأبيض',address='عمّان، الصويفية',mapQuery='الصويفية عمان',demo=True,wa='',ornament=_minorn(P['accent'],P['fl'])),
+     post='')
+
+
 for k,t in themes.items():
     if k.startswith('birthday'):t['cfg'].setdefault('music','bday')
     os.makedirs(f'{ROOT}/{k}',exist_ok=True)
@@ -421,7 +485,7 @@ print('written',list(themes))
 # صفحات الأدوات: رقم نسخة لكل ملف مشترك عشان الجوالات ما تضل على القديم
 import re
 def _v(f): return hashlib.md5(open(os.path.join(ROOT,'assets',f),'rb').read()).hexdigest()[:8]
-for page in ('make','send','guests','lab/door','lab/scratch','lab/ticket','lab/story','lab/candles','lab/gift','lab/cap','lab/scroll'):
+for page in ('make','send','guests','try','door','lab/door','lab/scratch','lab/ticket','lab/story','lab/candles','lab/gift','lab/cap','lab/scroll'):
     fp=os.path.join(ROOT,page,'index.html')
     if not os.path.exists(fp): continue
     s=open(fp,encoding='utf-8').read()

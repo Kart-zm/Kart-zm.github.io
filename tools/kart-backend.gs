@@ -38,6 +38,8 @@ function handle_(p) {
       case 'album': return { ok: true, ids: albumIds_(event_(p.e)) };
       case 'in': return checkin_(p);
       case 'ins': return checkins_(p);
+      case 'wish': return wish_(p);
+      case 'wishes': return wishes_(p);
       default: return { ok: false, err: 'unknown' };
     }
   } catch (err) { return { ok: false, err: String(err.message || err) }; }
@@ -161,5 +163,21 @@ function checkins_(p) {
   doorAuth_(p);
   const rows = sheet_('الدخول', IN_HEAD).getDataRange().getValues(), out = [];
   for (let i = 1; i < rows.length; i++) if (rows[i][1] === p.e) out.push({ t: new Date(rows[i][0]).getTime(), n: String(rows[i][2]), c: Number(rows[i][3]) || 0, dev: String(rows[i][4] || '') });
+  return { ok: true, rows: out };
+}
+
+// سجل التهاني: أي ضيف بيكتب تهنئة، وبتبيّن للكل على الدعوة (آخر 100). لحذف تهنئة: احذف سطرها من ورقة "التهاني"
+const WISH_HEAD = ['الوقت', 'المناسبة', 'الاسم', 'التهنئة'];
+function wish_(p) {
+  event_(p.e);
+  const n = String(p.n || '').trim().slice(0, 60), m = String(p.m || '').trim().slice(0, 400);
+  if (!n || !m) throw new Error('فاضي');
+  sheet_('التهاني', WISH_HEAD).appendRow([new Date(), p.e, n, m]);
+  return { ok: true };
+}
+function wishes_(p) {
+  if (!p.e) throw new Error('no event');
+  const rows = sheet_('التهاني', WISH_HEAD).getDataRange().getValues(), out = [];
+  for (let i = rows.length - 1; i >= 1 && out.length < 100; i--) if (rows[i][1] === p.e) out.push({ n: String(rows[i][2]), m: String(rows[i][3]) });
   return { ok: true, rows: out };
 }
