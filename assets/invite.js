@@ -21,6 +21,7 @@
  const album=!!(C.event&&C.plan>=3&&window.kartCall&&KART_API),party=new Date()>=new Date(when-12*3600e3);
  const B=C.mode==='birth',SCR=C.opening==='scratch',RIB=C.opening==='ribbon',PV=!!C.preview;
  const wish=!!(!B&&C.event&&!PV&&window.kartCall&&KART_API);
+ const CARD=!!(C.poster&&!SCR&&!RIB);
  const map=C.map||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.mapQuery||C.address||''));
 
  if(!C.demo)document.title=`${C.type||'دعوة'} · ${who}`;
@@ -30,12 +31,13 @@
  const posterVal=k=>{const en=new Intl.DateTimeFormat('en-GB',{weekday:'long'}).format(when);
   return {names:single?C.name:`${C.groom||''} & ${C.bride||''}`,name:C.name||C.groom,groom:C.groom,bride:C.bride,en:C.en,dmy:DMY,wday:fmt({weekday:'long'}),wdmy:`${fmt({weekday:'long'})} ${DMY}`,wdmyEn:`${en}, ${DMY}`,
    time:`الساعة ${time}`,timeEn:`${p2(hr)}:${p2(mi)} ${h<12?'AM':'PM'}`,venue:C.venue,address:C.address,place:[C.venue,C.address].filter(Boolean).join(' – '),age:C.age}[k]};
- const posterHTML=()=>`<div class="pst rv" id="pst" style="aspect-ratio:${PST.w}/${PST.h}"><canvas width="${PST.w}" height="${PST.h}" aria-hidden="true"></canvas>${(PST.slots||[]).map(o=>{const v=o.t!=null?o.t:posterVal(o.f);if(!v)return'';
+ const posterHTML=(id='pst',cl='rv')=>`<div class="pst ${cl}" id="${id}" style="aspect-ratio:${PST.w}/${PST.h}"><canvas width="${PST.w}" height="${PST.h}" aria-hidden="true"></canvas>${(PST.slots||[]).map(o=>{const v=o.t!=null?o.t:posterVal(o.f);if(!v)return'';
   return `<div class="pst-s${o.late?' late':''}" dir="${o.ltr?'ltr':'auto'}" data-s="${o.s}" style="left:${o.x}%;top:${o.y}%;width:${o.w||80}%;font:${o.wt||700} ${o.s}cqw/1.25 ${(o.font||'var(--f-title)').replace(/"/g,"'")};${o.g?`background:${o.g};-webkit-background-clip:text;background-clip:text;color:transparent`:`color:${o.c||'var(--ink)'}`};${o.st||''}">${esc(v)}</div>`}).join('')}</div>`;
  app.innerHTML=`
  <div class="stage" id="stage">
-  ${to?`<p class="to">إلى<b>${esc(to)}</b></p>`:`<p class="to">${esc(C.type||'دعوة')}<b>${esc(who)}</b></p>`}
-  ${RIB?`<div class="scr rib" id="rib" role="button" tabindex="0" aria-label="فك الشريطة لفتح الدعوة"><div class="scr-in"><small>${esc(C.type||'دعوة')}</small><b class="foil">${esc(who)}</b><span dir="ltr">${DMY}</span></div><i class="rb rv1"></i><i class="rb rv2"></i><i class="rb rh1"></i><i class="rb rh2"></i><svg class="bow" viewBox="0 0 120 90" aria-hidden="true"><path class="tl" d="M54 50 L40 88 L49 82 L54 89 L60 54Z M66 50 L80 86 L71 81 L66 89 L60 54Z"/><path d="M60 44 C44 20 14 10 8 26 C2 42 30 56 60 46Z M60 44 C76 20 106 10 112 26 C118 42 90 56 60 46Z"/><path class="sh" d="M56 44 C42 30 22 22 16 28 C26 26 42 34 56 44Z M64 44 C78 30 98 22 104 28 C94 26 78 34 64 44Z"/><rect x="51" y="36" width="18" height="18" rx="6"/><rect class="sh2" x="54" y="38" width="6" height="14" rx="3"/></svg></div>
+  ${CARD&&!to?'':to?`<p class="to">إلى<b>${esc(to)}</b></p>`:`<p class="to">${esc(C.type||'دعوة')}<b>${esc(who)}</b></p>`}
+  ${CARD?`<button type="button" class="pcard" id="pcard" style="--pa:${PST.w/PST.h}" aria-label="افتح الدعوة">${posterHTML('pst0','')}<i class="shine"></i></button>
+  <p class="hint"><i></i>${esc(C.hint||'اضغط على البطاقة لفتح الدعوة')}</p>`:RIB?`<div class="scr rib" id="rib" role="button" tabindex="0" aria-label="فك الشريطة لفتح الدعوة"><div class="scr-in"><small>${esc(C.type||'دعوة')}</small><b class="foil">${esc(who)}</b><span dir="ltr">${DMY}</span></div><i class="rb rv1"></i><i class="rb rv2"></i><i class="rb rh1"></i><i class="rb rh2"></i><svg class="bow" viewBox="0 0 120 90" aria-hidden="true"><path class="tl" d="M54 50 L40 88 L49 82 L54 89 L60 54Z M66 50 L80 86 L71 81 L66 89 L60 54Z"/><path d="M60 44 C44 20 14 10 8 26 C2 42 30 56 60 46Z M60 44 C76 20 106 10 112 26 C118 42 90 56 60 46Z"/><path class="sh" d="M56 44 C42 30 22 22 16 28 C26 26 42 34 56 44Z M64 44 C78 30 98 22 104 28 C94 26 78 34 64 44Z"/><rect x="51" y="36" width="18" height="18" rx="6"/><rect class="sh2" x="54" y="38" width="6" height="14" rx="3"/></svg></div>
   <p class="hint"><i></i>اسحب الشريطة 🎀</p>`:SCR?`<div class="scr" id="scr"><div class="scr-in"><small>${esc(C.type||'دعوة')}</small><b class="foil">${esc(who)}</b><span dir="ltr">${DMY}</span></div><canvas id="scC" aria-label="اكشط لفتح الدعوة"></canvas></div>
   <p class="hint"><i></i>اكشط الذهب بإصبعك ✨</p>`:`<button class="env" id="env" aria-label="افتح الدعوة">
    <span class="e-back"></span>
@@ -116,6 +118,7 @@
   fr.innerHTML=`<i class="c c1"><svg viewBox='0 0 100 100' fill='none' stroke='currentColor' stroke-linecap='round'><path pathLength='1' d='M4 96V30C4 15 15 4 30 4h66' stroke-width='1.6'/><path pathLength='1' d='M11 96V34c0-13 10-23 23-23h62' stroke-width='.8'/><path pathLength='1' d='M30 30c0-10 13-12 15-3s-8 11-10 5' stroke-width='1.3'/><path pathLength='1' d='M30 30c-10 0-12 13-3 15s11-8 5-10' stroke-width='1.3'/><path pathLength='1' d='M45 27c8-6 18-4 24 2M27 45c-6 8-4 18 2 24' stroke-width='1'/><path pathLength='1' d='M60 11c3 4 8 4 11 0M11 60c4 3 4 8 0 11' stroke-width='1'/><circle cx='30' cy='30' r='2.6' fill='currentColor' stroke='none'/><circle cx='80' cy='11' r='1.4' fill='currentColor' stroke='none'/><circle cx='11' cy='80' r='1.4' fill='currentColor' stroke='none'/></svg></i><i class="c c2"><svg viewBox='0 0 100 100' fill='none' stroke='currentColor' stroke-linecap='round'><path pathLength='1' d='M4 96V30C4 15 15 4 30 4h66' stroke-width='1.6'/><path pathLength='1' d='M11 96V34c0-13 10-23 23-23h62' stroke-width='.8'/><path pathLength='1' d='M30 30c0-10 13-12 15-3s-8 11-10 5' stroke-width='1.3'/><path pathLength='1' d='M30 30c-10 0-12 13-3 15s11-8 5-10' stroke-width='1.3'/><path pathLength='1' d='M45 27c8-6 18-4 24 2M27 45c-6 8-4 18 2 24' stroke-width='1'/><path pathLength='1' d='M60 11c3 4 8 4 11 0M11 60c4 3 4 8 0 11' stroke-width='1'/><circle cx='30' cy='30' r='2.6' fill='currentColor' stroke='none'/><circle cx='80' cy='11' r='1.4' fill='currentColor' stroke='none'/><circle cx='11' cy='80' r='1.4' fill='currentColor' stroke='none'/></svg></i><i class="c c3"><svg viewBox='0 0 100 100' fill='none' stroke='currentColor' stroke-linecap='round'><path pathLength='1' d='M4 96V30C4 15 15 4 30 4h66' stroke-width='1.6'/><path pathLength='1' d='M11 96V34c0-13 10-23 23-23h62' stroke-width='.8'/><path pathLength='1' d='M30 30c0-10 13-12 15-3s-8 11-10 5' stroke-width='1.3'/><path pathLength='1' d='M30 30c-10 0-12 13-3 15s11-8 5-10' stroke-width='1.3'/><path pathLength='1' d='M45 27c8-6 18-4 24 2M27 45c-6 8-4 18 2 24' stroke-width='1'/><path pathLength='1' d='M60 11c3 4 8 4 11 0M11 60c4 3 4 8 0 11' stroke-width='1'/><circle cx='30' cy='30' r='2.6' fill='currentColor' stroke='none'/><circle cx='80' cy='11' r='1.4' fill='currentColor' stroke='none'/><circle cx='11' cy='80' r='1.4' fill='currentColor' stroke='none'/></svg></i><i class="c c4"><svg viewBox='0 0 100 100' fill='none' stroke='currentColor' stroke-linecap='round'><path pathLength='1' d='M4 96V30C4 15 15 4 30 4h66' stroke-width='1.6'/><path pathLength='1' d='M11 96V34c0-13 10-23 23-23h62' stroke-width='.8'/><path pathLength='1' d='M30 30c0-10 13-12 15-3s-8 11-10 5' stroke-width='1.3'/><path pathLength='1' d='M30 30c-10 0-12 13-3 15s11-8 5-10' stroke-width='1.3'/><path pathLength='1' d='M45 27c8-6 18-4 24 2M27 45c-6 8-4 18 2 24' stroke-width='1'/><path pathLength='1' d='M60 11c3 4 8 4 11 0M11 60c4 3 4 8 0 11' stroke-width='1'/><circle cx='30' cy='30' r='2.6' fill='currentColor' stroke='none'/><circle cx='80' cy='11' r='1.4' fill='currentColor' stroke='none'/><circle cx='11' cy='80' r='1.4' fill='currentColor' stroke='none'/></svg></i><i class="m m1"><svg viewBox='0 0 60 24' fill='none' stroke='currentColor'><path pathLength='1' d='M2 12h16M42 12h16' stroke-width='.9'/><path pathLength='1' d='M30 3l9 9-9 9-9-9z' stroke-width='1.2'/><circle cx='30' cy='12' r='2.2' fill='currentColor' stroke='none'/><path pathLength='1' d='M18 12c3-4 6-4 6 0s-3 4-6 0M42 12c-3-4-6-4-6 0s3 4 6 0' stroke-width='.9'/></svg></i><i class="m m2"><svg viewBox='0 0 60 24' fill='none' stroke='currentColor'><path pathLength='1' d='M2 12h16M42 12h16' stroke-width='.9'/><path pathLength='1' d='M30 3l9 9-9 9-9-9z' stroke-width='1.2'/><circle cx='30' cy='12' r='2.2' fill='currentColor' stroke='none'/><path pathLength='1' d='M18 12c3-4 6-4 6 0s-3 4-6 0M42 12c-3-4-6-4-6 0s3 4 6 0' stroke-width='.9'/></svg></i>`;document.body.append(fr)}
  const $=id=>document.getElementById(id);
  if(PST)posterRun($('pst'),PST);
+ if(CARD&&location.hash!=='#open')posterRun($('pst0'),PST,1);
  const music=MUSIC(C.music);
  document.querySelectorAll('.rv').forEach((e,i)=>e.style.transitionDelay=Math.min(i,6)*0.12+'s');
  const reveal=()=>requestAnimationFrame(()=>document.body.classList.add('shown'));
@@ -125,7 +128,8 @@
   document.body.classList.add('locked');
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const go=d=>{setTimeout(()=>{stage.classList.add('gone');document.body.classList.remove('locked');scrollTo(0,0);reveal()},still?100:d);setTimeout(()=>stage.remove(),still?1000:d+1000)};
-  if(RIB){const R=$('rib');let x0,y0,done=false;const untie=()=>{if(done)return;done=true;music.start();R.classList.add('untie');go(1300)};
+  if(CARD){const K=$('pcard');let done=false;K.addEventListener('click',()=>{if(done)return;done=true;music.start();K.classList.add('go');go(1100)})}
+  else if(RIB){const R=$('rib');let x0,y0,done=false;const untie=()=>{if(done)return;done=true;music.start();R.classList.add('untie');go(1300)};
    R.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;music.start()});
    R.addEventListener('pointermove',e=>{if(x0!=null&&Math.hypot(e.clientX-x0,e.clientY-y0)>40)untie()});
    R.addEventListener('click',untie);R.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')untie()})}
@@ -211,7 +215,7 @@
  };
 
  /* محرّك الصورة المتحركة: فريمات (GIF مقسوم) بتنمزج ببعض، عناصر معلّقة بتتمرجح، لمعات، شموع، وأشياء بتطير */
- function posterRun(el,P){if(!el)return;const cv=el.querySelector('canvas'),x=cv.getContext('2d'),W=P.w,H=P.h,N=P.frames||1,im=new Image();
+ function posterRun(el,P,now){if(!el)return;const cv=el.querySelector('canvas'),x=cv.getContext('2d'),W=P.w,H=P.h,N=P.frames||1,im=new Image();
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fit=()=>el.clientWidth&&el.querySelectorAll('.pst-s').forEach(t=>{t.style.fontSize=t.dataset.s+'cqw';let k=0;while(t.scrollWidth>t.clientWidth+1&&k++<30)t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)*.94)+'px'});
   (document.fonts?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('resize',fit);
@@ -240,7 +244,7 @@
     if(!still)requestAnimationFrame(draw);else el.classList.add('pdone')};
    let go=false;const start=()=>{if(go)return;go=true;fit();requestAnimationFrame(draw)};
    x.drawImage(im,0,once?0:0,W,H,0,0,W,H);
-   if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&document.body.classList.contains('shown')){io.disconnect();setTimeout(start,350)}},{threshold:.3});io.observe(el);
+   if(now)start();else if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&document.body.classList.contains('shown')){io.disconnect();setTimeout(start,350)}},{threshold:.3});io.observe(el);
     new MutationObserver((_,mo)=>{if(document.body.classList.contains('shown')){mo.disconnect();io.unobserve(el);io.observe(el)}}).observe(document.body,{attributes:true,attributeFilter:['class']})}else start()};
   im.src=P.src}
 

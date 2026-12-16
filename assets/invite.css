@@ -226,3 +226,13 @@ body.locked .frm{opacity:0}
 .pst-s.late{opacity:0;transition:opacity 1.2s .2s}.pst.pdone .pst-s.late{opacity:1}
 h1.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
 .pst-s{font-variant-numeric:lining-nums}
+/* بداية تصاميم الصور: البطاقة نفسها بتطفو وعليها لمعة، وبكبسة بتكبر وبتفتح الدعوة */
+.pcard{position:relative;border:0;padding:0;background:none;cursor:pointer;width:min(84vw,400px,calc(64vh*var(--pa,.75)));border-radius:18px;animation:pfl 4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.pcard .pst{margin:0;max-width:none;box-shadow:0 26px 60px #0005,0 0 0 1px #ffffff40}
+.pcard .shine{position:absolute;inset:0;border-radius:16px;overflow:hidden;pointer-events:none}
+.pcard .shine::after{content:"";position:absolute;top:-20%;bottom:-20%;width:38%;left:-60%;background:linear-gradient(100deg,#fff0,#ffffff70,#fff0);transform:skewX(-14deg);animation:pshn 3.6s ease-in-out 1s infinite}
+@keyframes pfl{50%{transform:translateY(-8px) rotate(-.6deg)}}
+@keyframes pshn{0%,55%{left:-60%}100%{left:130%}}
+.pcard.go{animation:pgo 1.1s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes pgo{30%{transform:scale(.96)}100%{transform:scale(1.25) translateY(-6vh);opacity:0;filter:blur(2px)}}
+@media (prefers-reduced-motion:reduce){.pcard,.pcard .shine::after{animation:none}}
