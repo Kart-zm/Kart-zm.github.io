@@ -286,7 +286,7 @@
  (async()=>{
   const C=Object.assign({},window.INVITE||{});
   const i=new URLSearchParams(location.search).get('i');
-  if(i){try{const o=await unpack(i);for(const[k,v]of Object.entries(KEYS))if(k in o)C[v]=o[k];C.demo=false;if(!C.name)delete C.name;if(!C.map)C.mapQuery=[C.venue,C.address].filter(Boolean).join(' ')}catch(e){console.warn('رابط الدعوة غير صالح',e)}}
+  if(i){try{const o=await unpack(i);for(const[k,v]of Object.entries(KEYS))if(k in o)C[v]=o[k];C.demo=false;if(!('en'in o))C.en='';if(o.md==='birth'&&!('v'in o)){C.venue='';C.address=''}if(!C.name)delete C.name;if(!C.map)C.mapQuery=[C.venue,C.address].filter(Boolean).join(' ')}catch(e){console.warn('رابط الدعوة غير صالح',e)}}
   if(typeof C.ornament==='function')C.ornament=C.ornament(C);
   run(C);
  })();

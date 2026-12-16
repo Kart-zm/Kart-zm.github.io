@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>كرت · جرّب دعوتك ببلاش</title>
-<meta name="description" content="اكتب أسماءكم وتاريخ الفرح، وشوفوا دعوتكم جاهزة ببلاش لمدة 48 ساعة قبل ما تطلبوها.">
+<meta name="description" content="عرس، عيد ميلاد، تخرّج أو مولود: اكتب الأسماء والتاريخ، وشوف دعوتك جاهزة ببلاش لمدة 48 ساعة قبل ما تطلبها.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="كرت">
 <meta property="og:title" content="جرّب دعوتك باسمك ببلاش ✨"><meta property="og:description" content="شوف دعوتك جاهزة بأسمائكم قبل ما تطلبها">
 <meta property="og:image" content="https://kart-zm.github.io/brand/og.jpg?v=ebfa9fff">
@@ -33,25 +33,30 @@ input,select{display:block;width:100%;margin-top:4px;border:1px solid var(--line
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:14px;background:var(--foil);color:#1a1206;font:800 16px Tajawal;text-decoration:none;border:0;cursor:pointer;width:100%;margin-top:10px}
 .btn.gl{background:#fff;border:1px solid var(--line);font-weight:700}.btn.wa{background:#25d366;color:#fff}
 .note{font-size:13px;color:var(--soft);text-align:center;margin-top:8px}
+.cat{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.cat button{border:1px solid var(--line);background:#fffdf9;border-radius:999px;padding:7px 14px;font:700 14px Tajawal;cursor:pointer;color:var(--ink)}.cat button.on{background:#231d2b;color:#fff;border-color:#231d2b}
+@media(max-width:520px){.ds{grid-template-columns:repeat(3,1fr)}}
 .hide{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
- <div class="top"><a href="../">كرت</a><h1>جرّب دعوتك باسمك ببلاش</h1><p>اكتبوا أسماءكم وتاريخ الفرح، وشوفوا دعوتكم جاهزة. الرابط بيشتغل 48 ساعة عشان تفرجوها لأهلكم، وإذا عجبتكم منفعّلها.</p></div>
+ <div class="top"><a href="../">كرت</a><h1>جرّب دعوتك باسمك ببلاش</h1><p>عرس، عيد ميلاد، تخرّج أو مولود: اختاروا المناسبة والتصميم واكتبوا الأسماء والتاريخ، وشوفوا دعوتكم جاهزة. الرابط بيشتغل 48 ساعة عشان تفرجوها لأهلكم، وإذا عجبتكم منفعّلها.</p></div>
  <div class="lay">
   <form id="f" autocomplete="off">
-   <div class="card"><h2><i>1</i>اختاروا التصميم</h2><div class="ds" id="ds"></div></div>
-   <div class="card"><h2><i>2</i>المناسبة والأسماء</h2>
-    <label>المناسبة<select id="occ"><option value="w">زفاف</option><option value="e">خطوبة</option><option value="kk">كتب كتاب</option></select></label>
-    <div class="row"><label>اسم العريس<input id="g" placeholder="مثلاً: يوسف" maxlength="40"></label><label>اسم العروس<input id="b" placeholder="مثلاً: ريم" maxlength="40"></label></div>
-    <label>أسماء الأهل (اختياري)<input id="fm" placeholder="نجل السيد … · كريمة السيد …" maxlength="140"></label>
+   <div class="card"><h2><i>1</i>المناسبة والتصميم</h2><div class="cat" id="cat"></div><div class="ds" id="ds"></div></div>
+   <div class="card"><h2><i>2</i>الأسماء</h2>
+    <label>نوع المناسبة<select id="occ"></select></label>
+    <div class="row couple"><label>اسم العريس<input id="g" placeholder="مثلاً: يوسف" maxlength="40"></label><label>اسم العروس<input id="b" placeholder="مثلاً: ريم" maxlength="40"></label></div>
+    <label class="single hide"><span id="nl">الاسم</span><input id="n" placeholder="مثلاً: لين" maxlength="40"></label>
+    <label class="enb hide">الأسماء بالإنجليزي (بتنكتب على التصميم)<input id="en" dir="ltr" placeholder="Yousef &amp; Reem" maxlength="60"></label>
+    <label class="ageb hide">العمر<input id="y" inputmode="numeric" placeholder="مثلاً: 5" maxlength="3"></label>
+    <label><span id="fl">أسماء الأهل (اختياري)</span><input id="fm" placeholder="نجل السيد … · كريمة السيد …" maxlength="140"></label>
    </div>
-   <div class="card"><h2><i>3</i>الموعد والمكان</h2>
+   <div class="card"><h2><i>3</i><span id="wt">الموعد والمكان</span></h2>
     <div class="row"><label>التاريخ<input type="date" id="dt"></label><label>الساعة<input type="time" id="tm" value="20:00"></label></div>
-    <div class="row"><label>القاعة<input id="v" placeholder="اسم القاعة" maxlength="60"></label><label>المنطقة<input id="a" placeholder="مثلاً: عمّان، عبدون" maxlength="80"></label></div>
+    <div class="row vb"><label>القاعة<input id="v" placeholder="اسم القاعة" maxlength="60"></label><label>المنطقة<input id="a" placeholder="مثلاً: عمّان، عبدون" maxlength="80"></label></div>
    </div>
-   <div class="card"><h2><i>4</i>شاشة البداية</h2><div class="op" id="op"><button type="button" class="on" data-o="">💌 ظرف بينفتح</button><button type="button" data-o="scratch">✨ اكشط الذهب</button><button type="button" data-o="ribbon">🎀 شريطة حرير</button></div></div>
+   <div class="card"><h2><i>4</i>شاشة البداية</h2><div class="op" id="op"><button type="button" class="on" data-o="" id="op0">💌 ظرف بينفتح</button><button type="button" data-o="scratch">✨ اكشط الذهب</button><button type="button" data-o="ribbon">🎀 شريطة حرير</button></div></div>
   </form>
   <div class="pvw">
    <div class="phone"><iframe id="pv" title="معاينة الدعوة"></iframe></div>
@@ -65,21 +70,45 @@ input,select{display:block;width:100%;margin-top:4px;border:1px solid var(--line
 <script src="../assets/link.js?v=30c0bf2e"></script>
 <script>
 const {pack,invite,OCC}=KART,$=id=>document.getElementById(id);
-const D=[['wed-lily','Lily & Marble'],['save-date','Save the Date'],['noir','Royal'],['ivory','Ivory'],['olive','Olive'],['midnight','Midnight'],['blush','Blush'],['andalus','Andalusia'],['min-navy','Minimal Navy'],['min-brown','Minimal Mocha'],['min-lavender','Minimal Lavender'],['min-sage','Minimal Sage']];
-let S='ivory',OP='';const PV=(()=>{const k='kart-try-pv';let v=+localStorage.getItem(k);if(!v||v<Date.now()+3600e3){v=Date.now()+48*3600e3;localStorage.setItem(k,v)}return v})();
-$('ds').innerHTML=D.map(([k,n])=>`<button type="button" data-k="${k}"><img src="../${k}/og.jpg" alt="" loading="lazy" onerror="this.remove()"><span>${n}</span></button>`).join('');
+const CATS=[
+ {id:'weddings',t:'💍 أعراس وخطوبات',g:'أعراس وخطوبات',occ:['w','e','kk','h'],def:['يوسف','ريم'],ph:'أسماء الأهل (اختياري)'},
+ {id:'birthdays',t:'🎂 أعياد ميلاد',g:'أعياد ميلاد',occ:['bg','bb'],def:['لين'],ph:'سطر تحت الاسم (اختياري)',fp:'مثلاً: تتمّ عامها الخامس'},
+ {id:'grad',t:'🎓 تخرّج',g:'تخرّج',occ:['g','t'],def:['سارة'],ph:'سطر تحت الاسم (اختياري)',fp:'مثلاً: بكالوريوس هندسة · الجامعة الأردنية'},
+ {id:'newborn',t:'👶 مولود',g:'مولود',occ:['nb','bn'],def:['آدم'],ph:'سطر تحت الاسم (اختياري)',fp:'مثلاً: الحمد لله على السلامة'}];
+const NM=Object.fromEntries(KART.DESIGNS.map(d=>[d[0],d]));
+const POSTER=['wed-lily','save-date','baby-gold','baby-bunny','baby-girl','baby-boy','birthday-princess','birthday-trex'],EN=['wed-lily','save-date'],AGE=['birthday-gold'];
+const list=c=>(KART.GROUPS.find(g=>g[0]===c.g)||[0,[]])[1].filter(k=>!k.startsWith('lab/')&&NM[k]);
+const qc=new URLSearchParams(location.search).get('c');
+let C=CATS.find(c=>c.id===qc)||CATS[0],S=list(C)[0],OP='';const PV=(()=>{const k='kart-try-pv';let v=+localStorage.getItem(k);if(!v||v<Date.now()+3600e3){v=Date.now()+48*3600e3;localStorage.setItem(k,v)}return v})();
+$('cat').innerHTML=CATS.map(c=>`<button type="button" data-c="${c.id}">${c.t}</button>`).join('');
 const d0=new Date(Date.now()+60*864e5);$('dt').value=d0.toISOString().slice(0,10);
-const mark=()=>{document.querySelectorAll('#ds button').forEach(b=>b.classList.toggle('on',b.dataset.k===S));document.querySelectorAll('#op button').forEach(b=>b.classList.toggle('on',b.dataset.o===OP))};
-$('ds').onclick=e=>{const b=e.target.closest('button');if(b){S=b.dataset.k;mark();upd()}};
+const single=()=>!!OCC[$('occ').value][4],birth=()=>OCC[$('occ').value][5]==='birth';
+const layout=()=>{const s1=single(),B=birth();document.querySelector('.couple').classList.toggle('hide',s1);document.querySelector('.single').classList.toggle('hide',!s1);
+ document.querySelector('.enb').classList.toggle('hide',!EN.includes(S));document.querySelector('.ageb').classList.toggle('hide',!AGE.includes(S));
+ document.querySelector('.vb').classList.toggle('hide',B);$('wt').textContent=B?'تاريخ الولادة':'الموعد والمكان';
+ $('nl').textContent=C.id==='newborn'?'اسم المولود':C.id==='grad'?'اسم الخرّيج/ة':'اسم صاحب/ة الحفلة';$('fl').textContent=C.ph;$('fm').placeholder=C.fp||'نجل السيد … · كريمة السيد …';
+ $('op0').textContent=POSTER.includes(S)?'🖼️ البطاقة نفسها':'💌 ظرف بينفتح'};
+const setCat=c=>{C=c;$('occ').innerHTML=c.occ.map(o=>`<option value="${o}">${OCC[o][0]}</option>`).join('');
+ $('ds').innerHTML=list(c).map(k=>`<button type="button" data-k="${k}"><img src="../${k}/og.jpg" alt="" loading="lazy" onerror="this.remove()"><span>${NM[k][1]}</span></button>`).join('');
+ if(!list(c).includes(S))setS(list(c)[0]);mark();layout()};
+const setS=k=>{S=k;const o=NM[k][2];if(C.occ.includes(o))$('occ').value=o;layout()};
+const mark=()=>{document.querySelectorAll('#cat button').forEach(b=>b.classList.toggle('on',b.dataset.c===C.id));document.querySelectorAll('#ds button').forEach(b=>b.classList.toggle('on',b.dataset.k===S));document.querySelectorAll('#op button').forEach(b=>b.classList.toggle('on',b.dataset.o===OP))};
+$('cat').onclick=e=>{const b=e.target.closest('button');if(b){setCat(CATS.find(c=>c.id===b.dataset.c));upd()}};
+$('ds').onclick=e=>{const b=e.target.closest('button');if(b){setS(b.dataset.k);mark();upd()}};
 $('op').onclick=e=>{const b=e.target.closest('button');if(b){OP=b.dataset.o;mark();upd(true)}};
+$('occ').onchange=()=>{layout();upd()};
 let L='',t;
-const upd=(fromStart)=>{clearTimeout(t);t=setTimeout(async()=>{const oc=OCC[$('occ').value],o={k:oc[1],p:oc[2],g:$('g').value.trim()||'يوسف',b:$('b').value.trim()||'ريم',d:($('dt').value||'2027-06-25')+'T'+($('tm').value||'20:00'),v:$('v').value.trim()||'قاعة الأفراح',a:$('a').value.trim()||'عمّان',c:oc[3],l:1,pv:PV};
- const f=$('fm').value.trim();if(f)o.f=f;if(OP)o.op=OP;
+const upd=(fromStart)=>{clearTimeout(t);t=setTimeout(async()=>{const oc=OCC[$('occ').value],o={k:oc[1],p:oc[2],d:($('dt').value||'2027-06-25')+'T'+($('tm').value||'20:00'),c:oc[3],l:1,pv:PV};
+ if(single())o.n=$('n').value.trim()||C.def[0];else{o.g=$('g').value.trim()||C.def[0];o.b=$('b').value.trim()||C.def[1]}
+ if(birth())o.md='birth';else{o.v=$('v').value.trim()||(C.id==='weddings'?'قاعة الأفراح':'قاعة الاحتفالات');o.a=$('a').value.trim()||'عمّان'}
+ o.f=$('fm').value.trim();if(OP)o.op=OP;
+ if(EN.includes(S)&&$('en').value.trim())o.en=$('en').value.trim();
+ if(AGE.includes(S))o.y=$('y').value.replace(/\D/g,'').slice(0,3)||'5';
  L=invite(S,await pack(o));$('open').href=L;
  $('wa').href='https://wa.me/962793300700?text='+encodeURIComponent(`مرحبا 🌸 جرّبت دعوة على موقع كرت وعجبتني، بدي أفعّلها:\n${L}`);
  $('pv').src=L+(fromStart===true||OP?'':'#open')},400)};
 $('re').onclick=()=>{$('pv').src=L+'&_='+Date.now()};
-$('f').addEventListener('input',upd);mark();upd();
+$('f').addEventListener('input',upd);setCat(C);upd();
 </script>
 </body>
 </html>
