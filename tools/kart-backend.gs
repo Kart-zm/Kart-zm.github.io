@@ -36,6 +36,8 @@ function handle_(p) {
       case 'list': return list_(p);
       case 'album_add': return albumAdd_(p);
       case 'album': return { ok: true, ids: albumIds_(event_(p.e)) };
+      case 'in': return checkin_(p);
+      case 'ins': return checkins_(p);
       default: return { ok: false, err: 'unknown' };
     }
   } catch (err) { return { ok: false, err: String(err.message || err) }; }
@@ -138,4 +140,26 @@ function invites_() {
   const ev = sheet_('المناسبات', ['الرمز', 'مفتاح الزبون', 'المجلد', 'التاريخ']).getDataRange().getValues(), keys = {};
   for (let i = 1; i < ev.length; i++) keys[ev[i][0]] = ev[i][1];
   return { ok: true, rows: out, keys: keys };
+}
+
+// صفحة الباب: تسجيل دخول الضيوف، مشترك بين كل التلفونات اللي عالباب
+const IN_HEAD = ['الوقت', 'المناسبة', 'الاسم', 'العدد', 'الجهاز'];
+function doorAuth_(p) { const ev = event_(p.e); if (!p.k || p.k !== ev.key) throw new Error('المفتاح غلط'); }
+function checkin_(p) {
+  doorAuth_(p);
+  const n = String(p.n || '').trim().replace(/\s+/g, ' ').slice(0, 80); if (!n) throw new Error('no name');
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const sh = sheet_('الدخول', IN_HEAD), rows = sh.getDataRange().getValues();
+    for (let i = 1; i < rows.length; i++) if (rows[i][1] === p.e && String(rows[i][2]) === n) return { ok: true, dup: true, t: new Date(rows[i][0]).getTime(), dev: String(rows[i][4] || '') };
+    const t = new Date();
+    sh.appendRow([t, p.e, n, Math.max(0, Math.min(50, Number(p.c) || 0)), String(p.dev || '').slice(0, 20)]);
+    return { ok: true, dup: false, t: t.getTime() };
+  } finally { lock.releaseLock(); }
+}
+function checkins_(p) {
+  doorAuth_(p);
+  const rows = sheet_('الدخول', IN_HEAD).getDataRange().getValues(), out = [];
+  for (let i = 1; i < rows.length; i++) if (rows[i][1] === p.e) out.push({ t: new Date(rows[i][0]).getTime(), n: String(rows[i][2]), c: Number(rows[i][3]) || 0, dev: String(rows[i][4] || '') });
+  return { ok: true, rows: out };
 }

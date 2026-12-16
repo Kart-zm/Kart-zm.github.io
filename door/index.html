@@ -43,16 +43,26 @@ if(!E||!K){$('app').innerHTML='<p class="err">رابط صفحة الباب نا�
 // مين دخل: بينحفظ على هاد التلفون
 const LS='kart-door-'+E;let IN={};try{IN=JSON.parse(localStorage.getItem(LS))||{}}catch(_){}
 const save=()=>localStorage.setItem(LS,JSON.stringify(IN));
+// رقم صغير للتلفون عشان نعرف مين سجّل الضيف
+const DEV=localStorage.getItem('kart-dev')||(()=>{const d='باب-'+Math.random().toString(36).slice(2,5);localStorage.setItem('kart-dev',d);return d})();
+let SYNC=true;// إذا الخادم لسا ما تحدّث بنشتغل على هاد التلفون بس
 let G=[];// الضيوف المأكدين: {n,c,code}
 $('app').innerHTML=`<div class="top"><small>🎟️ صفحة الباب</small><h1>${esc(T||'الحفلة')}</h1></div>
  <div class="stats"><div><b id="sA">0</b><small>وصلوا (أشخاص)</small></div><div><b id="sC">–</b><small>مأكّدين (أشخاص)</small></div><div><b id="sG">–</b><small>عائلات/أسماء</small></div></div>
  <div class="cam" id="cam"><video id="v" playsinline muted></video><div class="fr"></div><div class="st" id="st"><p>وجّه الكاميرا على تذكرة الضيف</p><button class="b" id="go">📷 ابدأ المسح</button></div>
   <div class="res" id="res"></div></div>
+ <p id="sy" style="text-align:center;color:var(--mute);font-size:12.5px;margin-top:8px"></p>
  <div class="card"><h2>دوّر بالاسم (إذا الضيف ما معه التذكرة)</h2><input type="search" id="qs" placeholder="اكتب الاسم"><div id="list"></div></div>`;
 const key=n=>String(n).trim().replace(/\s+/g,' ');
 const load=async()=>{try{const rows=(await kartCall({a:'list',e:E,k:K})).rows.sort((a,b)=>a.t-b.t),m=new Map();
   for(const r of rows){const code=(String(r.m||'').match(/#T:(\w+)/)||[])[1];m.set(key(r.n),{n:key(r.n),s:r.s,c:+r.c||0,code})}
   G=[...m.values()];stats();list()}catch(e){$('list').innerHTML=`<p style="color:var(--mute)">ما قدرنا نجيب القائمة: ${esc(e.message)}</p>`}};
+const sync=async()=>{if(!SYNC)return;try{const r=(await kartCall({a:'ins',e:E,k:K})).rows;
+  for(const x of r){const n=key(x.n);if(!IN[n]||IN[n].p||IN[n].t>x.t)IN[n]={t:x.t,c:x.c,dev:x.dev}}
+  // اللي انسجّلوا هون والخادم كان مقطوع: بنبعثهم هلّق
+  for(const[n,v]of Object.entries(IN))if(v.p){try{const a=await kartCall({a:'in',e:E,k:K,n,c:v.c,dev:DEV});IN[n]={t:a.t,c:v.c,dev:a.dev||DEV}}catch(_){}}
+  save();stats();list();$('sy').textContent='🔗 متزامن مع باقي تلفونات الباب · '+DEV}
+ catch(e){if(/unknown/.test(e.message)){SYNC=false;$('sy').textContent='⚠️ الخادم لسا ما تحدّث: كل تلفون بيعرف بس اللي دخلوا من عنده'}else $('sy').textContent='⚠️ النت ضعيف، بنسجّل هون وبنبعث لما يرجع'}};
 const stats=()=>{const Y=G.filter(g=>g.s==='yes');$('sC').textContent=Y.reduce((s,g)=>s+g.c,0);$('sG').textContent=Y.length;$('sA').textContent=Object.values(IN).reduce((s,x)=>s+(x.c||0),0)};
 const fmt=t=>new Intl.DateTimeFormat('ar-JO-u-nu-latn',{hour:'numeric',minute:'2-digit'}).format(new Date(t));
 const list=()=>{const s=$('qs').value.trim(),L=G.filter(g=>g.s==='yes'&&(!s||g.n.includes(s))).slice(0,60);
@@ -60,8 +70,12 @@ const list=()=>{const s=$('qs').value.trim(),L=G.filter(g=>g.s==='yes'&&(!s||g.n
 $('list').onclick=e=>{const b=e.target.closest('button[data-n]');if(!b)return;const g=G.find(x=>x.n===b.dataset.n);if(g)admit(g)};
 $('qs').oninput=list;
 const show=(cls,html)=>{const r=$('res');r.className='res on '+cls;r.innerHTML=html;try{navigator.vibrate&&navigator.vibrate(cls==='ok'?80:[60,60,60])}catch(_){}clearTimeout(show.t);show.t=setTimeout(()=>r.className='res',2600)};
-const admit=g=>{if(IN[g.n]){show('warn',`<big>⚠️</big><b>${esc(g.n)}</b><span>دخل قبل الساعة ${fmt(IN[g.n].t)}</span>`);return}
- IN[g.n]={t:Date.now(),c:g.c};save();stats();list();show('ok',`<big>✓</big><b>أهلاً ${esc(g.n)}</b><span>${g.c==1?'شخص واحد':g.c+' أشخاص'}</span>`)};
+const dupMsg=g=>show('warn',`<big>⚠️</big><b>${esc(g.n)}</b><span>دخل قبل الساعة ${fmt(IN[g.n].t)}${IN[g.n].dev&&IN[g.n].dev!==DEV?' من '+esc(IN[g.n].dev):''}</span>`);
+const okMsg=g=>show('ok',`<big>✓</big><b>أهلاً ${esc(g.n)}</b><span>${g.c==1?'شخص واحد':g.c+' أشخاص'}</span>`);
+const admit=async g=>{if(IN[g.n]){dupMsg(g);return}
+ if(SYNC){try{const a=await kartCall({a:'in',e:E,k:K,n:g.n,c:g.c,dev:DEV});IN[g.n]={t:a.t,c:g.c,dev:a.dev||DEV};save();stats();list();a.dup?dupMsg(g):okMsg(g);return}
+  catch(e){if(/unknown/.test(e.message))SYNC=false;else{IN[g.n]={t:Date.now(),c:g.c,p:1,dev:DEV};save();stats();list();okMsg(g);return}}}
+ IN[g.n]={t:Date.now(),c:g.c,dev:DEV};save();stats();list();okMsg(g)};
 let busy=false;
 const onCode=async txt=>{const m=String(txt).match(/^KART1\|([^|]+)\|(\w+)$/);if(!m){show('no','<big>✕</big><b>هاي مش تذكرة كرت</b>');return}
  if(m[1]!==E){show('no','<big>✕</big><b>تذكرة لمناسبة ثانية</b>');return}
@@ -74,7 +88,7 @@ $('go').onclick=async()=>{try{const st=await navigator.mediaDevices.getUserMedia
   const scan=()=>{if(v.readyState>=2&&!busy){const w=480,h=Math.round(w*v.videoHeight/v.videoWidth)||480;cv.width=w;cv.height=h;x.drawImage(v,0,0,w,h);const r=jsQR(x.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'});
     if(r&&r.data&&(r.data!==last||Date.now()-lastT>4000)){last=r.data;lastT=Date.now();busy=true;onCode(r.data).finally(()=>setTimeout(()=>busy=false,1800))}}
    setTimeout(scan,180)};scan()}catch(e){$('st').innerHTML='<p>ما قدرنا نفتح الكاميرا. اسمح للمتصفح يستعمل الكاميرا وجرّب كمان مرة، أو دوّر بالاسم تحت.</p><button class="b" onclick="location.reload()">جرّب كمان مرة</button>'}};
-window.kartDoor=onCode;load();setInterval(load,90000);
+window.kartDoor=onCode;load();sync();setInterval(load,90000);setInterval(sync,12000);
 }
 </script>
 </body>
