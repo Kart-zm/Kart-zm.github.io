@@ -22,7 +22,7 @@ window.KD=(()=>{
   ['فيديو المولود + صورة',15,['كل ما في فيديو المولود','صورة بنفس التصميم للبروفايل والحالة'],0]];
  // كل تصميم: d=المجلد، n=الاسم، s=الوصف، h=رابط المعاينة، v=تفاعلي VIP، href=لما تكبس عليه
  const mk=([d,n,s,h='#open',v])=>({d,n,s,src:R+d+'/'+h,href:R+d+'/',v:!!v});
- const designs7=[['r_key','Golden Key','مفتاح ذهبي بيفتح القفل · تخرّج'],['r_doors','Palace Doors','بوابة قصر بتنفتح على الورد · عرس'],['r_blush','Blush Doors','باب وردي بفيونكة · استقبال مولودة'],['r_env','Wax Seal','ظرف عنابي بختم شمع · خطوبة'],['r_scroll','Royal Scroll','مخطوطة ملكية بتنفرد · دعوة رجالية'],['r_relief','Ivory Relief','قوس ورد بارز بيبان مع الضو · كتب كتاب']];
+ const designs7=[['r_fawn','Little Gazelle','غزالة صغيرة بتجيب الظرف بتمها · عيد ميلاد'],['r_kids','Little Angels','ولدين بجناحات بيفتحوا المخطوطة · عرس'],['r_key','Golden Key','مفتاح ذهبي بيفتح القفل · تخرّج'],['r_doors','Palace Doors','بوابة قصر بتنفتح على الورد · عرس'],['r_blush','Blush Doors','باب وردي بفيونكة · استقبال مولودة'],['r_env','Wax Seal','ظرف عنابي بختم شمع · خطوبة'],['r_scroll','Royal Scroll','مخطوطة ملكية بتنفرد · عرس'],['r_relief','Ivory Relief','قوس ورد بارز بيبان مع الضو · دعوة رجالية']];
  const cats=[
   {id:'luxe',e:'✨',t:'دعوات فخمة',sub:'فيديوهات دعوة بحركة سينمائية: مفتاح وقفل، بوابات، ظرف بختم شمع، مخطوطة. لأي مناسبة.',items:designs7.map(([k,n,s])=>({d:'story',n,s,img:R+'assets/posters/'+k+'.jpg',href:R+'story/?view=1&d='+k,v:false}))},
   {id:'weddings',e:'💍',t:'أعراس وخطوبات',sub:'كل دعوة بتوصل ضيوفكم بظرف مختوم بينفتح بلمسة.',items:designs.map(mk).concat(designs6.map(([k,n,s])=>({d:'story',n,s,img:R+'assets/posters/'+k+'.jpg',href:R+'story/?view=1&d='+k,v:false})))},
