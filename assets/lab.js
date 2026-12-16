@@ -29,6 +29,7 @@
   document.querySelectorAll('[data-f]').forEach(el=>{const v=F[el.dataset.f];if(v){el.textContent=v;const x=el.closest('[data-opt]');if(x)x.hidden=false}else{el.textContent='';const x=el.closest('[data-opt]');if(x)x.hidden=true}});
   const map=o.m||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([o.v,o.a].filter(Boolean).join(' ')));
   document.querySelectorAll('[data-map]').forEach(a=>a.href=map);
+  document.querySelectorAll('[data-venue]').forEach(x=>x.hidden=!!o.hv);document.querySelectorAll('[data-rsvp]').forEach(x=>x.hidden=!!o.hr);
   if(to)document.querySelectorAll('[data-to]').forEach(el=>{el.textContent='إلى '+to;el.hidden=false});
   document.querySelectorAll('.demo').forEach(el=>el.remove());
   document.title=`${o.k||'دعوة'} · ${F.who}`;
