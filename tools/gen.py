@@ -555,6 +555,7 @@ for key,P in _P.items():
 
 for k,t in themes.items():
     if k.startswith('birthday'):t['cfg'].setdefault('music','bday')
+    if k.startswith('birthday') or k.startswith('baby-'):t['cfg'].setdefault('hideVenue',True);t['cfg'].setdefault('hideRsvp',True)
     os.makedirs(f'{ROOT}/{k}',exist_ok=True)
     og=f'{ROOT}/{k}/og.jpg'
     ogv=hashlib.md5(open(og,'rb').read()).hexdigest()[:8] if os.path.exists(og) else '0'

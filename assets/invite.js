@@ -1,7 +1,7 @@
 /* كرت — محرّك الدعوة. كل صفحة دعوة بتعرّف window.INVITE وبعدين بتحمّل هاد الملف */
 {
  /* معلومات الزبون بتيجي من الرابط (?i=...) وبتغطي على المعلومات التجريبية */
- const KEYS={k:'type',p:'pre',g:'groom',b:'bride',n:'name',f:'families',d:'date',v:'venue',a:'address',m:'map',q:'quote',r:'quoteBy',w:'wa',c:'cdLabel',y:'age',l:'plan',e:'event',ph:'photo',mu:'music',md:'mode',pv:'preview',op:'opening',en:'en'};
+ const KEYS={k:'type',p:'pre',g:'groom',b:'bride',n:'name',f:'families',d:'date',v:'venue',a:'address',m:'map',q:'quote',r:'quoteBy',w:'wa',c:'cdLabel',y:'age',l:'plan',e:'event',ph:'photo',mu:'music',md:'mode',pv:'preview',op:'opening',en:'en',hv:'hideVenue',hr:'hideRsvp'};
  const fromB64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
  const unpack=async s=>{let u=fromB64(s.slice(1));if(s[0]==='z')u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());return JSON.parse(new TextDecoder().decode(u))};
  const run=C=>{
@@ -22,6 +22,7 @@
  const B=C.mode==='birth',SCR=C.opening==='scratch',RIB=C.opening==='ribbon',PV=!!C.preview;
  const wish=!!(!B&&C.event&&!PV&&window.kartCall&&KART_API);
  const CARD=!!(C.poster&&!SCR&&!RIB);
+ const NV=!!C.hideVenue,NR=!!C.hideRsvp&&!B;
  const map=C.map||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.mapQuery||C.address||''));
 
  if(!C.demo)document.title=`${C.type||'دعوة'} · ${who}`;
@@ -68,7 +69,7 @@
    <div class="cd" dir="ltr"><div><b id="dd">0</b><small>Days</small></div><div><b id="hh">0</b><small>Hours</small></div><div><b id="mm">0</b><small>Minutes</small></div><div><b id="ss">0</b><small>Seconds</small></div></div>
   </section>
   ${C.quote?`<section class="rv"><blockquote>${esc(C.quote)}${C.quoteBy?`<small>${esc(C.quoteBy)}</small>`:''}</blockquote></section>`:''}
-  ${B&&!C.venue?'':`<section class="venue rv">
+  ${(B&&!C.venue)||NV?'':`<section class="venue rv">
    <h2 class="foil">المكان</h2>
    <p class="v">${esc(C.venue)}</p>
    <p class="a">${esc(C.address)}</p>
@@ -86,7 +87,7 @@
     <button type="submit">أرسل التهنئة</button>
    </form>
    <div class="done" id="ok"></div>
-  </section>`:`<section class="rv">
+  </section>`:NR?'':`<section class="rv">
    <h2 class="foil">تأكيد الحضور</h2>
    <form id="f">
     <label for="nm">الاسم</label>
@@ -178,7 +179,7 @@
    if(C.wa){const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';
     a.href='https://wa.me/'+C.wa+'?text='+encodeURIComponent(`تهنئة من ${name} 🤍\n${msg}`);a.textContent='أرسل التهنئة على واتساب';ok.append(a)}
    ok.classList.add('on');$('f').style.display='none'});
- }else{
+ }else if(!NR){
  let n=1;
  $('plus').onclick=()=>{if(n<15)$('n').textContent=++n};
  if($('songW')){const sw=()=>$('songW').hidden=$('no').checked;$('yes').onchange=$('no').onchange=sw}
@@ -286,7 +287,7 @@
  (async()=>{
   const C=Object.assign({},window.INVITE||{});
   const i=new URLSearchParams(location.search).get('i');
-  if(i){try{const o=await unpack(i);for(const[k,v]of Object.entries(KEYS))if(k in o)C[v]=o[k];C.demo=false;if(!('en'in o))C.en='';if(o.md==='birth'&&!('v'in o)){C.venue='';C.address=''}if(!C.name)delete C.name;if(!C.map)C.mapQuery=[C.venue,C.address].filter(Boolean).join(' ')}catch(e){console.warn('رابط الدعوة غير صالح',e)}}
+  if(i){try{const o=await unpack(i);for(const[k,v]of Object.entries(KEYS))if(k in o)C[v]=o[k];C.demo=false;if(!('en'in o))C.en='';if(!('hv'in o))C.hideVenue=false;if(!('hr'in o))C.hideRsvp=false;if(o.md==='birth'&&!('v'in o)){C.venue='';C.address=''}if(!C.name)delete C.name;if(!C.map)C.mapQuery=[C.venue,C.address].filter(Boolean).join(' ')}catch(e){console.warn('رابط الدعوة غير صالح',e)}}
   if(typeof C.ornament==='function')C.ornament=C.ornament(C);
   run(C);
  })();

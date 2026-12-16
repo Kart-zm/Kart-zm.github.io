@@ -64,6 +64,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 }
 #svS a{color:var(--gold)}
 .mlist{display:grid;gap:8px;margin-top:10px;max-height:420px;overflow:auto}.mlist button{display:flex;justify-content:space-between;gap:10px;text-align:start;width:100%;padding:11px 13px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff08;color:inherit;font:inherit;cursor:pointer}.mlist button.on{border-color:#d8b56a}.mlist .mi{display:flex;gap:6px}.mlist .mi .mo{flex:1;min-width:0}.mlist button.mx{width:46px;flex:none;justify-content:center;padding:0;font-size:18px}.mlist button.mx:disabled{opacity:.4}.mlist b{font-weight:600}.mlist small{opacity:.65;white-space:nowrap}
+.ck{display:flex;align-items:center;gap:8px;cursor:pointer}.ck input{width:auto;margin:0}
 </style>
 </head>
 <body>
@@ -103,6 +104,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 
  <div class="card"><h2><i>3</i><span id="h3">الموعد والمكان</span></h2>
   <div class="row"><label><span id="dL">التاريخ</span><input id="dt" type="date"></label><label><span id="tL">الساعة</span><input id="tm" type="time"></label></div>
+  <div class="row shw"><label class="ck"><input type="checkbox" id="shv" checked> إظهار المكان</label><label class="ck"><input type="checkbox" id="shr" checked> إظهار تأكيد الحضور</label></div>
   <div class="venuebox"><div class="row"><label>اسم القاعة / المكان<input id="v"></label><label>المنطقة<input id="a" placeholder="عمّان، خلدا"></label></div>
   <label>رابط الموقع من خرائط Google <small>(اختياري: إذا فاضي بندوّر على اسم المكان)</small><input id="m" dir="ltr" placeholder="https://maps.app.goo.gl/..."></label></div>
   <label>نص العدّاد<input id="c"></label>
@@ -172,15 +174,16 @@ const drawSel=(g,keep)=>{CAT=g;const v=keep||GROUPS[g][1][0];const op=ids=>ids.m
 drawSel(0);
 $('occ').innerHTML=Object.entries(OCC).map(([k,o])=>`<option value="${k}">${o[0]}</option>`).join('');
 const single=()=>!!OCC[$('occ').value][4];
-const setOcc=k=>{const o=OCC[k];$('occ').value=k;$('k').value=o[1];$('p').value=o[2];$('c').value=o[3];layout()};
+const OPT=['bg','bb','nb','bn'];const setOcc=k=>{const o=OCC[k];$('shv').checked=$('shr').checked=!OPT.includes(k);$('occ').value=k;$('k').value=o[1];$('p').value=o[2];$('c').value=o[3];layout()};
 const birth=()=>OCC[$('occ').value][5]==='birth';
 const EN=['wed-lily','save-date'];
-const layout=()=>{const s=single(),B=birth();document.querySelector('.enbox').classList.toggle('hide',!EN.includes($('s').value));document.querySelector('.venuebox').classList.toggle('hide',B);
+const layout=()=>{const s=single(),B=birth();document.querySelector('.enbox').classList.toggle('hide',!EN.includes($('s').value));document.querySelector('.venuebox').classList.toggle('hide',B||!$('shv').checked);document.querySelector('.shw').classList.toggle('hide',B);
  $('h3').textContent=B?'الولادة':'الموعد والمكان';$('dL').textContent=B?'تاريخ الولادة':'التاريخ';$('tL').textContent=B?'ساعة الولادة':'الساعة';$('nL').textContent=B?'اسم المولود':'اسم صاحب المناسبة';$('fL').textContent=B?'(مثلاً: ابن أحمد وسارة)':'(اختياري: أسماء الأهل، التخصص، الجامعة…)';
  document.querySelector('.couple').classList.toggle('hide',s);document.querySelector('.single').classList.toggle('hide',!s);document.querySelector('.agebox').classList.toggle('hide',!['birthday-gold','lab/candles','lab/gift'].includes($('s').value));document.querySelector('.storybox').classList.toggle('hide',$('s').value!=='lab/story')};
 const isLab=()=>$('s').value.startsWith('lab/');
 $('s').onchange=()=>{const D=DESIGNS.find(d=>d[0]===$('s').value);setOcc(D[2]);if(D[3])$('p').value=D[3];if(isLab()){$('pl').value='4';planUI()}if($('s').value.startsWith('birthday')&&!ST.mu){ST.mu='bday';$('mu').value='bday';showMu()}if($('s').value==='lab/baby'&&!ST.mu){ST.mu='box';$('mu').value='box';showMu()}upd()};
 $('occ').onchange=()=>{setOcc($('occ').value);upd()};
+$('shv').onchange=()=>{layout();upd()};$('shr').onchange=()=>upd();
 $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=+b.dataset.g;if(g===CAT)return;drawSel(g);$('s').onchange();
  // اسم تجريبي إذا الخانة فاضية، عشان المعاينة ما تطلع "—"
  if(single()&&!$('n').value.trim())$('n').value=g===2?'سارة':g===3?'يوسف':'لين';if(g===3&&!$('f2').value.trim())$('f2').value='ابن أحمد وسارة';
@@ -214,6 +217,7 @@ $('muF').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>10*
 
 const data=()=>{const s=single(),o={k:$('k').value.trim(),p:$('p').value.trim(),f:$('f2').value.trim(),d:($('dt').value||'2027-06-25')+'T'+($('tm').value||'20:00'),v:$('v').value.trim(),a:$('a').value.trim(),m:$('m').value.trim(),q:$('q').value.trim(),r:$('r').value.trim(),w:phone($('w').value),c:$('c').value.trim()};
  if(birth()){o.md='birth';delete o.v;delete o.a;delete o.m}
+ else{if(!$('shv').checked){o.hv=1;delete o.v;delete o.a;delete o.m}if(!$('shr').checked)o.hr=1}
  if(s)o.n=$('n').value.trim()||'—';else{o.g=$('g').value.trim()||'—';o.b=$('b').value.trim()||'—'}
  if(EN.includes($('s').value)&&$('en').value.trim())o.en=$('en').value.trim().slice(0,60);
  if(['birthday-gold','lab/candles','lab/gift'].includes($('s').value))o.y=$('y').value.replace(/\D/g,'').slice(0,3);
@@ -228,7 +232,7 @@ const fill=(s,o)=>{drawSel(gOf(s),s);const occ=Object.keys(OCC).find(k=>OCC[k][1
  const [d,t]=(o.d||'').split('T');$('dt').value=d||'';$('tm').value=t||'';
  for(const[id,k]of[['sa','sa'],['sb','sb'],['sc','sc'],['sd','sd'],['k','k'],['p','p'],['g','g'],['b','b'],['n','n'],['f2','f'],['v','v'],['a','a'],['m','m'],['q','q'],['r','r'],['c','c'],['y','y']])$(id).value=o[k]||'';
  $('w').value=o.w?('0'+o.w.replace(/^962/,'')):'';
- $('pl').value=o.l||1;$('x').value=o.x||80;ST.e=o.e||'';ST.og=o.og||'';ogSig=o.og?sigOf(s,o):'';ST.ph=o.ph||'';ST.mu=o.mu||'';$('opn').value=o.op||'';$('en').value=o.en||'';ST.pv=o.pv||0;$('pvc').value=o.pv?'1':'';$('mu').value=!ST.mu||ST.mu==='0'?'':['box','bday','hb'].includes(ST.mu)?ST.mu:'file';if(ST.mu==='0')ST.mu='';showPh();showMu();planUI();layout()};
+ $('pl').value=o.l||1;$('x').value=o.x||80;ST.e=o.e||'';ST.og=o.og||'';ogSig=o.og?sigOf(s,o):'';ST.ph=o.ph||'';ST.mu=o.mu||'';$('opn').value=o.op||'';$('en').value=o.en||'';$('shv').checked=!o.hv;$('shr').checked=!o.hr;ST.pv=o.pv||0;$('pvc').value=o.pv?'1':'';$('mu').value=!ST.mu||ST.mu==='0'?'':['box','bday','hb'].includes(ST.mu)?ST.mu:'file';if(ST.mu==='0')ST.mu='';showPh();showMu();planUI();layout()};
 
 let t,last='';
 const upd=()=>{clearTimeout(t);t=setTimeout(async()=>{const s=$('s').value,o=data(),i=await pack(o),L=invite(s,i),S=sendPage(s,i);
