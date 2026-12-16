@@ -526,6 +526,18 @@ _P={
    cfg=dict(type='بطاقة تهنئة',name='آدم',pre='الحمد لله على السلامة، وألف مبروك قدوم',date='2026-12-01T09:00',mode='birth',cdLabel='عمره هلّق'),
    poster=dict(fx='sparkle',fxn=10,fxc=['rgba(255,236,170,.9)','rgba(255,255,255,.8)'],tw=[[226,276,30],[72,480,26,2],[664,208,20,1],[650,808,24,3]],
     bob=[[490,110,210,220,0,5,5,0,2],[70,280,320,120,3,3,4,1.2]])),
+ 'baby-sister':dict(occ='nb',title='مبارك المولود الجديد',name='Big Sister',scheme='light',video=1,
+   pal=dict(bg='#f5efe6',ink='#2f3550',soft='#6f7390',accent='#4a64a8',line='#e6e0d4',env='#cfdaf0',env2='#dde5f5',env3='#c2cfe9',seal='radial-gradient(circle at 40% 35%,#f3d996,#b8893a)'),
+   fonts='family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@600&family=Readex+Pro:wght@300;400;600',ft='"Aref Ruqaa",serif',
+   search='بطاقة تهنئة بالمولود (وبتتحول لدعوة استقبال) فيديو متحرك بصوت: أخت صغيرة لابسة فستان أبيض وفيونكة زرقا بتمشي بحديقة ورد لسرير أخوها المولود، على فستانها جملة بتنكتب باسمكم، وبالسما بيطلع مبارك واسم المولود.',
+   cfg=dict(type='بطاقة تهنئة',name='المولود الجديد',pre='مبارك',en='أقبل أخي ورفيق دربي',date='2026-12-01T09:00',mode='birth',cdLabel='عمره هلّق'),
+   poster=dict(hide=['pre','h1'],fps=24,
+    slots=[dict(f='en',x=17.7,y=51.7,w=15.4,s=3.6,wt=600,c='#3a302b',font='"Noto Naskh Arabic",serif',st='height:10.6cqw;line-height:1.3;display:flex;align-items:center;justify-content:center',
+      kf=[[1, 128.5, 662.0, 1.0, 1.0, 1], [13, 134.5, 665.0, 1.018, 1.0, 1], [25, 137.0, 662.0, 0.973, 1.0, 1], [37, 147.5, 663.5, 1.018, 0.957, 1], [49, 191.0, 664.5, 1.044, 0.929, 1], [61, 208.5, 661.0, 1.035, 0.971, 1], [73, 212.5, 649.5, 0.929, 0.929, 1], [85, 227.5, 657.5, 0.929, 1.071, 1], [97, 242.5, 653.5, 0.664, 1.1, 1], [101, 243.5, 654.0, 0.558, 0.971, 0.89], [105, 224.0, 657.0, 0.425, 0.771, 0.44], [109, 220.0, 645.0, 0.212, 0.657, 0]]),
+     dict(f='pre',x=48,y=10.5,w=44,s=15,g='linear-gradient(180deg,#ffffff,#fff6dc 55%,#f1d595)',font='"Aref Ruqaa",serif',fl='drop-shadow(0 0 3px rgba(255,250,230,.9)) drop-shadow(0 0 9px rgba(255,226,160,.5))',
+      kf=[[98,365,152,.94,.94,0,5],[122,365,150,1,1,1,0],[168,362,150,1,1,1,0],[200,348,134,1,1,1,0],[240,346,126,1,1,1,0]]),
+     dict(f='name',x=48,y=18.1,w=64,s=12.5,g='linear-gradient(180deg,#ffffff,#fff6dc 55%,#f1d595)',font='"Aref Ruqaa",serif',fl='drop-shadow(0 0 3px rgba(255,250,230,.9)) drop-shadow(0 0 9px rgba(255,226,160,.5))',
+      kf=[[104,365,258,.94,.94,0,5],[128,365,256,1,1,1,0],[168,362,256,1,1,1,0],[200,348,240,1,1,1,0],[240,346,232,1,1,1,0]])])),
  'birthday-princess':dict(occ='bg',title='دعوة عيد ميلاد الأميرة',name='Little Princess',scheme='light',
    pal=dict(bg='#f6f0fb',ink='#3e2452',soft='#7d6a90',accent='#8a4fb0',line='#e8dcf3',env='#d9c4ee',env2='#e4d3f3',env3='#ceb6e8',seal='radial-gradient(circle at 40% 35%,#ffe7a8,#d9a640)'),
    fonts='family=Lemonada:wght@500;700&family=Readex+Pro:wght@300;400;600',ft='Lemonada,sans-serif',
@@ -544,7 +556,11 @@ _P={
 _crop={}
 for key,P in _P.items():
     W,H=_psize(key);pal=P['pal']
-    pst=dict(P['poster']);pst.update(src=f'../assets/p/{key}.webp?v=2',w=W,h=H//pst.get('frames',1))
+    pst=dict(P['poster'])
+    if P.get('video'):
+        _vh=hashlib.md5(open(f'{ROOT}/assets/p/{key}.mp4','rb').read()).hexdigest()[:6]
+        pst.update(video=f'../assets/p/{key}.mp4?v={_vh}',img=f'../assets/p/{key}.jpg?v={_vh}',w=720,h=1280)
+    else: pst.update(src=f'../assets/p/{key}.webp?v=2',w=W,h=H//pst.get('frames',1))
     cfg=dict(P['cfg']);cfg.update(poster=pst,frame=False,demo=True,wa='');cfg.setdefault('mapQuery',cfg.get('address',''))
     if P['occ']=='nb':cfg.setdefault('families','')
     themes[key]=dict(title=P['title'],scheme=P['scheme'],search=P['search'],fonts=P['fonts'],
