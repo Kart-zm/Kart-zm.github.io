@@ -83,8 +83,8 @@ input,select,textarea{display:block;width:100%;margin-top:4px;border:1px solid v
   </div>
  </div>
 </div>
-<script src="../assets/link.js?v=3ba71197"></script>
-<script src="../assets/home-data.js?v=cc69e6a9"></script>
+<script src="../assets/link.js?v=cf400f97"></script>
+<script src="../assets/home-data.js?v=1d6878b5"></script>
 <script>
 const {pack,invite,OCC,root}=KART,$=id=>document.getElementById(id);
 const CATS=[
@@ -94,7 +94,7 @@ const CATS=[
  {id:'grad',t:'🎓 تخرّج',g:'تخرّج',occ:['g','t'],def:['سارة'],ph:'سطر تحت الاسم (اختياري)',fp:'مثلاً: بكالوريوس هندسة · الجامعة الأردنية'},
  {id:'newborn',t:'👶 New Born',g:'New Born',occ:['bn','nb'],def:['آدم'],ph:'سطر تحت الاسم (اختياري)',fp:'مثلاً: الحمد لله على السلامة'}];
 const NM=Object.fromEntries(KART.DESIGNS.map(d=>[d[0],d]));
-const POSTER=['wed-lily','save-date','baby-gold','baby-bunny','baby-girl','baby-boy','baby-sister','baby-brother','birthday-princess','wv-silk','wv-hourglass','wv-ripple','wv-hall','wv-rings','wv-arch','wv-seal','birthday-trex','bday-dino','bday-friends','bday-bear'],EN=['wed-lily','save-date','baby-sister'],VID=['baby-sister','baby-brother','bday-dino','bday-friends','bday-bear','wv-silk','wv-hourglass','wv-ripple','wv-hall','wv-rings','wv-arch','wv-seal'],LNS=['baby-brother'],AGE=['birthday-gold'];
+const POSTER=['wed-lily','save-date','baby-gold','baby-bunny','baby-girl','baby-boy','baby-sister','baby-brother','birthday-princess','wv-silk','wv-hourglass','wv-ripple','wv-hall','wv-rings','wv-arch','wv-seal','birthday-trex','bday-dino','bday-friends','bday-bear','baby-stars','baby-gift'],EN=['wed-lily','save-date','baby-sister'],VID=['baby-stars','baby-gift','baby-sister','baby-brother','bday-dino','bday-friends','bday-bear','wv-silk','wv-hourglass','wv-ripple','wv-hall','wv-rings','wv-arch','wv-seal'],LNS=['baby-brother'],AGE=['birthday-gold'];
 /* كل تصاميم القسم زي الصفحة الرئيسية بالزبط: دعوات عادية، تفاعلية (lab/)، وفيديوهات ستوري (story:المفتاح) */
 const IT={};const kOf=x=>x.d==='story'?'story:'+new URLSearchParams(x.href.split('?')[1]).get('d'):x.d;
 const list=c=>{const g=(window.KD&&KD.cats.find(z=>z.id===c.id))||{items:[]};return g.items.map(x=>{const k=kOf(x);IT[k]=x;return k}).filter(k=>/^story:/.test(k)||NM[k])};

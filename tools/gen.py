@@ -602,6 +602,20 @@ for key,name,occ,nm,fam,desc,on,cx,(py,ny),acc in _BV:
       poster=dict(hide=['pre','h1'],fps=24,slots=[
         dict(f='pre',x=cx/7.2,y=py/12.8,w=86,s=11.5,wt=400,c='#4a2a26',font='Lalezar,sans-serif',st='text-shadow:0 2px 0 #fff8,0 0 14px #fff9',kf=pop(on,py)),
         dict(f='name',x=cx/7.2,y=ny/12.8,w=80,s=15,wt=400,c=acc,font='Lalezar,sans-serif',st='text-shadow:0 2px 0 #fff,0 0 16px #fffa',kf=pop(on+8,ny))]))
+
+# ===== فيديوهات مواليد (بموسيقى هادية من كرت بدل الصوت الأصلي) =====
+_NV=[('baby-stars','Starry Crib','نوّرت دنيتنا','سرير بين الغيوم ونجوم ذهبية بتضوي حواليه',343,365,(205,292),'#ffffff','#ffe9a8','text-shadow:0 0 3px #4b3a8a,0 2px 0 #4b3a8a,0 0 14px #2d2466aa'),
+ ('baby-gift','Teddy Gift','أهلاً بأجمل هدية','دبدوب بيفتح هدية بتطلع منها بالونات ونجوم',343,352,(405,500),'#5a2a45','#d0457a','text-shadow:0 2px 0 #fff8,0 0 14px #fff9')]
+for key,name,pre,desc,on,cx,(py,ny),c1,c2,sh in _NV:
+    pop=lambda f0,y:[[f0-1,cx,y,.6,.6,0],[f0+5,cx,y,1.08,1.08,1],[f0+9,cx,y,1,1,1],[410,cx,y,1,1,1]]
+    _P[key]=dict(occ='nb',title='مبارك المولود',name=name,scheme='light',video=1,
+      pal=dict(bg='#f7f0f4',ink='#4a2f48',soft='#86708a',accent='#b0568a',line='#eedfe9',env='#ecd3e2',env2='#f2dfea',env3='#e5c4d8',seal='radial-gradient(circle at 40% 35%,#f3d996,#b8893a)'),
+      fonts='family=Lalezar&family=Readex+Pro:wght@300;400;600',ft='Lalezar,sans-serif',
+      search=f'بطاقة تهنئة بالمولود (وبتتحول لدعوة استقبال) فيديو بموسيقى هادية: {desc}، وبآخر الفيديو بيطلع {pre} واسم المولود.',
+      cfg=dict(type='بطاقة تهنئة',name='آدم',pre=pre,date='2026-12-01T09:00',mode='birth',cdLabel='عمره هلّق'),
+      poster=dict(hide=['pre','h1'],fps=24,slots=[
+        dict(f='pre',x=cx/7.2,y=py/12.8,w=86,s=11,wt=400,c=c1,font='Lalezar,sans-serif',st=sh,kf=pop(on,py)),
+        dict(f='name',x=cx/7.2,y=ny/12.8,w=80,s=14,wt=400,c=c2,font='Lalezar,sans-serif',st=sh,kf=pop(on+8,ny))]))
 _crop={}
 for key,P in _P.items():
     W,H=_psize(key);pal=P['pal']
