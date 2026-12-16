@@ -613,7 +613,7 @@ const SPR={lamb:[150,110,`<ellipse cx="80" cy="96" rx="44" ry="6" fill="#000" op
   ${sh?`<path d="M78 98 Q85 104 92 98 M108 98 Q115 104 122 98" stroke="#3b2618" stroke-width="2.8" fill="none" stroke-linecap="round"/>`:`<ellipse cx="85" cy="97" rx="6.5" ry="8" fill="#3b2618"/><ellipse cx="115" cy="97" rx="6.5" ry="8" fill="#3b2618"/><circle cx="87" cy="94" r="2.6" fill="#fff"/><circle cx="117" cy="94" r="2.6" fill="#fff"/>`}
   <ellipse cx="74" cy="110" rx="8" ry="5" fill="#f59cae" opacity=".5"/><ellipse cx="126" cy="110" rx="8" ry="5" fill="#f59cae" opacity=".5"/><path d="M99 104 q2 3 0 5" stroke="#d99a83" stroke-width="1.8" fill="none"/><path d="M93 115 Q100 121 107 115" stroke="#c4656d" stroke-width="2.4" fill="none" stroke-linecap="round"/>
   ${girl?`<g transform="translate(100 0)">${crown(56,0)}</g>`:`<g>${[[-34,70,-60],[-22,56,-30],[-6,50,0],[10,50,0],[26,56,30],[38,70,60]].map(([x,y,a])=>lf(100+x,y,8,a+90,'#a9bf8f')).join('')}${[[-28,62],[0,46],[28,62]].map(([x,y])=>`<circle cx="${100+x}" cy="${y}" r="4" fill="#fff"/><circle cx="${100+x}" cy="${y}" r="1.6" fill="#f2c94c"/>`).join('')}</g>`}`};
- Object.assign(SPR,{fawn:[200,280,stand(0,0),4],fawnE:[200,280,stand(0,1),4],fawnEb:[200,280,stand(1,1),4],fawnL:[240,190,lie(1),3],kidG:[200,262,kid(1,0),4],kidB:[200,262,kid(0,0),4]})})();
+ Object.assign(SPR,{kidG:[200,262,kid(1,0),4],kidB:[200,262,kid(0,0),4]})})();
 
 const SIM={};const loadSpr=k=>new Promise(r=>{const[w,h,b,ps=3]=SPR[k];const im=new Image();im.onload=()=>{SIM[k]=im;r()};im.onerror=r;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w*ps}" height="${h*ps}" viewBox="0 0 ${w} ${h}">${b}</svg>`)});
 const sun=(x,th,tf)=>{const sx=930,sy=150;x.save();x.globalCompositeOperation='screen';
@@ -838,21 +838,24 @@ const miniEnv=(cx,cy,w,fo,seal,th)=>{const h=w*.66,x0=cx-w/2,y0=cy-h/2;
 const floralBg=(th)=>rbg('bg',x=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,th.bg[0]);g.addColorStop(1,th.bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);const R=rnd(5);
  for(let i=0;i<26;i++){const px=R()*W,py=R()*H,r=120+R()*260,b=x.createRadialGradient(px,py,0,px,py,r);b.addColorStop(0,`rgba(246,190,205,${.08+R()*.12})`);b.addColorStop(1,'rgba(246,190,205,0)');x.fillStyle=b;x.fillRect(px-r,py-r,2*r,2*r)}grain(x,.18)});
 const garland=(th)=>rbg('fl',x=>{const R=rnd(9);th.bq.forEach(([cx,cy,w])=>bouquet(x,R,cx,cy,w,th))});
+const FAWN=new Image();
 REV.fawn=(t,tf,th)=>{c.drawImage(floralBg(th),0,0);const ga=ap(t,0,1.2);c.globalAlpha=ga;c.drawImage(garland(th),0,0);c.globalAlpha=1;
- petals(c,tf,10,th.pt);
- // الغزالة جاية من اليمين ماشية وبتمها الظرف
- const wk=ez(cl((t-.4)/2.4)),gx=lerp(1350,540,wk),bob=wk<1?Math.abs(Math.sin(tf*6))*16:0,sh=(t>3&&t<3.25)||(t>4.6&&t<4.8),
-  go=ez(cl((t-4.9)/1.1)),gw=lerp(760,520,go),gy=lerp(1780,1850,go);
- const em=t<4.9,ex=gx-80*gw/640+(gx-540)*0,ey=gy-bob-(280-150-20)*gw/200,eo=ez(cl((t-4.9)/1.1)),ew=lerp(72*gw/200,620,eo),ecx=lerp(gx-3*gw/200,540,eo),ecy=lerp(ey,880,eo);
+ petals(c,tf,10,th.pt);bflies(c,tf,5,th.bf,ga*(1-.85*ap(t,8.2,.8)));
+ // الغزالة (صورة حقيقية) جاية من الشمال ماشية وبتمها الظرف، وبعدين بتقعد بالزاوية تحت
+ const wk=ez(cl((t-.4)/2.6)),go=ez(cl((t-4.9)/1.3)),gw=lerp(680,330,go),gx=lerp(lerp(-420,540,wk),250,go),gy=lerp(1800,1900,go),bob=wk<1?Math.abs(Math.sin(tf*5.5))*14:Math.sin(tf*1.6)*2,
+  gh=gw*FAWN.height/(FAWN.width||1),mx=gx-gw/2+gw*.872,my=gy-bob-gh+gh*.385,tilt=wk<1?Math.sin(tf*5.5)*.025:Math.sin(tf*1.2)*.01;
+ const eo=ez(cl((t-4.9)/1.1)),ew=lerp(170,620,eo),ecx=lerp(mx-10,540,eo),ecy=lerp(my+ew*.66*.5+4,880,eo);
  const fo=ez(cl((t-6.4)/.7)),rise=ez(cl((t-7)/1)),grow=ez(cl((t-8)/1)),ea=1-ap(t,8,.9);
- if(t<4.9)spr(sh?'fawnEb':'fawnE',gx,gy-bob,gw);else spr('fawn',gx,gy-bob,gw,1-go*1.3);
- if(t>4.9){const E=miniEnv(ecx,ecy+ap(t,8,1)*900,ew,fo,ap(t,6,.5),th);if(ea>0){c.save();c.globalAlpha=ea;E.back();c.restore()}
+ if(FAWN.width){c.save();c.globalAlpha=.16;c.fillStyle='#5a2a35';c.beginPath();c.ellipse(gx,gy-6,gw*.46,gw*.05,0,0,7);c.fill();c.restore();
+  c.save();c.translate(gx,gy-bob);c.rotate(tilt);c.drawImage(FAWN,-gw/2,-gh,gw,gh);c.restore()}
+ const E=miniEnv(ecx,ecy+ap(t,8,1)*900,ew,fo,ap(t,6,.5),th);
+ if(t<4.9){c.save();c.translate(ecx,ecy-ew*.33);c.rotate(-.12+Math.sin(tf*5.5)*.04);c.translate(-ecx,-(ecy-ew*.33));E.back();E.front();c.restore()}
+ else{if(ea>0){c.save();c.globalAlpha=ea;E.back();c.restore()}
   if(t>6.8){const cw=lerp(ew*.9,820,grow),ch=lerp(ew*.62,1420,grow),cy0=lerp(lerp(E.y0+30,E.y0-ew*.45,rise),250,grow);c.save();if(grow<1){c.beginPath();c.rect(0,0,W,E.y0+E.h*.6+grow*2000);c.clip()}paperCard(c,W/2-cw/2,cy0,cw,ch,th);c.restore()}
   if(ea>0){c.save();c.globalAlpha=ea;E.front();c.restore()}if(t>6&&t<6.8)for(let i=0;i<16;i++){const R=rnd(i*7+2),a=R()*6.3,d=(t-6)*(200+R()*200);c.globalAlpha=1-(t-6)/.8;c.fillStyle=th.pt[i%3];c.beginPath();c.arc(ecx+Math.cos(a)*d,E.y0+E.h*.56+Math.sin(a)*d,4+R()*5,0,7);c.fill()}c.globalAlpha=1}
-
- spr('fawnL',540,1890,lerp(320,540,ap(t,5.4,.9)),ap(t,5.4,.9));
- bflies(c,tf,5,th.bf,ga*(1-.85*ap(t,8.2,.8)));
- if(t>8.6){drawEmblem(c,W/2,370,.72,(t-8.6)/1.4,cl((t-9)/1),th);cardText(t,9,{x:190,y:480,w:700,h:960},th)}};
+ // بعد ما يكبر الكرت، الغزالة بتنرسم قدّامه
+ if(t>8&&FAWN.width){c.save();c.translate(gx,gy-bob);c.rotate(tilt);c.drawImage(FAWN,-gw/2,-gh,gw,gh);c.restore()}
+ if(t>8.6){drawEmblem(c,W/2,370,.72,(t-8.6)/1.4,cl((t-9)/1),th);cardText(t,9,{x:190,y:480,w:700,h:900},th)}};
 // كيوبيد صغار بيفتحوا مخطوطة
 const rod=(x0,x1,y,th)=>{const g=c.createLinearGradient(0,y-16,0,y+16);g.addColorStop(0,th.foil[2]);g.addColorStop(.5,th.foil[1]);g.addColorStop(1,th.foil[0]);c.save();c.shadowColor='rgba(80,40,30,.3)';c.shadowBlur=14;c.shadowOffsetY=6;c.fillStyle=g;c.fillRect(x0,y-15,x1-x0,30);c.restore();
  c.save();c.beginPath();c.rect(x0,y-15,x1-x0,30);c.clip();c.fillStyle=th.rib[1];for(let px=x0-60;px<x1;px+=46){c.beginPath();c.moveTo(px,y+15);c.lineTo(px+20,y+15);c.lineTo(px+44,y-15);c.lineTo(px+24,y-15);c.fill()}c.restore();
@@ -989,7 +992,7 @@ $('img').onclick=()=>{recording=true;drawCard(CD());cv.toBlob(b=>{recording=fals
 /* ===== البداية ===== */
 (async()=>{let st={};try{st=JSON.parse(localStorage.getItem('kart-story'))||{}}catch(_){}
  const qk=P.get('d');const k0=TH[qk]?qk:P.get('o')==='r'?'r_key':P.get('o')==='w'?'w_arch':P.get('o')==='b'?'meadow':TH[st.K]?st.K:'moon';
- await Promise.all((EMBED?[k0]:Object.keys(TH)).filter(k=>ORN[k]).map(loadOrn).concat(Object.keys(SPR).map(loadSpr)));
+ await Promise.all((EMBED?[k0]:Object.keys(TH)).filter(k=>ORN[k]).map(loadOrn).concat(Object.keys(SPR).map(loadSpr),new Promise(r=>{FAWN.onload=FAWN.onerror=r;FAWN.src='../assets/r/fawn.webp'})));
  // لازم نحمّل الحروف العربية من كل خط (غوغل بيقسم الخط لأجزاء، وبدون هيك بينرسم الاسم بخط بديل أكبر وبتفوت الحروف ببعض)
  const AR='ابتثجحخدذرزسشصضطظعغفقكلمنهويةىءآأإؤئ ًٌٍَُِّ 0123456789 · ،';
  const fonts=['Lemonada','Marhey','El Messiri','Reem Kufi Fun','Reem Kufi','Aref Ruqaa','Amiri','Readex Pro'].flatMap(f=>[400,700].map(w=>document.fonts.load(`${w} 80px "${f}"`,AR).catch(()=>{}))).concat([document.fonts.load(`40px "Great Vibes"`,'ABCDEFGHIJKLMNOPQRSTUVWXYZ&Hello World')]);
