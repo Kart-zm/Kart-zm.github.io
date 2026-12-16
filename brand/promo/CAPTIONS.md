@@ -79,7 +79,7 @@
 | 13 | grad-tawjihi | vip-scroll |
 | 14 | wed-olive | vip-story |
 
-**تصاميم المولود الجديدة (baby-new) · 43 ث**
+**تصاميم المولود الجديدة (baby-new) · 46 ث**
 مقدمة ذهبية "أهلاً بالمولود"، بعدين Golden Crib وBunny Crown وWelcome Baby Girl وWelcome Baby Boy بتنفتح باسم المولود، وHello Baby VIP (اللقلق والّلفة)، و3 فيديوهات سينمائية، وبطاقة كرت.
 
 أهلاً بالمولود 👶✨

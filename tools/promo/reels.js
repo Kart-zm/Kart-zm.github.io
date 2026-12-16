@@ -122,7 +122,6 @@ R['baby-new']=async name=>{const segs=[],snd=[];let t=0;const push=(m,from,to)=>
  push(intro);
  const PO=[['baby-gold','Golden Crib','آدم','بكل فرح وامتنان لله، نعلن قدوم'],['baby-bunny','Bunny Crown','لين','أهلاً بأحلى أميرة'],['baby-girl','Welcome Baby Girl','جوري','نوّرت دنيانا'],['baby-boy','Welcome Baby Boy','يزن','الحمد لله على السلامة']];
  for(const [i,[k,n,nm,pre]] of PO.entries()){
-  // اللحظة الفاضية بين ما تختفي البطاقة وتطلع الدعوة بنقصّها (a = لحظة الكبسة)
   const m=await record({url:`${BASE}/${k}/?i=${NB({n:nm,p:pre,f:'أهل '+nm})}`,out:path.join(TMP,name+'-p'+i),init:OV,run:async(p,R)=>{
    await cap(p,n+'<small>بطاقة بتتحرك · باسم المولود</small>');await R.play(800);await tap(p,R,'#pcard');const a=R.t();await R.play(k==='baby-bunny'?8700:k==='baby-gold'?4200:2600);return {a}}});
   push(m)}
