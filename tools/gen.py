@@ -587,6 +587,21 @@ for key,name,desc,boxes,(mx,mt,mb),ink,acc in _WV:
       search=f'دعوة زفاف إلكترونية فيديو بصوت: {desc}، وبآخر الفيديو بينكتب على الكرت اسم العروسين والتاريخ والساعة والمكان.',
       cfg=dict(type='دعوة زفاف',groom='أحمد',bride='سارة',pre='يتشرّفون بدعوتكم لحضور حفل زفاف',date='2027-06-25T20:00',venue='فندق الرويال',address='عمّان',mapQuery='فندق الرويال عمان'),
       poster=dict(hide=['pre','h1'],fps=30,slots=[dict(f='card',x=kf[-1][1]/7.2,y=kf[-1][2]/12.8,w=round(w,2),h=round(h,2),s=5.4,c=ink,nc=acc,font='"Readex Pro",sans-serif',nf='"Aref Ruqaa",serif',kf=kf)]))
+
+# ===== فيديوهات أعياد ميلاد من تصميم صاحب كرت: بآخرها بتطلع الجملة واسم صاحب العيد =====
+_BV=[('bday-dino','Dino Party','bb','كريم','يتمّ عامه الرابع','ديناصور صغير بيجيب بالونات قوس قزح وبتنفتح الستارة على كيكة ملونة وقصاصات بتطير',362,363,(228,318),'#c2416b'),
+ ('bday-friends','Party Friends','bg','لين','تتمّ عامها الخامس','أرنب وقطة ودبدوب بيحضّروا حفلة ببالونات وكيكة قوس قزح وقصاصات ملونة',338,364,(222,310),'#d0457a'),
+ ('bday-bear','Teddy Cake','bb','آدم','يتمّ عامه الأول','دبدوب لطيف بيحمل كيكة بشمعة وبالونات ملونة وقصاصات',302,366,(280,385),'#2f6fc0')]
+for key,name,occ,nm,fam,desc,on,cx,(py,ny),acc in _BV:
+    pop=lambda f0,y:[[f0-1,cx,y,.6,.6,0],[f0+5,cx,y,1.08,1.08,1],[f0+9,cx,y,1,1,1],[410,cx,y,1,1,1]]
+    _P[key]=dict(occ=occ,title='دعوة عيد ميلاد',name=name,scheme='light',video=1,
+      pal=dict(bg='#f8f1e9',ink='#4a2a26',soft='#8a6f68',accent=acc,line='#efe2d6',env='#f6d7c3',env2='#f9e2d2',env3='#f1c9b0',seal='radial-gradient(circle at 40% 35%,#ffe08a,#f2a41c)'),
+      fonts='family=Lalezar&family=Readex+Pro:wght@300;400;600',ft='Lalezar,sans-serif',
+      search=f'دعوة عيد ميلاد إلكترونية فيديو بصوت: {desc}، وبآخر الفيديو بيطلع كل عام وانت بخير واسم صاحب العيد.',
+      cfg=dict(type='دعوة عيد ميلاد',name=nm,pre='كل عام وانت بخير!',families=fam,date='2027-04-23T17:00',venue='حديقة ومطعم الربيع',address='عمّان، خلدا',mapQuery='خلدا عمان',cdLabel='باقي على الحفلة'),
+      poster=dict(hide=['pre','h1'],fps=24,slots=[
+        dict(f='pre',x=cx/7.2,y=py/12.8,w=86,s=11.5,wt=400,c='#4a2a26',font='Lalezar,sans-serif',st='text-shadow:0 2px 0 #fff8,0 0 14px #fff9',kf=pop(on,py)),
+        dict(f='name',x=cx/7.2,y=ny/12.8,w=80,s=15,wt=400,c=acc,font='Lalezar,sans-serif',st='text-shadow:0 2px 0 #fff,0 0 16px #fffa',kf=pop(on+8,ny))]))
 _crop={}
 for key,P in _P.items():
     W,H=_psize(key);pal=P['pal']
