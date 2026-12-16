@@ -352,7 +352,7 @@ const cv=$('cv'),c=cv.getContext('2d');
 let K='moon';
 const val=id=>$(id).value.trim();
 const fmtDate=()=>{const d=val('dt');if(!d)return['',''];const[y,m,dd]=d.split('-').map(Number);const dt=new Date(y,m-1,dd);
- const a=new Intl.DateTimeFormat('ar-JO-u-nu-latn',{weekday:'long'}).format(dt)+' '+dd+' '+new Intl.DateTimeFormat('ar-JO-u-nu-latn',{month:'long'}).format(dt)+' '+y;
+ const a=new Intl.DateTimeFormat('ar-JO-u-nu-latn',{weekday:'long'}).format(dt)+' '+String(dd).padStart(2,'0')+'/'+String(m).padStart(2,'0')+'/'+y;
  return[a,'']};
 const wrap=(txt,max)=>{const tw=c.measureText(txt).width;if(tw>max)max=Math.min(max,tw/Math.ceil(tw/max)+60);const w=txt.split(' ');const L=[];let cur='';for(const x of w){const t=cur?cur+' '+x:x;if(c.measureText(t).width>max&&cur){L.push(cur);cur=x}else cur=t}if(cur)L.push(cur);return L};
 const T=(txt,y,font,color,k,dy=40)=>{if(!txt||k<=0)return;c.globalAlpha=k;c.font=font;c.fillStyle=color;c.fillText(txt,W/2,y+dy*(1-k));c.globalAlpha=1};
