@@ -303,7 +303,7 @@ const TH={
  r_scroll:{...MREV('wed'),label:'Royal Scroll',rev:'scroll',bg:['#145150','#051c1b'],paper:['#f6ebcf','#e3cf9f'],tas:'#0f4a47',ink:'#3b2a18',soft:'#7a6040',ink2:'#155a54',ink3:'#5fa79c',crest:'#b8955a',foil:['#a07a35','#ecd08c','#fff4d6'],line:'#b8955a',demo:['زيد','','آل العمري']},
  r_relief:{...MREV('men'),label:'Ivory Relief',rev:'relief',bg:['#f1ece5','#e6ddd1'],ink:'#3f3a36',soft:'#7d746b',ink2:'#4e463f',ink3:'#a39789',crest:'#a99d8f',foil:['#9c8f80','#d8cfc3','#fbf8f3'],line:'#a99d8f',demo:['زيد','سارة']},
  r_fawn:{...MREV('wed'),dur:19,label:'Little Gazelle',rev:'fawn',emb:'hearts2',bq:[[120,120,380],[540,40,360],[960,120,380],[110,1880,360],[980,1880,380]],rp:[['#fff0f3','#f6b8c8','#c9607e'],['#ffe4ea','#ee9cb2','#b84d6c'],['#ffffff','#f6dfe4','#d6a2b0']],lf:[['#b9c7a8','#7f9270'],['#cfd9c0','#93a685']],pt:['#f8c4d2','#ffffff','#f3a6bb'],bf:['#fff6dc','#f4e2a8'],env:['#fdeef2','#f7d3dd','#fff7f9','#e7a9b9'],wax:['#d6456a','#9e2546'],paper:['#fffdf6','#f7efdf'],bg:['#7d9a52','#3f5a2a'],ink:'#5a3640',soft:'#9a6f7a',ink2:'#c0577a',ink3:'#f3a9bd',crest:'#d993a8',foil:['#c08a5a','#ecc79a','#fff3e4'],line:'#d993a8',demo:['زيد','سارة']},
- r_kids:{...MREV('wed'),label:'Little Angels',rev:'kids',bq:[[90,1900,420],[990,1900,420],[540,1940,300]],rp:[['#fff3f5','#f7c6d2','#d68aa0'],['#ffffff','#f6e2e2','#d9b0b0'],['#fde6ea','#f2b3c2','#c07489']],lf:[['#c4cfb4','#8c9c7d'],['#d6dec8','#9daa8e']],pt:['#f8c9d4','#ffffff','#f6dfe4'],rib:['#fde1e8','#f2adbf','#cc7d93'],paper:['#fffaf3','#f8ead9'],bg:['#fdeee6','#efd6cf'],ink:'#4f3b33',soft:'#8f7466','ink2':'#b9607c',ink3:'#f0b6c5',crest:'#c9a46a',foil:['#a7813d','#e8cc8c','#fff6dc'],line:'#c9a46a',demo:['زيد','سارة']},
+ r_kids:{...MREV('wed'),label:'Little Angels',rev:'angels',pt:['#f8c9d4','#ffffff','#f6dfe4'],bg:['#f6e2cc','#e8cdb3'],ink:'#5a3e2b',soft:'#7d5a44',ink2:'#b0705a',ink3:'#e6b8a0',crest:'#c49a5a',foil:['#9a7234','#e4c47e','#fff2d2'],line:'#c49a5a',demo:['زيد','سارة']},
  rainbow:{...GIRL,top:'أهلاً بقوس قزحنا',label:'Rainbow',bg:['#ffeef5','#efedff'],ink:'#4d3f5e',soft:'#8c7fa0',foil:['#e46f9a','#f2a65a','#5fbfb2'],line:'#f0a3bd',ft:"'Reem Kufi Fun'",fx:'hearts',demo:['ميرا','بنت حسام وروان']}};
 const IMG={};
 const loadOrn=k=>new Promise(r=>{const [w,h,body]=ORN[k]();const s=`<svg xmlns="http://www.w3.org/2000/svg" width="${w*4}" height="${h*4}" viewBox="0 0 ${w} ${h}">${body}</svg>`;const im=new Image();im.onload=()=>{IMG[k]=im;r()};im.onerror=()=>r();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)});
@@ -613,7 +613,7 @@ const SPR={lamb:[150,110,`<ellipse cx="80" cy="96" rx="44" ry="6" fill="#000" op
   ${sh?`<path d="M78 98 Q85 104 92 98 M108 98 Q115 104 122 98" stroke="#3b2618" stroke-width="2.8" fill="none" stroke-linecap="round"/>`:`<ellipse cx="85" cy="97" rx="6.5" ry="8" fill="#3b2618"/><ellipse cx="115" cy="97" rx="6.5" ry="8" fill="#3b2618"/><circle cx="87" cy="94" r="2.6" fill="#fff"/><circle cx="117" cy="94" r="2.6" fill="#fff"/>`}
   <ellipse cx="74" cy="110" rx="8" ry="5" fill="#f59cae" opacity=".5"/><ellipse cx="126" cy="110" rx="8" ry="5" fill="#f59cae" opacity=".5"/><path d="M99 104 q2 3 0 5" stroke="#d99a83" stroke-width="1.8" fill="none"/><path d="M93 115 Q100 121 107 115" stroke="#c4656d" stroke-width="2.4" fill="none" stroke-linecap="round"/>
   ${girl?`<g transform="translate(100 0)">${crown(56,0)}</g>`:`<g>${[[-34,70,-60],[-22,56,-30],[-6,50,0],[10,50,0],[26,56,30],[38,70,60]].map(([x,y,a])=>lf(100+x,y,8,a+90,'#a9bf8f')).join('')}${[[-28,62],[0,46],[28,62]].map(([x,y])=>`<circle cx="${100+x}" cy="${y}" r="4" fill="#fff"/><circle cx="${100+x}" cy="${y}" r="1.6" fill="#f2c94c"/>`).join('')}</g>`}`};
- Object.assign(SPR,{kidG:[200,262,kid(1,0),4],kidB:[200,262,kid(0,0),4]})})();
+ })();
 
 const SIM={};const loadSpr=k=>new Promise(r=>{const[w,h,b,ps=3]=SPR[k];const im=new Image();im.onload=()=>{SIM[k]=im;r()};im.onerror=r;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w*ps}" height="${h*ps}" viewBox="0 0 ${w} ${h}">${b}</svg>`)});
 const sun=(x,th,tf)=>{const sx=930,sy=150;x.save();x.globalCompositeOperation='screen';
@@ -886,6 +886,38 @@ REV.kids=(t,tf,th)=>{c.drawImage(dreamBg(th),0,0);c.drawImage(garland(th),0,0);p
  // الولد (تحت)
  spr('kidB',bx,by-(un<1?fw*6:fw*3)+(262-172)*kw/200,kw);
  if(t>4.3)cardText(t,4.6,{x:250,y:420,w:580,h:1000},th)};
+// ملائكة صغار (صورة من تصميم الزبون): حركة راس وجناحات خفيفة، مويه النافورة بتلمع، وكلام العرس بينكتب عالمخطوطة
+const ANG=new Image();
+const AW=(x)=>x*1.25-100,AH=y=>y*1.25;
+const ARG={},argn=(x0,y0,w,h)=>{const k=x0+'_'+y0;if(ARG[k])return ARG[k];const o=document.createElement('canvas');o.width=w;o.height=h;const x=o.getContext('2d');x.drawImage(ANG,x0,y0,w,h,0,0,w,h);x.globalCompositeOperation='destination-in';const f=36;
+ const gx=x.createLinearGradient(0,0,w,0);gx.addColorStop(0,'rgba(0,0,0,0)');gx.addColorStop(f/w,'#000');gx.addColorStop(1-f/w,'#000');gx.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gx;x.fillRect(0,0,w,h);
+ const gy=x.createLinearGradient(0,0,0,h);gy.addColorStop(0,'rgba(0,0,0,0)');gy.addColorStop(f/h,'#000');gy.addColorStop(1-f/h,'#000');gy.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gy;x.fillRect(0,0,w,h);return ARG[k]=o};
+const swayH=(x0,y0,w,h,amp,prof)=>{const R=argn(x0,y0,w,h);for(let y=0;y<h;y+=3){const d=amp*prof(y/h);c.drawImage(R,0,y,w,3,AW(x0+d),AH(y0+y),w*1.25,3*1.25+.8)}};
+const swayV=(x0,y0,w,h,amp,prof)=>{const R=argn(x0,y0,w,h);for(let x=0;x<w;x+=3){const d=amp*prof(x/w);c.drawImage(R,x,0,3,h,AW(x0+x),AH(y0+d),3*1.25+.8,h*1.25)}};
+const bell=(k,top)=>k<top?Math.sin(k/top*Math.PI/2)**2:Math.pow(1-(k-top)/(1-top),1.3);
+REV.angels=(t,tf,th)=>{const zi=lerp(1.12,1,ez(cl(t/3))),pu=ez(cl((t-3)/3.2)),z=zi*lerp(1,1.3,pu)+Math.sin(tf*.25)*.006,fx=lerp(540,500,pu),fy=lerp(960,1000,pu);
+ c.fillStyle='#f3dcc4';c.fillRect(0,0,W,H);c.save();c.translate(W/2,H/2);c.scale(z,z);c.translate(-fx,-fy);
+ if(ANG.width){c.drawImage(ANG,-100,0,1280,1920);
+  // راس البنت والولد بيتمايلوا، والجناحات بترفرف
+  swayH(50,120,390,370,5*Math.sin(tf*1.25),k=>bell(k,.24));
+  swayH(695,540,320,340,4.5*Math.sin(tf*1.1+1.7),k=>bell(k,.24));
+  const fl=Math.sin(tf*2.6);swayV(0,380,200,290,-7*fl,k=>bell(1-k,.25));swayV(920,760,104,250,7*Math.sin(tf*2.6+1),k=>bell(k,.3))}
+ // لمعة مويه النافورة والبركة
+ c.save();c.globalCompositeOperation='lighter';for(let i=0;i<40;i++){const R=rnd(i*31+7),x=AW(850+R()*170),y0=AH(300+R()*140),L=AH(80+R()*240),p=((tf*(.5+R()*.6)+R())%1);c.globalAlpha=.35*Math.sin(p*Math.PI);c.fillStyle='#fffdf2';c.fillRect(x,y0+p*L,2.2,18)}
+ for(let i=0;i<26;i++){const R=rnd(i*17+3),x=AW(690+R()*330),y=AH(570+R()*130),k=Math.max(0,Math.sin(tf*(1.2+R()*2)+i*1.7));if(k<.2)continue;c.globalAlpha=k*.55;c.fillStyle='#fff6dc';c.fillRect(x-14*k,y,28*k,2.4)}
+ const ch=.5+.25*Math.sin(tf*3.1)+.1*Math.sin(tf*7.3),cg=c.createRadialGradient(AW(820),AH(250),0,AW(820),AH(250),120);cg.addColorStop(0,`rgba(255,226,160,${.4*ch})`);cg.addColorStop(1,'rgba(255,226,160,0)');c.globalAlpha=1;c.fillStyle=cg;c.fillRect(AW(820)-120,AH(250)-120,240,240);c.restore();
+ // ضو دافي عالمخطوطة لما يبلش الكلام
+ const gl=ap(t,5.2,1)*(1-.6*ap(t,7,2));if(gl>0){const g=c.createRadialGradient(475,1010,0,475,1010,330);g.addColorStop(0,`rgba(255,248,225,${.55*gl})`);g.addColorStop(1,'rgba(255,248,225,0)');c.fillStyle=g;c.fillRect(145,680,660,660)}
+ // نص الدعوة على الورقة
+ c.save();c.translate(475-W/2,0);const n1=val('name')||'—',n2=val('name2'),pre=val('pre'),[d1]=fmtDate(),tm=fmtTime(),info=[[d1,tm].filter(Boolean).join(' · '),val('venue')].filter(Boolean);
+ c.font=`700 34px Amiri,serif`;const pl=pre?wrap(pre,470).length:0;let y=850+(352-(pl*44+12+124+info.length*38))/2;
+ if(pre){words(pre,y+pl*22,`700 34px Amiri,serif`,th.soft,t,5.6,6.5,470,44);y+=pl*44+12}
+ const nk=cl((t-6.7)/1.6);if(nk>0){c.save();c.font=`700 ${n2?92:110}px 'Aref Ruqaa',serif`;const s=n2?`${n1}  ‎&‎  ${n2}`:n1;let fs=n2?92:110;while(c.measureText(s).width>470&&fs>40){fs-=4;c.font=`700 ${fs}px 'Aref Ruqaa',serif`}
+  const wd=c.measureText(s).width,g=c.createLinearGradient(W/2-wd/2,y,W/2+wd/2,y+100);g.addColorStop(0,th.foil[0]);g.addColorStop(.45,th.ink2);g.addColorStop(1,th.foil[0]);
+  c.beginPath();c.rect(W/2+wd/2+10-(wd+20)*ez(nk),y-10,(wd+20)*ez(nk),130);c.clip();c.fillStyle=g;c.shadowColor='rgba(255,255,255,.7)';c.shadowBlur=6;c.fillText(s,W/2,y+58);c.restore()}y+=124;
+ info.forEach((s2,i)=>T(s2,y+19+i*38,`400 26px 'Readex Pro',sans-serif`,th.soft,ap(t,8.6+i*.35),10));c.restore();
+ c.restore();petals(c,tf,14,th.pt);dustL(c,tf,26,'#fff1c8',.75);
+ const wi=1-ap(t,0,1.3);if(wi>0){c.fillStyle=`rgba(255,248,236,${wi})`;c.fillRect(0,0,W,H)}};
 function drawRev(t,tf,th){c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.direction='rtl';c.textAlign='center';c.textBaseline='middle';REV[th.rev](t,tf,th);c.globalAlpha=1;c.direction='rtl';c.textAlign='center';
  if($('wm').checked){c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=6;T('صُمّم بـ كرت · kart-zm.github.io',1895,`400 26px 'Readex Pro',sans-serif`,'rgba(255,255,255,.95)',ap(t,th.dur-3)*.9,0);c.shadowColor='transparent';c.shadowBlur=0}}
 
@@ -923,7 +955,7 @@ $('sx').onclick=()=>{if(SONG)URL.revokeObjectURL(SONG.url);SONG=null;$('song').v
 const thumbs=$('th');
 thumbs.innerHTML=Object.entries(TH).map(([k,o])=>`<button type="button" data-k="${k}"><canvas width="216" height="336"></canvas><span>${o.label}</span></button>`).join('');
 const drawThumb=k=>{const b=thumbs.querySelector(`[data-k="${k}"] canvas`),x=b.getContext('2d'),th=TH[k];
- if(th.occ==='r'){const im=new Image();im.onload=()=>x.drawImage(im,0,(im.height-im.width*336/216)/2,im.width,im.width*336/216,0,0,216,336);im.src='../assets/posters/'+k+'.jpg?v=6';return}if(th.layout==='mono'){x.drawImage(scene(k,1),0,56,216,336,0,0,216,336);x.direction='rtl';x.textAlign='center';x.textBaseline='middle';x.font=`700 46px ${th.ft}`;x.fillStyle=th.ink2;if(th.occ){x.font=`700 34px ${th.ft}`;x.fillText(th.demo[0]+' و '+th.demo[1],108,110)}else x.fillText(th.demo[0],108,110);return}const g=x.createLinearGradient(0,0,0,336);g.addColorStop(0,th.bg[0]);g.addColorStop(1,th.bg[1]);x.fillStyle=g;x.fillRect(0,0,216,336);
+ if(th.occ==='r'){const im=new Image();im.onload=()=>x.drawImage(im,0,(im.height-im.width*336/216)/2,im.width,im.width*336/216,0,0,216,336);im.src='../assets/posters/'+k+'.jpg?v=7';return}if(th.layout==='mono'){x.drawImage(scene(k,1),0,56,216,336,0,0,216,336);x.direction='rtl';x.textAlign='center';x.textBaseline='middle';x.font=`700 46px ${th.ft}`;x.fillStyle=th.ink2;if(th.occ){x.font=`700 34px ${th.ft}`;x.fillText(th.demo[0]+' و '+th.demo[1],108,110)}else x.fillText(th.demo[0],108,110);return}const g=x.createLinearGradient(0,0,0,336);g.addColorStop(0,th.bg[0]);g.addColorStop(1,th.bg[1]);x.fillStyle=g;x.fillRect(0,0,216,336);
  if(IMG[k]){const w=150,h=w*IMG[k].height/IMG[k].width;x.drawImage(IMG[k],33,90-h/2+10,w,h)}x.direction='rtl';x.textAlign='center';x.font=`700 ${Math.round(40*(th.fz||1))}px ${th.ft}`;x.fillStyle=th.foil[1];x.fillText(th.demo[0],108,215)};
 const OCC=()=>TH[K].occ||'b',OC=k=>TH[k].occ||'b';
 const demoFill=th=>{$('name').value=th.demo[0];if(th.occ==='r'){$('kind').value=th.kind;const q=KIND[th.kind];$('pre').value=q.pre;$('top').value=q.top;$('dua').value=q.cl}if(th.occ){$('name2').value=th.demo[1];$('sub').value=th.demo[2]||'';if(!$('tm').value)$('tm').value='20:00';if(!$('venue').value)$('venue').value='قاعة الأفراح · عمّان'}else{$('name2').value='';$('sub').value=th.demo[1]}$('ini').value=''};
@@ -992,7 +1024,7 @@ $('img').onclick=()=>{recording=true;drawCard(CD());cv.toBlob(b=>{recording=fals
 /* ===== البداية ===== */
 (async()=>{let st={};try{st=JSON.parse(localStorage.getItem('kart-story'))||{}}catch(_){}
  const qk=P.get('d');const k0=TH[qk]?qk:P.get('o')==='r'?'r_key':P.get('o')==='w'?'w_arch':P.get('o')==='b'?'meadow':TH[st.K]?st.K:'moon';
- await Promise.all((EMBED?[k0]:Object.keys(TH)).filter(k=>ORN[k]).map(loadOrn).concat(Object.keys(SPR).map(loadSpr),new Promise(r=>{FAWN.onload=FAWN.onerror=r;FAWN.src='../assets/r/fawn.webp'}),new Promise(r=>{FOREST.onload=FOREST.onerror=r;FOREST.src='../assets/r/forest.jpg'})));
+ await Promise.all((EMBED?[k0]:Object.keys(TH)).filter(k=>ORN[k]).map(loadOrn).concat(Object.keys(SPR).map(loadSpr),new Promise(r=>{FAWN.onload=FAWN.onerror=r;FAWN.src='../assets/r/fawn.webp'}),new Promise(r=>{FOREST.onload=FOREST.onerror=r;FOREST.src='../assets/r/forest.jpg'}),new Promise(r=>{ANG.onload=ANG.onerror=r;ANG.src='../assets/r/angels.jpg'})));
  // لازم نحمّل الحروف العربية من كل خط (غوغل بيقسم الخط لأجزاء، وبدون هيك بينرسم الاسم بخط بديل أكبر وبتفوت الحروف ببعض)
  const AR='ابتثجحخدذرزسشصضطظعغفقكلمنهويةىءآأإؤئ ًٌٍَُِّ 0123456789 · ،';
  const fonts=['Lemonada','Marhey','El Messiri','Reem Kufi Fun','Reem Kufi','Aref Ruqaa','Amiri','Readex Pro'].flatMap(f=>[400,700].map(w=>document.fonts.load(`${w} 80px "${f}"`,AR).catch(()=>{}))).concat([document.fonts.load(`40px "Great Vibes"`,'ABCDEFGHIJKLMNOPQRSTUVWXYZ&Hello World')]);

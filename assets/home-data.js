@@ -22,13 +22,13 @@ window.KD=(()=>{
   ['فيديو المولود + صورة',15,['كل ما في فيديو المولود','صورة بنفس التصميم للبروفايل والحالة'],0]];
  // كل تصميم: d=المجلد، n=الاسم، s=الوصف، h=رابط المعاينة، v=تفاعلي VIP، href=لما تكبس عليه
  const mk=([d,n,s,h='#open',v])=>({d,n,s,src:R+d+'/'+h,href:R+d+'/',v:!!v});
- const designs7=[['r_fawn','Little Gazelle','غزالة بالغابة بتجيب الظرف بتمها · عرس'],['r_kids','Little Angels','ولدين بجناحات بيفتحوا المخطوطة · عرس'],['r_key','Golden Key','مفتاح ذهبي بيفتح القفل · تخرّج'],['r_doors','Palace Doors','بوابة قصر بتنفتح على الورد · عرس'],['r_blush','Blush Doors','باب وردي بفيونكة · استقبال مولودة'],['r_env','Wax Seal','ظرف عنابي بختم شمع · خطوبة'],['r_scroll','Royal Scroll','مخطوطة ملكية بتنفرد · عرس'],['r_relief','Ivory Relief','قوس ورد بارز بيبان مع الضو · دعوة رجالية']];
+ const designs7=[['r_fawn','Little Gazelle','غزالة بالغابة بتجيب الظرف بتمها · عرس'],['r_kids','Little Angels','ملائكة صغار ماسكين المخطوطة بقصر ونافورة · عرس'],['r_key','Golden Key','مفتاح ذهبي بيفتح القفل · تخرّج'],['r_doors','Palace Doors','بوابة قصر بتنفتح على الورد · عرس'],['r_blush','Blush Doors','باب وردي بفيونكة · استقبال مولودة'],['r_env','Wax Seal','ظرف عنابي بختم شمع · خطوبة'],['r_scroll','Royal Scroll','مخطوطة ملكية بتنفرد · عرس'],['r_relief','Ivory Relief','قوس ورد بارز بيبان مع الضو · دعوة رجالية']];
  const cats=[
-  {id:'luxe',e:'✨',t:'دعوات فخمة',sub:'فيديوهات دعوة بحركة سينمائية: مفتاح وقفل، بوابات، ظرف بختم شمع، مخطوطة. لأي مناسبة.',items:designs7.map(([k,n,s])=>({d:'story',n,s,img:R+'assets/posters/'+k+'.jpg?v=6',href:R+'story/?view=1&d='+k,v:false}))},
-  {id:'weddings',e:'💍',t:'أعراس وخطوبات',sub:'كل دعوة بتوصل ضيوفكم بظرف مختوم بينفتح بلمسة.',items:designs.map(mk).concat(designs6.map(([k,n,s])=>({d:'story',n,s,img:R+'assets/posters/'+k+'.jpg?v=6',href:R+'story/?view=1&d='+k,v:false})))},
+  {id:'luxe',e:'✨',t:'دعوات فخمة',sub:'فيديوهات دعوة بحركة سينمائية: مفتاح وقفل، بوابات، ظرف بختم شمع، مخطوطة. لأي مناسبة.',items:designs7.map(([k,n,s])=>({d:'story',n,s,img:R+'assets/posters/'+k+'.jpg?v=7',href:R+'story/?view=1&d='+k,v:false}))},
+  {id:'weddings',e:'💍',t:'أعراس وخطوبات',sub:'كل دعوة بتوصل ضيوفكم بظرف مختوم بينفتح بلمسة.',items:designs.map(mk).concat(designs6.map(([k,n,s])=>({d:'story',n,s,img:R+'assets/posters/'+k+'.jpg?v=7',href:R+'story/?view=1&d='+k,v:false})))},
   {id:'birthdays',e:'🎂',t:'أعياد ميلاد',sub:'من أول شمعة لعيد الميلاد الثلاثين، لكل عمر تصميمه.',items:designs2.map(mk)},
   {id:'grad',e:'🎓',t:'تخرّج',sub:'التوجيهي والجامعة والماجستير، فرحة النجاح بدعوة تليق فيها.',items:designs3.map(mk)},
-  {id:'newborn',e:'👶',t:'مولود',sub:'دعوة استقبال تفاعلية VIP، وفيديو ستوري جاهز باسم المولود ويوم ولادته ودعاء.',items:[mk(['lab/baby','Hello Baby','اللقلق بيوصّل اللفّة وبتنفتح','#open',1])].concat(designs5.map(([k,n,s])=>({d:'story',n,s,img:R+'assets/posters/'+k+'.jpg?v=6',href:R+'story/?view=1&d='+k,v:false})))},
+  {id:'newborn',e:'👶',t:'مولود',sub:'دعوة استقبال تفاعلية VIP، وفيديو ستوري جاهز باسم المولود ويوم ولادته ودعاء.',items:[mk(['lab/baby','Hello Baby','اللقلق بيوصّل اللفّة وبتنفتح','#open',1])].concat(designs5.map(([k,n,s])=>({d:'story',n,s,img:R+'assets/posters/'+k+'.jpg?v=7',href:R+'story/?view=1&d='+k,v:false})))},
   {id:'reveal',e:'🎈',t:'كشف جنس',sub:'ولد ولا بنت؟ الضيوف بيتوقّعوا وبيفجّروا البالون.',items:[{d:'reveal',n:'Gender Reveal',s:'ولد ولا بنت؟',src:R+'reveal/?embed=1',href:R+'reveal/',v:false}]}];
  const wa=(t='مرحبا، بدي أطلب دعوة من كرت')=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
  // تلفون فيه التصميم الحقيقي (iframe بعرض 400 بيتصغّر على قد الإطار)
