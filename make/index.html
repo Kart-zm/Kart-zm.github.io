@@ -88,7 +88,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
    <label>التصميم<select id="s"></select></label>
    <label>المناسبة<select id="occ"></select></label>
   </div>
-  <label>الباقة<select id="pl"><option value="1">الأساسية · 10</option><option value="2">المميزة · 15</option><option value="3">الملكية · 25</option><option value="4">التفاعلية · 35</option></select></label>
+  <label>الباقة<select id="pl"><option value="3" selected>كل الميزات</option><option value="4">تصميم تفاعلي (VIP) · كل الميزات</option></select></label>
   <div class="row"><label>شاشة البداية<select id="opn"><option value="">الظرف</option><option value="scratch">اكشط الذهب ✨</option><option value="ribbon">شريطة حرير 🎀</option></select></label><label>رابط معاينة للزبون<select id="pvc"><option value="">لا، دعوة كاملة</option><option value="1">معاينة 48 ساعة (عليها علامة)</option></select></label></div>
   <label>عنوان الظرف (نوع الدعوة)<input id="k"></label>
   <label>الجملة الافتتاحية<textarea id="p" rows="2"></textarea></label>
@@ -124,11 +124,11 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
   <label>رقم واتساب الزبون <small>(ردود تأكيد الحضور بتوصله هو)</small><input id="w" dir="ltr" inputmode="tel" placeholder="07XXXXXXXX"></label>
  </div>
 
- <div class="card prem"><h2><i>5</i>الصورة والموسيقى <small class="tagp">المميزة وفوق</small></h2>
+ <div class="card prem"><h2><i>5</i>الصورة والموسيقى</h2>
   <p class="srv note hide" style="margin:0 0 10px">⚠️ لازم تركّب خادم كرت أول (الخطوات بملف المتابعة)، وتكتب كلمة السر تحت بـ "إعدادات كرت".</p>
   <div class="phbox"><label>صورة العرسان أو صاحب المناسبة <small>(اختياري)</small><input type="file" id="phF" accept="image/*"></label>
   <div class="upl"><span id="phS"></span><button class="b o s hide" type="button" id="phX">شيل الصورة</button></div></div>
-  <label class="capbox">عدد الأسماء بالدعوة باسم الشخص <small>(بالمميزة: 80، وبتقدر تزيده حسب الاتفاق)</small><input id="x" type="number" min="1" inputmode="numeric" value="80"></label>
+  <label class="capbox">عدد الأسماء بالدعوة باسم الشخص <small>(80 افتراضياً)</small><input id="x" type="number" min="1" inputmode="numeric" value="80"></label>
   <label>الموسيقى<select id="mu"><option value="">بدون موسيقى</option><option value="bday">لحن عيد ميلاد شرقي فرحان 🥁</option><option value="hb">Happy Birthday بالبيانو 🎂</option><option value="box">لحن كرت الهادئ (علبة موسيقى)</option><option value="file">أغنية من الزبون (ملف MP3)</option></select></label>
   <label class="muf hide">ملف الأغنية <small>(MP3، أقل من 10 ميغا)</small><input type="file" id="muF" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg"></label>
   <div class="upl"><span id="muS"></span></div>
@@ -158,7 +158,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
   <div id="gbox" class="hide"><h2 style="margin-top:16px">صفحة الردود <small class="tagp">لكل الباقات</small></h2>
    <div class="out" id="glink">…</div>
    <div class="btns"><button class="b o" id="cpg">انسخ</button><a class="b o" id="opg" target="_blank">افتح</a></div>
-   <p class="note">للزبون بس: فيها مين أكّد ومين اعتذر وعدد الأشخاص (وصور الألبوم بالملكية).</p></div>
+   <p class="note">للزبون بس: فيها مين أكّد ومين اعتذر وعدد الأشخاص (وصور الألبوم).</p></div>
  </div>
 </div>
 </div>
@@ -234,7 +234,7 @@ const fill=(s,o)=>{drawSel(gOf(s),s);const occ=Object.keys(OCC).find(k=>OCC[k][1
  const [d,t]=(o.d||'').split('T');$('dt').value=d||'';$('tm').value=t||'';
  for(const[id,k]of[['sa','sa'],['sb','sb'],['sc','sc'],['sd','sd'],['k','k'],['p','p'],['g','g'],['b','b'],['n','n'],['f2','f'],['v','v'],['a','a'],['m','m'],['q','q'],['r','r'],['c','c'],['y','y']])$(id).value=o[k]||'';
  $('w').value=o.w?('0'+o.w.replace(/^962/,'')):'';
- $('pl').value=o.l||1;$('x').value=o.x||80;ST.e=o.e||'';ST.og=o.og||'';ogSig=o.og?sigOf(s,o):'';ST.ph=o.ph||'';ST.mu=o.mu||'';$('opn').value=o.op||'';$('en').value=o.en||'';$('ln').value=o.ln||'';$('shv').checked=!o.hv;$('shr').checked=!o.hr;ST.pv=o.pv||0;$('pvc').value=o.pv?'1':'';$('mu').value=!ST.mu||ST.mu==='0'?'':['box','bday','hb'].includes(ST.mu)?ST.mu:'file';if(ST.mu==='0')ST.mu='';showPh();showMu();planUI();layout()};
+ $('pl').value=o.l>=4?'4':'3';$('x').value=o.x||80;ST.e=o.e||'';ST.og=o.og||'';ogSig=o.og?sigOf(s,o):'';ST.ph=o.ph||'';ST.mu=o.mu||'';$('opn').value=o.op||'';$('en').value=o.en||'';$('ln').value=o.ln||'';$('shv').checked=!o.hv;$('shr').checked=!o.hr;ST.pv=o.pv||0;$('pvc').value=o.pv?'1':'';$('mu').value=!ST.mu||ST.mu==='0'?'':['box','bday','hb'].includes(ST.mu)?ST.mu:'file';if(ST.mu==='0')ST.mu='';showPh();showMu();planUI();layout()};
 
 let t,last='';
 const upd=()=>{clearTimeout(t);t=setTimeout(async()=>{const s=$('s').value,o=data(),i=await pack(o),L=invite(s,i),S=sendPage(s,i);
