@@ -1,10 +1,11 @@
 /* كرت — محرّك الدعوة. كل صفحة دعوة بتعرّف window.INVITE وبعدين بتحمّل هاد الملف */
 {
  /* معلومات الزبون بتيجي من الرابط (?i=...) وبتغطي على المعلومات التجريبية */
- const KEYS={k:'type',p:'pre',g:'groom',b:'bride',n:'name',f:'families',d:'date',v:'venue',a:'address',m:'map',q:'quote',r:'quoteBy',w:'wa',c:'cdLabel',y:'age',l:'plan',e:'event',ph:'photo',mu:'music',md:'mode'};
+ const KEYS={k:'type',p:'pre',g:'groom',b:'bride',n:'name',f:'families',d:'date',v:'venue',a:'address',m:'map',q:'quote',r:'quoteBy',w:'wa',c:'cdLabel',y:'age',l:'plan',e:'event',ph:'photo',mu:'music',md:'mode',pv:'preview',op:'opening'};
  const fromB64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
  const unpack=async s=>{let u=fromB64(s.slice(1));if(s[0]==='z')u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());return JSON.parse(new TextDecoder().decode(u))};
  const run=C=>{
+ if(C.preview&&Date.now()>C.preview){document.body.className='';document.getElementById('app').innerHTML=`<div class="pvx"><p class="foil">كرت</p><h1>انتهت مدة المعاينة</h1><p>هاي كانت دعوة تجريبية لمدة 48 ساعة. لتفعيلها بشكل دائم وبدون علامة، تواصلوا معنا.</p><a class="btn" href="https://wa.me/962793300700?text=${encodeURIComponent('مرحبا، بدي أفعّل دعوتي: '+location.href)}" target="_blank" rel="noopener">تواصل مع كرت على واتساب</a></div>`;return}
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const [dPart,tPart='19:00']=(C.date||'2027-06-25T19:30').split('T');
  const [Y,M,D]=dPart.split('-').map(Number),[h,mi]=tPart.split(':').map(Number);
@@ -17,7 +18,7 @@
  const who=single?C.name:`${C.groom} و ${C.bride}`;
  const initials=C.initials||(single?C.name[0]:((C.groom||' ')[0]+'·'+(C.bride||' ')[0]));
  const album=!!(C.event&&C.plan>=3&&window.kartCall&&KART_API),party=new Date()>=new Date(when-12*3600e3);
- const B=C.mode==='birth';
+ const B=C.mode==='birth',SCR=C.opening==='scratch',PV=!!C.preview;
  const map=C.map||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.mapQuery||C.address||''));
 
  if(!C.demo)document.title=`${C.type||'دعوة'} · ${who}`;
@@ -25,7 +26,8 @@
  app.innerHTML=`
  <div class="stage" id="stage">
   ${to?`<p class="to">إلى<b>${esc(to)}</b></p>`:`<p class="to">${esc(C.type||'دعوة')}<b>${esc(who)}</b></p>`}
-  <button class="env" id="env" aria-label="افتح الدعوة">
+  ${SCR?`<div class="scr" id="scr"><div class="scr-in"><small>${esc(C.type||'دعوة')}</small><b class="foil">${esc(who)}</b><span>${fmt({day:'numeric',month:'long',year:'numeric'})}</span></div><canvas id="scC" aria-label="اكشط لفتح الدعوة"></canvas></div>
+  <p class="hint"><i></i>اكشط الذهب بإصبعك ✨</p>`:`<button class="env" id="env" aria-label="افتح الدعوة">
    <span class="e-back"></span>
    <span class="e-letter"><span class="foil">${esc(who)}</span></span>
    <span class="e-front"></span>
@@ -33,8 +35,9 @@
    <span class="e-flap"></span>
    <span class="e-seal"><span>${esc(C.seal||initials)}</span></span>
   </button>
-  <p class="hint"><i></i>${esc(C.hint||'اضغط لفتح الدعوة')}</p>
+  <p class="hint"><i></i>${esc(C.hint||'اضغط لفتح الدعوة')}</p>`}
  </div>
+ ${C.preview?`<div class="pvw">معاينة فقط · <b>كرت</b><small id="pvh"></small></div><div class="pvm" aria-hidden="true"></div>`:''}
  <main id="inv">
   <header>
    ${C.photo&&window.kartImg?`<div class="photo rv"><img src="${esc(kartImg(C.photo))}" alt="" referrerpolicy="no-referrer"></div>`:C.ornament?`<div class="rv">${C.ornament}</div>`:''}
@@ -105,15 +108,16 @@
  if(location.hash==='#open'){stage.remove();reveal()}
  else{
   document.body.classList.add('locked');
-  env.addEventListener('click',()=>{
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go=d=>{setTimeout(()=>{stage.classList.add('gone');document.body.classList.remove('locked');scrollTo(0,0);reveal()},still?100:d);setTimeout(()=>stage.remove(),still?1000:d+1000)};
+  if(SCR)scratch($('scC'),()=>music.start(),()=>go(900));
+  else env.addEventListener('click',()=>{
    if(env.classList.contains('open'))return;
    env.classList.add('open');
-   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-   music.start();
-   setTimeout(()=>{stage.classList.add('gone');document.body.classList.remove('locked');scrollTo(0,0);reveal()},still?100:1900);
-   setTimeout(()=>stage.remove(),still?1000:2900);
+   music.start();go(1900);
   });
  }
+ if(PV){const u=()=>{const m=Math.max(0,C.preview-Date.now()),h=Math.floor(m/3600e3),mn=Math.floor(m%3600e3/60e3);$('pvh').textContent=` · باقي ${h}س ${mn}د`;if(!m)location.reload()};u();setInterval(u,30000)}
 
  const tick=()=>{let s=Math.max(0,Math.floor((B?new Date()-when:when-new Date())/1000));
   $('dd').textContent=Math.floor(s/86400);s%=86400;
@@ -143,13 +147,33 @@
   p.textContent=yes?(n==1?'تم تسجيل حضور شخص واحد.':n==2?'تم تسجيل حضور شخصين.':`تم تسجيل حضور ${n} أشخاص.`):'تم تسجيل اعتذارك.';
   ok.append(t,p);
   const song=yes&&$('song')?$('song').value.trim():'';
-  if(C.event&&window.kartCall&&KART_API)kartCall({a:'rsvp',e:C.event,n:name,s:yes?'yes':'no',c:yes?n:0,m:song?'🎵 '+song:''}).catch(()=>{});
+  if(PV){p.textContent='هاي دعوة معاينة: الرد ما بينحفظ لحد ما تتفعّل الدعوة.';ok.classList.add('on');$('f').style.display='none';return}
+  const tk=yes&&C.event?{c:Math.random().toString(36).slice(2,8),n:name,k:n}:null;
+  if(C.event&&window.kartCall&&KART_API)kartCall({a:'rsvp',e:C.event,n:name,s:yes?'yes':'no',c:yes?n:0,m:[song?'🎵 '+song:'',tk?'#T:'+tk.c:''].filter(Boolean).join(' ')}).catch(()=>{});
+  try{if(C.event)tk?localStorage.setItem('kart-tk-'+C.event,JSON.stringify(tk)):localStorage.removeItem('kart-tk-'+C.event)}catch(_){}
+  if(tk)ticket(ok,tk);
   // الرد بينحفظ بصفحة الردود؛ زر الواتساب بس للدعوات اللي ما إلها صفحة ردود
   if(C.wa&&!C.event){const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';
    a.href='https://wa.me/'+C.wa+'?text='+encodeURIComponent((yes?'تأكيد حضور: ':'اعتذار: ')+name+(yes?' — عدد الأشخاص: '+n:'')+(song?'\n🎵 بدي أسمع: '+song:''));
    a.textContent='أرسل الرد على واتساب';ok.append(a)}
   ok.classList.add('on');$('f').style.display='none'});
+ let sv=null;try{sv=C.event&&!PV&&JSON.parse(localStorage.getItem('kart-tk-'+C.event))}catch(_){}
+ if(sv){const ok=$('ok'),t=document.createElement('strong');t.className='foil';t.textContent=`أهلاً ${sv.n}، حضورك مأكّد`;ok.append(t);ticket(ok,sv);const ch=document.createElement('button');ch.type='button';ch.className='btn';ch.style.marginTop='10px';ch.textContent='غيّر ردّي';ch.onclick=()=>{ok.classList.remove('on');ok.textContent='';$('f').style.display=''};ok.append(ch);ok.classList.add('on');$('f').style.display='none'}
  }
+
+ /* تذكرة دخول QR: بتطلع للضيف بعد ما يأكّد، وبتنمسح عالباب من صفحة door/ */
+ function ticket(box,tk){const d=document.createElement('div');d.className='tk';
+  d.innerHTML=`<small>تذكرة دخول</small><div class="tkq" id="tkq"></div><b>${esc(tk.n)}</b><span>${tk.k==1?'شخص واحد':tk.k==2?'شخصين':tk.k+' أشخاص'} · ${fmt({day:'numeric',month:'long'})} · ${time}</span><p>اعرض هاي التذكرة عالباب يوم ${esc(C.type&&C.type.includes('زفاف')?'الفرح':'الحفلة')}</p><button type="button" class="btn" id="tkS">احفظ التذكرة صورة</button>`;box.append(d);
+  const val='KART1|'+C.event+'|'+tk.c;
+  const draw=()=>{const q=qrcode(0,'M');q.addData(val);q.make();$('tkq').innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true});
+   $('tkS').onclick=()=>{const N=q.getModuleCount(),cv=document.createElement('canvas');cv.width=900;cv.height=1300;const x=cv.getContext('2d'),cs=getComputedStyle(document.body),ac=cs.getPropertyValue('--accent').trim()||'#c99a45';
+    x.fillStyle='#fffaf2';x.fillRect(0,0,900,1300);x.strokeStyle=ac;x.lineWidth=6;x.strokeRect(30,30,840,1240);x.lineWidth=2;x.strokeRect(46,46,808,1208);x.textAlign='center';x.direction='rtl';x.fillStyle='#3a2c1c';
+    x.font='500 34px Tajawal,sans-serif';x.fillText('تذكرة دخول',450,130);x.font='700 60px "Aref Ruqaa",serif';x.fillText(who,450,220);
+    const S=560,cell=S/(N+4),ox=170,oy=280;x.fillStyle='#fff';x.fillRect(ox,oy,S,S);x.fillStyle='#111';for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(q.isDark(r,c))x.fillRect(ox+(c+2)*cell,oy+(r+2)*cell,cell+.5,cell+.5);
+    x.fillStyle='#3a2c1c';x.font='700 52px Tajawal,sans-serif';x.fillText(tk.n,450,940);x.font='400 34px Tajawal,sans-serif';x.fillText((tk.k==1?'شخص واحد':tk.k==2?'شخصين':tk.k+' أشخاص'),450,1000);
+    x.fillText(fmt({weekday:'long',day:'numeric',month:'long'})+' · '+time,450,1060);if(C.venue)x.fillText(C.venue,450,1115);x.fillStyle=ac;x.font='500 26px Tajawal,sans-serif';x.fillText('كرت · kart-zm.github.io',450,1215);
+    cv.toBlob(async b=>{const f=new File([b],'kart-ticket.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(_){}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kart-ticket.png';a.click()},'image/png')}};
+  if(window.qrcode)draw();else{const sc=document.createElement('script');sc.src='../assets/qr.js?v=1';sc.onload=draw;document.head.append(sc)}}
 
  if(album){
   const G=$('alG');
@@ -160,6 +184,18 @@
    S.textContent='وصلت صوركم، شكراً ❤';e.target.value='';load()};
  }
  };
+
+ /* شاشة البداية "اكشط الذهب": طبقة ذهبية بتنكشط بالإصبع، ولما ينكشط نصها بتنفتح الدعوة */
+ function scratch(cv,first,done){const P=cv.parentNode,dp=Math.min(2,devicePixelRatio||1);let x,W,H,started=false,fin=false,mv=0,last=null;
+  const paint=()=>{W=P.clientWidth;H=P.clientHeight;cv.width=W*dp;cv.height=H*dp;x=cv.getContext('2d');x.scale(dp,dp);const g=x.createLinearGradient(0,0,W,H);['#8a6424','#d9b25f','#f7e3a3','#c89a45','#f2d78f','#9c7330'].forEach((c,i,a)=>g.addColorStop(i/(a.length-1),c));x.fillStyle=g;x.fillRect(0,0,W,H);
+   for(let i=0;i<W*H/40;i++){x.fillStyle=Math.random()<.5?'rgba(255,255,255,.18)':'rgba(90,60,20,.14)';x.fillRect(Math.random()*W,Math.random()*H,1.4,1.4)}
+   x.strokeStyle='rgba(255,246,220,.55)';x.lineWidth=1.5;x.strokeRect(10,10,W-20,H-20);x.fillStyle='rgba(80,52,16,.55)';x.textAlign='center';x.textBaseline='middle';x.font='600 18px Tajawal,sans-serif';x.fillText('✨ اكشط هون ✨',W/2,H/2);x.globalCompositeOperation='destination-out'};
+  paint();
+  const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  const rub=([a,b])=>{x.lineCap='round';x.lineWidth=46;x.beginPath();x.moveTo(...(last||[a,b]));x.lineTo(a,b);x.stroke();last=[a,b];if(++mv%8===0)check()};
+  const check=()=>{const d=x.getImageData(0,0,cv.width,cv.height).data;let n=0,c=0;for(let i=3;i<d.length;i+=4*37){n++;if(d[i]<40)c++}if(c/n>.5&&!fin){fin=true;cv.style.transition='opacity .8s';cv.style.opacity=0;P.classList.add('won');done()}};
+  cv.addEventListener('pointerdown',e=>{if(!started){started=true;first()}cv.setPointerCapture(e.pointerId);last=null;rub(pt(e))});
+  cv.addEventListener('pointermove',e=>{if(e.buttons||e.pressure)rub(pt(e))});cv.addEventListener('pointerup',()=>{last=null;check()})}
 
  /* الموسيقى صارت بملف assets/music.js (مشترك مع التصاميم التفاعلية) */
  function MUSIC(m){return window.KART_MUSIC?KART_MUSIC(m):{start(){}}}
