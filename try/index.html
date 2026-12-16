@@ -50,7 +50,7 @@ input,select{display:block;width:100%;margin-top:4px;border:1px solid var(--line
   <form id="f" autocomplete="off">
    <div class="card"><h2><i>1</i>المناسبة والتصميم</h2><div class="cat" id="cat"></div><p class="dsn" id="dsn"></p><div class="ds" id="ds"></div></div>
    <div class="card"><h2><i>2</i>الأسماء</h2>
-    <label>نوع المناسبة<select id="occ"></select></label>
+    <label><span id="ol">نوع المناسبة</span><select id="occ"></select></label>
     <label>الجملة فوق الاسم <small>(عدّلها زي ما بدك)</small><input id="pp" maxlength="120"></label>
     <div class="row couple"><label>اسم العريس<input id="g" placeholder="مثلاً: يوسف" maxlength="40"></label><label>اسم العروس<input id="b" placeholder="مثلاً: ريم" maxlength="40"></label></div>
     <label class="single hide"><span id="nl">الاسم</span><input id="n" placeholder="مثلاً: لين" maxlength="40"></label>
@@ -80,8 +80,8 @@ input,select{display:block;width:100%;margin-top:4px;border:1px solid var(--line
   </div>
  </div>
 </div>
-<script src="../assets/link.js?v=30c0bf2e"></script>
-<script src="../assets/home-data.js?v=188727a9"></script>
+<script src="../assets/link.js?v=78954f83"></script>
+<script src="../assets/home-data.js?v=b3c08ad8"></script>
 <script>
 const {pack,invite,OCC,root}=KART,$=id=>document.getElementById(id);
 const CATS=[
@@ -89,7 +89,7 @@ const CATS=[
  {id:'weddings',t:'💍 أعراس وخطوبات',g:'أعراس وخطوبات',occ:['w','e','kk','h'],def:['يوسف','ريم'],ph:'أسماء الأهل (اختياري)'},
  {id:'birthdays',t:'🎂 أعياد ميلاد',g:'أعياد ميلاد',occ:['bg','bb'],def:['لين'],ph:'سطر تحت الاسم (اختياري)',fp:'مثلاً: تتمّ عامها الخامس'},
  {id:'grad',t:'🎓 تخرّج',g:'تخرّج',occ:['g','t'],def:['سارة'],ph:'سطر تحت الاسم (اختياري)',fp:'مثلاً: بكالوريوس هندسة · الجامعة الأردنية'},
- {id:'newborn',t:'👶 مولود',g:'مولود',occ:['nb','bn'],def:['آدم'],ph:'سطر تحت الاسم (اختياري)',fp:'مثلاً: الحمد لله على السلامة'}];
+ {id:'newborn',t:'👶 New Born',g:'New Born',occ:['bn','nb'],def:['آدم'],ph:'سطر تحت الاسم (اختياري)',fp:'مثلاً: الحمد لله على السلامة'}];
 const NM=Object.fromEntries(KART.DESIGNS.map(d=>[d[0],d]));
 const POSTER=['wed-lily','save-date','baby-gold','baby-bunny','baby-girl','baby-boy','birthday-princess','birthday-trex'],EN=['wed-lily','save-date'],AGE=['birthday-gold'];
 /* كل تصاميم القسم زي الصفحة الرئيسية بالزبط: دعوات عادية، تفاعلية (lab/)، وفيديوهات ستوري (story:المفتاح) */
@@ -106,6 +106,7 @@ const single=()=>!!OCC[$('occ').value][4],birth=()=>OCC[$('occ').value][5]==='bi
 const layout=()=>{const s1=single(),B=birth();document.querySelector('.couple').classList.toggle('hide',s1);document.querySelector('.single').classList.toggle('hide',!s1);
  document.querySelector('.enb').classList.toggle('hide',!EN.includes(S));document.querySelector('.ageb').classList.toggle('hide',!AGE.includes(S));
  document.querySelector('.vb').classList.toggle('hide',B||!$('shv').checked);document.querySelector('.shw').classList.toggle('hide',B);$('wt').textContent=B?'تاريخ الولادة':'الموعد والمكان';
+  $('ol').textContent=C.id==='newborn'?'بطاقة تهنئة ولا دعوة لحفلة؟':'نوع المناسبة';
  $('nl').textContent=C.id==='newborn'?'اسم المولود':C.id==='grad'?'اسم الخرّيج/ة':'اسم صاحب/ة الحفلة';$('fl').textContent=C.ph;$('fm').placeholder=C.fp||'نجل السيد … · كريمة السيد …';
  $('op0').textContent=POSTER.includes(S)?'🖼️ البطاقة نفسها':'💌 ظرف بينفتح';
  $('opc').classList.toggle('hide',isSt(S)||isLab(S));$('muc').classList.toggle('hide',isSt(S));
@@ -115,7 +116,8 @@ const setCat=c=>{C=c;$('occ').innerHTML=c.occ.map(o=>`<option value="${o}">${OCC
  $('dsn').textContent=ks.length+' تصميم'+(ks.some(isSt)?' · 🎬 = فيديو ستوري بموسيقاه':'')+(ks.some(isLab)?' · VIP = تفاعلي':'');
  if(!list(c).includes(S))setS(list(c)[0]);mark();layout()};
 let ppE=false,muE=false;$('pp').addEventListener('input',()=>ppE=!!$('pp').value.trim());
-const OPT=['bg','bb','nb','bn'],dflt=()=>{$('shv').checked=$('shr').checked=!OPT.includes($('occ').value);if(!ppE)$('pp').value=OCC[$('occ').value][2];if(!muE)$('mu').value=['bg','bb'].includes($('occ').value)?'bday':''};
+let dtE=false;$('dt').addEventListener('input',()=>dtE=true);
+const OPT=['bg','bb','bn'],dflt=()=>{if(!dtE){const B=OCC[$('occ').value][5]==='birth';$('dt').value=new Date(Date.now()+(B?-7:60)*864e5).toISOString().slice(0,10);if(B)$('tm').value='09:00';else if($('tm').value==='09:00')$('tm').value='20:00'}$('shv').checked=$('shr').checked=!OPT.includes($('occ').value);if(!ppE)$('pp').value=OCC[$('occ').value][2];if(!muE)$('mu').value=['bg','bb'].includes($('occ').value)?'bday':''};
 const setS=k=>{S=k;const o=NM[k]&&NM[k][2];if(C.occ.includes(o))$('occ').value=o;dflt();layout()};
 const mark=()=>{document.querySelectorAll('#cat button').forEach(b=>b.classList.toggle('on',b.dataset.c===C.id));document.querySelectorAll('#ds button').forEach(b=>b.classList.toggle('on',b.dataset.k===S));document.querySelectorAll('#op button').forEach(b=>b.classList.toggle('on',b.dataset.o===OP))};
 $('cat').onclick=e=>{const b=e.target.closest('button');if(b){setCat(CATS.find(c=>c.id===b.dataset.c));upd()}};
@@ -134,9 +136,9 @@ const upd=(fromStart)=>{clearTimeout(t);t=setTimeout(async()=>{const oc=OCC[$('o
  if(AGE.includes(S))o.y=$('y').value.replace(/\D/g,'').slice(0,3)||'5';
  if(!isSt(S)&&!isLab(S)&&OP)o.op=OP;if(isSt(S)){o.sk=SK[$('occ').value];delete o.mu}
  L=isSt(S)?`${root}story/?view=1&d=${S.slice(6)}&i=${await pack(o)}`:invite(S,await pack(o));$('open').href=L;
- $('wa').href='https://wa.me/962793300700?text='+encodeURIComponent(`مرحبا 🌸 جرّبت دعوة على موقع كرت وعجبتني، بدي أفعّلها:\n${L}`+(mu==='mine'&&$('song').value.trim()?`\n🎵 الأغنية اللي بدي ياها: ${$('song').value.trim()}`:''));
+ $('wa').href='https://wa.me/962793300700?text='+encodeURIComponent(`مرحبا 🌸 جرّبت ${birth()?'بطاقة تهنئة':'دعوة'} على موقع كرت وعجبتني، بدي أفعّلها:\n${L}`+(mu==='mine'&&$('song').value.trim()?`\n🎵 الأغنية اللي بدي ياها: ${$('song').value.trim()}`:''));
  $('pv').src=L+(fromStart===true||OP||isSt(S)?'':'#open')},400)};
-const shareTxt=()=>`${single()?'شوفوا دعوة '+($('n').value.trim()||C.def[0]):'شوفوا دعوتنا'} 💌\n${L}`;
+const shareTxt=()=>`${birth()?'شوفوا بطاقة '+($('n').value.trim()||C.def[0])+' 🤍':single()?'شوفوا دعوة '+($('n').value.trim()||C.def[0])+' 💌':'شوفوا دعوتنا 💌'}\n${L}`;
 $('sh').onclick=async()=>{if(!L)return;if(navigator.share&&/Android|iPhone|iPad/i.test(navigator.userAgent)){try{await navigator.share({text:shareTxt()});return}catch(_){}}
  open('https://wa.me/?text='+encodeURIComponent(shareTxt()),'_blank','noopener')};
 $('cp').onclick=async()=>{if(!L)return;try{await navigator.clipboard.writeText(L)}catch(_){const t=document.createElement('textarea');t.value=L;document.body.append(t);t.select();document.execCommand('copy');t.remove()}
