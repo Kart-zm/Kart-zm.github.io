@@ -36,6 +36,7 @@ input,select{display:block;width:100%;margin-top:4px;border:1px solid var(--line
 .cat{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.cat button{border:1px solid var(--line);background:#fffdf9;border-radius:999px;padding:7px 14px;font:700 14px Tajawal;cursor:pointer;color:var(--ink)}.cat button.on{background:#231d2b;color:#fff;border-color:#231d2b}
 @media(max-width:520px){.ds{grid-template-columns:repeat(3,1fr)}}
 .ck{display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--ink);font-weight:500}.ck input{width:auto;margin:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row2 .btn{font-size:14px;min-height:44px;padding:0 8px}
 .hide{display:none!important}
 </style>
 </head>
@@ -63,9 +64,10 @@ input,select{display:block;width:100%;margin-top:4px;border:1px solid var(--line
   <div class="pvw">
    <div class="phone"><iframe id="pv" title="معاينة الدعوة"></iframe></div>
    <button class="btn gl" id="re" type="button">▶ شوفها من الأول</button>
-   <a class="btn" id="open" target="_blank" rel="noopener">افتح دعوتي وابعثها لأهلي</a>
+   <button class="btn" id="sh" type="button">📤 ابعثها لأهلي على واتساب</button>
+   <div class="row2"><button class="btn gl" id="cp" type="button">🔗 انسخ الرابط</button><a class="btn gl" id="open" target="_blank" rel="noopener">👁 افتحها بصفحة لحالها</a></div>
    <a class="btn wa" id="wa" target="_blank" rel="noopener">عجبتني، بدي أفعّلها 💬</a>
-   <p class="note">رابط المعاينة عليه علامة "معاينة" وبيخلص بعد 48 ساعة. بعد التفعيل بتصير الدعوة دائمة، وفيها تأكيد حضور وتذكرة دخول لكل ضيف.</p>
+   <p class="note">ابعثوها لأهلكم يشوفوها: الرابط عليه علامة "معاينة" وبيخلص بعد 48 ساعة. بعد التفعيل بتصير الدعوة دائمة، وفيها تأكيد حضور وتذكرة دخول لكل ضيف.</p>
   </div>
  </div>
 </div>
@@ -112,6 +114,11 @@ const upd=(fromStart)=>{clearTimeout(t);t=setTimeout(async()=>{const oc=OCC[$('o
  L=invite(S,await pack(o));$('open').href=L;
  $('wa').href='https://wa.me/962793300700?text='+encodeURIComponent(`مرحبا 🌸 جرّبت دعوة على موقع كرت وعجبتني، بدي أفعّلها:\n${L}`);
  $('pv').src=L+(fromStart===true||OP?'':'#open')},400)};
+const shareTxt=()=>`${single()?'شوفوا دعوة '+($('n').value.trim()||C.def[0]):'شوفوا دعوتنا'} 💌\n${L}`;
+$('sh').onclick=async()=>{if(!L)return;if(navigator.share&&/Android|iPhone|iPad/i.test(navigator.userAgent)){try{await navigator.share({text:shareTxt()});return}catch(_){}}
+ open('https://wa.me/?text='+encodeURIComponent(shareTxt()),'_blank','noopener')};
+$('cp').onclick=async()=>{if(!L)return;try{await navigator.clipboard.writeText(L)}catch(_){const t=document.createElement('textarea');t.value=L;document.body.append(t);t.select();document.execCommand('copy');t.remove()}
+ $('cp').textContent='✓ انسخ الرابط';setTimeout(()=>$('cp').textContent='🔗 انسخ الرابط',1800)};
 $('re').onclick=()=>{$('pv').src=L+'&_='+Date.now()};
 $('f').addEventListener('input',upd);setCat(C);setS(S);mark();upd();
 </script>
