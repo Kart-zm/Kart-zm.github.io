@@ -18,7 +18,8 @@
  const who=single?C.name:`${C.groom} و ${C.bride}`;
  const initials=C.initials||(single?C.name[0]:((C.groom||' ')[0]+'·'+(C.bride||' ')[0]));
  const album=!!(C.event&&C.plan>=3&&window.kartCall&&KART_API),party=new Date()>=new Date(when-12*3600e3);
- const B=C.mode==='birth',SCR=C.opening==='scratch',PV=!!C.preview;
+ const B=C.mode==='birth',SCR=C.opening==='scratch',RIB=C.opening==='ribbon',PV=!!C.preview;
+ const wish=!!(!B&&C.event&&!PV&&window.kartCall&&KART_API);
  const map=C.map||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.mapQuery||C.address||''));
 
  if(!C.demo)document.title=`${C.type||'دعوة'} · ${who}`;
@@ -26,7 +27,8 @@
  app.innerHTML=`
  <div class="stage" id="stage">
   ${to?`<p class="to">إلى<b>${esc(to)}</b></p>`:`<p class="to">${esc(C.type||'دعوة')}<b>${esc(who)}</b></p>`}
-  ${SCR?`<div class="scr" id="scr"><div class="scr-in"><small>${esc(C.type||'دعوة')}</small><b class="foil">${esc(who)}</b><span>${fmt({day:'numeric',month:'long',year:'numeric'})}</span></div><canvas id="scC" aria-label="اكشط لفتح الدعوة"></canvas></div>
+  ${RIB?`<div class="scr rib" id="rib" role="button" tabindex="0" aria-label="فك الشريطة لفتح الدعوة"><div class="scr-in"><small>${esc(C.type||'دعوة')}</small><b class="foil">${esc(who)}</b><span>${fmt({day:'numeric',month:'long',year:'numeric'})}</span></div><i class="rb rv1"></i><i class="rb rv2"></i><i class="rb rh1"></i><i class="rb rh2"></i><svg class="bow" viewBox="0 0 120 90" aria-hidden="true"><path class="tl" d="M54 50 L40 88 L49 82 L54 89 L60 54Z M66 50 L80 86 L71 81 L66 89 L60 54Z"/><path d="M60 44 C44 20 14 10 8 26 C2 42 30 56 60 46Z M60 44 C76 20 106 10 112 26 C118 42 90 56 60 46Z"/><path class="sh" d="M56 44 C42 30 22 22 16 28 C26 26 42 34 56 44Z M64 44 C78 30 98 22 104 28 C94 26 78 34 64 44Z"/><rect x="51" y="36" width="18" height="18" rx="6"/><rect class="sh2" x="54" y="38" width="6" height="14" rx="3"/></svg></div>
+  <p class="hint"><i></i>اسحب الشريطة 🎀</p>`:SCR?`<div class="scr" id="scr"><div class="scr-in"><small>${esc(C.type||'دعوة')}</small><b class="foil">${esc(who)}</b><span>${fmt({day:'numeric',month:'long',year:'numeric'})}</span></div><canvas id="scC" aria-label="اكشط لفتح الدعوة"></canvas></div>
   <p class="hint"><i></i>اكشط الذهب بإصبعك ✨</p>`:`<button class="env" id="env" aria-label="افتح الدعوة">
    <span class="e-back"></span>
    <span class="e-letter"><span class="foil">${esc(who)}</span></span>
@@ -90,6 +92,10 @@
    </form>
    <div class="done" id="ok"></div>
   </section>`}
+  ${wish?`<section class="wish rv" id="wsh" hidden><h2 class="foil">سجل التهاني</h2>
+   <p class="a">اكتبولهم كلمة حلوة، بتضل ذكرى إلهم 💌</p>
+   <form id="wf"><input type="text" id="wn" maxlength="60" placeholder="اسمك" required value="${esc(to||'')}"><textarea id="wm" maxlength="400" rows="3" placeholder="تهنئتك…" required></textarea><button type="submit">أرسل التهنئة</button></form>
+   <p class="a" id="wS"></p><div class="wl" id="wL"></div></section>`:''}
   ${album?`<section class="album rv"><h2 class="foil">ألبوم الحفلة</h2>
    <p class="a" id="alT">${party?'شاركونا صوركم من الحفلة، وشوفوا صور الكل هون':'بعد الحفلة بتقدروا تشاركونا صوركم هون'}</p>
    ${party?'<label class="btn up">📷 أضف صورك<input type="file" id="alF" accept="image/*" multiple hidden></label><p class="a" id="alS"></p>':''}
@@ -110,7 +116,11 @@
   document.body.classList.add('locked');
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const go=d=>{setTimeout(()=>{stage.classList.add('gone');document.body.classList.remove('locked');scrollTo(0,0);reveal()},still?100:d);setTimeout(()=>stage.remove(),still?1000:d+1000)};
-  if(SCR)scratch($('scC'),()=>music.start(),()=>go(900));
+  if(RIB){const R=$('rib');let x0,y0,done=false;const untie=()=>{if(done)return;done=true;music.start();R.classList.add('untie');go(1300)};
+   R.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;music.start()});
+   R.addEventListener('pointermove',e=>{if(x0!=null&&Math.hypot(e.clientX-x0,e.clientY-y0)>40)untie()});
+   R.addEventListener('click',untie);R.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')untie()})}
+  else if(SCR)scratch($('scC'),()=>music.start(),()=>go(900));
   else env.addEventListener('click',()=>{
    if(env.classList.contains('open'))return;
    env.classList.add('open');
@@ -174,6 +184,12 @@
     x.fillText(fmt({weekday:'long',day:'numeric',month:'long'})+' · '+time,450,1060);if(C.venue)x.fillText(C.venue,450,1115);x.fillStyle=ac;x.font='500 26px Tajawal,sans-serif';x.fillText('كرت · kart-zm.github.io',450,1215);
     cv.toBlob(async b=>{const f=new File([b],'kart-ticket.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(_){}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kart-ticket.png';a.click()},'image/png')}};
   if(window.qrcode)draw();else{const sc=document.createElement('script');sc.src='../assets/qr.js?v=1';sc.onload=draw;document.head.append(sc)}}
+
+ if(wish){const W=$('wsh'),L=$('wL'),S=$('wS'),F=$('wf');
+  const card=r=>`<figure><blockquote>${esc(r.m)}</blockquote><figcaption>${esc(r.n)}</figcaption></figure>`;
+  kartCall({a:'wishes',e:C.event}).then(r=>{W.hidden=false;L.innerHTML=(r.rows||[]).map(card).join('')}).catch(()=>{});
+  F.onsubmit=async e=>{e.preventDefault();const n=$('wn').value.trim(),m=$('wm').value.trim();if(!n||!m)return;const b=F.querySelector('button');b.disabled=true;S.textContent='عم نبعث…';
+   try{await kartCall({a:'wish',e:C.event,n,m});L.insertAdjacentHTML('afterbegin',card({n,m}));$('wm').value='';S.textContent='وصلت تهنئتك، شكراً ❤'}catch(err){S.textContent='صار خطأ، جرّب كمان مرة'}b.disabled=false}}
 
  if(album){
   const G=$('alG');
