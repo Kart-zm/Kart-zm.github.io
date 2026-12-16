@@ -1021,8 +1021,16 @@ $('rec').onclick=async()=>{if(!window.MediaRecorder||!cv.captureStream){$('nt').
 $('save').onclick=()=>out&&share(out);
 $('img').onclick=()=>{recording=true;drawCard(CD());cv.toBlob(b=>{recording=false;share(new File([b],fname('png'),{type:'image/png'}))},'image/png')};
 
+/* بيانات الزبون من صفحة "جرّب دعوتك" (?x=...): الأسماء والتاريخ بتنكتب على الفيديو، ومعها علامة معاينة */
+const XP=(async()=>{const s=P.get('i')||P.get('x');if(!s)return null;try{let u=Uint8Array.from(atob(s.slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));if(s[0]==='z')u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());return JSON.parse(new TextDecoder().decode(u))}catch(_){return null}})();
+let XO=null;
+const custom=()=>{const o=XO;if(!o)return;const th=TH[K];
+ if(th.occ&&o.sk&&KIND[o.sk]){$('kind').value=o.sk;$('pre').value=KIND[o.sk].pre;if(th.occ==='r'){$('top').value=KIND[o.sk].top;$('dua').value=KIND[o.sk].cl}}
+ if(o.p)$('pre').value=o.p;const nm=o.n||o.g;if(nm)$('name').value=nm;if(th.occ)$('name2').value=o.b||'';if('f'in o)$('sub').value=o.f||'';
+ if(o.d){const[dd,tt]=o.d.split('T');$('dt').value=dd;if(tt)$('tm').value=tt}$('venue').value=[o.v,o.a].filter(Boolean).join(' · ')};
 /* ===== البداية ===== */
 (async()=>{let st={};try{st=JSON.parse(localStorage.getItem('kart-story'))||{}}catch(_){}
+ XO=await XP;
  const qk=P.get('d');const k0=TH[qk]?qk:P.get('o')==='r'?'r_key':P.get('o')==='w'?'w_arch':P.get('o')==='b'?'meadow':TH[st.K]?st.K:'moon';
  await Promise.all((EMBED?[k0]:Object.keys(TH)).filter(k=>ORN[k]).map(loadOrn).concat(Object.keys(SPR).map(loadSpr),new Promise(r=>{FAWN.onload=FAWN.onerror=r;FAWN.src='../assets/r/fawn.webp'}),new Promise(r=>{FOREST.onload=FOREST.onerror=r;FOREST.src='../assets/r/forest.jpg'}),new Promise(r=>{ANG.onload=ANG.onerror=r;ANG.src='../assets/r/angels.jpg'})));
  // لازم نحمّل الحروف العربية من كل خط (غوغل بيقسم الخط لأجزاء، وبدون هيك بينرسم الاسم بخط بديل أكبر وبتفوت الحروف ببعض)
@@ -1031,6 +1039,7 @@ $('img').onclick=()=>{recording=true;drawCard(CD());cv.toBlob(b=>{recording=fals
  await Promise.race([Promise.all(fonts),new Promise(r=>setTimeout(r,8000))]);
  if(EMBED||!st.K||(P.has('o')&&OC(st.K)!==OC(k0))){const th=TH[k0];K=k0;demoFill(th);const d=new Date();$('dt').value=d.toISOString().slice(0,10);setK(k0,true)}
  else{for(const f of FIELDS)$(f).value=st[f]||(f==='kind'?'wed':'');$('mus').checked=st.mus!==false;$('wm').checked=st.wm!==false;K=st.K;setK(k0,false)}
+ custom();
  if(window.vUpd)vUpd();
  if(!EMBED)Object.keys(TH).forEach(drawThumb);t0=performance.now();requestAnimationFrame(loop)})();
 // صفحة المعاينة للزبون (?view=1&d=…): بيشوف التصميم وبيطلبه، بدون أدوات التجهيز
@@ -1038,13 +1047,17 @@ if(VIEW){const KSf=()=>Object.keys(TH).filter(k=>OC(k)===OC(K)),NM={moon:'Moon',
  const au=new Audio(MURL);au.loop=true;au.preload='auto';au.setAttribute('playsinline','');let on=false;
  const mute=()=>{on=false;au.pause();$('vm').textContent='🔊 شغّل مع الموسيقى'};
  const nm=k=>TH[k].label||NM[k]||k;
- const upd=()=>{$('vt').textContent=nm(K);$('vs').textContent=(TH[K].occ==='r'?'دعوة فخمة · '+KIND[TH[K].kind].t:TH[K].occ?'عرس وخطوبة':TH[K].g==='g'?'للبنت':'للولد')+(TH[K].layout==='mono'&&TH[K].occ!=='r'?' · سينمائي':'');$('vwa').href='https://wa.me/962793300700?text='+encodeURIComponent('مرحبا، بدي '+(TH[K].occ==='r'?'فيديو دعوة فخمة':TH[K].occ?'فيديو عرس/خطوبة':'فيديو مولود')+' من كرت، تصميم '+nm(K));history.replaceState(null,'','?view=1&d='+K)};
- const apply=()=>demoFill(TH[K]);
+ const upd=()=>{$('vt').textContent=nm(K);$('vs').textContent=(TH[K].occ==='r'?'دعوة فخمة · '+KIND[XO&&KIND[XO.sk]?XO.sk:TH[K].kind].t:TH[K].occ?'عرس وخطوبة':TH[K].g==='g'?'للبنت':'للولد')+(TH[K].layout==='mono'&&TH[K].occ!=='r'?' · سينمائي':'');$('vwa').href='https://wa.me/962793300700?text='+encodeURIComponent('مرحبا، بدي '+(TH[K].occ==='r'?'فيديو دعوة فخمة':TH[K].occ?'فيديو عرس/خطوبة':'فيديو مولود')+' من كرت، تصميم '+nm(K));history.replaceState(null,'','?view=1&d='+K+(P.get('i')?'&i='+P.get('i'):''))};
+ const apply=()=>{demoFill(TH[K]);custom()};
  const go=dl=>{mute();const KS=KSf(),k=KS[(KS.indexOf(K)+dl+KS.length)%KS.length];setK(k,true);apply();t0=performance.now();upd()};
  $('vn').onclick=()=>go(1);$('vp').onclick=()=>go(-1);
  const play=()=>{on=true;au.currentTime=0;const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{on=false;$('vm').textContent='🔊 اضغط كمان مرة'});t0=performance.now();$('vm').textContent='🔇 وقّف الصوت'};
  $('vm').onclick=()=>on?mute():play();$('cv').onclick=()=>{if(!on)play()};
- window.vUpd=upd;addEventListener('load',upd);setTimeout(upd,50)}
+ window.vUpd=upd;addEventListener('load',upd);setTimeout(upd,50);
+ XP.then(o=>{if(!o)return;$('vp').style.visibility=$('vn').style.visibility='hidden';
+  if(o.pv&&Date.now()>o.pv){document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;z-index:99;background:#0b0a09;min-height:100vh;display:grid;place-items:center;text-align:center;color:#f3ead2;font:500 17px Tajawal,sans-serif;padding:30px"><div><b style="font-size:26px">انتهت مدة المعاينة</b><p>هاي كانت معاينة لمدة 48 ساعة. لتفعيلها تواصلوا معنا.</p><a style="color:#25d366" href="https://wa.me/962793300700">واتساب كرت</a></div></div>');return}
+  if(o.pv){const m=document.createElement('div');m.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.16;background:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'240\' height=\'160\'%3E%3Ctext x=\'120\' y=\'90\' text-anchor=\'middle\' font-family=\'sans-serif\' font-size=\'26\' font-weight=\'700\' fill=\'%23fff\' transform=\'rotate(-24 120 80)\'%3Eمعاينة · كرت%3C/text%3E%3C/svg%3E")';document.body.append(m);
+   const b=document.createElement('div');b.style.cssText='position:fixed;top:0;inset-inline:0;z-index:10;text-align:center;font:600 13px Tajawal,sans-serif;padding:8px;background:#000b;color:#fff';b.innerHTML='معاينة فقط · <b style="color:#f0d28a">كرت</b>';document.body.append(b)}})}
 </script>
 </body>
 </html>
