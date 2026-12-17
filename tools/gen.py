@@ -602,6 +602,24 @@ for key,name,desc,on,(x0,y0,x1,y1),ink,acc,st in _WV2:
       poster=dict(hide=['pre','h1'],fps=24,slots=[dict(f='card',x=round(cx/7.2,2),y=round(cy/12.8,2),w=round((x1-x0)/7.2,2),h=round((y1-y0)/7.2,2),s=5.6,c=ink,nc=acc,st=st,font='"Readex Pro",sans-serif',nf='"Aref Ruqaa",serif',
         kf=[[f0,cx,cy,.96,.96,0,8],[f0+20,cx,cy,1,1,1,0],[9999,cx,cy,1,1,1,0]])]))
 
+# ===== أعراس: كرت مطبوع بالإيد (الكتابة بتلحق حركة الكرت)، وفيديوهات بلوحة كتابة شفافة تحت =====
+_PANEL='background:#fffaf2d6;border-radius:18px;padding:.7em .5em;box-sizing:border-box;box-shadow:0 10px 30px #0003;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)'
+def _fade(f0,cx,cy):return [[f0,cx,cy,.96,.96,0,8],[f0+20,cx,cy,1,1,1,0],[9999,cx,cy,1,1,1,0]]
+_WV3=[('wv-invite','Garden Arch Card','كرت دعوة كحلي بقوس ذهبي وزنابق بين إيدين، والكتابة مطبوعة عليه',
+   dict(f='card',x=60,y=33.2,w=39.6,h=52.8,s=4.5,c='#f1e8d6',nc='#ecd29c',st='text-shadow:0 1px 2px #0009',kf=json.load(open(f'{ROOT}/tools/wv-invite-kf.json')))),
+ ('wv-peony','Golden Peony','وردة فاوانيا بتتفتح وبقلبها قلب ذهبي وفراشة ذهبية بتنزل عليها',
+   dict(f='card',x=50,y=83,w=84,h=46,s=5.0,c='#3a2e26',nc='#9a6a2a',st=_PANEL,kf=_fade(204,360,1062))),
+ ('wv-vows','Sunset Vows','عروسين تحت قوس ورد وخواتم ذهبية والغروب على المدينة',
+   dict(f='card',x=50,y=83,w=84,h=46,s=5.0,c='#3a2e26',nc='#a0566a',st=_PANEL,kf=_fade(60,360,1062)))]
+for key,name,desc,slot in _WV3:
+    slot=dict(slot,font='"Readex Pro",sans-serif',nf='"Aref Ruqaa",serif')
+    _P[key]=dict(occ='w',title='دعوة زفاف',name=name,scheme='light',video=1,
+      pal=dict(bg='#f6f0e8',ink='#3a2e26',soft='#857560',accent='#8a6a3a',line='#e8dfd2',env='#e9dcc6',env2='#f1e6d3',env3='#e2d3b9',seal='radial-gradient(circle at 40% 35%,#f3d996,#b8893a)'),
+      fonts='family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&family=Readex+Pro:wght@300;400;500;600',ft='"Aref Ruqaa",serif',
+      search=f'دعوة زفاف إلكترونية فيديو بصوت: {desc}، وبتطلع أسماء العروسين والتاريخ والساعة والمكان.',
+      cfg=dict(type='دعوة زفاف',groom='أحمد',bride='سارة',pre='يتشرّفون بدعوتكم لحضور حفل زفاف',date='2027-06-25T20:00',venue='فندق الرويال',address='عمّان',mapQuery='فندق الرويال عمان'),
+      poster=dict(hide=['pre','h1'],fps=24,slots=[slot]))
+
 # ===== فيديوهات أعياد ميلاد من تصميم صاحب كرت: بآخرها بتطلع الجملة واسم صاحب العيد =====
 _BV=[('bday-dino','Dino Party','bb','كريم','يتمّ عامه الرابع','ديناصور صغير بيجيب بالونات قوس قزح وبتنفتح الستارة على كيكة ملونة وقصاصات بتطير',362,363,(228,318),'#c2416b'),
  ('bday-friends','Party Friends','bg','لين','تتمّ عامها الخامس','أرنب وقطة ودبدوب بيحضّروا حفلة ببالونات وكيكة قوس قزح وقصاصات ملونة',338,364,(222,310),'#d0457a'),

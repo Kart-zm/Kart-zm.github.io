@@ -245,10 +245,10 @@
  function videoRun(el,P,loop){const v=el.querySelector('video'),fps=P.fps||24,W=P.w,H=P.h;
   const S=[...el.querySelectorAll('.pst-s.kf')].map(t=>{const o=P.slots[+t.dataset.i];return{t,k:o.kf,fl:o.fl||'',sq:t.dataset.n?[+t.dataset.q,+t.dataset.n,o.seq]:null}});
   const at=(k,f)=>{if(f<=k[0][0])return k[0];for(let i=1;i<k.length;i++)if(f<=k[i][0]){const a=k[i-1],b=k[i],u=(f-a[0])/(b[0]-a[0]);return a.map((x,j)=>x+(((b[j]??x)-x)*u))}return k[k.length-1]};
-  const put=()=>{const f=v.currentTime*fps+1;for(const{t,k,fl,sq}of S){let[,x,y,sx=1,sy=1,o=1,b=0]=at(k,f);
+  const put=()=>{const f=v.currentTime*fps+1;for(const{t,k,fl,sq}of S){let[,x,y,sx=1,sy=1,o=1,b=0,r=0]=at(k,f);
     /* أكثر من سطر: كل سطر إله دور، بيطلع وبعدين بيختفي وبيجي اللي بعده، والأخير بيضل */
     if(sq){const[q,n,[f0,fd]]=sq,D=(v.duration||P.dur||10)*fps,sp=(D-f0)/n,a=f0+q*sp,e=a+sp,c=u=>Math.max(0,Math.min(1,u)),i1=c((f-a)/fd);o=i1*(q<n-1?c((e-f)/fd):1);y+=(1-i1)*10}
-    t.style.left=x/W*100+'%';t.style.top=y/H*100+'%';t.style.transform=`translate(-50%,-50%) scale(${sx},${sy})`;t.style.opacity=o;t.style.filter=((b>.1?`blur(${b}px) `:'')+fl)||''}};
+    t.style.left=x/W*100+'%';t.style.top=y/H*100+'%';t.style.transform=`translate(-50%,-50%)${r?` rotate(${r}deg)`:''} scale(${sx},${sy})`;t.style.opacity=o;t.style.filter=((b>.1?`blur(${b}px) `:'')+fl)||''}};
   const tick=()=>{put();if(!v.paused&&!v.ended)requestAnimationFrame(tick)};
   v.addEventListener('play',()=>{el.classList.remove('pdone');requestAnimationFrame(tick)});v.addEventListener('seeked',put);v.addEventListener('loadeddata',put);
   v.addEventListener('ended',()=>{put();el.classList.add('pdone')});
