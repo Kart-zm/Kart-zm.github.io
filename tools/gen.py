@@ -651,6 +651,16 @@ for key,name,pre,desc,on,cx,(py,ny),c1,c2,sh in _NV:
       poster=dict(hide=['pre','h1'],fps=24,slots=[
         dict(f='pre',x=cx/7.2,y=py/12.8,w=86,s=11,wt=400,c=c1,font='Lalezar,sans-serif',st=sh,kf=pop(on,py)),
         dict(f='name',x=cx/7.2,y=ny/12.8,w=80,s=14,wt=400,c=c2,font='Lalezar,sans-serif',st=sh,kf=pop(on+8,ny))]))
+# ===== baby-basket: فيديو من صورة (الكاميرا بتتحرك)، الكتابة على الغيمة بتلحق الكاميرا (kf من tools/baby-basket-kf.json) =====
+_bk=json.load(open(f'{ROOT}/tools/baby-basket-kf.json'))
+_P['baby-basket']=dict(occ='nb',title='مبارك المولود',name='Blue Basket',scheme='light',video=1,
+  pal=dict(bg='#eef2f8',ink='#23407a',soft='#6f7d96',accent='#3b62a8',line='#dbe3ef',env='#d5deec',env2='#e3e9f3',env3='#c9d4e7',seal='radial-gradient(circle at 40% 35%,#f3d996,#b8893a)'),
+  fonts='family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@300;400;600',ft='"Aref Ruqaa",serif',
+  search='بطاقة تهنئة بالمولود (وبتتحول لدعوة استقبال) فيديو بموسيقى هادية: مولود نايم بسلة جنب هلال ونجوم بتلمع، والكاميرا بتبعد وبيطلع على الغيمة مبارك قدوم واسم المولود.',
+  cfg=dict(type='بطاقة تهنئة',name='آدم',pre='مبارك قدوم',date='2026-12-01T09:00',mode='birth',cdLabel='عمره هلّق'),
+  poster=dict(hide=['pre','h1'],fps=24,slots=[
+    dict(f='pre',x=_bk['pre'][0][1]/7.2,y=_bk['pre'][0][2]/12.8,w=60,s=10.2,wt=700,c='#23407a',font='"Aref Ruqaa",serif',st='white-space:nowrap',kf=_bk['pre']),
+    dict(f='name',x=_bk['name'][0][1]/7.2,y=_bk['name'][0][2]/12.8,w=60,s=16.6,wt=700,c='#23407a',font='"Aref Ruqaa",serif',st='white-space:nowrap',kf=_bk['name'])]))
 _crop={}
 for key,P in _P.items():
     W,H=_psize(key);pal=P['pal']
