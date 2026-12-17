@@ -588,6 +588,20 @@ for key,name,desc,boxes,(mx,mt,mb),ink,acc in _WV:
       cfg=dict(type='دعوة زفاف',groom='أحمد',bride='سارة',pre='يتشرّفون بدعوتكم لحضور حفل زفاف',date='2027-06-25T20:00',venue='فندق الرويال',address='عمّان',mapQuery='فندق الرويال عمان'),
       poster=dict(hide=['pre','h1'],fps=30,slots=[dict(f='card',x=kf[-1][1]/7.2,y=kf[-1][2]/12.8,w=round(w,2),h=round(h,2),s=5.4,c=ink,nc=acc,font='"Readex Pro",sans-serif',nf='"Aref Ruqaa",serif',kf=kf)]))
 
+# ===== فيديوهات أعراس بدون برواز: الكتابة بتطلع بهدوء على الخلفية نفسها =====
+_WV2=[('wv-starry','Starry Balcony','أبواب زجاج معشّق بتنفتح على شرفة وسما نجوم وفراشات',7.2,(70,150,650,760),'#fdf7ea','#f3d58a','text-shadow:0 1px 2px #0b1430,0 0 12px #0b1430cc,0 0 24px #0b143099'),
+ ('wv-roses','White Roses','ورد أبيض وبتلات بتنزل على ورق عاجي',2.5,(110,290,610,990),'#4a3a2a','#8a6a3a','text-shadow:0 0 10px #fffaf0'),
+ ('wv-bottle','Love Bottle','قنينة ورد على البحيرة بتنفتح وبيطلع منها قلب فراشات',7.0,(140,250,580,930),'#5a3440','#b0506a','text-shadow:0 0 8px #fff8f4,0 0 16px #fff8f4cc')]
+for key,name,desc,on,(x0,y0,x1,y1),ink,acc,st in _WV2:
+    cx,cy=(x0+x1)/2,(y0+y1)/2;f0=round(on*24)
+    _P[key]=dict(occ='w',title='دعوة زفاف',name=name,scheme='light',video=1,
+      pal=dict(bg='#f6f0e8',ink='#3a2e26',soft='#857560',accent='#8a6a3a',line='#e8dfd2',env='#e9dcc6',env2='#f1e6d3',env3='#e2d3b9',seal='radial-gradient(circle at 40% 35%,#f3d996,#b8893a)'),
+      fonts='family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&family=Readex+Pro:wght@300;400;500;600',ft='"Aref Ruqaa",serif',
+      search=f'دعوة زفاف إلكترونية فيديو بصوت: {desc}، وبآخر الفيديو بتطلع أسماء العروسين والتاريخ والساعة والمكان.',
+      cfg=dict(type='دعوة زفاف',groom='أحمد',bride='سارة',pre='يتشرّفون بدعوتكم لحضور حفل زفاف',date='2027-06-25T20:00',venue='فندق الرويال',address='عمّان',mapQuery='فندق الرويال عمان'),
+      poster=dict(hide=['pre','h1'],fps=24,slots=[dict(f='card',x=round(cx/7.2,2),y=round(cy/12.8,2),w=round((x1-x0)/7.2,2),h=round((y1-y0)/7.2,2),s=5.6,c=ink,nc=acc,st=st,font='"Readex Pro",sans-serif',nf='"Aref Ruqaa",serif',
+        kf=[[f0,cx,cy,.96,.96,0,8],[f0+20,cx,cy,1,1,1,0],[9999,cx,cy,1,1,1,0]])]))
+
 # ===== فيديوهات أعياد ميلاد من تصميم صاحب كرت: بآخرها بتطلع الجملة واسم صاحب العيد =====
 _BV=[('bday-dino','Dino Party','bb','كريم','يتمّ عامه الرابع','ديناصور صغير بيجيب بالونات قوس قزح وبتنفتح الستارة على كيكة ملونة وقصاصات بتطير',362,363,(228,318),'#c2416b'),
  ('bday-friends','Party Friends','bg','لين','تتمّ عامها الخامس','أرنب وقطة ودبدوب بيحضّروا حفلة ببالونات وكيكة قوس قزح وقصاصات ملونة',338,364,(222,310),'#d0457a'),
