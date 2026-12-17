@@ -661,6 +661,24 @@ _P['baby-basket']=dict(occ='nb',title='مبارك المولود',name='Blue Bas
   poster=dict(hide=['pre','h1'],fps=24,slots=[
     dict(f='pre',x=_bk['pre'][0][1]/7.2,y=_bk['pre'][0][2]/12.8,w=60,s=10.2,wt=700,c='#23407a',font='"Aref Ruqaa",serif',st='white-space:nowrap',kf=_bk['pre']),
     dict(f='name',x=_bk['name'][0][1]/7.2,y=_bk['name'][0][2]/12.8,w=60,s=16.6,wt=700,c='#23407a',font='"Aref Ruqaa",serif',st='white-space:nowrap',kf=_bk['name'])]))
+# ===== مواليد بآية: بتطلع الآية أول (5 ثواني)، وبعدها اسم المولود =====
+_AV=[('baby-castle','Castle Dream','جوري','﴿رَبِّ هَبْ لِي مِن لَّدُنكَ ذُرِّيَّةً طَيِّبَةً﴾','سرير وردي بتاج قدّام قصر وغيوم، وبتنفتح دايرة ذهبية فيها مجرّة وكواكب',
+   425,(245,375),'#7a2f55','#b8336e','text-shadow:0 0 4px #fff,0 0 12px #fff,0 0 24px #fffd',
+   dict(bg='#f8eff3',ink='#5a2f45',soft='#8a6f7d',accent='#b8336e',line='#f0dfe7',env='#efd3e0',env2='#f5e2eb',env3='#e8c5d6')),
+ ('baby-galaxy','Galaxy Carriage','تيم','﴿الْمَالُ وَالْبَنُونَ زِينَةُ الْحَيَاةِ الدُّنْيَا﴾','عربية مولود ذهبية بين الغيوم، ودايرة نجوم بتلف حوالين مجرّة وفراشات بتطير',
+   400,(245,370),'#ffffff','#ffe2a0','text-shadow:0 0 4px #1d1850,0 2px 0 #1d1850,0 0 16px #1d1850cc',
+   dict(bg='#eef0f8',ink='#26305e',soft='#6f7596',accent='#4a55a8',line='#dde0ef',env='#d5d9ec',env2='#e3e6f3',env3='#c9cde7'))]
+for key,name,kid,verse,desc,cx,(vy,ny),c1,c2,sh,pal in _AV:
+    pal=dict(pal,seal='radial-gradient(circle at 40% 35%,#f3d996,#b8893a)')
+    _P[key]=dict(occ='nb',title='مبارك المولود',name=name,scheme='light',video=1,pal=pal,
+      fonts='family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@300;400;600',ft='"Aref Ruqaa",serif',
+      search=f'بطاقة تهنئة بالمولود (وبتتحول لدعوة استقبال) فيديو بصوت: {desc}، وبتطلع آية {verse} وبعدها اسم المولود.',
+      cfg=dict(type='بطاقة تهنئة',name=kid,pre='مبارك',date='2026-12-01T09:00',mode='birth',cdLabel='عمره هلّق'),
+      poster=dict(hide=['pre','h1'],fps=24,slots=[
+        dict(f='verse',t=verse,x=cx/7.2,y=vy/12.8,w=66 if key=='baby-castle' else 78,s=6.4,wt=700,c=c1,font='Amiri,serif',st=sh+';line-height:1.7',
+             kf=[[109,cx,vy,1,1,0,8],[133,cx,vy,1,1,1,0],[800,cx,vy,1,1,1,0]]),
+        dict(f='name',x=cx/7.2,y=ny/12.8,w=78,s=17,wt=700,c=c2,font='"Aref Ruqaa",serif',st=sh,
+             kf=[[169,cx,ny,.6,.6,0],[175,cx,ny,1.08,1.08,1],[179,cx,ny,1,1,1],[800,cx,ny,1,1,1]])]))
 _crop={}
 for key,P in _P.items():
     W,H=_psize(key);pal=P['pal']
