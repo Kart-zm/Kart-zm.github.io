@@ -593,7 +593,7 @@ _BV=[('bday-dino','Dino Party','bb','كريم','يتمّ عامه الرابع',
  ('bday-friends','Party Friends','bg','لين','تتمّ عامها الخامس','أرنب وقطة ودبدوب بيحضّروا حفلة ببالونات وكيكة قوس قزح وقصاصات ملونة',338,364,(222,310),'#d0457a'),
  ('bday-bear','Teddy Cake','bb','آدم','يتمّ عامه الأول','دبدوب لطيف بيحمل كيكة بشمعة وبالونات ملونة وقصاصات',302,366,(280,385),'#2f6fc0')]
 for key,name,occ,nm,fam,desc,on,cx,(py,ny),acc in _BV:
-    pop=lambda f0,y:[[f0-1,cx,y,.6,.6,0],[f0+5,cx,y,1.08,1.08,1],[f0+9,cx,y,1,1,1],[410,cx,y,1,1,1]]
+    pop=lambda f0,y:[[f0-1,cx,y,.6,.6,0],[f0+5,cx,y,1.08,1.08,1],[f0+9,cx,y,1,1,1],[800,cx,y,1,1,1]]
     _P[key]=dict(occ=occ,title='دعوة عيد ميلاد',name=name,scheme='light',video=1,
       pal=dict(bg='#f8f1e9',ink='#4a2a26',soft='#8a6f68',accent=acc,line='#efe2d6',env='#f6d7c3',env2='#f9e2d2',env3='#f1c9b0',seal='radial-gradient(circle at 40% 35%,#ffe08a,#f2a41c)'),
       fonts='family=Lalezar&family=Readex+Pro:wght@300;400;600',ft='Lalezar,sans-serif',
@@ -605,9 +605,11 @@ for key,name,occ,nm,fam,desc,on,cx,(py,ny),acc in _BV:
 
 # ===== فيديوهات مواليد (بموسيقى هادية من كرت بدل الصوت الأصلي) =====
 _NV=[('baby-stars','Starry Crib','نوّرت دنيتنا','سرير بين الغيوم ونجوم ذهبية بتضوي حواليه',343,365,(205,292),'#ffffff','#ffe9a8','text-shadow:0 0 3px #4b3a8a,0 2px 0 #4b3a8a,0 0 14px #2d2466aa'),
- ('baby-gift','Teddy Gift','أهلاً بأجمل هدية','دبدوب بيفتح هدية بتطلع منها بالونات ونجوم',343,352,(405,500),'#5a2a45','#d0457a','text-shadow:0 2px 0 #fff8,0 0 14px #fff9')]
+ ('baby-gift','Teddy Gift','أهلاً بأجمل هدية','دبدوب بيفتح هدية بتطلع منها بالونات ونجوم',343,352,(405,500),'#5a2a45','#d0457a','text-shadow:0 2px 0 #fff8,0 0 14px #fff9'),
+ ('baby-nursery','Dream Nursery','أهلاً وسهلاً','غرفة مولود ببالونات ودبدوب ومكعبات وفقاعات بتطير',648,360,(215,320),'#6a2f4d','#c2457a','text-shadow:0 2px 0 #fff,0 0 10px #fff,0 0 22px #fffc'),
+ ('baby-owl','Owl Garden','تبارك الرحمن','سرير من القش بحديقة ورد مع بومة وأرنوب',648,360,(225,330),'#5b3a2a','#b5577a','text-shadow:0 2px 0 #fff,0 0 10px #fff,0 0 22px #fffc')]
 for key,name,pre,desc,on,cx,(py,ny),c1,c2,sh in _NV:
-    pop=lambda f0,y:[[f0-1,cx,y,.6,.6,0],[f0+5,cx,y,1.08,1.08,1],[f0+9,cx,y,1,1,1],[410,cx,y,1,1,1]]
+    pop=lambda f0,y:[[f0-1,cx,y,.6,.6,0],[f0+5,cx,y,1.08,1.08,1],[f0+9,cx,y,1,1,1],[800,cx,y,1,1,1]]
     _P[key]=dict(occ='nb',title='مبارك المولود',name=name,scheme='light',video=1,
       pal=dict(bg='#f7f0f4',ink='#4a2f48',soft='#86708a',accent='#b0568a',line='#eedfe9',env='#ecd3e2',env2='#f2dfea',env3='#e5c4d8',seal='radial-gradient(circle at 40% 35%,#f3d996,#b8893a)'),
       fonts='family=Lalezar&family=Readex+Pro:wght@300;400;600',ft='Lalezar,sans-serif',
