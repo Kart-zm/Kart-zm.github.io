@@ -606,8 +606,8 @@ for key,name,occ,nm,fam,desc,on,cx,(py,ny),acc in _BV:
 # ===== فيديوهات مواليد (بموسيقى هادية من كرت بدل الصوت الأصلي) =====
 _NV=[('baby-stars','Starry Crib','نوّرت دنيتنا','سرير بين الغيوم ونجوم ذهبية بتضوي حواليه',343,365,(205,292),'#ffffff','#ffe9a8','text-shadow:0 0 3px #4b3a8a,0 2px 0 #4b3a8a,0 0 14px #2d2466aa'),
  ('baby-gift','Teddy Gift','أهلاً بأجمل هدية','دبدوب بيفتح هدية بتطلع منها بالونات ونجوم',343,352,(405,500),'#5a2a45','#d0457a','text-shadow:0 2px 0 #fff8,0 0 14px #fff9'),
- ('baby-nursery','Dream Nursery','أهلاً وسهلاً','غرفة مولود ببالونات ودبدوب ومكعبات وفقاعات بتطير',648,360,(215,320),'#6a2f4d','#c2457a','text-shadow:0 2px 0 #fff,0 0 10px #fff,0 0 22px #fffc'),
- ('baby-owl','Owl Garden','تبارك الرحمن','سرير من القش بحديقة ورد مع بومة وأرنوب',648,360,(225,330),'#5b3a2a','#b5577a','text-shadow:0 2px 0 #fff,0 0 10px #fff,0 0 22px #fffc')]
+ ('baby-nursery','Dream Nursery','أهلاً وسهلاً','غرفة مولود ببالونات ودبدوب ومكعبات وفقاعات بتطير',120,360,(215,320),'#6a2f4d','#c2457a','text-shadow:0 2px 0 #fff,0 0 10px #fff,0 0 22px #fffc'),
+ ('baby-owl','Owl Garden','تبارك الرحمن','سرير من القش بحديقة ورد مع بومة وأرنوب',120,360,(225,330),'#5b3a2a','#b5577a','text-shadow:0 2px 0 #fff,0 0 10px #fff,0 0 22px #fffc')]
 for key,name,pre,desc,on,cx,(py,ny),c1,c2,sh in _NV:
     pop=lambda f0,y:[[f0-1,cx,y,.6,.6,0],[f0+5,cx,y,1.08,1.08,1],[f0+9,cx,y,1,1,1],[800,cx,y,1,1,1]]
     _P[key]=dict(occ='nb',title='مبارك المولود',name=name,scheme='light',video=1,
