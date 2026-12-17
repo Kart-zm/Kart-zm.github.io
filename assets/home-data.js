@@ -33,7 +33,7 @@ window.KD=(()=>{
  const wa=(t='مرحبا، بدي أطلب دعوة من كرت')=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
  // تلفون فيه التصميم الحقيقي (iframe بعرض 400 بيتصغّر على قد الإطار)
  // كل تصميم معلّق مثل لوحة بمعرض: برواز ذهبي، كرتونة عاجية جوّاته بزخرفة بالزوايا، والتلفون بالنص، وتحته لوحة نحاس فيها الاسم
- const phone=(x,cls='')=>`<a class="kph ${cls}${x.v?' vip':''}" href="${x.href}" target="_blank" rel="noopener"><span class="fm"><span class="mat"><i class="cn"></i><i class="cn"></i><i class="cn"></i><i class="cn"></i><div class="kfr">${x.v?'<span class="kvip">VIP</span>':''}<div${x.img?'':` style="background:#f4efe8 url(${R+x.d}/pv.jpg?v=2) top/100% 100% no-repeat"`}>${x.img?`<img src="${x.img}" alt="${x.n}" loading="lazy" decoding="async">`:`<iframe data-src="${x.src}" title="${x.n}" tabindex="-1" style="opacity:0;transition:opacity .4s" onload="KD.done(this)"></iframe>`}</div></div></span></span><span class="plq"><b>${x.n}</b><small>${x.s}</small></span>${x.p?`<em>${x.v?'تفاعلية VIP · ':x.vid?'🎬 فيديو · ':''}${x.p} ${x.p<=10?'دنانير':'دينار'}</em>`:''}</a>`;
+ const phone=(x,cls='')=>`<a class="kph ${cls}${x.v?' vip':''}" href="${x.href}" target="_blank" rel="noopener"><span class="fm"><span class="mat"><i class="cn"></i><i class="cn"></i><i class="cn"></i><i class="cn"></i><div class="kfr">${x.v?'<span class="kvip">VIP</span>':''}<div${x.img?'':` style="background:#f4efe8 url(${R+x.d}/pv.jpg?v=3) top/100% 100% no-repeat"`}>${x.img?`<img src="${x.img}" alt="${x.n}" loading="lazy" decoding="async">`:x.vid?`<video data-v="${R+x.d}/pv.mp4?v=1" poster="${R+x.d}/pv.jpg?v=2" muted loop playsinline preload="none" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></video>`:`<iframe data-src="${x.src}" title="${x.n}" tabindex="-1" style="opacity:0;transition:opacity .4s" onload="KD.done(this)"></iframe>`}</div></div></span></span><span class="plq"><b>${x.n}</b><small>${x.s}</small></span>${x.p?`<em>${x.v?'تفاعلية VIP · ':x.vid?'🎬 فيديو · ':''}${x.p} ${x.p<=10?'دنانير':'دينار'}</em>`:''}</a>`;
  const ro=new ResizeObserver(es=>es.forEach(e=>{const f=e.target.firstChild;if(f&&f.tagName==='IFRAME')f.style.transform=`scale(${e.target.clientWidth/400})`}));
  // التصاميم الحية بتنحمّل لما تقرب عالشاشة وبتنشال لما تبعد، عشان متصفح الإنستغرام ما يمتلي ذاكرة ويعمل reload
  // صورة معاينة (pv.jpg) مطابقة للتصميم بتبيّن فوراً، والتصميم الحي بينحمّل وراها بالدور (3 بنفس الوقت) عشان النت ما ينقسم على كل الكروت
@@ -43,6 +43,9 @@ window.KD=(()=>{
  const done=f=>{if(String(f.src).indexOf('about:')>=0)return;if(f.dataset.on==='1'){setTimeout(()=>f.style.opacity=1,500);return}if(f.dataset.on!=='l')return;clearTimeout(f._t);f.dataset.on='y';busy--;setTimeout(()=>{if(f.dataset.on==='y')f.style.opacity=1},500);pump()};
  const io=new IntersectionObserver(es=>es.forEach(e=>{const f=e.target;if(e.isIntersecting&&!f.dataset.on){f.dataset.on='q';Q.push(f);pump()}}),{rootMargin:'300px 0px'});
  const far=new IntersectionObserver(es=>es.forEach(e=>{const f=e.target;if(!e.isIntersecting&&f.dataset.on){if(f.dataset.on==='l'){clearTimeout(f._t);busy--}delete f.dataset.on;f.style.opacity=0;f.src='about:blank';pump()}}),{rootMargin:'2000px 0px'});
- const mount=root=>root.querySelectorAll('.kfr>div').forEach(b=>{ro.observe(b);const f=b.querySelector('iframe');if(f&&!f.dataset.ob){f.dataset.ob=1;io.observe(f);far.observe(f)}});
- return {WA,wa,cats,steps,plans,plans2,phone,mount,done};
+ // تصاميم الفيديو: فيديو معاينة صغير (pv.mp4 ~150KB) بيشتغل فوراً بدل ما يستنى صفحة الدعوة كاملة
+ const vplay=v=>{if(!v.src)v.src=v.dataset.v;v.muted=true;const r=v.play();if(r)r.catch(()=>{})};
+ const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;e.isIntersecting?vplay(v):v.pause()}),{rootMargin:'200px 0px'});
+ const mount=root=>root.querySelectorAll('.kfr>div').forEach(b=>{ro.observe(b);const v=b.querySelector('video[data-v]');if(v&&!v.dataset.ob){v.dataset.ob=1;vio.observe(v)}const f=b.querySelector('iframe');if(f&&!f.dataset.ob){f.dataset.ob=1;io.observe(f);far.observe(f)}});
+ return {WA,wa,cats,steps,plans,plans2,phone,mount,done,vplay};
 })();
