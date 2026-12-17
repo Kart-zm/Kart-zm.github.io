@@ -216,15 +216,15 @@ nav{background:#f8f3ecd9;border-bottom:1px solid var(--line)}
  const all=K.cats.flatMap(c=>c.items.map(x=>Object.assign({c:c.id},x)));
  const pick=n=>all.find(x=>x.n===n);
  // التلفونات فوق: عجلة بتلف لحالها وبتنسحب بالإصبع (roll)، والتلفون اللي بالنص بينفتح بكبسة
- {const fan=$('fan'),FL=['Royal','Make a Wish','Boarding Pass','Lily & Marble','Little Princess','Damascene Door','Golden Crib','Tawjihi','Andalusia','Space','Grand Hall','Surprise Gift'].map(pick).filter(Boolean);
-  fan.innerHTML=FL.map(x=>K.phone(x).replace('data-src=','data-fs=')).join('');fan.querySelectorAll('video[data-v]').forEach(K.vplay);
+ {const fan=$('fan'),FL=['Starry Balcony','Castle Dream','Dino Party','Ivory Seal','Galaxy Carriage','Golden Peony','Teddy Cake','Love Bottle','Dream Nursery','Golden Rings','Smiling Baby','Garden Arch Card'].map(pick).filter(Boolean);
+  fan.innerHTML=FL.map(x=>K.phone(x).replace('data-src=','data-fs=')).join('');
   fan.querySelectorAll('.kfr>div').forEach(b=>new ResizeObserver(()=>{const f=b.firstChild;if(f&&f.tagName==='IFRAME')f.style.transform=`scale(${b.clientWidth/400})`}).observe(b));
   const P=[...fan.children],n=P.length,W=()=>Math.min(118,fan.clientWidth*.29);let pos=0,tgt=0,raf=0,last=Date.now();
   const wrap=o=>((o%n)+n*1.5)%n-n/2;
   const draw=()=>{const w=W();P.forEach((el,i)=>{const o=wrap(i-pos),a=Math.abs(o);
    el.style.transform=`translateX(${-o*w}px) translateY(${Math.pow(a,1.4)*22}px) rotate(${-o*9}deg) scale(${Math.max(.55,1-a*.11)})`;
    el.style.zIndex=20-Math.round(a*2);el.style.opacity=a>3.2?0:1;el.style.pointerEvents=a>3.2?'none':'';
-   const f=el.querySelector('iframe');if(f){if(a<2.6&&!f.dataset.on){f.dataset.on=1;f.src=f.dataset.fs}else if(a>4&&f.dataset.on){delete f.dataset.on;f.style.opacity=0;f.src='about:blank'}}})};
+   const v=el.querySelector('video[data-v]');if(v){if(a<2.6){if(v.paused)K.vplay(v)}else if(!v.paused)v.pause()}const f=el.querySelector('iframe');if(f){if(a<2.6&&!f.dataset.on){f.dataset.on=1;f.src=f.dataset.fs}else if(a>4&&f.dataset.on){delete f.dataset.on;f.style.opacity=0;f.src='about:blank'}}})};
   const anim=()=>{pos+=(tgt-pos)*.12;if(Math.abs(tgt-pos)<.001)pos=tgt;draw();raf=pos!==tgt?requestAnimationFrame(anim):0};
   const go=t=>{tgt=t;if(!raf)raf=requestAnimationFrame(anim)};
   let sx=null,sp=0,moved=0;
