@@ -38,15 +38,13 @@ nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;
 .kcell{display:flex;flex-direction:column;gap:8px}
 .ktry{display:block;text-align:center;padding:8px 6px;border-radius:999px;background:var(--foil,linear-gradient(135deg,#d9b264,#b0832f 45%,#e8c77e 60%,#9b6f25));color:#1a1206;font:800 12.5px/1.2 Tajawal;text-decoration:none;box-shadow:0 4px 12px #b0832f40}
 .hero .try{position:relative;display:inline-block;margin-top:14px;font:700 14.5px Tajawal;color:#9b6f25;text-decoration:none;border-bottom:1px dashed #c9a052;padding-bottom:2px}
-.fan{position:relative;height:430px;margin-top:34px;display:flex;justify-content:center;align-items:flex-start}
-.fan .kph{position:absolute;width:190px;transition:transform .6s}
-.fan .kph:nth-child(1){transform:translateX(-118px) translateY(36px) rotate(-11deg)}
-.fan .kph:nth-child(2){z-index:2;width:205px}
-.fan .kph:nth-child(3){transform:translateX(118px) translateY(36px) rotate(11deg)}
+.fan{position:relative;height:460px;margin-top:20px;padding-top:24px;box-sizing:border-box;display:flex;justify-content:center;align-items:flex-start}
+.fan{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;overflow:hidden;margin-left:-16px;margin-right:-16px}.fan.drag{cursor:grabbing}
+.fan .kph{position:absolute;width:190px;will-change:transform;-webkit-user-drag:none;outline:none;-webkit-tap-highlight-color:transparent}
+.fan .kph img{-webkit-user-drag:none;pointer-events:none}
 .fan .kph b,.fan .kph small,.fan .kph em{display:none}
-@media(prefers-reduced-motion:no-preference){.fan .kph:nth-child(2){animation:fl 5s ease-in-out infinite}}
 @keyframes fl{50%{transform:translateY(-10px)}}
-.fan:after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,var(--bg));z-index:3}
+.fan:after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,var(--bg));z-index:30;pointer-events:none}
 
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:520px;margin:-40px auto 0;padding:0 16px;position:relative;z-index:4}
 .stats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 8px;text-align:center;font-size:13.5px;color:var(--soft);line-height:1.4}
@@ -160,7 +158,7 @@ nav{background:#f8f3ecd9;border-bottom:1px solid var(--line)}
 .grid .kph .plq small{color:#5a4218;font-size:11.5px;line-height:1.35;text-shadow:0 1px 0 #fff5}
 .grid .kph em{margin-top:8px;background:#2a1f12;color:#f3d98b;font-size:13px;font-weight:800;padding:3px 12px;border-radius:999px;box-shadow:0 0 0 1px #c9a05266}
 .grid .kph:hover .fm{transform:translateY(-4px)}.grid .kph:active .fm{transform:scale(.98)}
-.fan .fm,.fan .mat{display:contents}.fan .cn,.fan .plq{display:none}
+.fan .fm:before,.fan .fm:after,.fan .mat:before,.fan .mat:after,.fan .kph:before{display:none}.fan .fm,.fan .mat{display:contents}.fan .cn,.fan .plq{display:none}
 </style>
 </head>
 <body>
@@ -176,7 +174,6 @@ nav{background:#f8f3ecd9;border-bottom:1px solid var(--line)}
  <a class="try" href="try/">✨ جرّب دعوتك باسمك ببلاش (عرس، عيد ميلاد، تخرّج، مولود) وشوفها قبل ما تطلبها ←</a>
  <div class="fan" id="fan"></div>
 </header>
-<div class="stats"><div><b>+٣٠</b>تصميم</div><div><b>VIP ✨</b>تصاميم تفاعلية</div></div>
 
 <section class="gal" id="gal">
  <div class="hd"><h2>التصاميم</h2><span id="cnt"></span></div>
@@ -218,7 +215,27 @@ nav{background:#f8f3ecd9;border-bottom:1px solid var(--line)}
  const $=id=>document.getElementById(id),K=KD;
  const all=K.cats.flatMap(c=>c.items.map(x=>Object.assign({c:c.id},x)));
  const pick=n=>all.find(x=>x.n===n);
- $('fan').innerHTML=[pick('Make a Wish'),pick('Royal'),pick('Boarding Pass')].map(x=>K.phone(x)).join('');K.mount($('fan'));
+ // التلفونات فوق: عجلة بتلف لحالها وبتنسحب بالإصبع (roll)، والتلفون اللي بالنص بينفتح بكبسة
+ {const fan=$('fan'),FL=['Royal','Make a Wish','Boarding Pass','Lily & Marble','Little Princess','Damascene Door','Golden Crib','Tawjihi','Andalusia','Space','Grand Hall','Surprise Gift'].map(pick).filter(Boolean);
+  fan.innerHTML=FL.map(x=>K.phone(x).replace('data-src=','data-fs=')).join('');
+  fan.querySelectorAll('.kfr>div').forEach(b=>new ResizeObserver(()=>{const f=b.firstChild;if(f&&f.tagName==='IFRAME')f.style.transform=`scale(${b.clientWidth/400})`}).observe(b));
+  const P=[...fan.children],n=P.length,W=()=>Math.min(118,fan.clientWidth*.29);let pos=0,tgt=0,raf=0,last=Date.now();
+  const wrap=o=>((o%n)+n*1.5)%n-n/2;
+  const draw=()=>{const w=W();P.forEach((el,i)=>{const o=wrap(i-pos),a=Math.abs(o);
+   el.style.transform=`translateX(${-o*w}px) translateY(${Math.pow(a,1.4)*22}px) rotate(${-o*9}deg) scale(${Math.max(.55,1-a*.11)})`;
+   el.style.zIndex=20-Math.round(a*2);el.style.opacity=a>3.2?0:1;el.style.pointerEvents=a>3.2?'none':'';
+   const f=el.querySelector('iframe');if(f){if(a<2.6&&!f.dataset.on){f.dataset.on=1;f.src=f.dataset.fs}else if(a>4&&f.dataset.on){delete f.dataset.on;f.src='about:blank'}}})};
+  const anim=()=>{pos+=(tgt-pos)*.12;if(Math.abs(tgt-pos)<.001)pos=tgt;draw();raf=pos!==tgt?requestAnimationFrame(anim):0};
+  const go=t=>{tgt=t;if(!raf)raf=requestAnimationFrame(anim)};
+  let sx=null,sp=0,moved=0;
+  fan.addEventListener('pointerdown',e=>{sx=e.clientX;sp=pos;moved=0;cancelAnimationFrame(raf);raf=0;tgt=pos;fan.classList.add('drag')});
+  addEventListener('pointermove',e=>{if(sx===null)return;const dx=e.clientX-sx;if(Math.abs(dx)>6)moved=1;pos=tgt=sp+dx/W();draw()});
+  const up=()=>{if(sx===null)return;sx=null;fan.classList.remove('drag');last=Date.now();go(Math.round(pos))};
+  addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  fan.addEventListener('click',e=>{const a=e.target.closest('.kph');if(!a)return;const i=P.indexOf(a),o=wrap(i-pos);
+   if(moved||Math.abs(o)>.4){e.preventDefault();if(!moved){last=Date.now();go(pos+o)}}});
+  addEventListener('resize',draw);draw();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(sx===null&&Date.now()-last>3500&&!document.hidden&&fan.getBoundingClientRect().bottom>0)go(Math.round(tgt)+1)},3500);}
  const F=[{id:'all',t:'الكل',e:''},...K.cats.map(c=>({id:c.id,t:c.t,e:c.e}))];
  const count=id=>id==='all'?all.length:id==='vip'?all.filter(x=>x.v).length:all.filter(x=>x.c===id).length;
  $('chips').innerHTML=F.map(f=>`<button data-f="${f.id}"${f.id==='vip'?' class="vipc"':''}>${f.e} ${f.t} <i>${count(f.id)}</i></button>`).join('');
