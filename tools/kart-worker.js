@@ -2,7 +2,7 @@
  * كرت — خادم صغير على Cloudflare Workers (مجاني) عشان معاينة الواتساب تطلع بأسماء الزبون.
  *
  * شو بيعمل:
- *  - كل الطلبات بتمر عليه لموقع كرت (kart-zm.github.io) وبترجع زي ما هي.
+ *  - كل الطلبات بتمر عليه لموقع كرت (kart-zm.com) وبترجع زي ما هي.
  *  - صفحة دعوة فيها ?i=… : بيفك معلومات الزبون من الرابط، وبيحط بالـ og:title الأسماء
  *    (وإذا في ?to= اسم الضيف)، وبالـ og:image صورة الدعوة اللي عملتها صفحة "جهّز دعوة" (o.og = رقم ملف بـ Google Drive).
  *  - /og/<التصميم>/<رقم الملف>.jpg : بيجيب الصورة من Drive (وإذا ما زبط، صورة التصميم العادية).
@@ -11,7 +11,7 @@
  *  dash.cloudflare.com ← Workers & Pages ← Create ← Hello World ← سمّيه kart ← Deploy ← Edit code
  *  امسح اللي فيه والصق هاد الملف كله ← Deploy. وابعث الرابط (…workers.dev) لـ Claude.
  */
-const ORIGIN = 'https://kart-zm.github.io';
+const ORIGIN = 'https://kart-zm.com';
 
 const unpack = async s => {
   const b = Uint8Array.from(atob(s.slice(1).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));

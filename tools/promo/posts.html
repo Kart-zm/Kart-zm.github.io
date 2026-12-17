@@ -54,7 +54,7 @@ const q=new URLSearchParams(location.search),P=q.get('p'),R='../../';
 const phone=(src,x,y,w,rot=0,z=1)=>`<div class="ph" style="right:${x}px;top:${y}px;width:${w}px;transform:rotate(${rot}deg);z-index:${z}"><div><iframe src="${R+src}" data-w="${w-24}" tabindex="-1"></iframe></div></div>`;
 const framed=(src,x,y,w,name,desc,vip)=>`<div class="fm${vip?' vipm':''}" style="right:${x}px;top:${y}px"><div class="mat"><i class="cn"></i><i class="cn"></i><i class="cn"></i><i class="cn"></i>${vip?'<span class="vip">VIP</span>':''}<div class="ph" style="width:${w}px"><div><iframe src="${R+src}" data-w="${w-24}" tabindex="-1"></iframe></div></div></div></div>`;
 const plq=(x,y,name,desc)=>`<div class="plq" style="top:${y}px;right:auto;left:${x}px"><b>${name}</b><small>${desc}</small></div>`;
-const foot=`<div class="foot"><span>📲 <b>0793300700</b></span><span>🌐 kart-zm.github.io</span></div>`;
+const foot=`<div class="foot"><span>📲 <b>0793300700</b></span><span>🌐 kart-zm.com</span></div>`;
 const head=(t='')=>`<div class="logo gold">كرت</div><div class="tag">${t}</div>`;
 const feats=(top,list)=>`<div class="feat" style="top:${top}px">${list.map(([i,t])=>`<div><i>${i}</i><span>${t}</span></div>`).join('')}</div>`;
 const L={

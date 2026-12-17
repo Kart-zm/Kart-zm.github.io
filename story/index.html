@@ -374,7 +374,7 @@ function drawCard(t,tf=t){const th=TH[K];if(th.layout==='mono')return drawMono(t
  if(d1){T(TH[K].born,1280,`400 44px ${B}`,th.soft,ap(t,4.1));T(d1,1352,`600 60px ${B}`,th.ink,ap(t,4.5))}
  const wt=val('wt'),ln=val('ln'),stx=[wt&&`الوزن ${wt} كغ`,ln&&`الطول ${ln} سم`].filter(Boolean).join('   ·   ');if(stx)T(stx,d1?1428:1300,`400 42px ${B}`,th.soft,ap(t,4.8));
  const du=val('dua');if(du){c.font=`500 64px ${B}`;const L=wrap(du,900),k=ap(t,5.3,1.1),y0=(d1?1490:1320)+(stx?60:0);L.slice(0,3).forEach((ln,i)=>T(ln,y0+i*90,`500 64px ${B}`,th.ink,k))}
- if($('wm').checked)T('صُمّم بـ كرت · kart-zm.github.io',1790,`400 28px ${B}`,th.soft,ap(t,6.4)*.75,0);
+ if($('wm').checked)T('صُمّم بـ كرت · kart-zm.com',1790,`400 28px ${B}`,th.soft,ap(t,6.4)*.75,0);
 }
 
 /* ===== الستايل السينمائي (mono): شعار بالحرف الأول + أبيات + اسم بينكتب + منظر بألوان مائية ===== */
@@ -683,7 +683,7 @@ function drawMono(t,tf){const th=TH[K];if(th.occ==='r')return drawRev(t,tf,th);c
  const[d1]=fmtDate(),wt=val('wt'),ln=val('ln'),stx=[wt&&`${wt} كغ`,ln&&`${ln} سم`].filter(Boolean).join('  ·  ');
  const info=[d1&&`${th.born} · ${d1}`,stx].filter(Boolean);info.forEach((s2,i)=>T(s2,1032+i*56,`400 38px 'Readex Pro',sans-serif`,th.soft,ap(t,9.2+i*.3),12));
  words(val('dua'),1170+info.length*44,`700 50px Amiri,serif`,th.ink,t,10,12.2,860,76);
- if($('wm').checked)T('صُمّم بـ كرت · kart-zm.github.io',1890,`400 26px 'Readex Pro',sans-serif`,'rgba(255,255,255,.9)',ap(t,12.5)*.9,0)}
+ if($('wm').checked)T('صُمّم بـ كرت · kart-zm.com',1890,`400 26px 'Readex Pro',sans-serif`,'rgba(255,255,255,.9)',ap(t,12.5)*.9,0)}
 
 const fmtTime=()=>{const v=val('tm');if(!v)return'';let[h,m]=v.split(':').map(Number);const pm=h>=12;h=h%12||12;return`الساعة ${h}${m?':'+String(m).padStart(2,'0'):''} ${pm?'مساءً':'صباحاً'}`};
 function drawWed(t,tf,th){c.direction='rtl';c.textAlign='center';c.textBaseline='middle';
@@ -698,7 +698,7 @@ function drawWed(t,tf,th){c.direction='rtl';c.textAlign='center';c.textBaseline=
  const[d1]=fmtDate(),tm=fmtTime(),info=[[d1,tm].filter(Boolean).join(' · '),val('venue')].filter(Boolean);
  info.forEach((s2,i)=>T(s2,y+i*56,`400 38px 'Readex Pro',sans-serif`,th.soft,ap(t,10.4+i*.3),12));y+=info.length*56+50;
  words(val('dua'),y,`700 50px Amiri,serif`,th.ink,t,11.4,13.4,860,74);
- if($('wm').checked){c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=6;T('صُمّم بـ كرت · kart-zm.github.io',1890,`400 26px 'Readex Pro',sans-serif`,'rgba(255,255,255,.95)',ap(t,13.6)*.9,0);c.shadowColor='transparent';c.shadowBlur=0}}
+ if($('wm').checked){c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=6;T('صُمّم بـ كرت · kart-zm.com',1890,`400 26px 'Readex Pro',sans-serif`,'rgba(255,255,255,.95)',ap(t,13.6)*.9,0);c.shadowColor='transparent';c.shadowBlur=0}}
 
 /* ===== دعوات فخمة (r): افتتاحية سينمائية (مفتاح، أبواب، ظرف بختم، مخطوطة، نقش بارز) وبعدها نص الدعوة ===== */
 const ez=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,lerp=(a,b,k)=>a+(b-a)*k;
@@ -919,7 +919,7 @@ REV.angels=(t,tf,th)=>{const zi=lerp(1.12,1,ez(cl(t/3))),pu=ez(cl((t-3)/3.2)),z=
  c.restore();petals(c,tf,14,th.pt);dustL(c,tf,26,'#fff1c8',.75);
  const wi=1-ap(t,0,1.3);if(wi>0){c.fillStyle=`rgba(255,248,236,${wi})`;c.fillRect(0,0,W,H)}};
 function drawRev(t,tf,th){c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.direction='rtl';c.textAlign='center';c.textBaseline='middle';REV[th.rev](t,tf,th);c.globalAlpha=1;c.direction='rtl';c.textAlign='center';
- if($('wm').checked){c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=6;T('صُمّم بـ كرت · kart-zm.github.io',1895,`400 26px 'Readex Pro',sans-serif`,'rgba(255,255,255,.95)',ap(t,th.dur-3)*.9,0);c.shadowColor='transparent';c.shadowBlur=0}}
+ if($('wm').checked){c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=6;T('صُمّم بـ كرت · kart-zm.com',1895,`400 26px 'Readex Pro',sans-serif`,'rgba(255,255,255,.95)',ap(t,th.dur-3)*.9,0);c.shadowColor='transparent';c.shadowBlur=0}}
 
 /* ===== الصور ===== */
 const pv=document.createElement('canvas');pv.width=W;pv.height=H;const pc=pv.getContext('2d');
