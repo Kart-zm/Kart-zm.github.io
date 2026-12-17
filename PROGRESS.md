@@ -408,3 +408,7 @@
 - مشترى من Cloudflare. DNS: أربع A لـ @ (185.199.108-111.153) + CNAME www → kart-zm.github.io، كلهم DNS only.
 - ملف `CNAME` بالريبو = kart-zm.com، وكل الروابط بالموقع صارت kart-zm.com.
 - الخادم (Worker): لازم متغير `ORIGIN=https://kart-zm.com` بإعداداته (لأنه بيستعمل redirect:'manual').
+
+## إصلاح Garden Arch Card (wv-invite)
+- المسح القديم كان مستطيل فاتح بيبيّن. هلأ بيمسح الحروف بس كل فريم (منطقة النص من الفريم الأول × H2، ومستثنى الزنابق والقوس) وبيعبّي بلون الكرت المحيط.
+- ملاحظة: شغّل `tools/lab_pages.py` قبل `tools/gen.py` (gen بيحط أرقام النسخ لصفحات lab).
