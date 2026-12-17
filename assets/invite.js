@@ -219,7 +219,7 @@
     x.font='500 34px Tajawal,sans-serif';x.fillText('تذكرة دخول',450,130);x.font='700 60px "Aref Ruqaa",serif';x.fillText(who,450,220);
     const S=560,cell=S/(N+4),ox=170,oy=280;x.fillStyle='#fff';x.fillRect(ox,oy,S,S);x.fillStyle='#111';for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(q.isDark(r,c))x.fillRect(ox+(c+2)*cell,oy+(r+2)*cell,cell+.5,cell+.5);
     x.fillStyle='#3a2c1c';x.font='700 52px Tajawal,sans-serif';x.fillText(tk.n,450,940);x.font='400 34px Tajawal,sans-serif';x.fillText((tk.k==1?'شخص واحد':tk.k==2?'شخصين':tk.k+' أشخاص'),450,1000);
-    x.fillText(fmt({weekday:'long'})+' '+DMY+' · '+time,450,1060);if(C.venue)x.fillText(C.venue,450,1115);x.fillStyle=ac;x.font='500 26px Tajawal,sans-serif';x.fillText('كرت · kart-zm.github.io',450,1215);
+    x.fillText(fmt({weekday:'long'})+' '+DMY+' · '+time,450,1060);if(C.venue)x.fillText(C.venue,450,1115);x.fillStyle=ac;x.font='500 26px Tajawal,sans-serif';x.fillText('كرت · kart-zm.com',450,1215);
     cv.toBlob(async b=>{const f=new File([b],'kart-ticket.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(_){}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kart-ticket.png';a.click()},'image/png')}};
   if(window.qrcode)draw();else{const sc=document.createElement('script');sc.src='../assets/qr.js?v=1';sc.onload=draw;document.head.append(sc)}}
 

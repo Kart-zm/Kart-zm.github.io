@@ -112,7 +112,7 @@ PAGE = """<!DOCTYPE html>
 <meta name="claude:search" content="{search}">
 <meta property="og:title" content="دعوتك وصلت 💌">
 <meta property="og:description" content="اضغط لفتح البطاقة 🤍">
-<meta property="og:image" content="https://kart-zm.github.io/lab/{slug}/og.jpg?v={ogv}">
+<meta property="og:image" content="https://kart-zm.com/lab/{slug}/og.jpg?v={ogv}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">

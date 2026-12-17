@@ -14,7 +14,7 @@ PAGE='''<!DOCTYPE html>
 <meta property="og:site_name" content="كرت">
 <meta property="og:title" content="{ogt}">
 <meta property="og:description" content="{ogd}">
-<meta property="og:image" content="https://kart-zm.github.io/{slug}/og.jpg?v={ogv}">
+<meta property="og:image" content="https://kart-zm.com/{slug}/og.jpg?v={ogv}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
