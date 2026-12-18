@@ -679,6 +679,20 @@ for key,name,kid,verse,desc,cx,(vy,ny),c1,c2,sh,pal in _AV:
              kf=[[109,cx,vy,1,1,0,8],[133,cx,vy,1,1,1,0],[800,cx,vy,1,1,1,0]]),
         dict(f='name',x=cx/7.2,y=ny/12.8,w=78,s=17,wt=700,c=c2,font='"Aref Ruqaa",serif',st=sh,
              kf=[[169,cx,ny,.6,.6,0],[175,cx,ny,1.08,1.08,1],[179,cx,ny,1,1,1],[800,cx,ny,1,1,1]])]))
+# ===== مواليد: أمير وأميرة على حصان قدّام قصر (فيديو 10 ثواني بصوته الأصلي)، الجملة والاسم بيطلعوا بالسما فوق =====
+_PV=[('baby-prince','Little Prince Castle','سند','أهلاً بالأمير','أمير صغير بتاج على حصان أبيض قدّام قصر وشلال وبالونات','#1f3566','#2b56b0'),
+ ('baby-princess','Little Princess Castle','ليان','أهلاً بالأميرة','أميرة صغيرة بفستان أحمر وفيونكة على حصان أبيض قدّام قصر وردي وشلال','#7a1f35','#b0244a')]
+for key,name,kid,pre,desc,c1,c2 in _PV:
+    sh='text-shadow:0 0 4px #fff,0 2px 0 #fff,0 0 14px #fff,0 0 28px #fffd;white-space:nowrap'
+    pop=lambda f0,y:[[f0-1,360,y,.6,.6,0],[f0+5,360,y,1.08,1.08,1],[f0+9,360,y,1,1,1],[800,360,y,1,1,1]]
+    _P[key]=dict(occ='nb',title='مبارك المولود',name=name,scheme='light',video=1,
+      pal=dict(bg='#f7f0f4',ink='#4a2f48',soft='#86708a',accent=c2,line='#eedfe9',env='#ecd3e2',env2='#f2dfea',env3='#e5c4d8',seal='radial-gradient(circle at 40% 35%,#f3d996,#b8893a)'),
+      fonts='family=Lalezar&family=Readex+Pro:wght@300;400;600',ft='Lalezar,sans-serif',
+      search=f'بطاقة تهنئة بالمولود (وبتتحول لدعوة استقبال) فيديو بصوت: {desc}، وبآخر الفيديو بيطلع {pre} واسم المولود.',
+      cfg=dict(type='بطاقة تهنئة',name=kid,pre=pre,date='2026-12-01T09:00',mode='birth',cdLabel='عمره هلّق'),
+      poster=dict(hide=['pre','h1'],fps=24,slots=[
+        dict(f='pre',x=50,y=130/12.8,w=86,s=11,wt=400,c=c1,font='Lalezar,sans-serif',st=sh,kf=pop(120,130)),
+        dict(f='name',x=50,y=235/12.8,w=80,s=15,wt=400,c=c2,font='Lalezar,sans-serif',st=sh,kf=pop(128,235))]))
 # ===== فيديوهات 20 ثانية (غابة، بطاريق، قمر، غابة عرضي): كل فيديو إله نسخة عيد ميلاد ونسخة مولود =====
 # الكتابة بتلحق الإطار الكريمي (kf من tools/lv-kf.json، محسوبة من قياس الإطار بكل فريم)
 _lk=json.load(open(f'{ROOT}/tools/lv-kf.json'))
