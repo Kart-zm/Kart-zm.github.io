@@ -54,7 +54,7 @@ const T={
     rows:{L:[[964,289,1020,1255],[970,363,1024,1258],[974,439,1028,1262],[978,519,1031,1265]],rot:2,cap:24,...PILL,gs:31},
     qr:{b:[1345,287,1519,476],r:8,...QRW,q:[1353,295,1511,468]}}
 };
-const AR=/[\u0600-\u06FF]/,V=2;
+const AR=/[\u0600-\u06FF]/,V=3;
 const digits=s=>String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d+]/g,'');
 function intl(p){let d=digits(p).replace(/^\+/,'').replace(/^00/,'');if(/^07\d{8}$/.test(d))d='962'+d.slice(1);if(/^7\d{8}$/.test(d))d='962'+d;return d}
 function fmtPhone(p){const d=intl(p);if(/^9627\d{8}$/.test(d))return '+962 '+d.slice(3,5)+' '+d.slice(5,8)+' '+d.slice(8);return d?'+'+d:''}
@@ -71,7 +71,15 @@ function mecard(D){const e=s=>String(s).replace(/([\\;,:"])/g,'\\$1');let s='MEC
  if(D.w)s+='URL:'+e(/^https?:/.test(D.w)?D.w:'https://'+D.w)+';';return s+';'}
 const cache={};
 const logoURL=id=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w700';
-function logoImg(id){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=logoURL(id)})}
+// اللوجو بـ CORS أول (عشان نقدر ننزّل صورة الكرت)، وإذا ما زبط بدونه
+function logoImg(id){const ld=c=>new Promise((ok,no)=>{const i=new Image();if(c)i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=logoURL(id)});return ld(1).catch(()=>ld(0))}
+// حفظ صورة: على الموبايل بنفتح قائمة المشاركة (فيها "حفظ الصورة")، وعلى الكمبيوتر تنزيل عادي. لازم تنادى مباشرة من الكبسة والـ blob جاهز
+function saveImg(blob,name){const f=new File([blob],name,{type:blob.type||'image/jpeg'});
+ if(navigator.canShare&&navigator.share&&/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)&&navigator.canShare({files:[f]}))return navigator.share({files:[f]}).then(()=>1,e=>e&&e.name==='AbortError'?0:dl());
+ return Promise.resolve(dl());function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return 1}}
+// اسم الملف: الاسم إذا بالإنجليزي، وإلا business-card (بعض المتصفحات بتخرب الأسماء العربية)
+const fileName=n=>{n=String(n||'').replace(/[^A-Za-z0-9 _-]/g,'').trim().replace(/\s+/g,'-');return (n?n+'-':'')+'business-card.jpg'};
+const toBlob=cv=>new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.92)}catch(e){no(e)}});
 function img(src){return cache[src]||(cache[src]=new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=src}))}
 const rad=d=>(d||0)*Math.PI/180;
 const nRows=t=>t.rows.L?t.rows.L.length:t.rows.ys.length;
@@ -132,4 +140,4 @@ const NAMES={1:'Ivory',2:'Black Gold',3:'Violet',4:'Navy Silver',5:'Royal Round'
 // الاسم بالعربي لكل ستايل
 const AR_NAMES={1:'كريمي وبني',2:'أسود وذهبي',3:'بنفسجي وذهبي',4:'كحلي وفضي',5:'الدائرة الملكية',6:'علبة الهدية',7:'زجاج نيون',8:'شاشة الموبايل',9:'الظرف الذهبي',10:'الكريستال',11:'الزجاج الذهبي'};
 const KEYS=Object.keys(T).map(Number);
-return {logoURL,render,rows,nRows,fmtPhone,intl,mecard,enc,dec,T,NAMES,AR_NAMES,KEYS,img,V}})();
+return {logoURL,saveImg,fileName,toBlob,render,rows,nRows,fmtPhone,intl,mecard,enc,dec,T,NAMES,AR_NAMES,KEYS,img,V}})();

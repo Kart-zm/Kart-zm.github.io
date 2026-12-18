@@ -93,7 +93,7 @@ canvas{width:100%;height:auto;display:block;border-radius:12px;background:#000}
 </div>
 <script src="../../assets/api.js?v=0e91be07"></script>
 <script src="../../assets/qr.js"></script>
-<script src="../../assets/bc.js?v=2"></script>
+<script src="../../assets/bc.js?v=3"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id),F=['n','t','p','e','w','i','l'];
@@ -109,11 +109,13 @@ $('pass').value=localStorage.getItem('kart-pass')||'';$('pass').oninput=()=>loca
 addEventListener('kart-unlock',()=>{$('pass').value=localStorage.getItem('kart-pass')||''});
 $('lgf').onchange=()=>{const f=$('lgf').files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{logo=im;logoFile=f;lgId='';$('lgp').src=u;$('lgp').classList.add('on');hideOut();draw()};im.src=u};
 $('lgx').onclick=()=>{logo=null;logoFile=null;lgId='';$('lgf').value='';$('lgp').classList.remove('on');hideOut();draw()};
-async function draw(){const d=Object.assign({},D);delete d.lg;await KBC.render($('cv'),d,{base:'../../',logo});}
+let dn=0;async function draw(){const n=++dn;BL=null;const d=Object.assign({},D);delete d.lg;await KBC.render($('cv'),d,{base:'../../',logo});if(n!==dn)return;try{const b=await KBC.toBlob($('cv'));if(n===dn)BL=b}catch(e){msg('ما بقدر أجهز الصورة: '+e.message)}}
 function hideOut(){$('out').classList.remove('on')}
 const msg=m=>$('msg').textContent=m;
 const fname=()=>(D.n||'card').replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,'-');
-$('dl').onclick=async()=>{await draw();$('cv').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname()+'-business-card.jpg';a.click();save()},'image/jpeg',.93)};
+// صورة الكرت بتنجهز بعد كل تعديل، عشان زر التنزيل يشتغل على الآيفون
+let BL=null;
+$('dl').onclick=()=>{if(!BL){msg('لحظة، الصورة بتجهز… اكبس كمان مرة');return}KBC.saveImg(BL,KBC.fileName(D.n)).then(ok=>{if(ok)save()}).catch(e=>msg(String(e.message||e)))};
 function pngB64(im,max=640){const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/png').split(',')[1]}
 $('mk').onclick=async()=>{if(busy)return;if(!D.n||!D.p){msg('لازم الاسم ورقم التلفون على الأقل');return}
  busy=1;$('mk').disabled=true;
