@@ -627,14 +627,20 @@ _WV4=[# key, اسم, وصف, عرض%, طول cqw, حجم الخط, لون, لو�
  ('wv-pampas','Pampas Lace','كرت دانتيل وردي بين عشب البامباس والورد المجفف',40,35,4.0,'#5e3c30','#9a5646','text-shadow:0 0 6px #fffaf6'),
  ('wv-crystal','Crystal Courtyard','بلوك كريستال بيقرّب بساحة رخام وأقواس وبركة مي',56,70,5.0,'#5a4318','#9a6e22','text-shadow:0 1px 0 #fff9,0 0 10px #fffc'),
  ('wv-velvet','Emerald Velvet','علبة مخمل خضرا بختم شمع وقلب، بتنفتح ويطلع منها لوح أكريليك',38,48,4.0,'#1f4636','#9a7128','text-shadow:0 0 8px #fff8'),
- ('wv-marble','Marble Arch Card','قوس رخام والكاميرا بتفوت لكرت بختم شمع وشريطة ستان',52,54,5.0,'#5e4232','#a0703a','text-shadow:0 0 8px #fff6ef')]
+ ('wv-marble','Marble Arch Card','قوس رخام والكاميرا بتفوت لكرت بختم شمع وشريطة ستان',52,54,5.0,'#5e4232','#a0703a','text-shadow:0 0 8px #fff6ef'),
+ ('wv-moonbox','Moonlit Box','علبة كحلي بهلال بتنفتح على كرت بقوس ذهبي وأوركيد أبيض ولمعة بتكتب',55,82,5.4,'#5a4318','#9a6e22','text-shadow:0 0 8px #fffaf0'),
+ ('wv-blossom','Blossom Envelope','ظرف بشرايط ستان بينفتح على كرت بقوس ورد ناعم ولمعة بتكتب',60,76,5.4,'#6a3f36','#b06a58','text-shadow:0 0 8px #fffaf4'),
+ ('wv-goldframe','Golden Frame','ظرف بختم شمع بينفتح ويطلع برواز ذهبي فخم بين الورد ولمعة بتكتب',52,68,5.2,'#5a4318','#9a6e22','text-shadow:0 0 8px #fffaf0'),
+ ('wv-garden','Garden Gazebo','ستارة وردي بقوس ورد بتنفتح على حديقة وبحيرة وكوخ ورد وفراشات',84,62,5.6,'#4a2438','#8a3a5e','text-shadow:0 0 6px #fff,0 0 14px #fffc,0 0 26px #fff9'),
+ ('wv-henna','Henna Lantern','فانوس ذهبي بليلة حنّاء بيضوي وبتنفتح أبوابه ولمعة بتلف حواليه',30,44,3.6,'#5a3010','#8a3c10','text-shadow:0 0 6px #fff6d8'),
+ ('wv-palace','Palace Arch','قوس قصر ذهبي وفوانيس معلقة وورد وبتلات بتنزل',58,90,5.6,'#5a4318','#9a6e22','text-shadow:0 0 8px #fffaf0')]
 for key,name,desc,w,h,fs,ink,acc,st in _WV4:
     kf=_nk[key];k0=kf[-1]
     _P[key]=dict(occ='w',title='دعوة زفاف',name=name,scheme='light',video=1,
       pal=dict(bg='#f6f0e8',ink='#3a2e26',soft='#857560',accent=acc,line='#e8dfd2',env='#e9dcc6',env2='#f1e6d3',env3='#e2d3b9',seal='radial-gradient(circle at 40% 35%,#f3d996,#b8893a)'),
       fonts='family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&family=Readex+Pro:wght@300;400;500;600',ft='"Aref Ruqaa",serif',
-      search=f'دعوة زفاف إلكترونية فيديو 20 ثانية بصوت: {desc}، وبآخر الفيديو بتطلع أسماء العروسين والتاريخ والساعة والمكان.',
-      cfg=dict(type='دعوة زفاف',groom='أحمد',bride='سارة',pre='يتشرّفون بدعوتكم لحضور حفل زفاف',date='2027-06-25T20:00',venue='فندق الرويال',address='عمّان',mapQuery='فندق الرويال عمان'),
+      search=f'دعوة زفاف إلكترونية فيديو{" 20 ثانية" if len(kf)>200 else ""} بصوت: {desc}، وبآخر الفيديو بتطلع أسماء العروسين والتاريخ والساعة والمكان.',
+      cfg=dict(type='دعوة زفاف',groom='أحمد',bride='سارة',pre='يتشرّفون بدعوتكم لحضور حفلة الحنّاء' if key=='wv-henna' else 'يتشرّفون بدعوتكم لحضور حفل زفاف',date='2027-06-25T20:00',venue='فندق الرويال',address='عمّان',mapQuery='فندق الرويال عمان'),
       poster=dict(hide=['pre','h1'],fps=24,slots=[dict(f='card',x=round(k0[1]/7.2,2),y=round(k0[2]/12.8,2),w=w,h=h,s=fs,c=ink,nc=acc,st=st,font='"Readex Pro",sans-serif',nf='"Aref Ruqaa",serif',kf=kf)]))
 
 # ===== فيديوهات أعياد ميلاد من تصميم صاحب كرت: بآخرها بتطلع الجملة واسم صاحب العيد =====
