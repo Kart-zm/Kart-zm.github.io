@@ -747,3 +747,14 @@ for page in ('make','send','guests','try','door','lab/door','lab/scratch','lab/t
     s=open(fp,encoding='utf-8').read()
     s2=re.sub(r'assets/(api|link|lab|music)\.js(\?v=[^"]*)?"',lambda m:f'assets/{m.group(1)}.js?v={_v(m.group(1)+".js")}"',s)
     if s2!=s: open(fp,'w',encoding='utf-8').write(s2)
+
+# ===== إحصائيات الزوار (Cloudflare Web Analytics): بتنحط بكل الصفحات العامة، ومش بصفحات صاحب كرت =====
+_CFA="<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"3378d0f63f22458c93b6e294b2dc0340\"}'></script><!-- End Cloudflare Web Analytics -->"
+_SKIP=('make','guests','send','tools','concepts','reveal/make','brand','reels')
+for dp,dn,fn in os.walk(ROOT):
+    dn[:]=[d for d in dn if not d.startswith('.')]
+    rel=os.path.relpath(dp,ROOT).replace(os.sep,'/')
+    if 'index.html' not in fn or any(rel==x or rel.startswith(x+'/') for x in _SKIP): continue
+    fp=os.path.join(dp,'index.html');s=open(fp,encoding='utf-8').read()
+    if 'cloudflareinsights' in s or '</body>' not in s: continue
+    i=s.rfind('</body>');open(fp,'w',encoding='utf-8').write(s[:i]+_CFA+'\n'+s[i:])
