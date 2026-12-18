@@ -245,7 +245,8 @@ nav{background:#f8f3ecd9;border-bottom:1px solid var(--line)}
   $('chips').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f===id));
   // اطلب التصميم: رسالة واتساب فيها اسم التصميم وقسمه بس (بدون رابط). بتلاقيه بالبحث بصفحة studio/
   const did=x=>x.d==='story'?'story:'+new URLSearchParams(x.href.split('?')[1]).get('d'):x.d,cn=x=>(K.cats.find(c=>c.id===x.c)||{}).t||'';
-  const ord=x=>K.wa('مرحبا، بدي أطلب هاد التصميم: '+x.n+(cn(x)?' ('+cn(x)+')':''));
+  // الرابط بآخر الرسالة بيخلي الواتساب يعرض صورة التصميم فوقها (صفحات o/ من tools/order_pages.py)
+  const ord=x=>K.wa('مرحبا، بدي أطلب هاد التصميم: '+x.n+(cn(x)?' ('+cn(x)+')':'')+'\nhttps://kart-zm.com/o/'+did(x).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'/');
   $('grid').innerHTML=L.map(x=>`<div class="kcell">${K.phone(x)}<a class="kord" href="${ord(x)}" target="_blank" rel="noopener">اطلب التصميم</a>${x.d&&x.d!=='reveal'?`<a class="ktry" href="try/?d=${did(x)}">✨ Try For Free</a>`:''}</div>`).join('');K.mount($('grid'));$('cnt').textContent=L.length+' تصميم'};
  $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;show(b.dataset.f);const g=$('gal').getBoundingClientRect().top;if(g<0)scrollBy({top:g-60,behavior:'smooth'})};
  show('all');
