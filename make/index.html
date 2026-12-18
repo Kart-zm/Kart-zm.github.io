@@ -316,8 +316,14 @@ $('load').addEventListener('input',async e=>{try{const u=new URL(e.target.value.
 
 // البداية: آخر مسودّة أو مثال
 $('newc').onclick=()=>{if(confirm('بدك تبلش دعوة جديدة لزبون جديد؟ المعلومات الحالية بتنمسح من الصفحة (روابط الزبون القديم بتضل شغالة).')){localStorage.removeItem('kart-make');location.reload()}};
+// ?d=التصميم: جاي من صفحة "كل التصاميم" أو من رابط طلب الزبون
+const PD=(()=>{const d=new URLSearchParams(location.search).get('d');if(!d)return '';history.replaceState(null,'',location.pathname+location.hash);if(!DESIGNS.some(x=>x[0]===d))return '';
+ let sv;try{sv=JSON.parse(localStorage.getItem('kart-make'))}catch(_){}
+ // إذا الدعوة المفتوحة إلها رابط (زبون قديم) بنبلش وحدة جديدة، وإذا لسا مسودة بنغيّر التصميم بس
+ if(sv&&sv.id)localStorage.removeItem('kart-make');return d})();
 (()=>{let saved;try{saved=JSON.parse(localStorage.getItem('kart-make'))}catch(_){}
  if(saved&&saved.s){fill(saved.s,saved.o);ST.id=saved.id||''}else{$('s').value='noir';setOcc('w');$('g').value='يوسف';$('b').value='ريم';$('v').value='قاعة القصر';$('a').value='عمّان، عبدون';$('dt').value='2027-06-25';$('tm').value='19:30'}
+ if(PD){drawSel(gOf(PD),PD);$('s').onchange()}
  checkSrv();planUI();layout();upd();loadMine()})();
 </script>
 </body>

@@ -605,7 +605,7 @@ for key,name,desc,on,(x0,y0,x1,y1),ink,acc,st in _WV2:
 # ===== أعراس: كرت مطبوع بالإيد (الكتابة بتلحق حركة الكرت)، وفيديوهات بلوحة كتابة شفافة تحت =====
 _PANEL='background:#fffaf2d6;border-radius:18px;padding:.7em .5em;box-sizing:border-box;box-shadow:0 10px 30px #0003;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)'
 def _fade(f0,cx,cy):return [[f0,cx,cy,.96,.96,0,8],[f0+20,cx,cy,1,1,1,0],[9999,cx,cy,1,1,1,0]]
-_WV3=[('wv-invite','Garden Arch Card','كرت دعوة كحلي بقوس ذهبي وزنابق بين إيدين، والكتابة مطبوعة عليه',
+_WV3=[('wv-invite','Garden Arch Card','كرت دعوة كحلي بقوس ذهبي وزنابق بين إيدين، والكتابة عليه',
    dict(f='card',x=60,y=33.2,w=39.6,h=52.8,s=4.5,c='#f1e8d6',nc='#ecd29c',st='text-shadow:0 1px 2px #0009',kf=json.load(open(f'{ROOT}/tools/wv-invite-kf.json')))),
  ('wv-peony','Golden Peony','وردة فاوانيا بتتفتح وبقلبها قلب ذهبي وفراشة ذهبية بتنزل عليها',
    dict(f='card',x=50,y=83,w=84,h=46,s=5.0,c='#3a2e26',nc='#9a6a2a',st=_PANEL,kf=_fade(204,360,1062))),
@@ -750,7 +750,7 @@ for page in ('make','send','guests','try','door','lab/door','lab/scratch','lab/t
 
 # ===== إحصائيات الزوار (Cloudflare Web Analytics): بتنحط بكل الصفحات العامة، ومش بصفحات صاحب كرت =====
 _CFA="<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"3378d0f63f22458c93b6e294b2dc0340\"}'></script><!-- End Cloudflare Web Analytics -->"
-_SKIP=('make','guests','send','tools','concepts','reveal/make','brand','reels','business/make')
+_SKIP=('make','guests','send','tools','concepts','reveal/make','brand','reels','business/make','studio')
 for dp,dn,fn in os.walk(ROOT):
     dn[:]=[d for d in dn if not d.startswith('.')]
     rel=os.path.relpath(dp,ROOT).replace(os.sep,'/')
