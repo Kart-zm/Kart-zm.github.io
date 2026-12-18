@@ -24,6 +24,22 @@
  const CARD=!!(C.poster&&!SCR&&!RIB);
  const NV=!!C.hideVenue,NR=!!C.hideRsvp&&!B;
  const map=C.map||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.mapQuery||C.address||''));
+ /* أضفها على التقويم: ملف .ics (آيفون/كمبيوتر) أو Google Calendar، مع تذكير قبل بيوم وقبل بـ3 ساعات. الوقت بتوقيت عمّان (+03:00) */
+ const CAL=!B&&!PV&&when>new Date();
+ const calOpen=()=>{const st=new Date(Date.UTC(Y,M-1,D,h-3,mi)),en=new Date(st.getTime()+3*36e5),z=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const title=`${C.type||'دعوة'} · ${who}`,loc=NV?'':[C.venue,C.address].filter(Boolean).join('، '),url=location.href.split('#')[0],desc=`${title}\n${url}`;
+  const ie=t=>String(t).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/[,;]/g,m=>'\\'+m);
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kart//kart-zm.com//AR','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',`UID:${z(st)}-${Math.random().toString(36).slice(2)}@kart-zm.com`,`DTSTAMP:${z(new Date())}`,`DTSTART:${z(st)}`,`DTEND:${z(en)}`,`SUMMARY:${ie(title)}`,loc?`LOCATION:${ie(loc)}`:'',`DESCRIPTION:${ie(desc)}`,`URL:${url}`,
+   'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${ie(title)}`,'TRIGGER:-P1D','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${ie(title)}`,'TRIGGER:-PT3H','END:VALARM','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
+  const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+z(st)+'/'+z(en)+'&ctz=Asia/Amman&details='+encodeURIComponent(desc)+(loc?'&location='+encodeURIComponent(loc):'');
+  const f='kart-'+(single?C.name:C.groom+'-'+C.bride).replace(/[^\p{L}\p{N}]+/gu,'-')+'.ics',ics64=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+  let m=document.getElementById('calm');if(m)m.remove();m=document.createElement('div');m.id='calm';m.className='calm';
+  m.innerHTML=`<div class="calm-in" role="dialog" aria-label="أضف للتقويم"><p class="calm-t">📅 أضف موعد ${esc(DW==='البطاقة'?'المناسبة':'الحفل')} على تقويمك</p><p class="calm-s">${fmt({weekday:'long'})} <bdi>${DMY}</bdi> · ${time}<br>وبيذكّرك قبلها بيوم وقبل بـ3 ساعات</p>
+   <a class="calm-b" href="${ics64}" download="${esc(f)}">🍎 آيفون / تقويم الجهاز</a><a class="calm-b" href="${esc(g)}" target="_blank" rel="noopener">📆 Google Calendar (أندرويد)</a><button type="button" class="calm-x">إلغاء</button></div>`;
+  if(/Android/i.test(navigator.userAgent))m.querySelector('.calm-in').insertBefore(m.querySelectorAll('.calm-b')[1],m.querySelectorAll('.calm-b')[0]);
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.calm-x')||e.target.closest('.calm-b'))setTimeout(()=>m.remove(),e.target.closest('.calm-b')?600:0)});
+  document.body.append(m)};
+ document.addEventListener('click',e=>{if(e.target.closest('.calb'))calOpen()});
 
  if(!C.demo)document.title=`${C.type||'دعوة'} · ${who}`;
  const app=document.getElementById('app');
@@ -67,6 +83,7 @@
    <p><b>${fmt({weekday:'long'})}</b></p>
    <div class="day foil" dir="ltr">${DMY}</div>
    <p>الساعة ${time}</p>
+   ${CAL?'<button type="button" class="btn calb">📅 أضفها على التقويم</button>':''}
   </div>
   <section class="rv">
    <p class="cd-t">${B?esc(C.cdLabel||'عمره هلّق'):when>new Date()?esc(C.cdLabel||'باقي على الفرح'):'اليوم الموعود'}</p>
@@ -133,7 +150,7 @@
   const sec=q=>{const e=pc.querySelector(q);return e&&(e.closest('section')||e)};
   const R=sec('#f'),V=pc.querySelector('.venue'),WS=$('wsh'),AL=pc.querySelector('.album');
   const bar=document.createElement('div');bar.className='pbar';
-  bar.innerHTML=`<p class="pinfo"><b>${fmt({weekday:'long'})} <bdi>${DMY}</bdi></b> · ${time}</p><p class="pcd" id="pcd"></p><div class="pbtn">${R?`<button type="button" data-go="r" class="on">${B?'💌 باركولنا':'✅ تأكيد الحضور'}</button>`:''}${V?`<a href="${esc(map)}" target="_blank" rel="noopener">📍 الموقع</a>`:''}${WS?'<button type="button" data-go="w" hidden>💌 التهاني</button>':''}${AL?'<button type="button" data-go="a">📷 الألبوم</button>':''}<button type="button" data-go="d">التفاصيل</button></div>`;
+  bar.innerHTML=`<p class="pinfo"><b>${fmt({weekday:'long'})} <bdi>${DMY}</bdi></b> · ${time}</p><p class="pcd" id="pcd"></p>${CAL?'<p class="pcal"><button type="button" class="calb">📅 أضفها على التقويم عشان ما تنساها</button></p>':''}<div class="pbtn">${R?`<button type="button" data-go="r" class="on">${B?'💌 باركولنا':'✅ تأكيد الحضور'}</button>`:''}${V?`<a href="${esc(map)}" target="_blank" rel="noopener">📍 الموقع</a>`:''}${WS?'<button type="button" data-go="w" hidden>💌 التهاني</button>':''}${AL?'<button type="button" data-go="a">📷 الألبوم</button>':''}<button type="button" data-go="d">التفاصيل</button></div>`;
   hd.after(bar);
   const open=k=>{sh.classList.add('on');const t={r:R,w:WS,a:AL}[k];requestAnimationFrame(()=>{const c=sh.querySelector('.psh-in');c.scrollTop=t?t.offsetTop-12:0})};
   bar.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)open(b.dataset.go)});
