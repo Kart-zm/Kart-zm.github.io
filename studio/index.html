@@ -69,7 +69,7 @@ const secs=K.cats.map(c=>({id:c.id,t:c.e+' '+c.t,items:c.items.map(x=>{const g=g
 // تصاميم بصفحة التجهيز ومش بالصفحة الرئيسية
 const onHome=new Set(K.cats.flatMap(c=>c.items.map(x=>x.d)));const extra=KART.DESIGNS.filter(d=>!onHome.has(d[0]));
 if(extra.length)secs.push({id:'more',t:'➕ تصاميم ثانية',items:extra.map(([d,n])=>({n,s:'مش معروض بالصفحة الرئيسية',img:'../'+d+'/pv.jpg?v=4',u:'../make/?d='+encodeURIComponent(d),ok:1,tag:''}))});
-secs.push({id:'bc',t:'💼 Business Card',w:1,items:KBC.KEYS.map(k=>({n:KBC.AR_NAMES[k],s:KBC.NAMES[k],img:'../assets/bc/s'+k+'.jpg?v='+KBC.V,u:'../business/make/?s='+k,ok:1,tag:''}))});
+secs.push({id:'bc',t:'💼 Business Card',w:1,items:KBC.KEYS.map(k=>({n:KBC.NAMES[k],s:'Business Card',img:'../assets/bc/s'+k+'.jpg?v='+KBC.V,u:'../business/make/?s='+k,ok:1,tag:''}))});
 let cur='all';
 const draw=()=>{const q=$('q').value.trim().toLowerCase();let html='',n=0;
  secs.forEach(S=>{if(cur!=='all'&&cur!==S.id)return;const L=S.items.filter(x=>!q||(x.n+' '+x.s+' '+S.t).toLowerCase().includes(q));if(!L.length)return;n+=L.length;

@@ -97,7 +97,7 @@ let D={s:KBC.KEYS[KBC.KEYS.length-1]},logo=null;
 try{Object.assign(D,JSON.parse(localStorage.getItem(SK)||'{}'))}catch(e){}
 const q=+new URLSearchParams(location.search).get('s');if(KBC.T[q])D.s=q;
 const EX={n:'اسمك هون',t:'شغلك أو شركتك',p:'0790000000',e:'name@example.com'};
-$('st').innerHTML=KBC.KEYS.map(k=>`<button type="button" data-s="${k}"><img src="../../assets/bc/s${k}.jpg?v=${KBC.V}" alt="" loading="lazy"><small>${KBC.AR_NAMES[k]}</small></button>`).join('');
+$('st').innerHTML=KBC.KEYS.map(k=>`<button type="button" data-s="${k}"><img src="../../assets/bc/s${k}.jpg?v=${KBC.V}" alt="" loading="lazy"><small>${KBC.NAMES[k]}</small></button>`).join('');
 const pick=k=>{D.s=k;[...$('st').children].forEach(b=>b.classList.toggle('on',+b.dataset.s===k));$('rn').textContent=KBC.nRows(KBC.T[k]);save();draw()};
 $('st').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.s)};
 F.forEach(f=>{$(f).value=D[f]||'';$(f).oninput=()=>{D[f]=$(f).value.trim();save();clearTimeout(T);T=setTimeout(draw,250)}});let T;
@@ -115,7 +115,7 @@ function mark(cv){const x=cv.getContext('2d'),W=cv.width,H=cv.height,s=Math.roun
 let dn=0;async function draw(){const n=++dn,d={s:D.s};F.forEach(f=>{d[f]=D[f]||''});if(!d.n&&!d.t&&!d.p&&!d.e)Object.assign(d,EX);
  const off=document.createElement('canvas');await KBC.render(off,d,{base:'../../',logo,qr:'https://kart-zm.com/business/'});if(n!==dn)return;
  mark(off);const cv=$('cv');cv.width=off.width;cv.height=off.height;cv.getContext('2d').drawImage(off,0,0)}
-const order=()=>{const k=D.s,L=['مرحبا، جربت Business Card ستايل "'+KBC.AR_NAMES[k]+'" ('+KBC.NAMES[k]+') وبدي أطلبه:'],N={n:'الاسم',t:'الشغل',p:'التلفون',e:'الإيميل',w:'الموقع',i:'انستغرام',l:'العنوان'};
+const order=()=>{const k=D.s,L=['مرحبا، جربت Business Card ستايل "'+KBC.NAMES[k]+'" وبدي أطلبه:'],N={n:'الاسم',t:'الشغل',p:'التلفون',e:'الإيميل',w:'الموقع',i:'انستغرام',l:'العنوان'};
  F.forEach(f=>{if(D[f])L.push(N[f]+': '+D[f])});if(logo)L.push('عندي لوجو، رح أبعته هون');L.push('https://kart-zm.com/o/bc-'+k+'/');
  window.open('https://wa.me/962793300700?text='+encodeURIComponent(L.join('\n')),'_blank')};
 $('ord').onclick=$('ord2').onclick=order;
