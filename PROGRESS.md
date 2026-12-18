@@ -440,3 +440,12 @@
 - /studio/?d=ID redirects (ID: design folder, story:KEY, bc:N, reveal).
 - Home gallery: every design has a green "اطلب التصميم" button → WhatsApp with the design name + section only (no link: the user does not want customers to see it). The owner finds it with the studio search.
 - make/?d=ID: switches the design; if the open invitation already has a link (old customer) it starts a new one.
+
+## New Born: فيديوهين الأمير والأميرة (baby-prince, baby-princess)
+- فيديوهات صاحب كرت بصوت (10 ثواني). "أهلاً بالأمير/بالأميرة" + الاسم بحركة pop. الإعدادات بـ _PV بـ tools/gen.py.
+
+## Business Card: 10 ستايلات جديدة (12–21) بالمنظور
+- الكروت مصوّرة مايلة، فالمعلومات بتنرسم على طبقة مسطحة (fw×fh) وبعدين بتنلف على وجه الكرت (quad) بكسل بكسل (pwarp)؛ إذا اللوجو مقفول بنرجع لطريقة المثلثات.
+- انمسحت الأسماء والمعلومات والـ QR وعلامة CapCut، و"TAP TO CONNECT" صارت "SCAN TO CONNECT" (احنا الكتروني بس).
+- صور العرض s12–s21 فيها لوجو كرت ومعلومات كرت، والـ QR بيفتح kart-zm.com (اتفحص كله).
+- 17 و18 و19 فيهم سطرين معلومات بس (المساحة صغيرة)؛ الباقي 3–4.
