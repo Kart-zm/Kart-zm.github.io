@@ -42,7 +42,7 @@ h1{font:800 28px/1.3 Tajawal;margin:0}.ti{color:var(--ac);font-weight:700}
 <main id="app"><div class="ph"></div></main>
 <div class="toast" id="toast"></div>
 <script src="../assets/qr.js"></script>
-<script src="../assets/bc.js?v=2"></script>
+<script src="../assets/bc.js?v=3"></script>
 <script>
 (async()=>{
 const $=s=>document.querySelector(s),app=$('#app');
@@ -84,7 +84,10 @@ $('#sv').onclick=()=>{const v=['BEGIN:VCARD','VERSION:3.0','N;CHARSET=UTF-8:'+D.
 $('#sh').onclick=()=>{const u=location.href;navigator.share?navigator.share({title:D.n,url:u}).catch(()=>{}):(navigator.clipboard&&navigator.clipboard.writeText(u).then(()=>toast('تم نسخ الرابط')))};
 const cv=$('#cv');
 try{await KBC.render(cv,D,{base:'../'});
- try{cv.toDataURL();const dl=$('#dl');dl.hidden=false;dl.onclick=()=>cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='business-card.jpg';a.click()},'image/jpeg',.92)}catch(e){}
+ // الصورة بتنجهز من قبل، عشان الكبسة تشتغل على الآيفون (لازم الحفظ يصير مباشرة من الكبسة)
+ try{const blob=await KBC.toBlob(cv),dl=$('#dl'),nm=KBC.fileName(D.n);
+  const im=new Image();im.src=URL.createObjectURL(blob);im.alt=D.n||'';im.onload=()=>{cv.replaceWith(im);im.id='cv'};
+  dl.hidden=false;dl.onclick=()=>KBC.saveImg(blob,nm).then(ok=>{if(ok)toast('تم ✓')})}catch(e){}
 }catch(e){console.error(e)}
 })();
 </script>
