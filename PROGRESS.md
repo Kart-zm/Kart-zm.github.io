@@ -438,5 +438,5 @@
 - Owner gated (gate.js). Lists every design from home-data.js (KD.cats) + designs only in link.js + Business Card styles from bc.js. A new design added there shows up automatically. Designs with no prep tool are flagged "مش بصفحة التجهيز".
 - Each design links to its tool: make/?d=ID (new), story/?d=KEY, reveal/make/, business/make/?s=N.
 - /studio/?d=ID redirects (ID: design folder, story:KEY, bc:N, reveal).
-- Home gallery: every design has a green "اطلب التصميم" button → WhatsApp with the design name + https://kart-zm.com/studio/?d=ID.
+- Home gallery: every design has a green "اطلب التصميم" button → WhatsApp with the design name + section only (no link: the user does not want customers to see it). The owner finds it with the studio search.
 - make/?d=ID: switches the design; if the open invitation already has a link (old customer) it starts a new one.
