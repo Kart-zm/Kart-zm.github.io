@@ -764,7 +764,7 @@ for page in ('make','send','guests','try','door','lab/door','lab/scratch','lab/t
 
 # ===== إحصائيات الزوار (Cloudflare Web Analytics): بتنحط بكل الصفحات العامة، ومش بصفحات صاحب كرت =====
 _CFA="<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"3378d0f63f22458c93b6e294b2dc0340\"}'></script><!-- End Cloudflare Web Analytics -->"
-_SKIP=('make','guests','send','tools','concepts','reveal/make','brand','reels','business/make','studio')
+_SKIP=('make','guests','send','tools','concepts','reveal/make','brand','reels','business/make','studio','o')
 for dp,dn,fn in os.walk(ROOT):
     dn[:]=[d for d in dn if not d.startswith('.')]
     rel=os.path.relpath(dp,ROOT).replace(os.sep,'/')
