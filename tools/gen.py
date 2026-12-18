@@ -758,3 +758,12 @@ for dp,dn,fn in os.walk(ROOT):
     fp=os.path.join(dp,'index.html');s=open(fp,encoding='utf-8').read()
     if 'cloudflareinsights' in s or '</body>' not in s: continue
     i=s.rfind('</body>');open(fp,'w',encoding='utf-8').write(s[:i]+_CFA+'\n'+s[i:])
+# أيقونة كرت (favicon) لكل الصفحات
+_ICO='<link rel="icon" href="/brand/favicon-48.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">'
+for dp,dn,fn in os.walk(ROOT):
+    dn[:]=[d for d in dn if not d.startswith('.')]
+    rel=os.path.relpath(dp,ROOT).replace(os.sep,'/')
+    if 'index.html' not in fn or any(rel==x or rel.startswith(x+'/') for x in ('tools','concepts','brand','reels')): continue
+    fp=os.path.join(dp,'index.html');s=open(fp,encoding='utf-8').read()
+    if 'rel="icon"' in s or '</head>' not in s: continue
+    i=s.find('</head>');open(fp,'w',encoding='utf-8').write(s[:i]+_ICO+s[i:])
