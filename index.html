@@ -243,9 +243,9 @@ nav{background:#f8f3ecd9;border-bottom:1px solid var(--line)}
  $('chips').innerHTML=F.map(f=>`<button data-f="${f.id}"${f.id==='vip'?' class="vipc"':''}>${f.e} ${f.t} <i>${count(f.id)}</i></button>`).join('');
  const show=id=>{const L=id==='all'?all:id==='vip'?all.filter(x=>x.v):all.filter(x=>x.c===id);
   $('chips').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f===id));
-  // اطلب التصميم: رسالة واتساب فيها اسم التصميم ورابط بيفتحه بصفحة التجهيز (studio/?d=)
+  // اطلب التصميم: رسالة واتساب فيها اسم التصميم وقسمه بس (بدون رابط). بتلاقيه بالبحث بصفحة studio/
   const did=x=>x.d==='story'?'story:'+new URLSearchParams(x.href.split('?')[1]).get('d'):x.d,cn=x=>(K.cats.find(c=>c.id===x.c)||{}).t||'';
-  const ord=x=>K.wa('مرحبا، بدي أطلب هاد التصميم: '+x.n+(cn(x)?' ('+cn(x)+')':'')+'\nرابط التصميم: https://kart-zm.com/studio/?d='+encodeURIComponent(did(x)));
+  const ord=x=>K.wa('مرحبا، بدي أطلب هاد التصميم: '+x.n+(cn(x)?' ('+cn(x)+')':''));
   $('grid').innerHTML=L.map(x=>`<div class="kcell">${K.phone(x)}<a class="kord" href="${ord(x)}" target="_blank" rel="noopener">اطلب التصميم</a>${x.d&&x.d!=='reveal'?`<a class="ktry" href="try/?d=${did(x)}">✨ Try For Free</a>`:''}</div>`).join('');K.mount($('grid'));$('cnt').textContent=L.length+' تصميم'};
  $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;show(b.dataset.f);const g=$('gal').getBoundingClientRect().top;if(g<0)scrollBy({top:g-60,behavior:'smooth'})};
  show('all');
