@@ -679,13 +679,44 @@ for key,name,kid,verse,desc,cx,(vy,ny),c1,c2,sh,pal in _AV:
              kf=[[109,cx,vy,1,1,0,8],[133,cx,vy,1,1,1,0],[800,cx,vy,1,1,1,0]]),
         dict(f='name',x=cx/7.2,y=ny/12.8,w=78,s=17,wt=700,c=c2,font='"Aref Ruqaa",serif',st=sh,
              kf=[[169,cx,ny,.6,.6,0],[175,cx,ny,1.08,1.08,1],[179,cx,ny,1,1,1],[800,cx,ny,1,1,1]])]))
+# ===== فيديوهات 20 ثانية (غابة، بطاريق، قمر، غابة عرضي): كل فيديو إله نسخة عيد ميلاد ونسخة مولود =====
+# الكتابة بتلحق الإطار الكريمي (kf من tools/lv-kf.json، محسوبة من قياس الإطار بكل فريم)
+_lk=json.load(open(f'{ROOT}/tools/lv-kf.json'))
+_LV=[# فيديو، رقم kf، عرض×طول، حجم السطر الأول، حجم الاسم، لون 1، لون 2، اسم التصميم، وصف
+ ('lv-jungle','1',(720,1280),8.3,14,'#3f2a12','#b4561c','Jungle Friends','فيل وأسد وزرافة وحمار وحشي جنب شلال بغابة فيها فوانيس، وإطار كريمي بفيونكة'),
+ ('lv-penguin','2',(720,1280),6.4,10.5,'#1f3566','#2f6fc0','Snow Penguins','بطاريق بشالات جنب بيت ثلج، والإطار بيختفي وبيطلع الشفق القطبي وبيرجع إطار غيمة'),
+ ('lv-moon','3',(720,1280),8.3,14,'#25306b','#3b5bb5','Moon Dream','فيل صغير نايم على هلال ذهبي، والنجوم بتتجمع وبتصير إطار بفيونكة'),
+ ('lv-forest','4',(1280,720),5,7.4,'#4a2e18','#2f6fc0','Forest Friends','غزال وأرنب وثعلب وبومة بغابة فيها فوانيس وفراشات (فيديو بالعرض)')]
+_LVB={'lv-jungle':('bv-jungle','ريان','كل عام وانت بخير!','يتمّ عامه الثالث','bb'),'lv-penguin':('bv-penguin','سيلا','كل عام وانتِ بخير!','تتمّ عامها الثاني','bg'),
+      'lv-moon':('bv-moon','إياد','كل عام وانت بخير!','يتمّ عامه الأول','bb'),'lv-forest':('bv-forest','نايا','كل عام وانتِ بخير!','تتمّ عامها الرابع','bg')}
+_LVN={'lv-jungle':('nv-jungle','حمزة','أهلاً وسهلاً'),'lv-penguin':('nv-penguin','لانا','نوّرتِ الدنيا'),'lv-moon':('nv-moon','مالك','تبارك الرحمن'),'lv-forest':('nv-forest','تالين','ألف مبروك')}
+for vk,ki,(vw,vh),s1,s2,c1,c2,name,desc in _LV:
+    sh='text-shadow:0 2px 0 #fff,0 0 10px #fff,0 0 22px #fffc;white-space:nowrap'
+    kp,kn=_lk[ki]['pre'],_lk[ki]['name']
+    def slots():return [dict(f='pre',x=kp[-1][1]/vw*100,y=kp[-1][2]/vh*100,w=80,s=s1,wt=400,c=c1,font='Lalezar,sans-serif',st=sh,kf=kp),
+                        dict(f='name',x=kn[-1][1]/vw*100,y=kn[-1][2]/vh*100,w=80,s=s2,wt=400,c=c2,font='Lalezar,sans-serif',st=sh,kf=kn)]
+    bk,bn,bpre,bfam,bocc=_LVB[vk]
+    _P[bk]=dict(occ=bocc,title='دعوة عيد ميلاد',name=name,scheme='light',video=1,vsrc=vk,vw=vw,vh=vh,
+      pal=dict(bg='#f8f1e9',ink='#4a2a26',soft='#8a6f68',accent=c2,line='#efe2d6',env='#f6d7c3',env2='#f9e2d2',env3='#f1c9b0',seal='radial-gradient(circle at 40% 35%,#ffe08a,#f2a41c)'),
+      fonts='family=Lalezar&family=Readex+Pro:wght@300;400;600',ft='Lalezar,sans-serif',
+      search=f'دعوة عيد ميلاد إلكترونية فيديو بصوت 20 ثانية: {desc}، وبيطلع على الإطار كل عام وانت بخير واسم صاحب العيد.',
+      cfg=dict(type='دعوة عيد ميلاد',name=bn,pre=bpre,families=bfam,date='2027-05-14T17:00',venue='حديقة ومطعم الربيع',address='عمّان، خلدا',mapQuery='خلدا عمان',cdLabel='باقي على الحفلة'),
+      poster=dict(hide=['pre','h1'],fps=24,slots=slots()))
+    nk,nn,npre=_LVN[vk]
+    _P[nk]=dict(occ='nb',title='مبارك المولود',name=name,scheme='light',video=1,vsrc=vk,vw=vw,vh=vh,
+      pal=dict(bg='#f3f1f7',ink='#3a3550',soft='#7a7590',accent=c2,line='#e4e0ee',env='#dcd6ea',env2='#e7e2f1',env3='#cfc7e3',seal='radial-gradient(circle at 40% 35%,#f3d996,#b8893a)'),
+      fonts='family=Lalezar&family=Readex+Pro:wght@300;400;600',ft='Lalezar,sans-serif',
+      search=f'بطاقة تهنئة بالمولود (وبتتحول لدعوة استقبال) فيديو بصوت 20 ثانية: {desc}، وبيطلع على الإطار {npre} واسم المولود.',
+      cfg=dict(type='بطاقة تهنئة',name=nn,pre=npre,date='2026-12-01T09:00',mode='birth',cdLabel='عمره هلّق'),
+      poster=dict(hide=['pre','h1'],fps=24,slots=slots()))
 _crop={}
 for key,P in _P.items():
     W,H=_psize(key);pal=P['pal']
     pst=dict(P['poster'])
     if P.get('video'):
-        _vh=hashlib.md5(open(f'{ROOT}/assets/p/{key}.mp4','rb').read()).hexdigest()[:6]
-        pst.update(video=f'../assets/p/{key}.mp4?v={_vh}',img=f'../assets/p/{key}.jpg?v={_vh}',w=720,h=1280)
+        _vk=P.get('vsrc',key)  # فيديو مشترك بين أكثر من تصميم
+        _vh=hashlib.md5(open(f'{ROOT}/assets/p/{_vk}.mp4','rb').read()).hexdigest()[:6]
+        pst.update(video=f'../assets/p/{_vk}.mp4?v={_vh}',img=f'../assets/p/{_vk}.jpg?v={_vh}',w=P.get('vw',720),h=P.get('vh',1280))
     else: pst.update(src=f'../assets/p/{key}.webp?v=2',w=W,h=H//pst.get('frames',1))
     cfg=dict(P['cfg']);cfg.update(poster=pst,frame=False,demo=True,wa='');cfg.setdefault('mapQuery',cfg.get('address',''))
     if P['occ']=='nb':cfg.setdefault('families','')
