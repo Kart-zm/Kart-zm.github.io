@@ -46,6 +46,8 @@ h2{font:700 34px/1.3 "Aref Ruqaa",serif;text-align:center;margin:64px 0 6px}
 .ph .nw{position:absolute;top:8px;right:8px;z-index:1;background:#e2ad3e;color:#1a1206;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px}
 .sty b{display:block;margin:8px 0 6px;font-size:15px;line-height:1.3;flex:1}
 .sty .btn{width:100%;min-height:38px;font-size:13.5px;padding:8px 6px}
+.try{display:block;margin-top:7px;padding:7px 6px;border-radius:12px;border:1px solid #e2ad3e88;color:#f3dfa6;font-weight:800;font-size:13.5px;background:#e2ad3e12}
+.lb .try{min-width:220px;text-align:center}
 .lb{position:fixed;inset:0;z-index:50;background:#000d;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
 .lb.on{display:flex}.lb img{max-width:min(100%,900px);max-height:72vh;border-radius:14px;box-shadow:0 20px 60px #000}
 .lb b{font-size:20px}.lb .btn{min-width:220px}
@@ -74,7 +76,7 @@ h2{font:700 34px/1.3 "Aref Ruqaa",serif;text-align:center;margin:64px 0 6px}
  <p>كرت شغل إلكتروني باسمك ولوجو شغلك. بتبعثه صورة على الواتساب، وفيه QR أول ما حدا يمسحه بينحفظ رقمك عنده، ومعه صفحة إلك فيها اتصال وواتساب بكبسة.</p>
  <div class="price"><b>5</b> دنانير بس</div>
  <div class="show"><img src="../assets/bc/s11.jpg?v=4" alt="Business Card" width="1000" height="563"></div>
- <div class="row"><a class="btn" href="#styles">اختار الستايل</a><a class="btn gl" id="demo" target="_blank" rel="noopener">شوف مثال لصفحة الكرت</a></div>
+ <div class="row"><a class="btn" href="try/">✨ جرّب كرتك ببلاش</a><a class="btn gl" href="#styles">اختار الستايل</a><a class="btn gl" id="demo" target="_blank" rel="noopener">شوف مثال لصفحة الكرت</a></div>
 </section>
 
 <h2 class="gold" id="styles">الستايلات</h2><p class="sub"><b id="cnt"></b> ستايل، وأي واحد بتختاره بنحط عليه اسمك ولوجو شغلك ومعلوماتك</p>
@@ -111,18 +113,18 @@ h2{font:700 34px/1.3 "Aref Ruqaa",serif;text-align:center;margin:64px 0 6px}
 </div>
 </main>
 <div class="bar"><a class="btn" href="#styles">اختار الستايل</a><a class="btn wa" id="order2" target="_blank" rel="noopener">اطلب الآن</a></div>
-<script src="../assets/bc.js?v=5"></script>
+<script src="../assets/bc.js?v=6"></script>
 <script>
 (()=>{const WA='962793300700',$=id=>document.getElementById(id);
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 // كل الستايلات من bc.js (أي ستايل بينضاف هناك بيطلع هون لحاله). رسالة الطلب فيها اسم الستايل بس
 const order=k=>wa('مرحبا، بدي أطلب Business Card ستايل "'+KBC.AR_NAMES[k]+'" ('+KBC.NAMES[k]+')\nhttps://kart-zm.com/o/bc-'+k+'/');
 const IM=k=>`../assets/bc/s${k}.jpg?v=${KBC.V}`,NEW=k=>k>=12,PT=k=>KBC.T[k].h>KBC.T[k].w;
-$('grid').innerHTML=KBC.KEYS.map((k,i)=>`<div class="sty"><a class="ph${PT(k)?' pt':''}" href="${IM(k)}" data-i="${i}" style="--u:url('${IM(k)}')">${NEW(k)?'<span class="nw">جديد</span>':''}<img src="${IM(k)}" alt="Business Card ${KBC.AR_NAMES[k]}" loading="lazy"></a><b>${KBC.AR_NAMES[k]}</b><a class="btn wa" target="_blank" rel="noopener" href="${order(k)}">اطلب التصميم</a></div>`).join('');
+$('grid').innerHTML=KBC.KEYS.map((k,i)=>`<div class="sty"><a class="ph${PT(k)?' pt':''}" href="${IM(k)}" data-i="${i}" style="--u:url('${IM(k)}')">${NEW(k)?'<span class="nw">جديد</span>':''}<img src="${IM(k)}" alt="Business Card ${KBC.AR_NAMES[k]}" loading="lazy"></a><b>${KBC.AR_NAMES[k]}</b><a class="btn wa" target="_blank" rel="noopener" href="${order(k)}">اطلب التصميم</a><a class="try" href="try/?s=${k}">✨ جرّب ببلاش</a></div>`).join('');
 // عرض كبير: أسهم وسحب بين الستايلات
-document.body.insertAdjacentHTML('beforeend','<div class="lb" id="lb"><button class="x" aria-label="إغلاق">✕</button><button class="nv pv" aria-label="السابق">›</button><button class="nv nx" aria-label="التالي">‹</button><img id="lbi" alt=""><b id="lbn"></b><a class="btn wa" id="lbo" target="_blank" rel="noopener">اطلب هاد الستايل</a></div>');
+document.body.insertAdjacentHTML('beforeend','<div class="lb" id="lb"><button class="x" aria-label="إغلاق">✕</button><button class="nv pv" aria-label="السابق">›</button><button class="nv nx" aria-label="التالي">‹</button><img id="lbi" alt=""><b id="lbn"></b><a class="btn wa" id="lbo" target="_blank" rel="noopener">اطلب هاد الستايل</a><a class="try" id="lbt">✨ جرّب باسمك ببلاش</a></div>');
 let cur=0;const K=KBC.KEYS,lb=$('lb');
-const show=i=>{cur=(i+K.length)%K.length;const k=K[cur];$('lbi').src=IM(k);$('lbi').alt=KBC.AR_NAMES[k];$('lbn').textContent=KBC.AR_NAMES[k];$('lbo').href=order(k);lb.classList.add('on')};
+const show=i=>{cur=(i+K.length)%K.length;const k=K[cur];$('lbi').src=IM(k);$('lbi').alt=KBC.AR_NAMES[k];$('lbn').textContent=KBC.AR_NAMES[k];$('lbo').href=order(k);$('lbt').href='try/?s='+k;lb.classList.add('on')};
 $('grid').addEventListener('click',e=>{const a=e.target.closest('.ph');if(!a)return;e.preventDefault();show(+a.dataset.i)});
 lb.querySelector('.x').onclick=()=>lb.classList.remove('on');lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
 lb.querySelector('.pv').onclick=()=>show(cur-1);lb.querySelector('.nx').onclick=()=>show(cur+1);
