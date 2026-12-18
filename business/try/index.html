@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>جرّب كرت شغلك ببلاش · Business Card · كرت</title>
+<meta name="description" content="اكتب اسمك ومعلوماتك واختار الستايل، وشوف Business Card تبعك قدامك ببلاش. وإذا عجبك اطلبه بـ 5 دنانير.">
+<link rel="canonical" href="https://kart-zm.com/business/try/">
+<meta property="og:title" content="جرّب Business Card تبعك ببلاش · كرت">
+<meta property="og:description" content="اكتب معلوماتك وشوف كرتك قدامك ببلاش.">
+<meta property="og:image" content="https://kart-zm.com/brand/bc-og.jpg?v=1">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="theme-color" content="#0c0b09">
+<link rel="icon" href="/brand/favicon-48.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700;800&family=Open+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#0c0b09;--card:#15130f;--line:#2c2719;--gold:#d8b46a;--ink:#efe6d2;--mute:#9a8f78}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 Tajawal,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}
+nav{display:flex;justify-content:space-between;align-items:center;padding:12px max(4vw,16px)}
+.logo{display:inline-flex;align-items:center;gap:8px;font:700 28px/1 "Aref Ruqaa",serif;color:var(--gold)}.logo img{width:38px;height:38px;border-radius:50%}
+.back{font-size:14px;border:1px solid #ffffff22;border-radius:12px;padding:8px 14px;background:#ffffff0a}
+header{text-align:center;padding:4px 18px 10px}
+header h1{font:700 clamp(30px,7vw,44px)/1.3 'Aref Ruqaa',serif;color:var(--gold)}
+header p{color:#cfc3ad;max-width:620px;margin:4px auto 0}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px;padding:12px 18px 110px;max-width:1240px;margin:auto;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.pv{order:-1;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 8px}}
+.pv{position:sticky;top:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.box+.box{margin-top:14px}
+h2{font-size:16px;color:var(--gold);margin-bottom:8px}
+label{display:block;margin-top:10px;font-size:14px;color:var(--mute)}
+label small{color:#776c5c}
+input{width:100%;margin-top:4px;padding:11px 12px;border-radius:12px;border:1px solid #ffffff22;background:#0e0d0b;color:var(--ink);font:16px Tajawal}
+input[dir=ltr]{text-align:left}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;max-height:330px;overflow:auto;padding:2px}
+.st button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:#0e0d0b;cursor:pointer}
+.st button.on{border-color:var(--gold)}
+.st img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}.st small{display:block;font:12px Tajawal;padding:3px 2px;color:var(--mute)}.st button.on small{color:var(--gold)}
+.lg{display:flex;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap}.lg img{width:54px;height:54px;border-radius:50%;object-fit:contain;background:#fff;display:none}.lg img.on{display:block}
+.lg input{flex:1;min-width:0}.lg button{padding:9px 12px;border-radius:10px;border:1px solid #ffffff22;background:#ffffff08;color:var(--ink);font:14px Tajawal;cursor:pointer}
+.cvw{position:relative}
+canvas{width:100%;height:auto;display:block;border-radius:14px;background:#000;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+@media(max-width:900px){canvas{max-height:34vh;width:auto;max-width:100%;margin:auto}.pv .box{padding:6px;border-radius:14px}.pv .note,.pv #ord{display:none}}
+.mnote{display:none}@media(max-width:900px){.mnote{display:block}}
+.note{margin-top:8px;font-size:13.5px;color:var(--mute);text-align:center}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:16px;background:#25d366;color:#fff;font:800 17px Tajawal;border:0;cursor:pointer;margin-top:12px;box-shadow:0 6px 18px #25d36640}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0c0b09ee;border-top:1px solid #ffffff14;display:none}
+.bar .wa{margin:0}
+@media(max-width:900px){.bar{display:block}}
+.price{display:inline-block;margin-top:10px;border:1.5px solid #e2ad3e;border-radius:999px;padding:3px 16px;color:#fbe7a6;font-weight:700}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="/"><img src="/brand/logo.png" alt="كرت">كرت</a><a class="back" href="../">← كل الستايلات</a></nav>
+<header><h1>جرّب كرت شغلك ببلاش</h1><p>اختار الستايل واكتب معلوماتك، وبتشوف كرتك قدامك. إذا عجبك اكبس "اطلب" وبنجهزه إلك.</p><span class="price">بـ 5 دنانير بس</span></header>
+<div class="wrap">
+<div>
+ <div class="box">
+  <h2>1. اختار الستايل</h2>
+  <div class="st" id="st"></div>
+ </div>
+ <div class="box">
+  <h2>2. معلوماتك</h2>
+  <label>الاسم <small>(عربي أو إنجليزي)</small><input id="n" maxlength="40" placeholder="مثلاً: م. سامر الخطيب"></label>
+  <label>الشغل أو اسم الشركة<input id="t" maxlength="60" placeholder="مثلاً: مهندس مدني"></label>
+  <label>رقم التلفون / الواتساب<input id="p" dir="ltr" inputmode="tel" placeholder="07XXXXXXXX"></label>
+  <label>الإيميل<input id="e" dir="ltr" inputmode="email"></label>
+  <div class="two"><label>الموقع الإلكتروني<input id="w" dir="ltr" placeholder="example.com"></label><label>انستغرام<input id="i" dir="ltr" placeholder="@name"></label></div>
+  <label>العنوان<input id="l" placeholder="عمّان – ..."></label>
+  <p class="note mnote" style="text-align:start">المعاينة عليها علامة "معاينة"، والـ QR بيصير يحفظ رقمك بعد الطلب. الكرت الأصلي بيوصلك نظيف.</p>
+  <p class="note" style="text-align:start">بيطلع على الكرت أول <b id="rn">4</b> معلومات حسب الستايل.</p>
+ </div>
+ <div class="box">
+  <h2>3. لوجو شغلك <small style="color:#776c5c;font-weight:400">(اختياري)</small></h2>
+  <div class="lg"><img id="lgp" alt=""><input id="lgf" type="file" accept="image/*"><button id="lgx" type="button">بدون لوجو</button></div>
+  <p class="note" style="text-align:start">اللوجو بيضل على جهازك للتجربة بس. لما تطلب، ابعتلنا إياه على الواتساب.</p>
+ </div>
+</div>
+<div class="pv">
+ <div class="box">
+  <div class="cvw"><canvas id="cv" oncontextmenu="return false"></canvas></div>
+  <p class="note">هاي معاينة عليها علامة "معاينة"، والـ QR بيصير يحفظ رقمك بعد الطلب. الكرت الأصلي بيوصلك نظيف وبجودة عالية.</p>
+  <button class="wa" id="ord" type="button">اطلب هاد الكرت على الواتساب</button>
+ </div>
+</div>
+</div>
+<div class="bar"><button class="wa" id="ord2" type="button">اطلب هاد الكرت · 5 دنانير</button></div>
+<script src="../../assets/qr.js"></script>
+<script src="../../assets/bc.js?v=6"></script>
+<script>
+(()=>{const $=id=>document.getElementById(id),F=['n','t','p','e','w','i','l'],SK='kart-bc-try';
+let D={s:KBC.KEYS[KBC.KEYS.length-1]},logo=null;
+try{Object.assign(D,JSON.parse(localStorage.getItem(SK)||'{}'))}catch(e){}
+const q=+new URLSearchParams(location.search).get('s');if(KBC.T[q])D.s=q;
+const EX={n:'اسمك هون',t:'شغلك أو شركتك',p:'0790000000',e:'name@example.com'};
+$('st').innerHTML=KBC.KEYS.map(k=>`<button type="button" data-s="${k}"><img src="../../assets/bc/s${k}.jpg?v=${KBC.V}" alt="" loading="lazy"><small>${KBC.AR_NAMES[k]}</small></button>`).join('');
+const pick=k=>{D.s=k;[...$('st').children].forEach(b=>b.classList.toggle('on',+b.dataset.s===k));$('rn').textContent=KBC.nRows(KBC.T[k]);save();draw()};
+$('st').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.s)};
+F.forEach(f=>{$(f).value=D[f]||'';$(f).oninput=()=>{D[f]=$(f).value.trim();save();clearTimeout(T);T=setTimeout(draw,250)}});let T;
+const save=()=>{try{const o={s:D.s};F.forEach(f=>{if(D[f])o[f]=D[f]});localStorage.setItem(SK,JSON.stringify(o))}catch(e){}};
+$('lgf').onchange=()=>{const f=$('lgf').files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{logo=im;$('lgp').src=u;$('lgp').classList.add('on');draw()};im.src=u};
+$('lgx').onclick=()=>{logo=null;$('lgf').value='';$('lgp').classList.remove('on');draw()};
+// علامة "معاينة" على كل الكرت
+function mark(cv){const x=cv.getContext('2d'),W=cv.width,H=cv.height,s=Math.round(Math.max(W,H)*.038);x.save();
+ x.translate(W/2,H/2);x.rotate(-.42);x.font='800 '+s+'px Tajawal';x.textAlign='center';x.textBaseline='middle';
+ const t='معاينة · KART',tw=x.measureText(t).width+s*3,R=Math.hypot(W,H);
+ for(let y=-R,r=0;y<R;y+=s*5.2,r++)for(let xx=-R+(r%2)*tw/2;xx<R;xx+=tw){x.lineWidth=s*.1;x.strokeStyle='rgba(0,0,0,.16)';x.strokeText(t,xx,y);x.fillStyle='rgba(255,255,255,.26)';x.fillText(t,xx,y)}
+ x.rotate(.42);x.translate(0,-H/2+s*2.4);const b=s*1.5;x.font='800 '+b+'px Tajawal';const bt='معاينة',bw=x.measureText(bt).width+b*1.4;
+ x.fillStyle='rgba(12,11,9,.62)';x.beginPath();x.roundRect(-bw/2,-b*.85,bw,b*1.7,b*.85);x.fill();x.strokeStyle='rgba(232,196,106,.9)';x.lineWidth=b*.07;x.stroke();
+ x.fillStyle='#f3dfa6';x.fillText(bt,0,b*.05);x.restore()}
+let dn=0;async function draw(){const n=++dn,d={s:D.s};F.forEach(f=>{d[f]=D[f]||''});if(!d.n&&!d.t&&!d.p&&!d.e)Object.assign(d,EX);
+ const off=document.createElement('canvas');await KBC.render(off,d,{base:'../../',logo,qr:'https://kart-zm.com/business/'});if(n!==dn)return;
+ mark(off);const cv=$('cv');cv.width=off.width;cv.height=off.height;cv.getContext('2d').drawImage(off,0,0)}
+const order=()=>{const k=D.s,L=['مرحبا، جربت Business Card ستايل "'+KBC.AR_NAMES[k]+'" ('+KBC.NAMES[k]+') وبدي أطلبه:'],N={n:'الاسم',t:'الشغل',p:'التلفون',e:'الإيميل',w:'الموقع',i:'انستغرام',l:'العنوان'};
+ F.forEach(f=>{if(D[f])L.push(N[f]+': '+D[f])});if(logo)L.push('عندي لوجو، رح أبعته هون');L.push('https://kart-zm.com/o/bc-'+k+'/');
+ window.open('https://wa.me/962793300700?text='+encodeURIComponent(L.join('\n')),'_blank')};
+$('ord').onclick=$('ord2').onclick=order;
+pick(D.s);
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3378d0f63f22458c93b6e294b2dc0340"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
