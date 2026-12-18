@@ -424,3 +424,9 @@
 - gen.py بيضيف رابط الأيقونة لكل صفحة عامة ما فيها rel="icon".
 - اللوجو بالـ nav بالرئيسية و lab و try. og.jpg جديد فيه اللوجو.
 - tools/promo/card.html (نهاية الريلز) صار فيه اللوجو بدل الختم.
+
+## Business Card (5 JOD)
+- Public page: /business/ (4 styles, price, WhatsApp order). Banner after the hero + "Business Card" nav button on the home page.
+- Owner page: /business/make/ (gated): fill in customer info, logo, live preview, download the JPG, generate the customer page link.
+- Customer page: /bc/#data (contact buttons, save vCard, share).
+- Renderer: assets/bc.js; blank templates assets/bc/t1-4.jpg; samples s1-4.jpg; the QR holds a MECARD contact.
