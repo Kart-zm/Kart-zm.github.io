@@ -38,5 +38,5 @@ for x in D['items']:
     pub='/'+(x['href'] or x['src']).lstrip('/') if (x['href'] or x['src']) else '/'
     page(sl,x['n'],x['c']+' · كرت',f"/studio/?d={x['did']}",pub,src);n+=1
 for b in D['bc']:
-    page(f"bc-{b['k']}",f"Business Card · {b['ar']}",f"{b['n']} · كرت",f"/business/make/?s={b['k']}",'/business/',f"assets/bc/s{b['k']}.jpg");n+=1
+    page(f"bc-{b['k']}",f"Business Card · {b['n']}","كرت · Business Card",f"/business/make/?s={b['k']}",'/business/',f"assets/bc/s{b['k']}.jpg");n+=1
 print(n,'pages')

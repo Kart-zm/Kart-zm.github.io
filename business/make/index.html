@@ -99,7 +99,7 @@ canvas{width:100%;height:auto;display:block;border-radius:12px;background:#000}
 const $=id=>document.getElementById(id),F=['n','t','p','e','w','i','l'];
 let D={s:1,lb:'l',lf:'n'},logo=null,logoFile=null,lgId='',busy=0,T;
 // كل الستايلات من bc.js: أي ستايل بينضاف هناك بيطلع هون لحاله
-$('st').innerHTML=KBC.KEYS.map(k=>`<button data-s="${k}" class="${k===1?'on':''}" title="${KBC.NAMES[k]}"><img src="../../assets/bc/s${k}.jpg?v=${KBC.V}" alt="" loading="lazy"><small>${KBC.AR_NAMES[k]||KBC.NAMES[k]}</small></button>`).join('');
+$('st').innerHTML=KBC.KEYS.map(k=>`<button data-s="${k}" class="${k===1?'on':''}" title="${KBC.NAMES[k]}"><img src="../../assets/bc/s${k}.jpg?v=${KBC.V}" alt="" loading="lazy"><small>${KBC.NAMES[k]}</small></button>`).join('');
 const pick=k=>{if(!KBC.T[k])return;D.s=k;[...$('st').children].forEach(x=>x.classList.toggle('on',+x.dataset.s===k));$('rn').textContent=KBC.nRows(KBC.T[k]);if(!logo)setSeg('lb',KBC.T[k].lb||([2,3,4].includes(k)?'d':'l'))};
 $('st').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(+b.dataset.s);hideOut();draw()};
 function setSeg(id,v){D[id]=v;[...$(id).children].forEach(x=>x.classList.toggle('on',x.dataset.v===v))}
