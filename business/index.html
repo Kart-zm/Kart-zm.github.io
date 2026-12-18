@@ -35,11 +35,22 @@ h1{font:700 clamp(38px,8vw,64px)/1.25 "Aref Ruqaa",serif;margin:14px 0 6px}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 h2{font:700 34px/1.3 "Aref Ruqaa",serif;text-align:center;margin:64px 0 6px}
 .sub{text-align:center;color:#a99d88;margin:0 0 26px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
-.sty{background:#15120f;border:1px solid #2b241b;border-radius:22px;padding:12px;text-align:center}
-.sty img{width:100%;height:auto;display:block;border-radius:14px}
-.sty b{display:block;margin-top:10px;font-size:18px}
-.sty .btn{margin-top:10px;width:100%;min-height:44px;font-size:15px}
+/* الستايلات: شبكة مرتبة (عمودين عالموبايل)، كل كرت بإطار بنفس الحجم وخلفيته نفس الصورة مغبّشة، والكبسة بتفتحه كبير */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
+.sty{background:#15120f;border:1px solid #2b241b;border-radius:18px;padding:8px;text-align:center;display:flex;flex-direction:column}
+.ph{position:relative;display:block;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#0d0b09;cursor:zoom-in}
+.ph:before{content:'';position:absolute;inset:-20px;background:var(--u) center/cover;filter:blur(18px) brightness(.55)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .35s}
+.ph.pt img{object-fit:cover;object-position:50% 45%}.ph:hover img{transform:scale(1.04)}
+.ph .nw{position:absolute;top:8px;right:8px;z-index:1;background:#e2ad3e;color:#1a1206;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px}
+.sty b{display:block;margin:8px 0 6px;font-size:15px;line-height:1.3;flex:1}
+.sty .btn{width:100%;min-height:38px;font-size:13.5px;padding:8px 6px}
+.lb{position:fixed;inset:0;z-index:50;background:#000d;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+.lb.on{display:flex}.lb img{max-width:min(100%,900px);max-height:72vh;border-radius:14px;box-shadow:0 20px 60px #000}
+.lb b{font-size:20px}.lb .btn{min-width:220px}
+.lb .x,.lb .nv{position:absolute;background:#ffffff1a;border:0;color:#fff;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer}
+.lb .x{top:14px;left:14px}.lb .nv{top:50%;transform:translateY(-50%)}.lb .pv{right:10px}.lb .nx{left:10px}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
 .f{background:#15120f;border:1px solid #2b241b;border-radius:20px;padding:20px}
 .f i{font-style:normal;font-size:26px}.f b{display:block;font-size:18px;margin:6px 0 2px}.f p{margin:0;color:#a99d88;font-size:15px}
@@ -106,7 +117,17 @@ h2{font:700 34px/1.3 "Aref Ruqaa",serif;text-align:center;margin:64px 0 6px}
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 // كل الستايلات من bc.js (أي ستايل بينضاف هناك بيطلع هون لحاله). رسالة الطلب فيها اسم الستايل بس
 const order=k=>wa('مرحبا، بدي أطلب Business Card ستايل "'+KBC.AR_NAMES[k]+'" ('+KBC.NAMES[k]+')\nhttps://kart-zm.com/o/bc-'+k+'/');
-$('grid').innerHTML=KBC.KEYS.map(k=>`<div class="sty"><a href="../assets/bc/s${k}.jpg?v=${KBC.V}" target="_blank" rel="noopener"><img src="../assets/bc/s${k}.jpg?v=${KBC.V}" alt="Business Card ${KBC.AR_NAMES[k]}" loading="lazy"></a><b>${KBC.AR_NAMES[k]}</b><a class="btn wa" target="_blank" rel="noopener" href="${order(k)}">اطلب التصميم</a></div>`).join('');
+const IM=k=>`../assets/bc/s${k}.jpg?v=${KBC.V}`,NEW=k=>k>=12,PT=k=>KBC.T[k].h>KBC.T[k].w;
+$('grid').innerHTML=KBC.KEYS.map((k,i)=>`<div class="sty"><a class="ph${PT(k)?' pt':''}" href="${IM(k)}" data-i="${i}" style="--u:url('${IM(k)}')">${NEW(k)?'<span class="nw">جديد</span>':''}<img src="${IM(k)}" alt="Business Card ${KBC.AR_NAMES[k]}" loading="lazy"></a><b>${KBC.AR_NAMES[k]}</b><a class="btn wa" target="_blank" rel="noopener" href="${order(k)}">اطلب التصميم</a></div>`).join('');
+// عرض كبير: أسهم وسحب بين الستايلات
+document.body.insertAdjacentHTML('beforeend','<div class="lb" id="lb"><button class="x" aria-label="إغلاق">✕</button><button class="nv pv" aria-label="السابق">›</button><button class="nv nx" aria-label="التالي">‹</button><img id="lbi" alt=""><b id="lbn"></b><a class="btn wa" id="lbo" target="_blank" rel="noopener">اطلب هاد الستايل</a></div>');
+let cur=0;const K=KBC.KEYS,lb=$('lb');
+const show=i=>{cur=(i+K.length)%K.length;const k=K[cur];$('lbi').src=IM(k);$('lbi').alt=KBC.AR_NAMES[k];$('lbn').textContent=KBC.AR_NAMES[k];$('lbo').href=order(k);lb.classList.add('on')};
+$('grid').addEventListener('click',e=>{const a=e.target.closest('.ph');if(!a)return;e.preventDefault();show(+a.dataset.i)});
+lb.querySelector('.x').onclick=()=>lb.classList.remove('on');lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
+lb.querySelector('.pv').onclick=()=>show(cur-1);lb.querySelector('.nx').onclick=()=>show(cur+1);
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(cur+1);if(e.key==='ArrowRight')show(cur-1)});
+let sx=0;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(cur+(d>0?1:-1))});
 $('cnt').textContent=KBC.KEYS.length;
 $('order').href=$('order2').href=wa('مرحبا، بدي Business Card إلكتروني');
 $('demo').href='../bc/#'+KBC.enc({s:2,n:'م. سامر الخطيب',t:'مهندس مدني · مدير مشاريع',p:'0790000001',e:'samer@example.com',w:'example.com',l:'عمّان – الشميساني',lb:'d'});
