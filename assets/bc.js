@@ -54,7 +54,7 @@ const T={
     rows:{L:[[964,289,1020,1255],[970,363,1024,1258],[974,439,1028,1262],[978,519,1031,1265]],rot:2,cap:24,...PILL,gs:31},
     qr:{b:[1345,287,1519,476],r:8,...QRW,q:[1353,295,1511,468]}}
 };
-const AR=/[\u0600-\u06FF]/,V=3;
+const AR=/[\u0600-\u06FF]/,V=4;
 const digits=s=>String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d+]/g,'');
 function intl(p){let d=digits(p).replace(/^\+/,'').replace(/^00/,'');if(/^07\d{8}$/.test(d))d='962'+d.slice(1);if(/^7\d{8}$/.test(d))d='962'+d;return d}
 function fmtPhone(p){const d=intl(p);if(/^9627\d{8}$/.test(d))return '+962 '+d.slice(3,5)+' '+d.slice(5,8)+' '+d.slice(8);return d?'+'+d:''}
