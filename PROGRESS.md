@@ -430,3 +430,13 @@
 - Owner page: /business/make/ (gated): fill in customer info, logo, live preview, download the JPG, generate the customer page link.
 - Customer page: /bc/#data (contact buttons, save vCard, share).
 - Renderer: assets/bc.js; blank templates assets/bc/t1-4.jpg; samples s1-4.jpg; the QR holds a MECARD contact.
+- 7 more styles (5–11, the user's own designs): the displayed images s5–s11 carry the Kart logo + real Kart info; customer templates t5–t11 (logo/text/categories erased). Display bases d5–d11 are kept out of the repo (scratchpad).
+- bc.js: new templates use rows.L ([icon x,y, text start, text end]) + rot; n2 (name again: box front / phone stand), seal (initial on wax seal), o.disp, o.qr. NAMES / AR_NAMES / KEYS: the public page and the owner page list styles from KEYS automatically.
+- business/make/?s=N opens on style N.
+
+## One owner page: /studio/
+- Owner gated (gate.js). Lists every design from home-data.js (KD.cats) + designs only in link.js + Business Card styles from bc.js. A new design added there shows up automatically. Designs with no prep tool are flagged "مش بصفحة التجهيز".
+- Each design links to its tool: make/?d=ID (new), story/?d=KEY, reveal/make/, business/make/?s=N.
+- /studio/?d=ID redirects (ID: design folder, story:KEY, bc:N, reveal).
+- Home gallery: every design has a green "اطلب التصميم" button → WhatsApp with the design name + https://kart-zm.com/studio/?d=ID.
+- make/?d=ID: switches the design; if the open invitation already has a link (old customer) it starts a new one.
