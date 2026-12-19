@@ -677,7 +677,7 @@ _AQ=[# key, اسم, وصف, مركز x,y وعرض وطول منطقة الكتا
  ('aq-skylanterns','Column Lanterns','أعمدة أثرية وفوانيس بتطير بالسما وشريطة ذهب بترسم إطار الكرت',360,640,420,560,'#4a3a22','#8a6424','background:#f6e9cb;border-radius:22px;padding:.6em .5em;box-sizing:border-box;box-shadow:0 0 20px 14px #f6e9cb'),
  ('aq-balcony','Stone Balcony','شرفة حجر بورد جهنمي على جبال عمّان وكرت بالإيد',400,800,500,600,'#3a2e26','#8a5a2a','background:#fffaf2eb;border-radius:22px;padding:.6em .5em;box-sizing:border-box;box-shadow:0 10px 30px #0004'),
  ('aq-wadirum','Wadi Rum Night','ليلة بوادي رم بدلّة قهوة وفانوس وخواتم على مخمل',480,920,470,400,'#3a2a1e','#8a5a20','background:#fbf2e0f0;border-radius:22px;padding:.6em .5em;box-sizing:border-box;box-shadow:0 8px 26px #0006'),
- ('aq-scroll','Olive Scroll','لفّة ورق بشريطة بين الزيتون والياسمين بتنفتح',360,640,480,620,'#3a3226','#6a6a2a','background:#fffaf2e6;border-radius:22px;padding:.6em .5em;box-sizing:border-box;box-shadow:0 10px 30px #0004'),
+ ('aq-scroll','Olive Scroll','لفّة ورق بشريطة بين الزيتون والياسمين بتنفتح وبتنختم بالشمع',370,545,500,600,'#3a3226','#6a5a22','text-shadow:0 0 6px #fbf6ec,0 0 14px #fbf6ec',360),
  ('aq-emerald','Emerald Frame','مخمل أخضر وشرايط ذهب بترسم برواز للكرت',360,680,440,800,'#f3e6c0','#e8c66a','background:#123f2b;border-radius:22px;padding:.6em .5em;box-sizing:border-box;box-shadow:0 0 22px 16px #123f2b',84),
  ('aq-crescent','Golden Crescent','فوانيس فوق البحر بالليل وهلال ذهبي من نور',425,530,320,380,'#f6ecd0','#f0c878','background:#0d1838e0;border-radius:22px;padding:.6em .5em;box-sizing:border-box;box-shadow:0 0 26px 14px #0d1838c0',204),
  ('aq-courtyard','Andalus Courtyard','بواب منقوشة بتنفتح على ساحة ورد وخواتم على مخدة مخمل',355,480,380,560,'#3a2e22','#8a6424',_GLOW,280)]
