@@ -1,7 +1,7 @@
 /* كرت — محرّك الدعوة. كل صفحة دعوة بتعرّف window.INVITE وبعدين بتحمّل هاد الملف */
 {
  /* معلومات الزبون بتيجي من الرابط (?i=...) وبتغطي على المعلومات التجريبية */
- const KEYS={k:'type',p:'pre',g:'groom',b:'bride',n:'name',f:'families',d:'date',v:'venue',a:'address',m:'map',q:'quote',r:'quoteBy',w:'wa',c:'cdLabel',y:'age',l:'plan',e:'event',ph:'photo',mu:'music',md:'mode',pv:'preview',op:'opening',en:'en',hv:'hideVenue',hr:'hideRsvp',ln:'lines'};
+ const KEYS={k:'type',p:'pre',g:'groom',b:'bride',n:'name',f:'families',d:'date',v:'venue',a:'address',m:'map',q:'quote',r:'quoteBy',w:'wa',c:'cdLabel',y:'age',l:'plan',e:'event',ph:'photo',mu:'music',md:'mode',pv:'preview',op:'opening',en:'en',hv:'hideVenue',hr:'hideRsvp',nq:'noQr',ln:'lines'};
  const fromB64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
  const unpack=async s=>{let u=fromB64(s.slice(1));if(s[0]==='z')u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());return JSON.parse(new TextDecoder().decode(u))};
  const run=C=>{
@@ -214,7 +214,7 @@
   ok.append(t,p);
   const song=yes&&$('song')?$('song').value.trim():'';
   if(PV){p.textContent='هاي دعوة معاينة: الرد ما بينحفظ لحد ما تتفعّل الدعوة.';ok.classList.add('on');$('f').style.display='none';return}
-  const tk=yes&&C.event?{c:Math.random().toString(36).slice(2,8),n:name,k:n}:null;
+  const tk=yes&&C.event&&!C.noQr?{c:Math.random().toString(36).slice(2,8),n:name,k:n}:null;
   if(C.event&&window.kartCall&&KART_API)kartCall({a:'rsvp',e:C.event,n:name,s:yes?'yes':'no',c:yes?n:0,m:[song?'🎵 '+song:'',tk?'#T:'+tk.c:''].filter(Boolean).join(' ')}).catch(()=>{});
   try{if(C.event)tk?localStorage.setItem('kart-tk-'+C.event,JSON.stringify(tk)):localStorage.removeItem('kart-tk-'+C.event)}catch(_){}
   if(tk)ticket(ok,tk);
@@ -223,7 +223,7 @@
    a.href='https://wa.me/'+C.wa+'?text='+encodeURIComponent((yes?'تأكيد حضور: ':'اعتذار: ')+name+(yes?' — عدد الأشخاص: '+n:'')+(song?'\n🎵 بدي أسمع: '+song:''));
    a.textContent='أرسل الرد على واتساب';ok.append(a)}
   ok.classList.add('on');$('f').style.display='none'});
- let sv=null;try{sv=C.event&&!PV&&JSON.parse(localStorage.getItem('kart-tk-'+C.event))}catch(_){}
+ let sv=null;try{sv=C.event&&!PV&&!C.noQr&&JSON.parse(localStorage.getItem('kart-tk-'+C.event))}catch(_){}
  if(sv){const ok=$('ok'),t=document.createElement('strong');t.className='foil';t.textContent=`أهلاً ${sv.n}، حضورك مأكّد`;ok.append(t);ticket(ok,sv);const ch=document.createElement('button');ch.type='button';ch.className='btn';ch.style.marginTop='10px';ch.textContent='غيّر ردّي';ch.onclick=()=>{ok.classList.remove('on');ok.textContent='';$('f').style.display=''};ok.append(ch);ok.classList.add('on');$('f').style.display='none'}
  }
 
@@ -330,7 +330,7 @@
  (async()=>{
   const C=Object.assign({},window.INVITE||{});
   const i=new URLSearchParams(location.search).get('i');
-  if(i){try{const o=await unpack(i);for(const[k,v]of Object.entries(KEYS))if(k in o)C[v]=o[k];C.demo=false;if(!('en'in o)&&!(C.poster&&C.poster.video))C.en='';if(!('ln'in o))C.lines='';if(!('hv'in o))C.hideVenue=false;if(!('md'in o))C.mode='';if(!('hr'in o))C.hideRsvp=false;if(o.md==='birth'&&!('v'in o)){C.venue='';C.address=''}if(!C.name)delete C.name;if(!C.map)C.mapQuery=[C.venue,C.address].filter(Boolean).join(' ')}catch(e){console.warn('رابط الدعوة غير صالح',e)}}
+  if(i){try{const o=await unpack(i);for(const[k,v]of Object.entries(KEYS))if(k in o)C[v]=o[k];C.demo=false;if(!('en'in o)&&!(C.poster&&C.poster.video))C.en='';if(!('ln'in o))C.lines='';if(!('hv'in o))C.hideVenue=false;if(!('md'in o))C.mode='';if(!('hr'in o))C.hideRsvp=false;if(!('nq'in o))C.noQr=false;if(o.md==='birth'&&!('v'in o)){C.venue='';C.address=''}if(!C.name)delete C.name;if(!C.map)C.mapQuery=[C.venue,C.address].filter(Boolean).join(' ')}catch(e){console.warn('رابط الدعوة غير صالح',e)}}
   if(typeof C.ornament==='function')C.ornament=C.ornament(C);
   run(C);
  })();
