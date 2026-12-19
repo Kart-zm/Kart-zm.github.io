@@ -507,3 +507,8 @@
 - Carbon Neon, Holo Frame, Blue Panel, Clay Blocks, Liquid Violet, Glass Bubbles, Mono Module, Classic Gold, Blueprint White, Emerald Deco.
 - من 14 صورة: آخر 4 كانوا مكررين (Lavender Soft, Amber Contour, Holo White, Marble Rose) فما انضافوا.
 - الكربون (54) انمسح بنسخ نسيج الكربون نفسه (er6.py نوع C مع مطابقة النقشة). كلها 3 سطور. bc.js?v=9.
+
+## 4 فيديوهات مواليد بالعرض 20 ثانية (baby-dragon / baby-newstar / baby-cradle / baby-pearl)
+- الأصل 4 ثواني (1920×1080). صاروا 20 ثانية 1280×720: بداية بطيئة (فريمات وسطية minterpolate) وبعدها السرعة الأصلية، وبعدين ثبات على آخر مشهد مع زوم خفيف ونجوم بتلمع (بعيد عن الكتابة).
+- الكتابة الإنجليزية الأصلية (Congratulations / A New Star Is Born / Welcome Little One / New Baby Joy) ضلّت زي ما هي وثابتة بلا تمويج.
+- الجملة والاسم بالعربي بيطلعوا بمكان فاضي بآخر الفيديو وبيلحقوا الزوم: `tools/nb4-kf.json`. الموسيقى لحن هادي أصلي + صوت الفيديو الأصلي.
