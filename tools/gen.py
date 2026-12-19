@@ -749,25 +749,25 @@ for vk,ki,(vw,vh),s1,s2,c1,c2,name,desc in _LV:
       search=f'بطاقة تهنئة بالمولود (وبتتحول لدعوة استقبال) فيديو بصوت 20 ثانية: {desc}، وبيطلع على الإطار {npre} واسم المولود.',
       cfg=dict(type='بطاقة تهنئة',name=nn,pre=npre,date='2026-12-01T09:00',mode='birth',cdLabel='عمره هلّق'),
       poster=dict(hide=['pre','h1'],fps=24,slots=slots()))
-# ===== مواليد 20 ثانية بالعرض (تنين، قمر، مهد بالغيوم، صدفة ولؤلؤة): بداية بطيئة وبعدها ثبات على آخر مشهد مع زوم خفيف =====
+# ===== مواليد 20 ثانية بالطول (تنين، قمر، مهد بالغيوم، صدفة ولؤلؤة): بداية بطيئة وبعدها ثبات على آخر مشهد مع زوم خفيف =====
 # الكتابة الإنجليزية الأصلية ضلّت، والجملة والاسم بيطلعوا بمكان فاضي (kf من tools/nb4-kf.json)
 _nk=json.load(open(f'{ROOT}/tools/nb4-kf.json'))
 _NB4=[('baby-dragon','Little Dragon','يزن','ألف مبروك','#fff3d6','#ffe08a','0 0 6px #6a4a10,0 2px 3px #3a2a0a,0 0 18px #c98f2a','تنين صغير لطيف بغابة سحرية وخشخيشة فضية بتلمع وكلمة Congratulations'),
  ('baby-newstar','New Star Moon','كرم','نوّرت دنيتنا','#fff1c9','#ffd98a','0 0 6px #5a3a10,0 2px 3px #2a1f40,0 0 18px #d9a54a','بيبي نايم على هلال بين الغيوم والنجوم وجملة A New Star Is Born'),
  ('baby-cradle','Cloud Cradle','جود','أهلاً بالصغيرة','#5a2a52','#7a2f6a','0 0 4px #fff,0 0 10px #fff,0 0 22px #fffc','مهد كريستال فوق الغيوم وحوله يراعات بتلمع وجملة Welcome Little One'),
- ('baby-pearl','Pearl Shell','ليا','أهلاً وسهلاً','#e9fcff','#bff3ff','0 0 6px #04404f,0 2px 3px #022a36,0 0 18px #2fc4e0','صدفة بتنفتح عن لؤلؤة تحت البحر وقناديل بتلمع وجملة New Baby Joy')]
+ ('baby-pearl','Pearl Shell','ليا','أهلاً وسهلاً','#0b3a52','#0a4f6e','0 0 4px #fff,0 0 10px #ffffffdd,0 0 22px #e6fcffcc','صدفة بتنفتح عن لؤلؤة تحت البحر وقناديل بتلمع وجملة New Baby Joy')]
 for key,name,kid,pre,c1,c2,glow,desc in _NB4:
     sh=f'text-shadow:{glow};white-space:nowrap'
-    dx={'baby-cradle':-45,'baby-pearl':-35}.get(key,0)  # شوي لليسار عشان الأسماء الطويلة ما تطلع برا
-    kp,kn=[[[f[0],f[1]+dx]+f[2:] for f in _nk[key][r]] for r in ('pre','name')]
-    _P[key]=dict(occ='nb',title='مبارك المولود',name=name,scheme='light',video=1,vw=1280,vh=720,
+    kp,kn=_nk[key]['pre'],_nk[key]['name']
+    s1,s2={'baby-pearl':(6.2,10.5)}.get(key,(7.2,12.5))
+    _P[key]=dict(occ='nb',title='مبارك المولود',name=name,scheme='light',video=1,
       pal=dict(bg='#f3f1f7',ink='#3a3550',soft='#7a7590',accent='#6a5aa8',line='#e4e0ee',env='#dcd6ea',env2='#e7e2f1',env3='#cfc7e3',seal='radial-gradient(circle at 40% 35%,#f3d996,#b8893a)'),
       fonts='family=Lalezar&family=Readex+Pro:wght@300;400;600',ft='Lalezar,sans-serif',
-      search=f'بطاقة تهنئة بالمولود (وبتتحول لدعوة استقبال) فيديو بموسيقى 20 ثانية بالعرض: {desc}، وبآخر الفيديو بيطلع {pre} واسم المولود.',
+      search=f'بطاقة تهنئة بالمولود (وبتتحول لدعوة استقبال) فيديو بموسيقى 20 ثانية: {desc}، وبآخر الفيديو بيطلع {pre} واسم المولود.',
       cfg=dict(type='بطاقة تهنئة',name=kid,pre=pre,date='2026-12-01T09:00',mode='birth',cdLabel='عمره هلّق'),
       poster=dict(hide=['pre','h1'],fps=24,slots=[
-        dict(f='pre',x=kp[-1][1]/12.8,y=kp[-1][2]/7.2,w=36,s=4.6,wt=400,c=c1,font='Lalezar,sans-serif',st=sh,kf=kp),
-        dict(f='name',x=kn[-1][1]/12.8,y=kn[-1][2]/7.2,w=36,s=7,wt=400,c=c2,font='Lalezar,sans-serif',st=sh,kf=kn)]))
+        dict(f='pre',x=kp[-1][1]/7.2,y=kp[-1][2]/12.8,w=84,s=s1,wt=400,c=c1,font='Lalezar,sans-serif',st=sh,kf=kp),
+        dict(f='name',x=kn[-1][1]/7.2,y=kn[-1][2]/12.8,w=84,s=s2,wt=400,c=c2,font='Lalezar,sans-serif',st=sh,kf=kn)]))
 _crop={}
 for key,P in _P.items():
     W,H=_psize(key);pal=P['pal']
