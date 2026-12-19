@@ -489,3 +489,10 @@
 ## 3 فيديوهات أعراس جديدة (10 ثواني، بصوتها)
 - wv-lemon "Lemon Doors"، wv-globe "Jasmine Globe"، wv-origami "Origami Doves".
 - الكتابة الأصلية انمسحت (nwt3: تتبّع + كشف كتابة)، والكي فريمز من قياس الكرت نفسه (kf3) بدون دوران.
+
+## Business Card: 16 ستايل جديد (22–37) مسطحة 1344×756
+- تصاميم صاحب كرت: Rose Glass, Copper Roast, Tech Circuit, Medical Glass, Clay Boutique, Clinic Glass, Orange Pulse, Burgundy Law, Steel Shield, Crystal Pentagon, Golden Orbit, Neon Boomerang, Pearl Star, Forest Slate, Neon Bubble, Copper Keyhole.
+- القوالب t22–t37: انمسحت الأسماء والمعلومات والأيقونات (فنجان، ميزان، سماعة…) و"TAP TO CONNECT"؛ مكان الأيقونة صار دايرة لوجو الزبون، والـ QR مكان الشريحة أو بمساحة فاضية (Boomerang: الـ QR مايل مع الذراع والسطور مايلة -30°).
+- صور العرض s22–s37 = رندر بلوجو كرت ومعلوماته، مقصوصة على الكرت (عشان تبين كبيرة بالمربعات).
+- كلها سطرين معلومات (أول اثنين من: واتساب، إيميل، موقع، إنستغرام، عنوان). bc.js?v=7.
+- أداة المسح: scratchpad bc4/er4.py (مستطيلات + كشف نص + pp_fill).
