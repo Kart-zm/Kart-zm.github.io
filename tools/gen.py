@@ -691,6 +691,33 @@ for key,name,desc,cx,cy,bw,bh,ink,acc,st,*_o in _AQ:
       poster=dict(hide=['pre','h1'],fps=24,slots=[dict(f='card',pg=1,x=round(cx/7.2,2),y=round(cy/12.8,2),w=round(bw/7.2,2),h=round(bh/7.2,2),s=4.8,c=ink,nc=acc,st=st,font='"Readex Pro",sans-serif',nf='"Aref Ruqaa",serif',
         kf=[[f0-15,cx,cy,.97,.97,0,6],[f0,cx,cy,1,1,1,0],[9999,cx,cy,1,1,1,0]])]))
 
+# ===== حفلة حنّاء (9 فيديوهات، 15 ثانية): نفس نظام عقد القران، الكرت بآخر الفيديو بتتقلّب عليه الصفحات =====
+_HNMSG="""بقلوب ملؤها الفرح
+نتشرّف بدعوتكم لمشاركتنا ليلة الحنّاء
+
+ليلة الزغاريد والطرب والفرح
+قبل يوم العمر 🤍
+
+حضوركم بيكمّل فرحتنا"""
+_HN=[('hn-velvet','Green Velvet','مخمل أخضر بتطريز ذهبي وكرت بإطار ناعم',368,640,430,560,'#4a3a22','#2f6a3a',_GLOW),
+ ('hn-swirl','Henna Swirl','دوّامة خضرا وذهبية بتنفتح على كرت أبيض',366,650,360,480,'#3a3226','#2f6a3a',_GLOW),
+ ('hn-hands','Henna Hands','إيد محنّاية بباقة ياسمين وشموع وكرت',380,590,350,490,'#4a3426','#9a4a2a',_GLOW),
+ ('hn-tray','Henna Tray','صينية الحنّاء بشموع وورد أحمر وكرت عليها',366,658,400,580,'#4a3426','#9a2a2a',_GLOW),
+ ('hn-lace','Golden Lace','نقشة حنّاء ذهبية بترسم إطار على ستان',362,700,320,560,'#4a3a22','#9a6424',_GLOW),
+ ('hn-rose','White Rose','وردة بيضا بتتفتّح وبقلبها كرت',371,660,380,340,'#3a3226','#8a6424',_GLOW),
+ ('hn-bottle','Sea Bottle','قنينة على البحر بتطلع منها رسالة',350,680,430,640,'#4a3426','#8a5424',_GLOW),
+ ('hn-rings','Rings & Roses','خواتم وورد جوري وياسمين تحت كرت',400,400,440,480,'#4a3a2a','#9a6a3a',_GLOW),
+ ('hn-tatreez','Tatreez Henna','خيوط حمرا وذهبية بتنسج تطريز حوالين الكرت',370,690,400,680,'#4a2626','#9a2a2a',_GLOW)]
+for key,name,desc,cx,cy,bw,bh,ink,acc,st in _HN:
+    f0=300
+    _P[key]=dict(occ='w',title='دعوة حفلة حنّاء',name=name,scheme='light',video=1,
+      pal=dict(bg='#f6f0e8',ink='#3a2e26',soft='#857560',accent=acc,line='#e8dfd2',env='#e9dcc6',env2='#f1e6d3',env3='#e2d3b9',seal='radial-gradient(circle at 40% 35%,#f3d996,#b8893a)'),
+      fonts='family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&family=Readex+Pro:wght@300;400;500;600',ft='"Aref Ruqaa",serif',
+      search=f'دعوة حفلة حنّاء إلكترونية فيديو 15 ثانية بصوت: {desc}، وعلى الكرت بتطلع أسماء العروسين وكلام ليلة الحنّاء والموعد والمكان.',
+      cfg=dict(type='حفلة حنّاء',groom='أحمد',bride='سارة',pre='حفلة حنّاء',msg=_HNMSG,date='2027-06-23T20:00',venue='قاعة الياسمين',address='عمّان',mapQuery='عمان'),
+      poster=dict(hide=['pre','h1'],fps=24,slots=[dict(f='card',pg=1,x=round(cx/7.2,2),y=round(cy/12.8,2),w=round(bw/7.2,2),h=round(bh/7.2,2),s=4.8,c=ink,nc=acc,st=st,font='"Readex Pro",sans-serif',nf='"Aref Ruqaa",serif',
+        kf=[[f0-15,cx,cy,.97,.97,0,6],[f0,cx,cy,1,1,1,0],[9999,cx,cy,1,1,1,0]])]))
+
 # ===== فيديوهات أعياد ميلاد من تصميم صاحب كرت: بآخرها بتطلع الجملة واسم صاحب العيد =====
 _BV=[('bday-dino','Dino Party','bb','كريم','يتمّ عامه الرابع','ديناصور صغير بيجيب بالونات قوس قزح وبتنفتح الستارة على كيكة ملونة وقصاصات بتطير',362,363,(228,318),'#c2416b'),
  ('bday-friends','Party Friends','bg','لين','تتمّ عامها الخامس','أرنب وقطة ودبدوب بيحضّروا حفلة ببالونات وكيكة قوس قزح وقصاصات ملونة',338,364,(222,310),'#d0457a'),
