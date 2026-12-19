@@ -672,15 +672,24 @@ _AQ=[# key, اسم, وصف, مركز x,y وعرض وطول منطقة الكتا
  ('aq-jasmine','Jasmine Lanterns','فوانيس وياسمين بيتناثر على كرت على الطاولة',362,665,380,520,'#4a3a22','#8a6424',_GLOW),
  ('aq-shemagh','Shemagh Red','نقشة الشماغ الأحمر بتنفتح على كرت أبيض',370,640,430,740,'#3a2a2a','#9a2a2a','text-shadow:0 0 6px #fff'),
  ('aq-deadsea','Dead Sea Sunset','غروب على البحر وكرت شفاف بورق زيتون',362,640,370,600,'#3a2e26','#7a5a2a','text-shadow:0 0 6px #fff,0 0 14px #fffc'),
- ('aq-mosaic','Mosaic Arch','بلاط فسيفساء بلون الفيروز والذهب حوالين كرت بقوس',362,665,355,660,'#3a3226','#1f6a6a',_GLOW)]
-for key,name,desc,cx,cy,bw,bh,ink,acc,st in _AQ:
+ ('aq-mosaic','Mosaic Arch','بلاط فسيفساء بلون الفيروز والذهب حوالين كرت بقوس',362,665,355,660,'#3a3226','#1f6a6a',_GLOW),
+ ('aq-tatreez','Tatreez Frame','خيوط حمرا وذهبية بتنسج تطريز أردني حوالين الكرت',360,650,460,640,'#4a2626','#9a2a2a','background:#f8f4ee;border-radius:22px;padding:.6em .5em;box-sizing:border-box;box-shadow:0 0 24px 18px #f8f4ee'),
+ ('aq-skylanterns','Column Lanterns','أعمدة أثرية وفوانيس بتطير بالسما وشريطة ذهب بترسم إطار الكرت',360,640,420,560,'#4a3a22','#8a6424','background:#f6e9cb;border-radius:22px;padding:.6em .5em;box-sizing:border-box;box-shadow:0 0 20px 14px #f6e9cb'),
+ ('aq-balcony','Stone Balcony','شرفة حجر بورد جهنمي على جبال عمّان وكرت بالإيد',400,800,500,600,'#3a2e26','#8a5a2a','background:#fffaf2eb;border-radius:22px;padding:.6em .5em;box-sizing:border-box;box-shadow:0 10px 30px #0004'),
+ ('aq-wadirum','Wadi Rum Night','ليلة بوادي رم بدلّة قهوة وفانوس وخواتم على مخمل',480,920,470,400,'#3a2a1e','#8a5a20','background:#fbf2e0f0;border-radius:22px;padding:.6em .5em;box-sizing:border-box;box-shadow:0 8px 26px #0006'),
+ ('aq-scroll','Olive Scroll','لفّة ورق بشريطة بين الزيتون والياسمين بتنفتح',360,640,480,620,'#3a3226','#6a6a2a','background:#fffaf2e6;border-radius:22px;padding:.6em .5em;box-sizing:border-box;box-shadow:0 10px 30px #0004'),
+ ('aq-emerald','Emerald Frame','مخمل أخضر وشرايط ذهب بترسم برواز للكرت',360,680,440,800,'#f3e6c0','#e8c66a','background:#123f2b;border-radius:22px;padding:.6em .5em;box-sizing:border-box;box-shadow:0 0 22px 16px #123f2b',84),
+ ('aq-crescent','Golden Crescent','فوانيس فوق البحر بالليل وهلال ذهبي من نور',425,530,320,380,'#f6ecd0','#f0c878','background:#0d1838e0;border-radius:22px;padding:.6em .5em;box-sizing:border-box;box-shadow:0 0 26px 14px #0d1838c0',204),
+ ('aq-courtyard','Andalus Courtyard','بواب منقوشة بتنفتح على ساحة ورد وخواتم على مخدة مخمل',355,480,380,560,'#3a2e22','#8a6424',_GLOW,280)]
+for key,name,desc,cx,cy,bw,bh,ink,acc,st,*_o in _AQ:
+    f0=_o[0] if _o else 300
     _P[key]=dict(occ='w',title='دعوة عقد قران',name=name,scheme='light',video=1,
       pal=dict(bg='#f6f0e8',ink='#3a2e26',soft='#857560',accent=acc,line='#e8dfd2',env='#e9dcc6',env2='#f1e6d3',env3='#e2d3b9',seal='radial-gradient(circle at 40% 35%,#f3d996,#b8893a)'),
       fonts='family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&family=Readex+Pro:wght@300;400;500;600',ft='"Aref Ruqaa",serif',
       search=f'دعوة عقد قران إلكترونية فيديو 15 ثانية بصوت: {desc}، وعلى الكرت بتطلع أسماء العروسين وآية ﴿ومن آياته﴾ وكلام العقد والموعد والمكان.',
       cfg=dict(type='عقد قران',groom='أحمد',bride='سارة',pre='عقد قران',msg=_AQMSG,date='2027-06-25T20:00',venue='فندق الرويال',address='عمّان',mapQuery='فندق الرويال عمان'),
       poster=dict(hide=['pre','h1'],fps=24,slots=[dict(f='card',pg=1,x=round(cx/7.2,2),y=round(cy/12.8,2),w=round(bw/7.2,2),h=round(bh/7.2,2),s=4.8,c=ink,nc=acc,st=st,font='"Readex Pro",sans-serif',nf='"Aref Ruqaa",serif',
-        kf=[[285,cx,cy,.97,.97,0,6],[300,cx,cy,1,1,1,0],[9999,cx,cy,1,1,1,0]])]))
+        kf=[[f0-15,cx,cy,.97,.97,0,6],[f0,cx,cy,1,1,1,0],[9999,cx,cy,1,1,1,0]])]))
 
 # ===== فيديوهات أعياد ميلاد من تصميم صاحب كرت: بآخرها بتطلع الجملة واسم صاحب العيد =====
 _BV=[('bday-dino','Dino Party','bb','كريم','يتمّ عامه الرابع','ديناصور صغير بيجيب بالونات قوس قزح وبتنفتح الستارة على كيكة ملونة وقصاصات بتطير',362,363,(228,318),'#c2416b'),
