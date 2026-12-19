@@ -1,7 +1,7 @@
 /* كرت — محرّك الدعوة. كل صفحة دعوة بتعرّف window.INVITE وبعدين بتحمّل هاد الملف */
 {
  /* معلومات الزبون بتيجي من الرابط (?i=...) وبتغطي على المعلومات التجريبية */
- const KEYS={k:'type',p:'pre',g:'groom',b:'bride',n:'name',f:'families',d:'date',v:'venue',a:'address',m:'map',q:'quote',r:'quoteBy',w:'wa',c:'cdLabel',y:'age',l:'plan',e:'event',ph:'photo',mu:'music',md:'mode',pv:'preview',op:'opening',en:'en',hv:'hideVenue',hr:'hideRsvp',nq:'noQr',ln:'lines'};
+ const KEYS={ms:'msg',k:'type',p:'pre',g:'groom',b:'bride',n:'name',f:'families',d:'date',v:'venue',a:'address',m:'map',q:'quote',r:'quoteBy',w:'wa',c:'cdLabel',y:'age',l:'plan',e:'event',ph:'photo',mu:'music',md:'mode',pv:'preview',op:'opening',en:'en',hv:'hideVenue',hr:'hideRsvp',nq:'noQr',ln:'lines'};
  const fromB64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
  const unpack=async s=>{let u=fromB64(s.slice(1));if(s[0]==='z')u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());return JSON.parse(new TextDecoder().decode(u))};
  const run=C=>{
@@ -50,8 +50,14 @@
    time:`الساعة ${time}`,timeEn:`${p2(hr)}:${p2(mi)} ${h<12?'AM':'PM'}`,venue:C.venue,address:C.address,place:[C.venue,C.address].filter(Boolean).join(' – '),age:C.age,pre:C.pre,prename:[C.pre,C.name].filter(Boolean).join(' ')}[k]};
  const posterHTML=(id='pst',cl='rv')=>`<div class="pst ${cl}${PST.video?' pvid':''}" id="${id}" style="aspect-ratio:${PST.w}/${PST.h}${PST.video&&PST.img?`;background:#f3ede6 url(${PST.img}) center/cover`:''}">${PST.video?`<video src="${PST.video}" poster="${PST.img||''}" muted playsinline webkit-playsinline preload="auto" aria-hidden="true"></video><i class="psnd" aria-hidden="true">🔊</i>`:`<canvas width="${PST.w}" height="${PST.h}" aria-hidden="true"></canvas>`}${(PST.slots||[]).map((o,i)=>{const LN=o.seq?String(C.lines||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6):[];if(LN.length)return LN.map((t,q)=>slotHTML({...o,t},i,` data-q="${q}" data-n="${LN.length}"`)).join('');return slotHTML(o,i,'')}).join('')}</div>`;
  /* f:'card' = كل كلام الدعوة على الكرت اللي بآخر الفيديو: الجملة، الأسماء، التاريخ، الساعة، المكان */
+ /* كرت بصفحات: الأسماء، وبعدها كلام الدعوة (C.msg: الصفحات مفصولة بسطر فاضي)، وآخر صفحة الموعد والمكان. بتتقلّب لحالها بعد ما يثبت الكرت */
+ const pagesHTML=()=>{const L=a=>a.filter(x=>x[0]).map(([v,c])=>`<div class="pc-${c}">${esc(v)}</div>`).join('');
+  const lc=t=>t.startsWith('﴿')?'q':t.startsWith('[')?'r':t.startsWith('بسم الله')?'b':'t';
+  const pg=[L([[C.pre,'pre'],[posterVal('names'),'nm']]),...String(C.msg||'').split(/\n\s*\n/).map(b=>L(b.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>[x,lc(x)]))).filter(Boolean),
+   L([[posterVal('wdmy'),'dt'],[posterVal('time'),'tm'],[NV?'':posterVal('place'),'vn']])];
+  return pg.map((h,j)=>`<div class="pcp${j?'':' on'}">${h}</div>`).join('')};
  const cardHTML=()=>[[C.pre,'pre'],[posterVal('names'),'nm'],[posterVal('wdmy'),'dt'],[posterVal('time'),'tm'],[NV?'':posterVal('place'),'vn']].filter(x=>x[0]).map(([v,c])=>`<div class="pc-${c}">${esc(v)}</div>`).join('');
- const slotHTML=(o,i,ex)=>{if(o.f==='card')return `<div class="pst-s kf pcd-b" data-i="${i}" dir="rtl" data-s="${o.s}" style="left:${o.x}%;top:${o.y}%;width:${o.w}%;height:${o.h}cqw;font:${o.wt||500} ${o.s}cqw/1.35 ${(o.font||'var(--f-body)').replace(/"/g,"'")};color:${o.c||'var(--ink)'};--nc:${o.nc||'var(--accent)'};--nf:${(o.nf||'var(--f-title)').replace(/"/g,"'")};${o.st||''}">${cardHTML()}</div>`;
+ const slotHTML=(o,i,ex)=>{if(o.f==='card')return `<div class="pst-s kf pcd-b${o.pg?' pgd':''}" data-i="${i}" dir="rtl" data-s="${o.s}" style="left:${o.x}%;top:${o.y}%;width:${o.w}%;height:${o.h}cqw;font:${o.wt||500} ${o.s}cqw/1.35 ${(o.font||'var(--f-body)').replace(/"/g,"'")};color:${o.c||'var(--ink)'};--nc:${o.nc||'var(--accent)'};--nf:${(o.nf||'var(--f-title)').replace(/"/g,"'")};${o.st||''}">${o.pg?pagesHTML():cardHTML()}</div>`;
   const v=o.t!=null?o.t:posterVal(o.f);if(!v)return'';
   return `<div class="pst-s${o.late?' late':''}${o.kf?' kf':''}" data-i="${i}"${ex} dir="${o.ltr?'ltr':'auto'}" data-s="${o.s}" style="left:${o.x}%;top:${o.y}%;width:${o.w||80}%;font:${o.wt||700} ${o.s}cqw/1.25 ${(o.font||'var(--f-title)').replace(/"/g,"'")};${o.g?`background:${o.g};-webkit-background-clip:text;background-clip:text;color:transparent`:`color:${o.c||'var(--ink)'}`};${o.st||''}">${esc(v)}</div>`};
  app.innerHTML=`
@@ -258,7 +264,8 @@
  };
 
  /* محرّك الصورة المتحركة: فريمات (GIF مقسوم) بتنمزج ببعض، عناصر معلّقة بتتمرجح، لمعات، شموع، وأشياء بتطير */
- function pfit(el){return el.clientWidth&&el.querySelectorAll('.pst-s').forEach(t=>{t.style.fontSize=t.dataset.s+'cqw';let k=0;while((t.scrollWidth>t.clientWidth+1||(t.style.height&&t.scrollHeight>t.clientHeight+1))&&k++<30)t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)*.94)+'px'})}
+ function pfit(el){return el.clientWidth&&el.querySelectorAll('.pst-s').forEach(t=>{t.style.fontSize=t.dataset.s+'cqw';let k=0;
+  if(t.classList.contains('pgd')){t.querySelectorAll('.pcp').forEach(p=>{p.style.fontSize='1.25em';let j=0;while((p.scrollHeight>p.clientHeight+1||p.scrollWidth>p.clientWidth+1)&&j++<40)p.style.fontSize=(parseFloat(getComputedStyle(p).fontSize)*.94)+'px'});return}while((t.scrollWidth>t.clientWidth+1||(t.style.height&&t.scrollHeight>t.clientHeight+1))&&k++<30)t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)*.94)+'px'})}
  /* تصميم فيديو: الفيديو بيشتغل وفوقه الكلام، وكل سطر بيمشي مع مكانه بالفيديو (kf: [فريم,x,y,سكيل x,سكيل y,شفافية,ضباب]) */
  function videoRun(el,P,loop){const v=el.querySelector('video'),fps=P.fps||24,W=P.w,H=P.h;
   const S=[...el.querySelectorAll('.pst-s.kf')].map(t=>{const o=P.slots[+t.dataset.i];return{t,k:o.kf,fl:o.fl||'',sq:t.dataset.n?[+t.dataset.q,+t.dataset.n,o.seq]:null}});
@@ -268,6 +275,12 @@
     if(sq){const[q,n,[f0,fd]]=sq,D=(v.duration||P.dur||10)*fps,sp=(D-f0)/n,a=f0+q*sp,e=a+sp,c=u=>Math.max(0,Math.min(1,u)),i1=c((f-a)/fd);o=i1*(q<n-1?c((e-f)/fd):1);y+=(1-i1)*10}
     t.style.left=x/W*100+'%';t.style.top=y/H*100+'%';t.style.transform=`translate(-50%,-50%)${r?` rotate(${r}deg)`:''} scale(${sx},${sy})`;t.style.opacity=o;t.style.filter=((b>.1?`blur(${b}px) `:'')+fl)||''}};
   const tick=()=>{put();if(!v.paused&&!v.ended)requestAnimationFrame(tick)};
+  /* صفحات الكرت: بتبلّش لما يثبت الكرت وبتكمّل حتى بعد ما يخلص الفيديو، والأخيرة بتضل */
+  const PG=[...el.querySelectorAll('.pgd')].map(t=>{const k=P.slots[+t.dataset.i].kf,f0=(k.find(r=>(r[5]??1)>=1)||k[0])[0],ps=[...t.querySelectorAll('.pcp')];
+   return{f0,ps,du:ps.map(p=>Math.min(8,Math.max(3.2,1.6+p.textContent.length*.05))),t0:null,cur:0}});
+  if(PG.length)setInterval(()=>{const f=v.currentTime*fps+1,now=performance.now();for(const g of PG){if(f<g.f0-2){g.t0=null}else if(g.t0==null)g.t0=now;
+   let i=0;if(g.t0!=null){let e=(now-g.t0)/1000;while(i<g.ps.length-1&&e>=g.du[i]){e-=g.du[i];i++}}
+   if(i!==g.cur){g.ps[g.cur].classList.remove('on');g.ps[i].classList.add('on');g.cur=i}}},120);
   v.addEventListener('play',()=>{el.classList.remove('pdone');requestAnimationFrame(tick)});v.addEventListener('seeked',put);v.addEventListener('loadeddata',put);
   v.addEventListener('ended',()=>{put();el.classList.add('pdone')});
   (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>pfit(el));addEventListener('resize',()=>pfit(el));put();
