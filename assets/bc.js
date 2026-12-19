@@ -228,8 +228,48 @@ const T={
  53:{w:1344,h:756,lb:'l',med:{x:408,y:392,d:84,ring:['#c08a72','#fbe2d6','#e0b09a','#a06e58']},
     name:{x:358,y:250,s:46,c:'#3a3535',al:'left',max:420},title:{x:359,y:294,s:25,c:'#3e3a3a',al:'left',max:360},
     rows:{L:[[687,462,714,1000],[687,503,714,1000],[687,544,714,1000]],cap:19,c:'#2e2a2a',ic:'glyph',gs:21,fg:'#c08a72'},
-    qr:{b:[350,448,468,566],r:10,light:'#ffffff',q:[358,456,460,558],dark:'#3a2a26'}}
-
+    qr:{b:[350,448,468,566],r:10,light:'#ffffff',q:[358,456,460,558],dark:'#3a2a26'}},
+ // 54–63: الدفعة الثالثة
+ 54:{w:1344,h:756,lb:'d',med:{x:968,y:245,d:112,ring:['#3fd65a','#d8ffd8','#8af08a','#2aa040']},
+    name:{x:332,y:345,s:50,c:'#f2f2f2',al:'left',max:460,sh:'rgba(0,0,0,.5)'},title:{x:333,y:396,s:28,c:'#e0e0e0',al:'left',max:400},
+    rows:{L:[[345,485,373,720],[345,526,373,720],[345,567,373,720]],cap:20,c:'#ffffff',ic:'glyph',gs:24,fg:'#5ae86a',glow:'rgba(90,232,106,.5)'},
+    qr:{b:[860,328,976,444],r:10,light:'#f2f2f2',q:[868,336,968,436],dark:'#0e140e'}},
+ 55:{w:1344,h:756,lb:'d',med:{x:402,y:284,d:118,ring:['#3fd0f0','#e0f8ff','#a080f0','#2aa0d0']},
+    name:{x:494,y:262,s:52,c:'#ffffff',al:'left',max:420,sh:'rgba(0,0,0,.35)'},title:{x:495,y:315,s:27,c:'#b8c8d8',al:'left',max:380},
+    rows:{L:[[364,434,397,760],[364,483,397,760],[364,532,397,760]],cap:21,c:'#ffffff',ic:'glyph',gs:26,fg:'#6fd8f0',glow:'rgba(80,210,255,.5)'},
+    qr:{b:[904,450,1008,554],r:10,light:'#eef8ff',q:[912,458,1000,546],dark:'#0c1a2a'}},
+ 56:{w:1344,h:756,lb:'d',med:{x:986,y:214,d:72,ring:['#2a5fd0','#e0e8ff','#7fa0f0','#1a40a0']},
+    name:{x:342,y:302,s:46,c:'#ffffff',al:'left',max:370,sh:'rgba(0,0,40,.35)'},title:{x:343,y:349,s:25,c:'#e6ecff',al:'left',max:360},
+    rows:{L:[[355,429,387,720],[355,473,387,720],[355,518,387,720]],cap:20,c:'#ffffff',ic:'glyph',gs:24,fg:'#ffffff',tsh:'rgba(0,0,40,.3)'},
+    qr:{b:[808,282,1004,478],r:18,light:'#ffffff',q:[822,296,990,464],dark:'#1a3fa8'}},
+ 57:{w:1344,h:756,lb:'l',med:{x:940,y:262,d:66,ring:['#e8806a','#ffe0d8','#f4a090','#c86050']},
+    name:{x:672,y:348,s:50,c:'#2f5a66',max:440,sh:'rgba(255,255,255,.6)'},title:{x:672,y:396,s:27,c:'#e07060',max:300},
+    rows:{L:[[440,475,464,660],[724,475,748,925],[563,551,588,800]],cap:18,c:'#2a3a40',ic:'glyph',gs:22,fg:'#e0906a'},
+    qr:{b:[616,184,728,296],r:14,light:'#ffffff',q:[624,192,720,288],dark:'#2f5a66'}},
+ 58:{w:1344,h:756,lb:'d',med:{x:1036,y:206,d:80,ring:['#f0a0b0','#fff0f4','#c090e0','#d07090']},
+    name:{x:282,y:212,s:62,c:'#ffffff',al:'left',max:520,sh:'rgba(40,0,60,.35)'},title:{x:283,y:268,s:30,c:'#f4eaff',al:'left',max:400},
+    rows:{L:[[790,474,815,1070],[790,521,815,1070],[790,569,815,1070]],cap:21,c:'#ffffff',ic:'glyph',gs:24,fg:'#ffffff',tsh:'rgba(60,0,60,.35)'},
+    qr:{b:[284,478,400,594],r:12,light:'#ffffff',q:[292,486,392,586],dark:'#3a1850'}},
+ 59:{w:1344,h:756,lb:'l',med:{x:942,y:253,d:100,ring:['#b0c4e8','#ffffff','#d0d8f4','#8ea4d0']},
+    name:{x:345,y:233,s:54,c:'#2a3545',al:'left',max:440},title:{x:346,y:288,s:28,c:'#5a6575',al:'left',max:400},
+    rows:{L:[[360,460,390,700],[360,503,390,700],[360,547,390,700]],cap:20,c:'#2a3545',ic:'glyph',gs:24,fg:'#2a3545'},
+    qr:{b:[866,440,982,556],r:12,light:'#ffffff',q:[874,448,974,548],dark:'#2a3545'}},
+ 60:{w:1344,h:756,lb:'d',med:{x:938,y:254,d:78,ring:SILV},
+    name:{x:380,y:290,s:50,c:'#f0f0f0',al:'left',max:440,sh:'rgba(0,0,0,.5)'},title:{x:381,y:340,s:25,c:'#d0d0d0',al:'left',max:300},
+    rows:{L:[[392,445,414,690],[392,478,414,690],[392,512,414,690]],cap:18,c:'#e8e8e8',ic:'glyph',gs:18,fg:'#bdbdbd'},
+    qr:{b:[892,450,1000,558],r:8,light:'#ffffff',q:[898,456,994,552],dark:'#1a1a1a'}},
+ 61:{w:1344,h:756,lb:'d',med:{x:672,y:255,d:108,ring:GOLD},
+    name:{x:672,y:365,s:50,c:GOLD,max:520,sh:'rgba(0,0,0,.5)'},title:{x:672,y:410,s:24,c:'#d9b870',max:400},
+    rows:{L:[[556,490,580,840],[556,522,580,840],[556,554,580,840]],cap:18,c:'#e9cf86',ic:'glyph',gs:20,fg:'#d9b870'},
+    qr:{b:[900,452,1010,562],r:8,light:'#f0d68a',q:[907,459,1003,555],dark:'#141210'}},
+ 62:{w:1344,h:756,lb:'l',med:{x:350,y:222,d:80,ring:SILV},
+    name:{x:315,y:345,s:46,c:'#111111',al:'left',max:460},title:{x:316,y:390,s:26,c:'#222222',al:'left',max:400},
+    rows:{L:[[798,465,823,1045],[798,506,823,1045],[798,547,823,1045]],cap:20,c:'#111111',ic:'glyph',gs:24,fg:'#333333'},
+    qr:{b:[580,440,696,556],r:10,light:'#ffffff',q:[586,446,690,550],dark:'#111111'}},
+ 63:{w:1344,h:756,lb:'d',med:{x:330,y:215,d:140,ring:['#a8704a','#f6d0b0','#d49a70','#8a5434']},
+    name:{x:240,y:362,s:56,c:['#c08a62','#f0c8a0','#b07850'],al:'left',max:560,sh:'rgba(0,0,0,.35)'},title:{x:241,y:418,s:30,c:'#e0b890',al:'left',max:400},
+    rows:{L:[[257,511,290,720],[257,558,290,720],[257,606,290,720]],cap:21,c:'#ead0b0',ic:'glyph',gs:24,fg:'#d4a07a'},
+    qr:{b:[982,484,1124,626],r:8,light:'#f0d6b8',q:[991,493,1115,617],dark:'#0f2a1e'}}
 };
 const AR=/[\u0600-\u06FF]/,V=6;
 const digits=s=>String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d+]/g,'');
@@ -347,8 +387,8 @@ function warp(x,src,Q,fw,fh){const [A,B,C,Dd,E,F,g,h]=homo(Q);
 // بيانات الرابط: JSON → base64url
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
-const NAMES={1:'Ivory',2:'Black Gold',3:'Violet',4:'Navy Silver',5:'Royal Round',6:'Gift Box',7:'Neon Glass',8:'Smart Phone',9:'Golden Envelope',10:'Crystal',11:'Gold Glass',12:'Mint Coral',13:'Terracotta Arch',14:'Emerald Leaves',15:'Neon Purple',16:'Floating Gold',17:'Wood & Light',18:'Glass Orbit',19:'Clay Pop',20:'Executive Black',21:'Glass Phone',22:'Rose Glass',23:'Copper Roast',24:'Tech Circuit',25:'Medical Glass',26:'Clay Boutique',27:'Clinic Glass',28:'Orange Pulse',29:'Burgundy Law',30:'Steel Shield',31:'Crystal Pentagon',32:'Golden Orbit',33:'Neon Boomerang',34:'Pearl Star',35:'Forest Slate',36:'Neon Bubble',37:'Copper Keyhole',38:'Sage Stamp',39:'Pearl Pebble',40:'Neon Ring',41:'Velvet Leaf',42:'Golden Hive',43:'Violet Capsule',44:'Sapphire Cut',45:'Sunset Pick',46:'Copper Facets',47:'Royal Burgundy',48:'Aurora Glass',49:'Paper Arches',50:'Lavender Soft',51:'Amber Contour',52:'Holo White',53:'Marble Rose'};
+const NAMES={1:'Ivory',2:'Black Gold',3:'Violet',4:'Navy Silver',5:'Royal Round',6:'Gift Box',7:'Neon Glass',8:'Smart Phone',9:'Golden Envelope',10:'Crystal',11:'Gold Glass',12:'Mint Coral',13:'Terracotta Arch',14:'Emerald Leaves',15:'Neon Purple',16:'Floating Gold',17:'Wood & Light',18:'Glass Orbit',19:'Clay Pop',20:'Executive Black',21:'Glass Phone',22:'Rose Glass',23:'Copper Roast',24:'Tech Circuit',25:'Medical Glass',26:'Clay Boutique',27:'Clinic Glass',28:'Orange Pulse',29:'Burgundy Law',30:'Steel Shield',31:'Crystal Pentagon',32:'Golden Orbit',33:'Neon Boomerang',34:'Pearl Star',35:'Forest Slate',36:'Neon Bubble',37:'Copper Keyhole',38:'Sage Stamp',39:'Pearl Pebble',40:'Neon Ring',41:'Velvet Leaf',42:'Golden Hive',43:'Violet Capsule',44:'Sapphire Cut',45:'Sunset Pick',46:'Copper Facets',47:'Royal Burgundy',48:'Aurora Glass',49:'Paper Arches',50:'Lavender Soft',51:'Amber Contour',52:'Holo White',53:'Marble Rose',54:'Carbon Neon',55:'Holo Frame',56:'Blue Panel',57:'Clay Blocks',58:'Liquid Violet',59:'Glass Bubbles',60:'Mono Module',61:'Classic Gold',62:'Blueprint White',63:'Emerald Deco'};
 // الاسم بالعربي لكل ستايل
-const AR_NAMES={1:'كريمي وبني',2:'أسود وذهبي',3:'بنفسجي وذهبي',4:'كحلي وفضي',5:'الدائرة الملكية',6:'علبة الهدية',7:'زجاج نيون',8:'شاشة الموبايل',9:'الظرف الذهبي',10:'الكريستال',11:'الزجاج الذهبي',12:'نعناع ومرجان',13:'القوس الطيني',14:'أوراق الزمرد',15:'البنفسجي النيون',16:'الأسود العائم',17:'الخشب المضيء',18:'المدار الزجاجي',19:'الصلصال الملوّن',20:'الأسود التنفيذي',21:'زجاج على الموبايل',22:'الزجاج الوردي',23:'النحاسي',24:'الدوائر التقنية',25:'الزجاج الطبي',26:'الطين البوتيك',27:'زجاج العيادة',28:'النبض البرتقالي',29:'الخمري القانوني',30:'الدرع الفضي',31:'الخماسي الكريستالي',32:'المدار الذهبي',33:'البوميرانغ النيون',34:'النجمة اللؤلؤية',35:'الأخضر الهندسي',36:'فقاعة النيون',37:'ثقب المفتاح النحاسي',38:'الطابع الأخضر',39:'حصاة اللؤلؤ',40:'الحلقة النيون',41:'ورقة المخمل',42:'خلية الذهب',43:'الكبسولة البنفسجية',44:'الياقوت الأزرق',45:'ريشة الغروب',46:'الأوجه النحاسية',47:'الخمري الملكي',48:'زجاج الشفق',49:'أقواس الورق',50:'اللافندر الناعم',51:'الكونتور الكهرماني',52:'الأبيض الهولوغرامي',53:'الرخام والنحاس'};
+const AR_NAMES={1:'كريمي وبني',2:'أسود وذهبي',3:'بنفسجي وذهبي',4:'كحلي وفضي',5:'الدائرة الملكية',6:'علبة الهدية',7:'زجاج نيون',8:'شاشة الموبايل',9:'الظرف الذهبي',10:'الكريستال',11:'الزجاج الذهبي',12:'نعناع ومرجان',13:'القوس الطيني',14:'أوراق الزمرد',15:'البنفسجي النيون',16:'الأسود العائم',17:'الخشب المضيء',18:'المدار الزجاجي',19:'الصلصال الملوّن',20:'الأسود التنفيذي',21:'زجاج على الموبايل',22:'الزجاج الوردي',23:'النحاسي',24:'الدوائر التقنية',25:'الزجاج الطبي',26:'الطين البوتيك',27:'زجاج العيادة',28:'النبض البرتقالي',29:'الخمري القانوني',30:'الدرع الفضي',31:'الخماسي الكريستالي',32:'المدار الذهبي',33:'البوميرانغ النيون',34:'النجمة اللؤلؤية',35:'الأخضر الهندسي',36:'فقاعة النيون',37:'ثقب المفتاح النحاسي',38:'الطابع الأخضر',39:'حصاة اللؤلؤ',40:'الحلقة النيون',41:'ورقة المخمل',42:'خلية الذهب',43:'الكبسولة البنفسجية',44:'الياقوت الأزرق',45:'ريشة الغروب',46:'الأوجه النحاسية',47:'الخمري الملكي',48:'زجاج الشفق',49:'أقواس الورق',50:'اللافندر الناعم',51:'الكونتور الكهرماني',52:'الأبيض الهولوغرامي',53:'الرخام والنحاس',54:'الكربون النيون',55:'الإطار الهولوغرامي',56:'اللوح الأزرق',57:'مكعبات الصلصال',58:'الموج البنفسجي',59:'فقاعات الزجاج',60:'الأسود والأبيض',61:'الذهبي الكلاسيكي',62:'المخطط الأبيض',63:'الزمردي الفاخر'};
 const KEYS=Object.keys(T).map(Number);
 return {logoURL,saveImg,fileName,toBlob,render,rows,nRows,fmtPhone,intl,mecard,enc,dec,T,NAMES,AR_NAMES,KEYS,img,V}})();

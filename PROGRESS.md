@@ -502,3 +502,8 @@
 - نفس طريقة 22–37: انمسحت الكتابة والشريحة والـ NFC و"TAP TO CONNECT"/"NFC • ELECTRONIC"؛ دايرة اللوجو + QR بكل كرت. Sage Stamp: الزر صار "SCAN TO SAVE" جنب الـ QR.
 - الكروت المستطيلة (47–53) فيها 3 سطور معلومات، والباقي سطرين. bc.js?v=8.
 - أداة المسح: scratchpad bc5/er5.py.
+
+## Business Card: 10 ستايلات جديدة (54–63)
+- Carbon Neon, Holo Frame, Blue Panel, Clay Blocks, Liquid Violet, Glass Bubbles, Mono Module, Classic Gold, Blueprint White, Emerald Deco.
+- من 14 صورة: آخر 4 كانوا مكررين (Lavender Soft, Amber Contour, Holo White, Marble Rose) فما انضافوا.
+- الكربون (54) انمسح بنسخ نسيج الكربون نفسه (er6.py نوع C مع مطابقة النقشة). كلها 3 سطور. bc.js?v=9.
