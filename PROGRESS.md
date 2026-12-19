@@ -496,3 +496,9 @@
 - صور العرض s22–s37 = رندر بلوجو كرت ومعلوماته، مقصوصة على الكرت (عشان تبين كبيرة بالمربعات).
 - كلها سطرين معلومات (أول اثنين من: واتساب، إيميل، موقع، إنستغرام، عنوان). bc.js?v=7.
 - أداة المسح: scratchpad bc4/er4.py (مستطيلات + كشف نص + pp_fill).
+
+## Business Card: 16 ستايل جديد كمان (38–53) مسطحة 1344×756
+- Sage Stamp, Pearl Pebble, Neon Ring, Velvet Leaf, Golden Hive, Violet Capsule, Sapphire Cut, Sunset Pick, Copper Facets, Royal Burgundy, Aurora Glass, Paper Arches, Lavender Soft, Amber Contour, Holo White, Marble Rose.
+- نفس طريقة 22–37: انمسحت الكتابة والشريحة والـ NFC و"TAP TO CONNECT"/"NFC • ELECTRONIC"؛ دايرة اللوجو + QR بكل كرت. Sage Stamp: الزر صار "SCAN TO SAVE" جنب الـ QR.
+- الكروت المستطيلة (47–53) فيها 3 سطور معلومات، والباقي سطرين. bc.js?v=8.
+- أداة المسح: scratchpad bc5/er5.py.
