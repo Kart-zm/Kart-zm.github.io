@@ -30,6 +30,12 @@ window.KD=(()=>{
  // سعر كل تصميم تحت كرته: [بطاقة، فيديو] حسب القسم (لازم يطابق plans/plans2 فوق)
  const PR={weddings:[10,20],birthdays:[5,7],grad:[5,5],newborn:[5,10]};
  cats.forEach(c=>c.items.forEach(x=>{x.vid=x.d==='story'||/^فيديو/.test(x.s)||/^(aq|wv|hn)-/.test(x.d);if(PR[c.id])x.p=PR[c.id][x.vid?1:0];if(/^(bv|nv)-/.test(x.d))x.p=10;if(c.id==='weddings')x.s='مناسبتك بتصميمنا<br>Kart'}));  // كل كروت الأعراس: الاسم بالإنجليزي وتحته هالجملة بالزبط  // فيديوهات الـ 20 ثانية: 10 دنانير بالقسمين
+ // خلط ترتيب التصاميم بكل قسم: كل نوع (كلاسيك، فيديو، ستوري…) بيتوزّع على طول القائمة عشان الزبون يشوف التنويع من أول نظرة. الترتيب ثابت (مش عشوائي كل مرة)
+ const rnd=(n=>()=>(n=(n*16807)%2147483647)/2147483647);
+ const kind=x=>x.d==='story'?'s'+((x.img.match(/posters\/([a-z]+)_/)||[])[1]||''):x.vid?((x.d.match(/^([a-z]+)[-_]/)||['','v'])[1]):'c';
+ cats.forEach((c,ci)=>{const r=rnd(7919+ci*101),G={};c.items.forEach(x=>(G[kind(x)]=G[kind(x)]||[]).push(x));
+  const sc=[];Object.values(G).forEach(g=>{for(let i=g.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[g[i],g[j]]=[g[j],g[i]]}const o=r();g.forEach((x,i)=>sc.push([(i+o)/g.length,x]))});
+  c.items=sc.sort((a,b)=>a[0]-b[0]).map(z=>z[1])});
  const wa=(t='مرحبا، بدي أطلب دعوة من كرت')=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
  // تلفون فيه التصميم الحقيقي (iframe بعرض 400 بيتصغّر على قد الإطار)
  // كل تصميم معلّق مثل لوحة بمعرض: برواز ذهبي، كرتونة عاجية جوّاته بزخرفة بالزوايا، والتلفون بالنص، وتحته لوحة نحاس فيها الاسم

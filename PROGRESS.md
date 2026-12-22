@@ -537,3 +537,7 @@
 ## Business Card — دفعة 78–83 (6 ستايلات)
 - 78 Moss Stone، 79 Smoke Stand، 82 Crystal Tray مسطّحة؛ 80 Copper Peel، 81 Velvet Case، 83 Gold Slide بالمنظور (quad).
 - علامة NFC انمسحت من كل القوالب (scratchpad bc8/er8.py)، والـQR تبعنا فوق الـQR المحفور؛ بـ81 الـQR المحفور انمسح كمان. bc.js V=8، bc.js?v=11.
+
+## خلط ترتيب التصاميم (كانون الأول 22)
+- home-data.js: بعد بناء الأقسام، كل قسم بيتقسم لأنواع (كلاسيك، فيديو حسب البادئة aq/wv/hn/bday/baby…، ستوري) وبينخلط كل نوع وبيتوزّع على طول القائمة. الترتيب ثابت (seed)، مش عشوائي كل زيارة. بيأثّر على الرئيسية و try/.
+- bc.js: KEYS صار مخلوط بترتيب ثابت (V=9، bc.js?v=12) — business/ و try و make.
