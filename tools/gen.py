@@ -680,14 +680,19 @@ _AQ=[# key, اسم, وصف, مركز x,y وعرض وطول منطقة الكتا
  ('aq-scroll','Olive Scroll','لفّة ورق بشريطة بين الزيتون والياسمين بتنفتح وبتنختم بالشمع',370,545,500,600,'#3a3226','#6a5a22','text-shadow:0 0 6px #fbf6ec,0 0 14px #fbf6ec',360),
  ('aq-emerald','Emerald Frame','مخمل أخضر وشرايط ذهب بترسم برواز للكرت',360,680,440,800,'#f3e6c0','#e8c66a','background:#123f2b;border-radius:22px;padding:.6em .5em;box-sizing:border-box;box-shadow:0 0 22px 16px #123f2b',84),
  ('aq-crescent','Golden Crescent','فوانيس فوق البحر بالليل وهلال ذهبي من نور',425,530,320,380,'#f6ecd0','#f0c878','background:#0d1838e0;border-radius:22px;padding:.6em .5em;box-sizing:border-box;box-shadow:0 0 26px 14px #0d1838c0',204),
- ('aq-courtyard','Andalus Courtyard','بواب منقوشة بتنفتح على ساحة ورد وخواتم على مخدة مخمل',355,480,380,560,'#3a2e22','#8a6424',_GLOW,280)]
+ ('aq-courtyard','Andalus Courtyard','بواب منقوشة بتنفتح على ساحة ورد وخواتم على مخدة مخمل',355,480,380,560,'#3a2e22','#8a6424',_GLOW,280),
+ # دفعة 31 ثانية (فيديوهات أفقية انعملت طولية وانبطأت): f0 + أسماء مختلفة لكل تصميم
+ ('aq-curtain','Golden Curtain','ستارة ذهبية بتنفتح على نور دافي وكرت بإطار ناعم',360,650,520,760,'#4a3a22','#8a6424','background:#fffaf2d9;border:1.5px solid #c9a06a;border-radius:18px;padding:.6em .5em;box-sizing:border-box;box-shadow:0 10px 30px #0003',180,dict(groom='نزار',bride='جنى',dur=31)),
+ ('aq-petals','White Petals','ورد أبيض على ميّ هادية وكرت أبيض بنص الموج',367,632,380,580,'#3a3a36','#9a7a3a','',36,dict(groom='فارس',bride='لمى',dur=31)),
+ ('aq-book','Vintage Book','كتاب قديم بنقشات ورد بينفتح على صفحة بيضا',358,657,560,470,'#3a2e22','#7a5a2a','',156,dict(groom='زيد',bride='هيا',dur=31)),
+ ('aq-heaven','Heaven Arch','قوس رخام بين الغيوم ونور ناعم بينزل عليه',360,705,300,440,'#4a3e2e','#a07a34','background:#fffcf6b3;border-radius:150px 150px 14px 14px;padding:2.2em .4em .6em;box-sizing:border-box;box-shadow:0 0 24px 10px #fffcf680',48,dict(groom='غيث',bride='تيا',dur=31))]
 for key,name,desc,cx,cy,bw,bh,ink,acc,st,*_o in _AQ:
-    f0=_o[0] if _o else 300
+    f0=_o[0] if _o else 300;ov=dict(_o[1]) if len(_o)>1 else {};dur=ov.pop('dur',15)
     _P[key]=dict(occ='w',title='دعوة عقد قران',name=name,scheme='light',video=1,
       pal=dict(bg='#f6f0e8',ink='#3a2e26',soft='#857560',accent=acc,line='#e8dfd2',env='#e9dcc6',env2='#f1e6d3',env3='#e2d3b9',seal='radial-gradient(circle at 40% 35%,#f3d996,#b8893a)'),
       fonts='family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&family=Readex+Pro:wght@300;400;500;600',ft='"Aref Ruqaa",serif',
-      search=f'دعوة عقد قران إلكترونية فيديو 15 ثانية بصوت: {desc}، وعلى الكرت بتطلع أسماء العروسين وآية ﴿ومن آياته﴾ وكلام العقد والموعد والمكان.',
-      cfg=dict(type='عقد قران',groom='أحمد',bride='سارة',pre='عقد قران',msg=_AQMSG,date='2027-06-25T20:00',venue='فندق الرويال',address='عمّان',mapQuery='فندق الرويال عمان'),
+      search=f'دعوة عقد قران إلكترونية فيديو {dur} ثانية بصوت: {desc}، وعلى الكرت بتطلع أسماء العروسين وآية ﴿ومن آياته﴾ وكلام العقد والموعد والمكان.',
+      cfg={**dict(type='عقد قران',groom='أحمد',bride='سارة',pre='عقد قران',msg=_AQMSG,date='2027-06-25T20:00',venue='فندق الرويال',address='عمّان',mapQuery='فندق الرويال عمان'),**ov},
       poster=dict(hide=['pre','h1'],fps=24,slots=[dict(f='card',pg=1,x=round(cx/7.2,2),y=round(cy/12.8,2),w=round(bw/7.2,2),h=round(bh/7.2,2),s=4.8,c=ink,nc=acc,st=st,font='"Readex Pro",sans-serif',nf='"Aref Ruqaa",serif',
         kf=[[f0-15,cx,cy,.97,.97,0,6],[f0,cx,cy,1,1,1,0],[9999,cx,cy,1,1,1,0]])]))
 
