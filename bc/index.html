@@ -91,12 +91,14 @@ const cv=$('#cv');
 try{await KBC.render(cv,D,{base:'../'});
  // الصورة بتنجهز من قبل، عشان الكبسة تشتغل على الآيفون (لازم الحفظ يصير مباشرة من الكبسة)
  try{const blob=await KBC.toBlob(cv),dl=$('#dl'),nm=KBC.fileName(D.n);
-  // العرض: نقرّب على الكرت نفسه ونعبّي فيه عرض الشاشة (الصورة اللي بتنحمّل بتضل كاملة)
+  // العرض: نقرّب على الكرت نفسه ونعبّي فيه عرض الشاشة 
   const r=KBC.cardBox(D.s,cv.width,cv.height),c2=document.createElement('canvas');c2.width=r[2];c2.height=r[3];
   c2.getContext('2d').drawImage(cv,r[0],r[1],r[2],r[3],0,0,r[2],r[3]);
-  c2.toBlob(b2=>{const im=new Image();im.src=URL.createObjectURL(b2||blob);im.alt=D.n||'';im.onload=()=>{cv.replaceWith(im);im.id='cv'}},'image/jpeg',.92);
+  // نفس صورة الكرت (على قد الإطار) للعرض وللتحميل
+  const cb=await new Promise(r=>c2.toBlob(b2=>r(b2||blob),'image/jpeg',.94));
+  {const im=new Image();im.src=URL.createObjectURL(cb);im.alt=D.n||'';im.onload=()=>{cv.replaceWith(im);im.id='cv'}}
   // الحفظ: على الموبايل قائمة المشاركة (فيها Save Image)، وإذا المتصفح ما بيدعمها (زي متصفح الواتساب/انستغرام) بنفتح الصورة كبيرة والزبون بيضغط مطوّل ويحفظها
-  const bu=URL.createObjectURL(blob),mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent),f=new File([blob],nm,{type:'image/jpeg'});
+  const bu=URL.createObjectURL(cb),mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent),f=new File([cb],nm,{type:'image/jpeg'});
   const big=()=>{const o=document.createElement('div');o.className='ov';o.innerHTML=`<button aria-label="Close">✕</button><img src="${bu}" alt=""><p>Press and hold the image, then tap <b>Save to Photos</b></p>`;o.onclick=e=>{if(e.target.tagName!=='IMG')o.remove()};document.body.append(o)};
   const down=()=>{const a=document.createElement('a');a.href=bu;a.download=nm;document.body.appendChild(a);a.click();a.remove();toast('Saved ✓')};
   dl.hidden=false;dl.onclick=()=>{if(!mob)return down();
