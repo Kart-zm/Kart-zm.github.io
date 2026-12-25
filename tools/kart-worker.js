@@ -34,7 +34,7 @@ export default {
     // صورة المعاينة من Drive
     const m = u.pathname.match(/^\/og\/([a-z0-9/-]+)\/([\w-]{10,})\.jpg$/i);
     if (m) {
-      const hdr = { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=604800' };
+      const hdr = { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=604800', 'access-control-allow-origin': '*' };
       try {
         const r = await fetch(`https://drive.google.com/thumbnail?id=${m[2]}&sz=w1200`, { cf: { cacheTtl: 604800, cacheEverything: true } });
         if (r.ok && (r.headers.get('content-type') || '').startsWith('image/')) return new Response(r.body, { headers: hdr });

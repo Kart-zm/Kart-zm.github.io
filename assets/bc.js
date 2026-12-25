@@ -377,7 +377,8 @@ function initials(n){const w=String(n||'').replace(/^(م\.|د\.|أ\.|المحا�
 function mecard(D){const e=s=>String(s).replace(/([\\;,:"])/g,'\\$1');let s='MECARD:N:'+e(D.n||'')+';';if(D.p)s+='TEL:+'+intl(D.p)+';';if(D.e)s+='EMAIL:'+e(D.e)+';';
  if(D.w)s+='URL:'+e(/^https?:/.test(D.w)?D.w:'https://'+D.w)+';';return s+';'}
 const cache={};
-const logoURL=id=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w700';
+// على رابط خادم كرت (workers.dev) اللوجو بيجي من نفس الموقع، عشان صورة الكرت تقدر تنحفظ (بدون مشكلة CORS من Drive)
+const logoURL=id=>/workers\.dev$/.test(location.hostname)?'/og/bc/'+encodeURIComponent(id)+'.jpg':'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w700';
 // اللوجو بـ CORS أول (عشان نقدر ننزّل صورة الكرت)، وإذا ما زبط بدونه
 function logoImg(id){const ld=c=>new Promise((ok,no)=>{const i=new Image();if(c)i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=logoURL(id)});return ld(1).catch(()=>ld(0))}
 // حفظ صورة: على الموبايل بنفتح قائمة المشاركة (فيها "حفظ الصورة")، وعلى الكمبيوتر تنزيل عادي. لازم تنادى مباشرة من الكبسة والـ blob جاهز
