@@ -17,8 +17,12 @@ body{background:var(--bg);color:var(--ink);font:15px/1.6 Tajawal,sans-serif;min-
 header{padding:22px 20px 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header h1{font:700 30px 'Aref Ruqaa',serif;color:var(--gold)}
 header p{color:var(--mute);flex:1 1 300px}
-.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px;padding:12px 20px 40px;max-width:1280px;margin:auto;align-items:start}
-@media(max-width:900px){.wrap{grid-template-columns:1fr}.pv{order:-1;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"f p" "f a";grid-template-rows:auto 1fr;gap:22px;padding:12px 20px 40px;max-width:1280px;margin:auto;align-items:start}
+.wrap>div:first-child{grid-area:f}.pv{grid-area:p}.act{grid-area:a}
+/* الموبايل: المعاينة صغيرة وثابتة فوق، والكبسات تحت بعد المعلومات، عشان يضل في مكان تشوف وتختار الستايلات */
+@media(max-width:900px){.wrap{grid-template-columns:1fr;grid-template-areas:"p" "f" "a";grid-template-rows:none;gap:14px}
+ .pv{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;margin:0 -20px;padding-inline:20px;box-shadow:0 10px 18px -12px #000}
+ .pv .box{padding:8px;margin:0}.pv canvas{width:auto;max-width:100%;max-height:30vh;margin:auto}}
 .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
 .box+.box{margin-top:16px}
 h2{font-size:16px;color:var(--gold);margin-bottom:10px}
@@ -37,6 +41,7 @@ input[dir=ltr]{text-align:left}
 .b:disabled{opacity:.5}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 canvas{width:100%;height:auto;display:block;border-radius:12px;background:#000}
+.pv canvas{width:auto;max-width:100%;max-height:72vh;margin:auto}
 .out{margin-top:12px;display:none}.out.on{display:block}
 .out input{direction:ltr;font-size:13px}
 .msg{margin-top:8px;font-size:14px;color:var(--mute);min-height:20px}
@@ -80,6 +85,10 @@ canvas{width:100%;height:auto;display:block;border-radius:12px;background:#000}
 <div class="pv">
  <div class="box">
   <canvas id="cv" width="1672" height="941"></canvas>
+ </div>
+</div>
+<div class="act">
+ <div class="box">
   <div class="btns"><button class="b" id="dl">⬇️ نزّل صورة الكرت</button><button class="b o" id="mk">🔗 رابط صفحة الزبون</button><button class="b o" id="svb" type="button" style="grid-column:1/-1">💾 احفظ بطلبات الزباين</button></div>
   <label style="margin-top:14px">كلمة سر كرت <small>(لصورة الواتساب واللوجو)</small><input id="pass" type="password" autocomplete="off"></label>
   <div class="msg" id="msg"></div>
