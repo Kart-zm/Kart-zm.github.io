@@ -5,6 +5,7 @@
  *  - كل الطلبات بتمر عليه لموقع كرت (kart-zm.com) وبترجع زي ما هي.
  *  - صفحة دعوة فيها ?i=… : بيفك معلومات الزبون من الرابط، وبيحط بالـ og:title الأسماء
  *    (وإذا في ?to= اسم الضيف)، وبالـ og:image صورة الدعوة اللي عملتها صفحة "جهّز دعوة" (o.og = رقم ملف بـ Google Drive).
+ *  - /bc/?i=… (Business Card): العنوان اسم صاحب الكرت، والوصف مسمّاه، والصورة صورة الكرت نفسه.
  *  - /og/<التصميم>/<رقم الملف>.jpg : بيجيب الصورة من Drive (وإذا ما زبط، صورة التصميم العادية).
  *
  * التركيب (مرة وحدة، الخطوات بالتفصيل بـ PROGRESS.md):
@@ -53,10 +54,12 @@ export default {
     try { o = await unpack(i); } catch (_) { return new Response(html, r); }
     const who = o.n || [o.g, o.b].filter(Boolean).join(' و ');
     const to = u.searchParams.get('to');
+    const bc = u.pathname.startsWith('/bc/');
     if (!u.pathname.startsWith('/send/') && !u.pathname.startsWith('/guests/') && who) {
-      const title = (to ? `إلى ${to} · ` : '') + `${o.k || 'دعوة'} · ${who}`;
+      // Business Card: الاسم والمسمّى الوظيفي، والصورة صورة الكرت اللي اختاره الزبون
+      const title = bc ? who : (to ? `إلى ${to} · ` : '') + `${o.k || 'دعوة'} · ${who}`;
       html = setMeta(html, 'property', 'og:title', title);
-      html = setMeta(html, 'property', 'og:description', o.md === 'birth' ? 'اضغط وشوفوا الخبر الحلو 🤍' : 'اضغط لفتح الدعوة وتأكيد الحضور 💌');
+      html = setMeta(html, 'property', 'og:description', bc ? (o.t ? `${o.t} · اكبس لتحفظ الرقم` : 'اكبس لتشوف الكرت وتحفظ الرقم') : o.md === 'birth' ? 'اضغط وشوفوا الخبر الحلو 🤍' : 'اضغط لفتح الدعوة وتأكيد الحضور 💌');
       html = html.replace(/<title>[^<]*<\/title>/i, `<title>${esc(title)}</title>`);
       if (o.og && /^[\w-]{10,}$/.test(o.og)) {
         const design = u.pathname.replace(/^\/|\/$/g, '').replace(/[^a-z0-9/-]/gi, '');

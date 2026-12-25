@@ -93,7 +93,7 @@ canvas{width:100%;height:auto;display:block;border-radius:12px;background:#000}
 </div>
 <script src="../../assets/api.js?v=0e91be07"></script>
 <script src="../../assets/qr.js"></script>
-<script src="../../assets/bc.js?v=12"></script>
+<script src="../../assets/bc.js?v=13"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id),F=['n','t','p','e','w','i','l'];
@@ -112,6 +112,7 @@ $('lgx').onclick=()=>{logo=null;logoFile=null;lgId='';$('lgf').value='';$('lgp')
 let dn=0;async function draw(){const n=++dn;BL=null;const d=Object.assign({},D);delete d.lg;await KBC.render($('cv'),d,{base:'../../',logo});if(n!==dn)return;try{const b=await KBC.toBlob($('cv'));if(n===dn)BL=b}catch(e){msg('ما بقدر أجهز الصورة: '+e.message)}}
 function hideOut(){$('out').classList.remove('on')}
 const msg=m=>$('msg').textContent=m;
+const SHARE='https://kart.kart-zm.workers.dev';
 const fname=()=>(D.n||'card').replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,'-');
 // صورة الكرت بتنجهز بعد كل تعديل، عشان زر التنزيل يشتغل على الآيفون
 let BL=null;
@@ -122,7 +123,13 @@ $('mk').onclick=async()=>{if(busy)return;if(!D.n||!D.p){msg('لازم الاسم
  try{if(logo&&!lgId){const pass=$('pass').value.trim();if(!pass)throw new Error('اكتب كلمة سر كرت لرفع اللوجو');
    msg('برفع اللوجو…');const ev=await kartCall({a:'new',pass});const r=await kartCall({a:'upload',pass,e:ev.e,kind:'logo',name:'logo.png',mime:'image/png',data:pngB64(logo)});lgId=r.id}
   const d={};['s',...F,'lb','lf'].forEach(k=>{if(D[k])d[k]=D[k]});if(d.lb==='l')delete d.lb;if(d.lf==='n')delete d.lf;if(logo&&lgId)d.lg=lgId;
-  const u=location.origin+'/bc/#'+KBC.enc(d);$('lnk').value=u;$('op').href=u;
+  // صورة الواتساب: الكرت نفسه بينرفع، والرابط بيمرّ على خادم كرت (Cloudflare) ليحطها بالمعاينة مع الاسم
+  const pass=$('pass').value.trim();let og='';
+  if(pass){try{msg('بجهّز صورة الواتساب…');if(!BL)await draw();const ob=await KBC.ogBlob($('cv'),D.s);
+    const b64=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.readAsDataURL(ob)});
+    const ev=await kartCall({a:'new',pass});const r=await kartCall({a:'upload',pass,e:ev.e,kind:'og',name:'og.jpg',mime:'image/jpeg',data:b64});og=r.id||''}catch(e){console.warn(e)}}
+  const dd=og?Object.assign({},d,{og}):d;
+  const u=og?SHARE+'/bc/?i=j'+KBC.enc(dd):location.origin+'/bc/#'+KBC.enc(d);$('lnk').value=u;$('op').href=u;
   $('wa').href='https://wa.me/'+(D.p?KBC.intl(D.p):'')+'?text='+encodeURIComponent('هاي صفحة كرت شغلك الإلكتروني 👇\n'+u+'\n\nوبعثتلك صورة الكرت كمان. أي تعديل احكيلي 🤍');
   $('out').classList.add('on');msg('الرابط جاهز ✓');save(d)}
  catch(x){msg(String(x.message||x))}finally{busy=0;$('mk').disabled=false}};

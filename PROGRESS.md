@@ -546,3 +546,9 @@
 - aq-curtain (نزار & جنى)، aq-petals (فارس & لمى)، aq-book (زيد & هيا)، aq-heaven (غيث & تيا).
 - الفيديوهات الأصلية 4 ثواني أفقية: انقصّت/انعملت طولية 720x1280، slow-mo بـ minterpolate، وبعدين ping-pong لحد 31 ثانية.
 - بـ gen.py: عناصر _AQ بتقبل dict سابع (groom/bride/dur) بيغيّر cfg والوصف.
+
+## معاينة الواتساب للـ Business Card
+- زر "جهّز الرابط" بـ business/make: إذا كلمة سر كرت مكتوبة، بيرفع صورة الكرت (1200×630، KBC.ogBlob) لـ Drive (kind:'og')، والرابط بيصير `https://kart.kart-zm.workers.dev/bc/?i=j<enc>` مع og=<رقم الملف>.
+- bc/ بيقرأ ?i= (وكمان # القديم).
+- tools/kart-worker.js: لـ /bc/ العنوان = الاسم، الوصف = المسمّى. **لازم ينحط الكود الجديد على Cloudflare** (نفس خطوة 4 فوق).
+- حدود الكرت (CB) و cardBox صاروا بـ assets/bc.js (bc.js?v=13).
