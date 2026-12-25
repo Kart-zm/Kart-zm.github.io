@@ -361,7 +361,7 @@ const T={
     qr:{b:[968,288,1136,472],r:6,light:'#f4e8c8',q:[978,298,1126,462],dark:'#3a2c10'}}
 
 };
-const AR=/[\u0600-\u06FF]/,V=9;
+const AR=/[\u0600-\u06FF]/,V=10;
 const digits=s=>String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d+]/g,'');
 function intl(p){let d=digits(p).replace(/^\+/,'').replace(/^00/,'');if(/^07\d{8}$/.test(d))d='962'+d.slice(1);if(/^7\d{8}$/.test(d))d='962'+d;return d}
 function fmtPhone(p){const d=intl(p);if(/^9627\d{8}$/.test(d))return '+962 '+d.slice(3,5)+' '+d.slice(5,8)+' '+d.slice(8);return d?'+'+d:''}
@@ -499,9 +499,16 @@ function cardBox(k,W,H){const t=T[k]||T[1],cb=CB[k];if(cb){const sx=W/t.w,sy=H/t
  x0=Math.max(0,x0);y0=Math.max(0,y0);x1=Math.min(W,x1);y1=Math.min(H,y1);
  if(!(x1-x0>W*.12&&y1-y0>H*.1))return[0,0,W,H];return[x0,y0,x1-x0,y1-y0].map(Math.round)}
 
+// قصّ الكرت لحاله بدون خلفية: 'r' مستطيل بزوايا مدوّرة، 'm' شكل خاص بقناع (assets/bc/m<k>.png). الباقي: على قد الإطار
+const CUT={"29":[207,81,1137,675,"m"],"30":[406,73,961,716,"m"],"31":[388,85,978,676,"m"],"32":[271,63,1074,681,"m"],"34":[417,75,966,681,"m"],"37":[482,70,862,685,"m"],"38":[442,81,909,683,"m"],"39":[314,116,1028,644,"m"],"40":[376,55,972,677,"m"],"41":[223,124,1134,665,"m"],"42":[366,40,991,727,"m"],"43":[191,126,1149,638,"m"],"44":[336,124,1009,632,"m"],"45":[399,79,995,720,"m"],"46":[267,118,1105,650,"m"],"47":[270,133,1074,624,"m"],"2":[127,105,1377,840,"r"],"3":[53,65,1471,923,"r"],"4":[143,63,1539,839,"r"],"12":[103,120,1303,881,"r"],"13":[132,147,1418,836,"r"],"14":[128,141,1409,830,"r"],"15":[113,107,1421,825,"r"],"22":[319,155,1024,600,"r"],"23":[281,144,1062,611,"r"],"24":[256,120,1087,635,"r"],"25":[294,136,1049,620,"r"],"26":[330,158,1013,637,"r"],"27":[273,137,1070,618,"r"],"28":[263,138,1080,617,"r"],"48":[338,165,1005,590,"r"],"50":[291,136,1052,620,"r"],"51":[332,167,1011,589,"r"],"52":[293,136,1070,619,"r"],"53":[296,151,1076,635,"r"],"54":[280,120,1063,635,"r"],"55":[270,137,1073,618,"r"],"56":[273,141,1070,615,"r"],"57":[272,136,1071,669,"r"],"58":[228,121,1116,635,"r"],"60":[339,169,1022,633,"r"],"61":[288,152,1055,603,"r"],"62":[257,137,1086,616,"r"],"1":[100,40,1572,878,"m"],"9":[98,65,1450,894,"m"],"10":[127,50,1570,858,"m"],"11":[30,48,1582,801,"m"],"33":[133,82,1211,679,"m"],"35":[195,164,1177,653,"m"],"59":[206,79,1140,681,"m"],"69":[0,0,1350,1755,"m"],"70":[130,146,1220,1658,"m"],"71":[101,148,1253,1696,"m"],"72":[0,40,1199,1757,"m"],"73":[0,0,1307,1800,"m"],"74":[0,13,1350,1800,"m"],"75":[61,76,1280,1800,"m"],"76":[54,56,1242,1697,"m"]};
+async function cutCanvas(cv,k){const c=CUT[k];if(!c){const r=cardBox(k,cv.width,cv.height),o=document.createElement('canvas');o.width=r[2];o.height=r[3];o.getContext('2d').drawImage(cv,r[0],r[1],r[2],r[3],0,0,r[2],r[3]);return{c:o,png:false}}
+ const t=T[k],sx=cv.width/t.w,sy=cv.height/t.h,x=c[0]*sx,y=c[1]*sy,w=(c[2]-c[0])*sx,h=(c[3]-c[1])*sy,o=document.createElement('canvas');o.width=Math.round(w);o.height=Math.round(h);const g=o.getContext('2d');
+ if(c[4]==='r'){const rr=Math.min(w,h)*.045;g.beginPath();g.roundRect(0,0,o.width,o.height,rr);g.clip();g.drawImage(cv,x,y,w,h,0,0,o.width,o.height)}
+ else{g.drawImage(cv,x,y,w,h,0,0,o.width,o.height);const m=await img((window.KBC_BASE||'')+'assets/bc/m'+k+'.png?v='+V);g.globalCompositeOperation='destination-in';g.drawImage(m,0,0,o.width,o.height)}
+ return{c:o,png:true}}
 // صورة معاينة الواتساب (1200×630): الكرت بإطاره بالنص وخلفية من نفس الكرت
 async function ogBlob(cv,k){const r=cardBox(k,cv.width,cv.height),o=document.createElement('canvas');o.width=1200;o.height=630;const g=o.getContext('2d');
  g.filter='blur(28px) brightness(.55)';g.drawImage(cv,r[0],r[1],r[2],r[3],-60,-60,1320,750);g.filter='none';
  const s=Math.min(1120/r[2],570/r[3]),w=r[2]*s,h=r[3]*s;g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=30;g.shadowOffsetY=10;g.drawImage(cv,r[0],r[1],r[2],r[3],(1200-w)/2,(630-h)/2,w,h);
  return new Promise(res=>o.toBlob(res,'image/jpeg',.86))}
-return {cardBox,ogBlob,logoURL,saveImg,fileName,toBlob,render,rows,nRows,fmtPhone,intl,mecard,enc,dec,T,NAMES,AR_NAMES,KEYS,img,V}})();
+return {cardBox,cutCanvas,CUT,ogBlob,logoURL,saveImg,fileName,toBlob,render,rows,nRows,fmtPhone,intl,mecard,enc,dec,T,NAMES,AR_NAMES,KEYS,img,V}})();

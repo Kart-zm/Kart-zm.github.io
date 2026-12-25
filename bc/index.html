@@ -21,6 +21,7 @@ main{max-width:520px;margin:auto;padding:14px 16px 40px}
 #hero{position:relative;overflow:hidden;border-radius:14px;box-shadow:0 18px 40px #0007}
 #cv{width:100%;height:auto;display:block}
 .bt[hidden]{display:none}
+#hero.cut{overflow:visible;border-radius:0;box-shadow:none}#hero.cut #cv{filter:drop-shadow(0 14px 26px #0008)}
 .ph{aspect-ratio:16/10;border-radius:14px;background:var(--btn)}
 .id{text-align:center;margin-top:16px}
 h1{font:800 28px/1.3 Tajawal;margin:0}.ti{color:var(--ac);font-weight:700}
@@ -48,7 +49,7 @@ h1{font:800 28px/1.3 Tajawal;margin:0}.ti{color:var(--ac);font-weight:700}
 <main id="app"><div class="ph"></div></main>
 <div class="toast" id="toast"></div>
 <script src="../assets/qr.js"></script>
-<script src="../assets/bc.js?v=14"></script>
+<script src="../assets/bc.js?v=15"></script>
 <script>
 (async()=>{
 const $=s=>document.querySelector(s),app=$('#app');
@@ -96,15 +97,14 @@ try{await KBC.render(cv,D,{base:'../'});
  // الصورة بتنجهز من قبل، عشان الكبسة تشتغل على الآيفون (لازم الحفظ يصير مباشرة من الكبسة)
  try{const blob=await KBC.toBlob(cv),dl=$('#dl'),nm=KBC.fileName(D.n);
   // العرض: نقرّب على الكرت نفسه ونعبّي فيه عرض الشاشة 
-  const r=KBC.cardBox(D.s,cv.width,cv.height),c2=document.createElement('canvas');c2.width=r[2];c2.height=r[3];
-  c2.getContext('2d').drawImage(cv,r[0],r[1],r[2],r[3],0,0,r[2],r[3]);
-  // نفس صورة الكرت (على قد الإطار) للعرض وللتحميل
-  const cb=await new Promise(r=>c2.toBlob(b2=>r(b2||blob),'image/jpeg',.94));
-  {const im=new Image();im.src=URL.createObjectURL(cb);im.alt=D.n||'';im.onload=()=>{cv.replaceWith(im);im.id='cv';$('#hero').style.aspectRatio=''}}
+  // الكرت لحاله (بدون أي خلفية حواليه) للعرض وللتحميل
+  window.KBC_BASE='../';const cc=await KBC.cutCanvas(cv,D.s);
+  const cb=await new Promise(r=>cc.c.toBlob(b2=>r(b2||blob),cc.png?'image/png':'image/jpeg',.94));
+  {const im=new Image();im.src=URL.createObjectURL(cb);im.alt=D.n||'';im.onload=()=>{cv.replaceWith(im);im.id='cv';const h=$('#hero');h.style.aspectRatio='';if(cc.png)h.classList.add('cut')}}
   // الحفظ: على الموبايل قائمة المشاركة (فيها Save Image)، وإذا المتصفح ما بيدعمها (زي متصفح الواتساب/انستغرام) بنفتح الصورة كبيرة والزبون بيضغط مطوّل ويحفظها
-  const bu=URL.createObjectURL(cb),mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent),f=new File([cb],nm,{type:'image/jpeg'});
+  const bu=URL.createObjectURL(cb),mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent),f=new File([cb],cc.png?nm.replace(/\.jpg$/,'.png'):nm,{type:cc.png?'image/png':'image/jpeg'});
   const big=()=>{const o=document.createElement('div');o.className='ov';o.innerHTML=`<button aria-label="Close">✕</button><img src="${bu}" alt=""><p>Press and hold the image, then tap <b>Save to Photos</b></p>`;o.onclick=e=>{if(e.target.tagName!=='IMG')o.remove()};document.body.append(o)};
-  const down=()=>{const a=document.createElement('a');a.href=bu;a.download=nm;document.body.appendChild(a);a.click();a.remove();toast('Saved ✓')};
+  const down=()=>{const a=document.createElement('a');a.href=bu;a.download=f.name;document.body.appendChild(a);a.click();a.remove();toast('Saved ✓')};
   dl.hidden=false;dl.onclick=()=>{if(!mob)return down();
    let ok=false;try{ok=!!(navigator.canShare&&navigator.share&&navigator.canShare({files:[f]}))}catch(e){}
    if(!ok)return big();navigator.share({files:[f]}).then(()=>toast('Saved ✓'),e=>{if(!e||e.name!=='AbortError')big()})}}catch(e){console.error(e)}
