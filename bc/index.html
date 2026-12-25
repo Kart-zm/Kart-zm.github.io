@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Business Card · كرت</title>
-<meta name="description" content="كرت شغل إلكتروني: اتصال، واتساب، وحفظ الرقم بكبسة.">
+<title>Business Card · Kart</title>
+<meta name="description" content="Digital business card: call, WhatsApp and save the contact in one tap.">
 <meta property="og:title" content="Business Card">
-<meta property="og:description" content="اكبس لتشوف الكرت وتحفظ الرقم">
+<meta property="og:description" content="Tap to view the card and save the contact">
 <meta property="og:image" content="https://kart-zm.com/brand/bc-og.jpg?v=1">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="theme-color" content="#0e0c0a">
@@ -32,7 +32,7 @@ h1{font:800 28px/1.3 Tajawal;margin:0}.ti{color:var(--ac);font-weight:700}
 .bt svg{width:22px;height:22px}
 .blk{margin-top:18px;padding:12px 18px;border-radius:20px;background:var(--btn);border:1px solid var(--line)}
 .rw{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
-.rw:first-child{border-top:0}.rw svg{width:20px;height:20px;color:var(--ac);flex:none}.rw .v{direction:ltr;text-align:right;flex:1;word-break:break-all}
+.rw:first-child{border-top:0}.rw svg{width:20px;height:20px;color:var(--ac);flex:none}.rw .v{direction:ltr;unicode-bidi:plaintext;text-align:left;flex:1;word-break:break-all}
 .foot{text-align:center;margin-top:28px;font-size:13px;color:var(--soft)}
 .foot a{display:inline-flex;align-items:center;gap:6px}.foot img{width:22px;height:22px;border-radius:50%}
 .foot b{color:var(--ac)}
@@ -61,28 +61,28 @@ const I={
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
 let D;try{const qi=new URLSearchParams(location.search).get('i');D=KBC.dec(qi?qi.slice(1):location.hash.replace(/^#/,''))}catch(e){D=null}
-if(!D||!D.n){app.innerHTML='<p class="err">الرابط مش كامل. تأكد إنك نسخته كله.</p>';return}
+if(!D||!D.n){app.innerHTML='<p class="err">This link is incomplete. Please make sure you copied all of it.</p>';return}
 document.body.className='s'+(KBC.T[D.s]?D.s:1);document.title=D.n+(D.t?' · '+D.t:'');
 const tel=D.p?'+'+KBC.intl(D.p):'',ig=D.i?String(D.i).replace(/^@/,''):'',web=D.w?(/^https?:/.test(D.w)?D.w:'https://'+D.w):'';
 const acts=[];
-if(tel)acts.push(`<a class="a" href="tel:${tel}"><span>${I.call}</span>اتصال</a>`,`<a class="a" href="https://wa.me/${tel.slice(1)}" target="_blank" rel="noopener"><span>${I.wa}</span>واتساب</a>`);
-if(D.e)acts.push(`<a class="a" href="mailto:${esc(D.e)}"><span>${I.mail}</span>إيميل</a>`);
-if(web)acts.push(`<a class="a" href="${esc(web)}" target="_blank" rel="noopener"><span>${I.web}</span>الموقع</a>`);
-if(ig)acts.push(`<a class="a" href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener"><span>${I.ig}</span>انستغرام</a>`);
-if(D.l)acts.push(`<a class="a" href="https://maps.google.com/?q=${encodeURIComponent(D.l)}" target="_blank" rel="noopener"><span>${I.map}</span>الخريطة</a>`);
+if(tel)acts.push(`<a class="a" href="tel:${tel}"><span>${I.call}</span>Call</a>`,`<a class="a" href="https://wa.me/${tel.slice(1)}" target="_blank" rel="noopener"><span>${I.wa}</span>WhatsApp</a>`);
+if(D.e)acts.push(`<a class="a" href="mailto:${esc(D.e)}"><span>${I.mail}</span>Email</a>`);
+if(web)acts.push(`<a class="a" href="${esc(web)}" target="_blank" rel="noopener"><span>${I.web}</span>Website</a>`);
+if(ig)acts.push(`<a class="a" href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener"><span>${I.ig}</span>Instagram</a>`);
+if(D.l)acts.push(`<a class="a" href="https://maps.google.com/?q=${encodeURIComponent(D.l)}" target="_blank" rel="noopener"><span>${I.map}</span>Map</a>`);
 const rws=[];if(tel)rws.push([I.call,KBC.fmtPhone(D.p)]);if(D.e)rws.push([I.mail,D.e]);if(D.w)rws.push([I.web,D.w]);if(ig)rws.push([I.ig,'@'+ig]);if(D.l)rws.push([I.map,D.l]);
 app.innerHTML=`<div id="hero"><canvas id="cv" width="1672" height="941"></canvas></div>
 <div class="id"><h1>${esc(D.n)}</h1>${D.t?`<div class="ti">${esc(D.t)}</div>`:''}</div>
 <div class="acts">${acts.slice(0,4).join('')}</div>
-<button class="bt" id="sv">${I.save} احفظ جهة الاتصال</button>
-<button class="bt o" id="sh">${I.share} شارك الكرت</button>
-<button class="bt o" id="dl" hidden>${I.img} حمّل صورة الكرت</button>
+<button class="bt" id="sv">${I.save} Save Contact</button>
+<button class="bt o" id="sh">${I.share} Share Card</button>
+<button class="bt o" id="dl" hidden>${I.img} Download Card Image</button>
 <div class="blk">${rws.map(r=>`<div class="rw">${r[0]}<span class="v">${esc(r[1])}</span></div>`).join('')}</div>
-<div class="foot"><a href="../business/"><img src="../brand/logo.png" alt="">صُمّم بواسطة <b>كرت</b> · اطلب كرتك</a></div>`;
+<div class="foot"><a href="../business/"><img src="../brand/logo.png" alt="">Designed by <b>Kart</b> · Get your card</a></div>`;
 $('#sv').onclick=()=>{const v=['BEGIN:VCARD','VERSION:3.0','N;CHARSET=UTF-8:'+D.n+';;;;','FN;CHARSET=UTF-8:'+D.n,D.t?'TITLE;CHARSET=UTF-8:'+D.t:'',tel?'TEL;TYPE=CELL:'+tel:'',D.e?'EMAIL:'+D.e:'',web?'URL:'+web:'',ig?'URL:https://instagram.com/'+ig:'',D.l?'ADR;CHARSET=UTF-8:;;'+D.l+';;;;':'','END:VCARD'].filter(Boolean).join('\r\n');
  const b=new Blob([v],{type:'text/vcard;charset=utf-8'}),f=new File([b],'contact.vcf',{type:'text/vcard'});
- const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(D.n.replace(/[\\/:*?"<>|]/g,'')||'contact')+'.vcf';a.click();toast('افتح الملف ليحفظ الرقم')};
-$('#sh').onclick=()=>{const u=location.href;navigator.share?navigator.share({title:D.n,url:u}).catch(()=>{}):(navigator.clipboard&&navigator.clipboard.writeText(u).then(()=>toast('تم نسخ الرابط')))};
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(D.n.replace(/[\\/:*?"<>|]/g,'')||'contact')+'.vcf';a.click();toast('Open the file to save the contact')};
+$('#sh').onclick=()=>{const u=location.href;navigator.share?navigator.share({title:D.n,url:u}).catch(()=>{}):(navigator.clipboard&&navigator.clipboard.writeText(u).then(()=>toast('Link copied')))};
 const cv=$('#cv');
 try{await KBC.render(cv,D,{base:'../'});
  // الصورة بتنجهز من قبل، عشان الكبسة تشتغل على الآيفون (لازم الحفظ يصير مباشرة من الكبسة)
@@ -91,7 +91,7 @@ try{await KBC.render(cv,D,{base:'../'});
   const r=KBC.cardBox(D.s,cv.width,cv.height),c2=document.createElement('canvas');c2.width=r[2];c2.height=r[3];
   c2.getContext('2d').drawImage(cv,r[0],r[1],r[2],r[3],0,0,r[2],r[3]);
   c2.toBlob(b2=>{const im=new Image();im.src=URL.createObjectURL(b2||blob);im.alt=D.n||'';im.onload=()=>{cv.replaceWith(im);im.id='cv'}},'image/jpeg',.92);
-  dl.hidden=false;dl.onclick=()=>KBC.saveImg(blob,nm).then(ok=>{if(ok)toast('تم ✓')})}catch(e){}
+  dl.hidden=false;dl.onclick=()=>KBC.saveImg(blob,nm).then(ok=>{if(ok)toast('Saved ✓')})}catch(e){}
 }catch(e){console.error(e)}
 })();
 </script>
