@@ -43,7 +43,7 @@ h1{font:800 28px/1.3 Tajawal;margin:0}.ti{color:var(--ac);font-weight:700}
 <main id="app"><div class="ph"></div></main>
 <div class="toast" id="toast"></div>
 <script src="../assets/qr.js"></script>
-<script src="../assets/bc.js?v=12"></script>
+<script src="../assets/bc.js?v=13"></script>
 <script>
 (async()=>{
 const $=s=>document.querySelector(s),app=$('#app');
@@ -60,23 +60,7 @@ const I={
 };
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
-// حدود الكرت نفسه بكل قالب (محسوبة من صور القوالب): الإطار فوق بيصير هو إطار الكرت
-const CB={"1":[103,42,1569,875],"2":[120,102,1441,876],"3":[82,49,1477,927],"4":[123,50,1552,853],"5":[163,8,1139,1093],"6":[77,5,1405,965],"7":[61,42,1586,847],"8":[596,15,1229,904],"9":[100,67,1449,916],"10":[128,53,1569,856],"11":[31,31,1580,836],"12":[97,115,1436,888],"13":[148,143,1423,837],"14":[120,138,1418,832],"15":[108,105,1426,842],"16":[248,75,1404,973],"17":[120,387,1344,1491],"18":[108,324,1336,1350],"19":[105,330,1236,1590],"20":[99,156,1275,1779],"21":[108,270,1282,1548],"22":[316,152,1075,659],"23":[255,119,1131,679],"24":[253,119,1091,668],"25":[291,134,1111,688],"26":[327,155,1080,665],"27":[269,134,1122,679],"28":[215,85,1136,676],"29":[193,63,1151,688],"30":[408,74,963,715],"31":[412,85,956,674],"32":[282,60,1048,733],"33":[134,83,1210,672],"34":[439,96,945,679],"35":[197,166,1192,659],"36":[296,2,1048,652],"37":[484,72,860,683],"38":[444,81,912,692],"39":[296,113,1048,643],"40":[399,56,956,670],"41":[224,125,1127,661],"42":[370,47,979,706],"43":[193,128,1151,638],"44":[363,125,1008,629],"45":[401,81,992,719],"46":[269,121,1095,647],"47":[271,128,1077,652],"48":[278,112,1071,654],"49":[246,116,1178,724],"50":[289,134,1120,688],"51":[293,121,1051,634],"52":[276,134,1073,620],"53":[264,119,1129,692],"54":[253,119,1089,638],"55":[267,105,1116,656],"56":[262,128,1131,683],"57":[264,130,1149,703],"58":[211,116,1122,688],"59":[208,81,1138,681],"60":[316,166,1095,679],"61":[269,91,1102,665],"62":[264,134,1089,636],"63":[36,36,1308,719],"64":[159,399,1257,1557],"65":[105,417,1257,1794],"66":[108,450,1323,1350],"67":[120,399,1344,1401],"68":[0,306,1310,1350],"69":[21,3,1344,1755],"70":[132,147,1218,1656],"71":[105,153,1251,1659],"72":[3,105,1194,1698],"73":[45,48,1296,1746],"74":[15,30,1320,1767],"75":[75,78,1239,1737],"76":[57,57,1239,1695],"77":[117,306,1080,1614],"78":[108,90,1080,1476],"79":[27,273,1200,1593],"80":[162,468,1282,1476],"81":[3,387,1260,1794],"82":[213,303,1275,1692],"83":[68,504,1310,1584]};
-function crop(t,W,H){const cb=CB[D.s];if(cb){const sx=W/t.w,sy=H/t.h,pd=Math.max(cb[2]-cb[0],cb[3]-cb[1])*.015;
-  const x0=Math.max(0,(cb[0]-pd)*sx),y0=Math.max(0,(cb[1]-pd)*sy),x1=Math.min(W,(cb[2]+pd)*sx),y1=Math.min(H,(cb[3]+pd)*sy);return[x0,y0,x1-x0,y1-y0].map(Math.round)}
- let X=[],Y=[];const P=(x,y)=>{X.push(x);Y.push(y)};
- if(t.quad)t.quad.forEach(q=>P(q[0],q[1]));
- else{if(t.med)P(t.med.x-t.med.d/2,t.med.y-t.med.d/2),P(t.med.x+t.med.d/2,t.med.y+t.med.d/2);
-  ['name','title'].forEach(k=>{const e=t[k];if(e)P(e.x,e.y),P(e.x,e.y-e.s)});
-  const R=t.rows;if(R){if(R.ys)R.ys.forEach(y=>{P(R.ix,y-30);P(R.max||R.ix+300,y+30)});if(R.L)R.L.forEach(l=>{P(l[0],l[1]);P(l[3]||l[2],l[1])})}
-  if(t.qr)P(t.qr.b[0],t.qr.b[1]),P(t.qr.b[2],t.qr.b[3]);(t.texts||[]).forEach(e=>P(e.x,e.y))}
- const sx=W/t.w,sy=H/t.h;let x0=Math.min(...X)*sx,x1=Math.max(...X)*sx,y0=Math.min(...Y)*sy,y1=Math.max(...Y)*sy;
- const pd=Math.max(x1-x0,y1-y0)*(t.quad?.13:.2);x0-=pd;x1+=pd;y0-=pd;y1+=pd;
- if(x1-x0<W*.55){const m=(x0+x1)/2;x0=m-W*.275;x1=m+W*.275}
- if((y1-y0)<(x1-x0)*.62){const m=(y0+y1)/2,h=(x1-x0)*.62;y0=m-h/2;y1=m+h/2}
- x0=Math.max(0,x0);y0=Math.max(0,y0);x1=Math.min(W,x1);y1=Math.min(H,y1);
- if(!(x1-x0>W*.12&&y1-y0>H*.1))return[0,0,W,H];return[x0,y0,x1-x0,y1-y0].map(Math.round)}
-let D;try{D=KBC.dec(location.hash.replace(/^#/,''))}catch(e){D=null}
+let D;try{const qi=new URLSearchParams(location.search).get('i');D=KBC.dec(qi?qi.slice(1):location.hash.replace(/^#/,''))}catch(e){D=null}
 if(!D||!D.n){app.innerHTML='<p class="err">الرابط مش كامل. تأكد إنك نسخته كله.</p>';return}
 document.body.className='s'+(KBC.T[D.s]?D.s:1);document.title=D.n+(D.t?' · '+D.t:'');
 const tel=D.p?'+'+KBC.intl(D.p):'',ig=D.i?String(D.i).replace(/^@/,''):'',web=D.w?(/^https?:/.test(D.w)?D.w:'https://'+D.w):'';
@@ -104,7 +88,7 @@ try{await KBC.render(cv,D,{base:'../'});
  // الصورة بتنجهز من قبل، عشان الكبسة تشتغل على الآيفون (لازم الحفظ يصير مباشرة من الكبسة)
  try{const blob=await KBC.toBlob(cv),dl=$('#dl'),nm=KBC.fileName(D.n);
   // العرض: نقرّب على الكرت نفسه ونعبّي فيه عرض الشاشة (الصورة اللي بتنحمّل بتضل كاملة)
-  const r=crop(KBC.T[D.s]||KBC.T[1],cv.width,cv.height),c2=document.createElement('canvas');c2.width=r[2];c2.height=r[3];
+  const r=KBC.cardBox(D.s,cv.width,cv.height),c2=document.createElement('canvas');c2.width=r[2];c2.height=r[3];
   c2.getContext('2d').drawImage(cv,r[0],r[1],r[2],r[3],0,0,r[2],r[3]);
   c2.toBlob(b2=>{const im=new Image();im.src=URL.createObjectURL(b2||blob);im.alt=D.n||'';im.onload=()=>{cv.replaceWith(im);im.id='cv'}},'image/jpeg',.92);
   dl.hidden=false;dl.onclick=()=>KBC.saveImg(blob,nm).then(ok=>{if(ok)toast('تم ✓')})}catch(e){}
