@@ -81,7 +81,7 @@ canvas{width:100%;height:auto;display:block;border-radius:12px;background:#000}
  <div class="box">
   <canvas id="cv" width="1672" height="941"></canvas>
   <div class="btns"><button class="b" id="dl">⬇️ نزّل صورة الكرت</button><button class="b o" id="mk">🔗 رابط صفحة الزبون</button></div>
-  <label style="margin-top:14px">كلمة سر كرت <small>(لرفع اللوجو)</small><input id="pass" type="password" autocomplete="off"></label>
+  <label style="margin-top:14px">كلمة سر كرت <small>(لصورة الواتساب واللوجو)</small><input id="pass" type="password" autocomplete="off"></label>
   <div class="msg" id="msg"></div>
   <div class="out" id="out">
    <input id="lnk" readonly>
@@ -124,14 +124,17 @@ $('mk').onclick=async()=>{if(busy)return;if(!D.n||!D.p){msg('لازم الاسم
    msg('برفع اللوجو…');const ev=await kartCall({a:'new',pass});const r=await kartCall({a:'upload',pass,e:ev.e,kind:'logo',name:'logo.png',mime:'image/png',data:pngB64(logo)});lgId=r.id}
   const d={};['s',...F,'lb','lf'].forEach(k=>{if(D[k])d[k]=D[k]});if(d.lb==='l')delete d.lb;if(d.lf==='n')delete d.lf;if(logo&&lgId)d.lg=lgId;
   // صورة الواتساب: الكرت نفسه بينرفع، والرابط بيمرّ على خادم كرت (Cloudflare) ليحطها بالمعاينة مع الاسم
-  const pass=$('pass').value.trim();let og='';
-  if(pass){try{msg('بجهّز صورة الواتساب…');if(!BL)await draw();const ob=await KBC.ogBlob($('cv'),D.s);
+  const pass=$('pass').value.trim();let og='',warn='';
+  if(!pass){$('pass').focus();throw new Error('اكتب كلمة سر كرت تحت، مشان تطلع صورة الكرت بمعاينة الواتساب')}
+  try{msg('بجهّز صورة الواتساب…');if(!BL)await draw();const ob=await KBC.ogBlob($('cv'),D.s);
     const b64=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.readAsDataURL(ob)});
-    const ev=await kartCall({a:'new',pass});const r=await kartCall({a:'upload',pass,e:ev.e,kind:'og',name:'og.jpg',mime:'image/jpeg',data:b64});og=r.id||''}catch(e){console.warn(e)}}
+    const ev=await kartCall({a:'new',pass});const r=await kartCall({a:'upload',pass,e:ev.e,kind:'og',name:'og.jpg',mime:'image/jpeg',data:b64});og=r.id||''}
+  catch(e){warn='⚠️ صورة الواتساب ما انرفعت ('+(e.message||e)+'). الرابط شغّال بس المعاينة بتطلع بالصورة العامة.'}
   const dd=og?Object.assign({},d,{og}):d;
-  const u=og?SHARE+'/bc/?i=j'+KBC.enc(dd):location.origin+'/bc/#'+KBC.enc(d);$('lnk').value=u;$('op').href=u;
+  // دايماً عن طريق خادم كرت وبـ ?i= (الروابط اللي فيها # بتنقطع أحياناً بالواتساب)
+  const u=SHARE+'/bc/?i=j'+KBC.enc(dd);$('lnk').value=u;$('op').href=u;
   $('wa').href='https://wa.me/'+(D.p?KBC.intl(D.p):'')+'?text='+encodeURIComponent('هاي صفحة كرت شغلك الإلكتروني 👇\n'+u+'\n\nوبعثتلك صورة الكرت كمان. أي تعديل احكيلي 🤍');
-  $('out').classList.add('on');msg('الرابط جاهز ✓');save(d)}
+  $('out').classList.add('on');msg(warn||'الرابط جاهز ✓ (مع صورة الكرت للواتساب)');save(d)}
  catch(x){msg(String(x.message||x))}finally{busy=0;$('mk').disabled=false}};
 $('cp').onclick=()=>{navigator.clipboard.writeText($('lnk').value).then(()=>msg('تم نسخ الرابط ✓'))};
 // كروتي (محفوظة على الجهاز)
