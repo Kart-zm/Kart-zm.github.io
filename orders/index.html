@@ -38,7 +38,7 @@ main{padding:12px max(4vw,14px) 60px}
 .none button{padding:10px 22px;border-radius:12px;border:0;background:linear-gradient(135deg,#fbe7a6,#e2ad3e 50%,#b07818);color:#1a1206;font:800 15px Tajawal;cursor:pointer}
 </style></head><body>
 <header><img src="../brand/logo.png" alt=""><h1 class="gold">طلبات الزباين</h1><a class="bk" href="../studio/">🎨 كل التصاميم</a>
-<p>كل اللي جهّزته للزباين: دعوات و Business Cards. اكبس على أي واحد بيفتح عشان تعدّل عليه أو تاخذ رابطه.</p></header>
+<p>الدعوات والكروت اللي حفظتها بس، عشان ترجعلها بسرعة. اكبس على أي واحد بيفتح عشان تعدّل عليه أو تاخذ رابطه.</p></header>
 <div class="bar"><input id="q" type="search" placeholder="🔎 دوّر باسم الزبون…"><div class="chips" id="ch"></div></div>
 <main><div class="grid" id="g"></div><div class="none" id="no">بحمّل الطلبات…</div></main>
 <script src="../assets/api.js?v=0e91be07"></script>
@@ -63,7 +63,7 @@ function chips(){const c={all:ALL.length,inv:0,bc:0};ALL.forEach(m=>{const k=kin
 function draw(){const q=$('#q').value.trim().toLowerCase(),L=ALL.filter(m=>(F==='all'||kind(m)===F)&&(!q||(who(m)+' '+((m.o||{}).t||'')).toLowerCase().includes(q)));
  $('#g').innerHTML=L.map(m=>`<div class="it" data-id="${esc(m.id)}"><div class="im" style="background-image:url('${thumb(m)}')"></div><em>${isBC(m)?'💼 كرت شغل':'💌 دعوة'}</em><b>${esc(who(m))}</b><small>${sub(m)}</small><small>📅 ${day(m.t)}</small>
   <div class="ac"><button class="p" data-a="o">✏️ افتح</button><button data-a="c">🔗 الرابط</button><button data-a="v">👁️</button></div></div>`).join('');
- $('#no').hidden=!!L.length;if(!L.length)$('#no').textContent=ALL.length?'ما في نتائج':'لسا ما في طلبات محفوظة. أي دعوة أو Business Card بتعمله بيبين هون.'}
+ $('#no').hidden=!!L.length;if(!L.length)$('#no').textContent=ALL.length?'ما في نتائج':'لسا ما في طلبات محفوظة. الدعوة بتنحفظ هون من «💾 احفظ بدعواتي»، والـ Business Card من «💾 احفظ بطلبات الزباين».'}
 $('#ch').onclick=e=>{const b=e.target.closest('button');if(!b)return;F=b.dataset.k;chips();draw()};
 $('#q').oninput=draw;
 $('#g').onclick=async e=>{const it=e.target.closest('.it');if(!it)return;const m=ALL.find(x=>x.id===it.dataset.id);if(!m)return;const b=e.target.closest('button'),a=b?b.dataset.a:(e.target.closest('.im')?'o':'');
@@ -71,6 +71,12 @@ $('#g').onclick=async e=>{const it=e.target.closest('.it');if(!it)return;const m
 async function load(){const pass=localStorage.getItem('kart-pass')||'';
  if(!pass){$('#no').innerHTML='اكتب كلمة سر كرت مشان تبيّن طلباتك<input id="pw" type="password" autocomplete="current-password"><button id="go">فتح</button>';
   $('#go').onclick=()=>{const v=$('#pw').value.trim();if(v){localStorage.setItem('kart-pass',v);$('#no').textContent='بحمّل الطلبات…';load()}};return}
+ // كروت Business Card المحفوظة على هاد الجهاز بس (قبل ما صارت تنحفظ عالحساب): بنرفعها هون
+ try{const M=JSON.parse(localStorage.getItem('kart-bc-mine')||'[]');let ch=0;
+  for(const x of M){if(x.sv||!x.s)continue;if(!x.id){x.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);ch=1}
+   const o=Object.assign({},x);['at','id','sv'].forEach(k=>delete o[k]);
+   try{await kartCall({a:'save',pass,id:x.id,s:'bc:'+x.s,n:x.n||'',d:x.t||'',L:KART.SHARE+'/bc/?i=j'+KBC.enc(o),o});x.sv=1;ch=1}catch(e){console.warn(e)}}
+  if(ch)localStorage.setItem('kart-bc-mine',JSON.stringify(M))}catch(e){console.warn(e)}
  try{const r=await kartCall({a:'invites',pass});ALL=(r.rows||[]).filter(m=>m&&m.s);chips();draw()}
  catch(e){$('#no').innerHTML='⚠️ ما قدرت أجيب الطلبات: '+esc(e.message)+(/pass|كلمة|سر/i.test(e.message)?'<br><button id="rs">غيّر كلمة السر</button>':'');const rs=$('#rs');if(rs)rs.onclick=()=>{localStorage.removeItem('kart-pass');load()}}}
 load();
