@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كرت · طلبات الزباين</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e0c0a">
+<link rel="icon" href="/brand/favicon-48.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="../assets/gate.js?v=6"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#0e0c0a;color:#f3ead8;font:400 15px/1.6 Tajawal,sans-serif}
+a{color:inherit;text-decoration:none}
+.gold{background:linear-gradient(135deg,#fbe7a6,#e2ad3e 50%,#b07818);-webkit-background-clip:text;background-clip:text;color:transparent}
+header{padding:22px max(4vw,14px) 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header img{width:44px;height:44px;border-radius:50%}
+h1{font:700 30px/1.2 "Aref Ruqaa",serif;margin:0}
+header p{margin:0;color:#a99d88;flex-basis:100%}
+header .bk{margin-inline-start:auto;padding:8px 14px;border-radius:12px;background:#17140f;border:1px solid #2b241b;font-weight:700;font-size:14px}
+.bar{position:sticky;top:0;z-index:5;background:#0e0c0aee;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:10px max(4vw,14px);display:flex;flex-direction:column;gap:8px;border-bottom:1px solid #2b241b}
+#q{width:100%;padding:11px 14px;border-radius:12px;border:1px solid #3a3124;background:#17140f;color:#fff;font:inherit;font-size:16px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;padding:6px 12px;border-radius:999px;border:1px solid #3a3124;background:#17140f;color:#f3ead8;font:700 13px Tajawal;cursor:pointer}
+.chips button.on{background:linear-gradient(135deg,#fbe7a6,#e2ad3e 50%,#b07818);color:#1a1206;border-color:transparent}
+.chips i{font-style:normal;opacity:.7;font-weight:500}
+main{padding:12px max(4vw,14px) 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.it{background:#17140f;border:1px solid #2b241b;border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.it .im{aspect-ratio:4/3;background:#221d16 center/cover no-repeat;cursor:pointer}
+.it b{display:block;padding:8px 10px 0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it small{display:block;padding:0 10px;color:#a99d88;font-size:12px;line-height:1.5}
+.it em{position:absolute;top:8px;right:8px;font-style:normal;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#000b;color:#fbe7a6}
+.it .ac{display:flex;gap:6px;padding:8px 10px 10px;margin-top:auto}
+.it .ac button,.it .ac a{flex:1;padding:7px 4px;border-radius:10px;border:1px solid #3a3124;background:#0e0c0a;color:#f3ead8;font:700 12px Tajawal;cursor:pointer;text-align:center}
+.it .ac .p{background:linear-gradient(135deg,#fbe7a6,#e2ad3e 50%,#b07818);color:#1a1206;border-color:transparent}
+.none{color:#a99d88;text-align:center;padding:30px;line-height:2}
+.none input{display:block;margin:10px auto;max-width:280px;width:100%;padding:11px 14px;border-radius:12px;border:1px solid #3a3124;background:#17140f;color:#fff;font:inherit;font-size:16px;text-align:center}
+.none button{padding:10px 22px;border-radius:12px;border:0;background:linear-gradient(135deg,#fbe7a6,#e2ad3e 50%,#b07818);color:#1a1206;font:800 15px Tajawal;cursor:pointer}
+</style></head><body>
+<header><img src="../brand/logo.png" alt=""><h1 class="gold">طلبات الزباين</h1><a class="bk" href="../studio/">🎨 كل التصاميم</a>
+<p>كل اللي جهّزته للزباين: دعوات و Business Cards. اكبس على أي واحد بيفتح عشان تعدّل عليه أو تاخذ رابطه.</p></header>
+<div class="bar"><input id="q" type="search" placeholder="🔎 دوّر باسم الزبون…"><div class="chips" id="ch"></div></div>
+<main><div class="grid" id="g"></div><div class="none" id="no">بحمّل الطلبات…</div></main>
+<script src="../assets/api.js?v=0e91be07"></script>
+<script src="../assets/link.js?v=b7983636"></script>
+<script src="../assets/qr.js"></script>
+<script src="../assets/bc.js?v=15"></script>
+<script>
+(()=>{const $=s=>document.querySelector(s),esc=KART.esc;let ALL=[],F='all';
+const NAME=Object.fromEntries(KART.DESIGNS.map(d=>[d[0],d[1]]));
+const isBC=m=>String(m.s).startsWith('bc:');
+const kind=m=>isBC(m)?'bc':(m.s==='reveal'?'rv':'inv');
+const KN={all:'الكل',inv:'💌 دعوات',bc:'💼 Business Card'};
+const day=t=>{try{return new Date(t).toLocaleDateString('ar-JO',{day:'numeric',month:'short',year:'numeric'})}catch(e){return''}};
+const who=m=>m.n||KART.who(m.o||{})||'—';
+const thumb=m=>isBC(m)?'../assets/bc/t'+encodeURIComponent(m.s.slice(3))+'.jpg':'../'+encodeURIComponent(m.s)+'/thumb.jpg';
+const sub=m=>isBC(m)?'Business Card · '+esc(KBC.NAMES[+m.s.slice(3)]||('#'+m.s.slice(3)))+(m.o&&m.o.t?'<br>'+esc(m.o.t):''):esc(NAME[m.s]||m.s)+(m.d?' · '+esc(String(m.d).split('T')[0]):'');
+const link=async m=>isBC(m)?KART.SHARE+'/bc/?i=j'+KBC.enc(m.o||{}):KART.invite(m.s,await KART.pack(m.o||{}));
+function open(m){if(isBC(m)){localStorage.setItem('kart-bc-open',JSON.stringify(Object.assign({},m.o,{id:m.id})));location.href='../business/make/'}
+ else{localStorage.setItem('kart-make',JSON.stringify({s:m.s,o:m.o,id:m.id}));location.href='../make/'}}
+function chips(){const c={all:ALL.length,inv:0,bc:0};ALL.forEach(m=>{const k=kind(m);if(c[k]!=null)c[k]++});
+ $('#ch').innerHTML=Object.keys(KN).map(k=>`<button data-k="${k}" class="${k===F?'on':''}">${KN[k]} <i>${c[k]}</i></button>`).join('')}
+function draw(){const q=$('#q').value.trim().toLowerCase(),L=ALL.filter(m=>(F==='all'||kind(m)===F)&&(!q||(who(m)+' '+((m.o||{}).t||'')).toLowerCase().includes(q)));
+ $('#g').innerHTML=L.map(m=>`<div class="it" data-id="${esc(m.id)}"><div class="im" style="background-image:url('${thumb(m)}')"></div><em>${isBC(m)?'💼 كرت شغل':'💌 دعوة'}</em><b>${esc(who(m))}</b><small>${sub(m)}</small><small>📅 ${day(m.t)}</small>
+  <div class="ac"><button class="p" data-a="o">✏️ افتح</button><button data-a="c">🔗 الرابط</button><button data-a="v">👁️</button></div></div>`).join('');
+ $('#no').hidden=!!L.length;if(!L.length)$('#no').textContent=ALL.length?'ما في نتائج':'لسا ما في طلبات محفوظة. أي دعوة أو Business Card بتعمله بيبين هون.'}
+$('#ch').onclick=e=>{const b=e.target.closest('button');if(!b)return;F=b.dataset.k;chips();draw()};
+$('#q').oninput=draw;
+$('#g').onclick=async e=>{const it=e.target.closest('.it');if(!it)return;const m=ALL.find(x=>x.id===it.dataset.id);if(!m)return;const b=e.target.closest('button'),a=b?b.dataset.a:(e.target.closest('.im')?'o':'');
+ if(a==='o')open(m);else if(a==='c')KART.copy(await link(m),b);else if(a==='v')window.open(await link(m),'_blank')};
+async function load(){const pass=localStorage.getItem('kart-pass')||'';
+ if(!pass){$('#no').innerHTML='اكتب كلمة سر كرت مشان تبيّن طلباتك<input id="pw" type="password" autocomplete="current-password"><button id="go">فتح</button>';
+  $('#go').onclick=()=>{const v=$('#pw').value.trim();if(v){localStorage.setItem('kart-pass',v);$('#no').textContent='بحمّل الطلبات…';load()}};return}
+ try{const r=await kartCall({a:'invites',pass});ALL=(r.rows||[]).filter(m=>m&&m.s);chips();draw()}
+ catch(e){$('#no').innerHTML='⚠️ ما قدرت أجيب الطلبات: '+esc(e.message)+(/pass|كلمة|سر/i.test(e.message)?'<br><button id="rs">غيّر كلمة السر</button>':'');const rs=$('#rs');if(rs)rs.onclick=()=>{localStorage.removeItem('kart-pass');load()}}}
+load();
+})();
+</script>
+</body>
+</html>

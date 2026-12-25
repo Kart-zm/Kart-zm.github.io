@@ -48,7 +48,7 @@ canvas{width:100%;height:auto;display:block;border-radius:12px;background:#000}
 </head>
 <body>
 <script src="../../assets/gate.js?v=6"></script>
-<header><h1>جهّز Business Card</h1><p>عبّي معلومات الزبون، بتشوف الكرت قدامك، وبالآخر نزّل الصورة وخذ رابط صفحته.</p><button class="b o" type="button" id="newc">➕ زبون جديد</button></header>
+<header><h1>جهّز Business Card</h1><p>عبّي معلومات الزبون، بتشوف الكرت قدامك، وبالآخر نزّل الصورة وخذ رابط صفحته.</p><button class="b o" type="button" id="newc">➕ زبون جديد</button><a class="b o" href="../../orders/" style="text-decoration:none">📂 طلبات الزباين</a></header>
 <div class="wrap">
 <div>
  <div class="box">
@@ -134,23 +134,35 @@ $('mk').onclick=async()=>{if(busy)return;if(!D.n||!D.p){msg('لازم الاسم
   // دايماً عن طريق خادم كرت وبـ ?i= (الروابط اللي فيها # بتنقطع أحياناً بالواتساب)
   const u=SHARE+'/bc/?i=j'+KBC.enc(dd);$('lnk').value=u;$('op').href=u;
   $('wa').href='https://wa.me/'+(D.p?KBC.intl(D.p):'')+'?text='+encodeURIComponent('هاي صفحة كرت شغلك الإلكتروني 👇\n'+u+'\n\nوبعثتلك صورة الكرت كمان. أي تعديل احكيلي 🤍');
-  $('out').classList.add('on');msg(warn||'الرابط جاهز ✓ (مع صورة الكرت للواتساب)');save(d)}
+  $('out').classList.add('on');msg(warn||'الرابط جاهز ✓ (مع صورة الكرت للواتساب)');save(d,dd)}
  catch(x){msg(String(x.message||x))}finally{busy=0;$('mk').disabled=false}};
 $('cp').onclick=()=>{navigator.clipboard.writeText($('lnk').value).then(()=>msg('تم نسخ الرابط ✓'))};
 // كروتي (محفوظة على الجهاز)
 const MK='kart-bc-mine',mine=()=>{try{return JSON.parse(localStorage.getItem(MK)||'[]')}catch(e){return[]}};
-function save(d){const x=d||Object.fromEntries(['s',...F,'lb','lf'].filter(k=>D[k]).map(k=>[k,D[k]]));if(lgId)x.lg=lgId;x.at=Date.now();
- const L=mine().filter(y=>!(y.n===x.n&&y.p===x.p));L.unshift(x);localStorage.setItem(MK,JSON.stringify(L.slice(0,40)));list()}
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+// طلبات الزباين: كل كرت بينحفظ كمان على حساب كرت (نفس جدول الدعوات) عشان يبين بصفحة "طلبات الزباين" على كل الأجهزة
+async function up(x,o){const pass=$('pass').value.trim();if(!pass)return false;const oo=Object.assign({},o||x);['at','id','sv'].forEach(k=>delete oo[k]);
+ try{await kartCall({a:'save',pass,id:x.id,s:'bc:'+x.s,n:x.n||'',d:x.t||'',L:SHARE+'/bc/?i=j'+KBC.enc(oo),o:oo});return true}catch(e){console.warn(e);return false}}
+function save(d,dd){const x=d||Object.fromEntries(['s',...F,'lb','lf'].filter(k=>D[k]).map(k=>[k,D[k]]));if(lgId)x.lg=lgId;x.at=Date.now();
+ const old=mine().find(y=>y.id===curId||(y.n===x.n&&y.p===x.p));x.id=curId||(old&&old.id)||nid();curId=x.id;
+ const L=mine().filter(y=>y.id!==x.id&&!(y.n===x.n&&y.p===x.p));L.unshift(x);localStorage.setItem(MK,JSON.stringify(L.slice(0,40)));list();
+ up(x,dd).then(ok=>{if(!ok)return;const M=mine(),y=M.find(z=>z.id===x.id);if(y){y.sv=1;if(dd&&dd.og)y.og=dd.og;localStorage.setItem(MK,JSON.stringify(M))}})}
+let curId='';
+// الكروت القديمة المحفوظة على هاد الجهاز بس: بنرفعها مرة وحدة لطلبات الزباين
+async function sync(){if(!$('pass').value.trim())return;const M=mine();let ch=0;for(const x of M){if(x.sv)continue;if(!x.id){x.id=nid();ch=1}if(await up(x)){x.sv=1;ch=1}}if(ch)localStorage.setItem(MK,JSON.stringify(M))}
 function list(){const L=mine();$('mine').innerHTML=L.length?L.map((x,j)=>`<button data-j="${j}"><span>${(x.n||'').replace(/</g,'&lt;')}<br><small>${(x.t||'').replace(/</g,'&lt;')}</small></span><small>${KBC.NAMES[x.s]||''}<br>${new Date(x.at).toLocaleDateString('ar-JO')}</small></button>`).join(''):'<p class="msg">لسا ما في كروت</p>'}
 $('mine').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const x=mine()[+b.dataset.j];load(x)};
-async function load(x){D={s:x.s||1,lb:x.lb||'l',lf:x.lf||'n'};F.forEach(k=>{D[k]=x[k]||'';$(k).value=D[k]});setSeg('lb',D.lb);setSeg('lf',D.lf);
+async function load(x){curId=x.id||'';D={s:x.s||1,lb:x.lb||'l',lf:x.lf||'n'};F.forEach(k=>{D[k]=x[k]||'';$(k).value=D[k]});setSeg('lb',D.lb);setSeg('lf',D.lf);
  [...$('st').children].forEach(b=>b.classList.toggle('on',+b.dataset.s===D.s));$('rn').textContent=KBC.nRows(KBC.T[D.s]||KBC.T[1]);lgId=x.lg||'';logo=null;logoFile=null;$('lgp').classList.remove('on');
  if(lgId){try{logo=await new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=KBC.logoURL(lgId)});$('lgp').src=logo.src;$('lgp').classList.add('on')}catch(e){logo=null;msg('ما قدرت أحمّل اللوجو، ارفعه من جديد')}}
  hideOut();draw();scrollTo({top:0,behavior:'smooth'})}
 $('newc').onclick=()=>{load({s:D.s})};
 // ?s=رقم الستايل (من رابط طلب الزبون أو صفحة كل التصاميم)
 {const q=+new URLSearchParams(location.search).get('s');if(q&&KBC.T[q]){pick(q);setTimeout(()=>$('st').querySelector('.on')?.scrollIntoView({block:'nearest',inline:'center'}),300)}}
-list();draw();
+// جاي من صفحة "طلبات الزباين"
+{let o=null;try{o=JSON.parse(localStorage.getItem('kart-bc-open'))}catch(e){}localStorage.removeItem('kart-bc-open');
+ if(o&&o.s){const M=mine();if(!M.some(y=>y.id===o.id)){M.unshift(Object.assign({},o,{at:Date.now(),sv:1}));localStorage.setItem(MK,JSON.stringify(M.slice(0,40)))}setTimeout(()=>load(o),0)}}
+list();draw();setTimeout(sync,1500);
 })();
 </script>
 </body>

@@ -69,7 +69,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 </head>
 <body>
 <script src="../assets/gate.js?v=6"></script>
-<header><h1>جهّز دعوة</h1><p>عبّي معلومات الزبون، بتشوف الدعوة بتتغير قدامك، وبالآخر بتاخذ الرابط جاهز.</p><button class="b newc" type="button" id="newc">➕ زبون جديد</button></header>
+<header><h1>جهّز دعوة</h1><p>عبّي معلومات الزبون، بتشوف الدعوة بتتغير قدامك، وبالآخر بتاخذ الرابط جاهز.</p><button class="b newc" type="button" id="newc">➕ زبون جديد</button><a class="b newc" href="../orders/" style="text-decoration:none;margin-right:0">📂 طلبات الزباين</a></header>
 <nav class="cats" id="cats"><button type="button" data-g="0">💍 أعراس</button><button type="button" data-g="1">🎂 أعياد ميلاد</button><button type="button" data-g="2">🎓 تخرّج</button><button type="button" data-g="3">✨ مولود VIP</button><a href="../story/">🎬 فيديو ستوري</a><a href="../reveal/make/">🎈 كشف جنس</a></nav>
 <div class="wrap">
 <form id="f" autocomplete="off" onsubmit="return false">
@@ -307,7 +307,7 @@ $('mineL').onclick=async e=>{const x=e.target.closest('.mx');if(x){const m=MINE.
   catch(err){x.disabled=false;alert(err.message==='unknown'?'لازم تحدّث سكربت الخادم أول (الصق ملف kart-backend.gs الجديد واعمل New version)':'ما انحذفت: '+err.message)}return}
  const b=e.target.closest('.mo');if(!b)return;const m=MINE.find(x=>x.id===b.dataset.id);if(!m||!m.o||!m.s)return;
  fill(m.s,m.o);ST.id=m.id;dirty=false;$('svS').textContent='محفوظة على حسابك ✓';drawMine();upd();scrollTo({top:0,behavior:'smooth'})};
-const loadMine=async()=>{if(!ready()){$('mineL').innerHTML='<p class="note">اكتب كلمة سر كرت بـ ⚙️ إعدادات كرت (تحت) لتبيّن دعواتك هون.</p>';return}try{const r=await kartCall({a:'invites',pass:$('pass').value});MINE=r.rows||[];Object.assign(EV,r.keys||{});localStorage.setItem('kart-events',JSON.stringify(EV));drawMine();upd()}catch(e){$('mineL').innerHTML='<p class="note"></p>';$('mineL').firstChild.textContent='⚠️ '+(e.message==='unknown'?'لازم تحدّث سكربت الخادم (الخطوات بـ PROGRESS.md)':e.message)}};
+const loadMine=async()=>{if(!ready()){$('mineL').innerHTML='<p class="note">اكتب كلمة سر كرت بـ ⚙️ إعدادات كرت (تحت) لتبيّن دعواتك هون.</p>';return}try{const r=await kartCall({a:'invites',pass:$('pass').value});MINE=(r.rows||[]).filter(m=>!String(m.s).startsWith('bc:'));Object.assign(EV,r.keys||{});localStorage.setItem('kart-events',JSON.stringify(EV));drawMine();upd()}catch(e){$('mineL').innerHTML='<p class="note"></p>';$('mineL').firstChild.textContent='⚠️ '+(e.message==='unknown'?'لازم تحدّث سكربت الخادم (الخطوات بـ PROGRESS.md)':e.message)}};
 $('f').addEventListener('input',e=>{if(!e.target.closest('#mine,#set')){dirty=true;upd()}});
 $('cp').onclick=e=>copy($('link').textContent,e.target);
 $('cps').onclick=e=>copy($('slink').textContent,e.target);
