@@ -44,7 +44,7 @@ main{padding:12px max(4vw,14px) 60px}
 <script src="../assets/api.js?v=0e91be07"></script>
 <script src="../assets/link.js?v=b7983636"></script>
 <script src="../assets/qr.js"></script>
-<script src="../assets/bc.js?v=15"></script>
+<script src="../assets/bc.js?v=16"></script>
 <script>
 (()=>{const $=s=>document.querySelector(s),esc=KART.esc;let ALL=[],F='all';
 const NAME=Object.fromEntries(KART.DESIGNS.map(d=>[d[0],d[1]]));
@@ -54,13 +54,13 @@ const KN={all:'الكل',inv:'💌 دعوات',bc:'💼 Business Card'};
 const day=t=>{try{return new Date(t).toLocaleDateString('ar-JO',{day:'numeric',month:'short',year:'numeric'})}catch(e){return''}};
 const who=m=>m.n||KART.who(m.o||{})||'—';
 const thumb=m=>isBC(m)?'../assets/bc/t'+encodeURIComponent(m.s.slice(3))+'.jpg':'../'+encodeURIComponent(m.s)+'/thumb.jpg';
-const sub=m=>isBC(m)?'Business Card · '+esc(KBC.NAMES[+m.s.slice(3)]||('#'+m.s.slice(3)))+(m.o&&m.o.t?'<br>'+esc(m.o.t):''):esc(NAME[m.s]||m.s)+(m.d?' · '+esc(String(m.d).split('T')[0]):'');
+const sub=m=>isBC(m)?'Business Card · '+esc(KBC.NAMES[+m.s.slice(3)]||('#'+m.s.slice(3)))+(m.o&&(m.o.c||m.o.t)?'<br>'+esc([m.o.c,m.o.t].filter(Boolean).join(' · ')):''):esc(NAME[m.s]||m.s)+(m.d?' · '+esc(String(m.d).split('T')[0]):'');
 const link=async m=>isBC(m)?KART.SHARE+'/bc/?i=j'+KBC.enc(m.o||{}):KART.invite(m.s,await KART.pack(m.o||{}));
 function open(m){if(isBC(m)){localStorage.setItem('kart-bc-open',JSON.stringify(Object.assign({},m.o,{id:m.id})));location.href='../business/make/'}
  else{localStorage.setItem('kart-make',JSON.stringify({s:m.s,o:m.o,id:m.id}));location.href='../make/'}}
 function chips(){const c={all:ALL.length,inv:0,bc:0};ALL.forEach(m=>{const k=kind(m);if(c[k]!=null)c[k]++});
  $('#ch').innerHTML=Object.keys(KN).map(k=>`<button data-k="${k}" class="${k===F?'on':''}">${KN[k]} <i>${c[k]}</i></button>`).join('')}
-function draw(){const q=$('#q').value.trim().toLowerCase(),L=ALL.filter(m=>(F==='all'||kind(m)===F)&&(!q||(who(m)+' '+((m.o||{}).t||'')).toLowerCase().includes(q)));
+function draw(){const q=$('#q').value.trim().toLowerCase(),L=ALL.filter(m=>(F==='all'||kind(m)===F)&&(!q||(who(m)+' '+((m.o||{}).t||'')+' '+((m.o||{}).c||'')).toLowerCase().includes(q)));
  $('#g').innerHTML=L.map(m=>`<div class="it" data-id="${esc(m.id)}"><div class="im" style="background-image:url('${thumb(m)}')"></div><em>${isBC(m)?'💼 كرت شغل':'💌 دعوة'}</em><b>${esc(who(m))}</b><small>${sub(m)}</small><small>📅 ${day(m.t)}</small>
   <div class="ac"><button class="p" data-a="o">✏️ افتح</button><button data-a="c">🔗 الرابط</button><button data-a="v">👁️</button></div></div>`).join('');
  $('#no').hidden=!!L.length;if(!L.length)$('#no').textContent=ALL.length?'ما في نتائج':'لسا ما في طلبات محفوظة. الدعوة بتنحفظ هون من «💾 احفظ بدعواتي»، والـ Business Card من «💾 احفظ بطلبات الزباين».'}

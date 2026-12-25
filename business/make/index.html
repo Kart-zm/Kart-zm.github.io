@@ -63,7 +63,8 @@ canvas{width:100%;height:auto;display:block;border-radius:12px;background:#000}
  <div class="box">
   <h2>معلومات الزبون</h2>
   <label>الاسم <small>(عربي أو إنجليزي)</small><input id="n" maxlength="40"></label>
-  <label>الشغل أو اسم الشركة<input id="t" maxlength="60"></label>
+  <label>اسم الشركة<input id="c" maxlength="60"></label>
+  <label>المسمى الوظيفي<input id="t" maxlength="60"></label>
   <label>رقم التلفون / الواتساب<input id="p" dir="ltr" inputmode="tel" placeholder="07XXXXXXXX"></label>
   <label>الإيميل<input id="e" dir="ltr" inputmode="email"></label>
   <div class="two"><label>الموقع الإلكتروني<input id="w" dir="ltr" placeholder="example.com"></label><label>انستغرام<input id="i" dir="ltr" placeholder="@name"></label></div>
@@ -102,10 +103,10 @@ canvas{width:100%;height:auto;display:block;border-radius:12px;background:#000}
 </div>
 <script src="../../assets/api.js?v=0e91be07"></script>
 <script src="../../assets/qr.js"></script>
-<script src="../../assets/bc.js?v=15"></script>
+<script src="../../assets/bc.js?v=16"></script>
 <script>
 (()=>{
-const $=id=>document.getElementById(id),F=['n','t','p','e','w','i','l'];
+const $=id=>document.getElementById(id),F=['n','c','t','p','e','w','i','l'];
 let D={s:1,lb:'l',lf:'n'},logo=null,logoFile=null,lgId='',busy=0,T;
 // كل الستايلات من bc.js: أي ستايل بينضاف هناك بيطلع هون لحاله
 $('st').innerHTML=KBC.KEYS.map(k=>`<button data-s="${k}" class="${k===1?'on':''}" title="${KBC.NAMES[k]}"><img src="../../assets/bc/s${k}.jpg?v=${KBC.V}" alt="" loading="lazy"><small>${KBC.NAMES[k]}</small></button>`).join('');
