@@ -122,7 +122,7 @@ $('mk').onclick=async()=>{if(busy)return;if(!D.n||!D.p){msg('لازم الاسم
  busy=1;$('mk').disabled=true;
  try{if(logo&&!lgId){const pass=$('pass').value.trim();if(!pass)throw new Error('اكتب كلمة سر كرت لرفع اللوجو');
    msg('برفع اللوجو…');const ev=await kartCall({a:'new',pass});const r=await kartCall({a:'upload',pass,e:ev.e,kind:'logo',name:'logo.png',mime:'image/png',data:pngB64(logo)});lgId=r.id}
-  const d={};['s',...F,'lb','lf'].forEach(k=>{if(D[k])d[k]=D[k]});if(d.lb==='l')delete d.lb;if(d.lf==='n')delete d.lf;if(logo&&lgId)d.lg=lgId;
+  const d={};['s',...F,'lb','lf'].forEach(k=>{if(D[k])d[k]=D[k]});if(d.lb==='l')delete d.lb;if(d.lf==='n')delete d.lf;if(lgId)d.lg=lgId;
   // صورة الواتساب: الكرت نفسه بينرفع، والرابط بيمرّ على خادم كرت (Cloudflare) ليحطها بالمعاينة مع الاسم
   const pass=$('pass').value.trim();let og='',warn='';
   if(!pass){$('pass').focus();throw new Error('اكتب كلمة سر كرت تحت، مشان تطلع صورة الكرت بمعاينة الواتساب')}
@@ -149,14 +149,19 @@ function save(d,dd){const x=d||Object.fromEntries(['s',...F,'lb','lf'].filter(k=
  up(x,dd).then(ok=>{if(!ok)return;const M=mine(),y=M.find(z=>z.id===x.id);if(y){y.sv=1;if(dd&&dd.og)y.og=dd.og;localStorage.setItem(MK,JSON.stringify(M))}})}
 let curId='';
 $('svb').onclick=()=>{if(!D.n){msg('اكتب اسم الزبون أول');return}if(!$('pass').value.trim()){msg('اكتب كلمة سر كرت تحت عشان ينحفظ على حسابك');$('pass').focus();return}
- if(logo&&!lgId){msg('اكبس "رابط صفحة الزبون" أول عشان يرتفع اللوجو، وبينحفظ لحاله');return}save();msg('انحفظ بطلبات الزباين ✓')};
+ (async()=>{try{if(logo&&!lgId){const pass=$('pass').value.trim();msg('برفع اللوجو…');const ev=await kartCall({a:'new',pass});const r=await kartCall({a:'upload',pass,e:ev.e,kind:'logo',name:'logo.png',mime:'image/png',data:pngB64(logo)});lgId=r.id}
+  save();msg('انحفظ بطلبات الزباين ✓')}catch(e){msg('⚠️ ما انحفظ: '+(e.message||e))}})()};
 // الكروت القديمة المحفوظة على هاد الجهاز بس: بنرفعها مرة وحدة لطلبات الزباين
 async function sync(){if(!$('pass').value.trim())return;const M=mine();let ch=0;for(const x of M){if(x.sv)continue;if(!x.id){x.id=nid();ch=1}if(await up(x)){x.sv=1;ch=1}}if(ch)localStorage.setItem(MK,JSON.stringify(M))}
 function list(){const L=mine();$('mine').innerHTML=L.length?L.map((x,j)=>`<button data-j="${j}"><span>${(x.n||'').replace(/</g,'&lt;')}<br><small>${(x.t||'').replace(/</g,'&lt;')}</small></span><small>${KBC.NAMES[x.s]||''}<br>${new Date(x.at).toLocaleDateString('ar-JO')}</small></button>`).join(''):'<p class="msg">لسا ما في كروت</p>'}
 $('mine').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const x=mine()[+b.dataset.j];load(x)};
 async function load(x){curId=x.id||'';D={s:x.s||1,lb:x.lb||'l',lf:x.lf||'n'};F.forEach(k=>{D[k]=x[k]||'';$(k).value=D[k]});setSeg('lb',D.lb);setSeg('lf',D.lf);
  [...$('st').children].forEach(b=>b.classList.toggle('on',+b.dataset.s===D.s));$('rn').textContent=KBC.nRows(KBC.T[D.s]||KBC.T[1]);lgId=x.lg||'';logo=null;logoFile=null;$('lgp').classList.remove('on');
- if(lgId){try{logo=await new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=KBC.logoURL(lgId)});$('lgp').src=logo.src;$('lgp').classList.add('on')}catch(e){logo=null;msg('ما قدرت أحمّل اللوجو، ارفعه من جديد')}}
+ // اللوجو المحفوظ: من Drive، وإذا Drive رفض (CORS) من خادم كرت، وآخر إشي بدون CORS (بيبين بس صورة الكرت ممكن ما تنزل)
+ if(lgId){const ld=(u,c)=>new Promise((ok,no)=>{const i=new Image();if(c)i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=u});
+  const dr='https://drive.google.com/thumbnail?id='+encodeURIComponent(lgId)+'&sz=w700';
+  try{logo=await ld(dr,1).catch(()=>ld(SHARE+'/og/bc/'+encodeURIComponent(lgId)+'.jpg',1)).catch(()=>ld(dr,0));$('lgp').src=logo.src;$('lgp').classList.add('on')}
+  catch(e){logo=null;msg('ما قدرت أحمّل اللوجو (بس محفوظ بالرابط). إذا بدك تغيّره ارفعه من جديد')}}
  hideOut();draw();scrollTo({top:0,behavior:'smooth'})}
 $('newc').onclick=()=>{load({s:D.s})};
 // ?s=رقم الستايل (من رابط طلب الزبون أو صفحة كل التصاميم)
