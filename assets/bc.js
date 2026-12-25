@@ -417,7 +417,10 @@ function paint(x,t,W,D,o,disp){
    const sc=cover?Math.max(2*ir/L.width,2*ir/L.height):Math.min(1.42*ir/L.width,1.42*ir/L.height);const w=L.width*sc,h=L.height*sc;x.drawImage(L,m.x-w/2,m.y-h/2,w,h);x.restore()}
   else{const s=initials(D.n);if(s){const ar=AR.test(s);x.fillStyle=dark?'#e8c46a':'#5a3a1c';x.textAlign='center';x.textBaseline='middle';x.direction=ar?'rtl':'ltr';
    x.font=(ar?'800 ':'700 ')+Math.round(ir*(ar?.95:.72))+'px '+(ar?'Tajawal':'"Open Sans"');x.fillText(s,m.x,m.y+(ar?ir*.08:ir*.02))}}
-  tx(t.name,D.n,800);tx(t.title,D.t,500);tx(t.n2,D.n,800);(t.texts||[]).forEach(e=>tx(e,e.txt,e.w||600));
+  tx(t.name,D.n,800);
+  // اسم الشركة بمكان السطر الثاني، والمسمى الوظيفي تحته بخط أصغر
+  {const t1=D.c||D.t,t2=D.c?D.t:'';tx(t.title,t1,D.c&&D.t?600:500);
+   if(t2&&t.title){const T0=t.title,d=T0.s*1.32,r=rad(T0.rot);tx(Object.assign({},T0,{x:T0.x-Math.sin(r)*d,y:T0.y+Math.cos(r)*d,s:Math.round(T0.s*.84)}),t2,500)}}tx(t.n2,D.n,800);(t.texts||[]).forEach(e=>tx(e,e.txt,e.w||600));
   if(t.seal){const s=initials(D.n);if(s){const ar=AR.test(s);x.save();x.textAlign='center';x.textBaseline='middle';x.font=(ar?'800 ':'700 ')+t.seal.s+'px '+(ar?'Tajawal':'"Open Sans"');
    x.shadowColor='rgba(60,30,0,.6)';x.shadowBlur=3;x.shadowOffsetY=2;x.fillStyle=grad(x,t.seal.c,t.seal.x-30,t.seal.y-30,t.seal.x+30,t.seal.y+30);x.fillText(s,t.seal.x,t.seal.y+(ar?5:1));x.restore()}}
   if(t.bar){const g=x.createLinearGradient(t.bar.x0,0,t.bar.x1,0);g.addColorStop(0,t.bar.c);g.addColorStop(.6,'#9fc4ff');g.addColorStop(1,t.bar.c);x.fillStyle=g;rr(x,t.bar.x0,t.bar.y-3,t.bar.x1-t.bar.x0,6,3);x.fill()}

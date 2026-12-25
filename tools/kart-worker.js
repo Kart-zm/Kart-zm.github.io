@@ -59,7 +59,7 @@ export default {
       // Business Card: الاسم والمسمّى الوظيفي، والصورة صورة الكرت اللي اختاره الزبون
       const title = bc ? who : (to ? `إلى ${to} · ` : '') + `${o.k || 'دعوة'} · ${who}`;
       html = setMeta(html, 'property', 'og:title', title);
-      html = setMeta(html, 'property', 'og:description', bc ? (o.t ? `${o.t} · Tap to save the contact` : 'Tap to view the card and save the contact') : o.md === 'birth' ? 'اضغط وشوفوا الخبر الحلو 🤍' : 'اضغط لفتح الدعوة وتأكيد الحضور 💌');
+      html = setMeta(html, 'property', 'og:description', bc ? (o.t || o.c ? `${[o.t, o.c].filter(Boolean).join(' · ')} · Tap to save the contact` : 'Tap to view the card and save the contact') : o.md === 'birth' ? 'اضغط وشوفوا الخبر الحلو 🤍' : 'اضغط لفتح الدعوة وتأكيد الحضور 💌');
       html = html.replace(/<title>[^<]*<\/title>/i, `<title>${esc(title)}</title>`);
       if (o.og && /^[\w-]{10,}$/.test(o.og)) {
         const design = u.pathname.replace(/^\/|\/$/g, '').replace(/[^a-z0-9/-]/gi, '');

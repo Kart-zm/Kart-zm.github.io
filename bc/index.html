@@ -49,7 +49,7 @@ h1{font:800 28px/1.3 Tajawal;margin:0}.ti{color:var(--ac);font-weight:700}
 <main id="app"><div class="ph"></div></main>
 <div class="toast" id="toast"></div>
 <script src="../assets/qr.js"></script>
-<script src="../assets/bc.js?v=15"></script>
+<script src="../assets/bc.js?v=16"></script>
 <script>
 (async()=>{
 const $=s=>document.querySelector(s),app=$('#app');
@@ -68,7 +68,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
 let D;try{const qi=new URLSearchParams(location.search).get('i');D=KBC.dec(qi?qi.slice(1):location.hash.replace(/^#/,''))}catch(e){D=null}
 if(!D||!D.n){app.innerHTML='<p class="err">This link is incomplete. Please make sure you copied all of it.</p>';return}
-document.body.className='s'+(KBC.T[D.s]?D.s:1);document.title=D.n+(D.t?' · '+D.t:'');
+document.body.className='s'+(KBC.T[D.s]?D.s:1);document.title=D.n+(D.c||D.t?' · '+(D.c||D.t):'');
 const tel=D.p?'+'+KBC.intl(D.p):'',ig=D.i?String(D.i).replace(/^@/,''):'',web=D.w?(/^https?:/.test(D.w)?D.w:'https://'+D.w):'';
 const acts=[];
 if(tel)acts.push(`<a class="a" href="tel:${tel}"><span>${I.call}</span>Call</a>`,`<a class="a" href="https://wa.me/${tel.slice(1)}" target="_blank" rel="noopener"><span>${I.wa}</span>WhatsApp</a>`);
@@ -78,14 +78,14 @@ if(ig)acts.push(`<a class="a" href="https://instagram.com/${esc(ig)}" target="_b
 if(D.l)acts.push(`<a class="a" href="https://maps.google.com/?q=${encodeURIComponent(D.l)}" target="_blank" rel="noopener"><span>${I.map}</span>Map</a>`);
 const rws=[];if(tel)rws.push([I.call,KBC.fmtPhone(D.p)]);if(D.e)rws.push([I.mail,D.e]);if(D.w)rws.push([I.web,D.w]);if(ig)rws.push([I.ig,'@'+ig]);if(D.l)rws.push([I.map,D.l]);
 app.innerHTML=`<div id="hero"><canvas id="cv" width="1672" height="941"></canvas></div>
-<div class="id"><h1>${esc(D.n)}</h1>${D.t?`<div class="ti">${esc(D.t)}</div>`:''}</div>
+<div class="id"><h1>${esc(D.n)}</h1>${D.c?`<div class="ti">${esc(D.c)}</div>`:''}${D.t?`<div class="ti"${D.c?' style="opacity:.75;font-size:.9em"':''}>${esc(D.t)}</div>`:''}</div>
 <div class="acts">${acts.slice(0,4).join('')}</div>
 <button class="bt" id="sv">${I.save} Save Contact</button>
 <button class="bt o" id="sh">${I.share} Share Card</button>
 <button class="bt o" id="dl" hidden>${I.img} Download Card Image</button>
 <div class="blk">${rws.map(r=>`<div class="rw">${r[0]}<span class="v">${esc(r[1])}</span></div>`).join('')}</div>
 <div class="foot"><a href="../business/"><img src="../brand/logo.png" alt="">Designed by <b>Kart</b> · Get your card</a></div>`;
-$('#sv').onclick=()=>{const v=['BEGIN:VCARD','VERSION:3.0','N;CHARSET=UTF-8:'+D.n+';;;;','FN;CHARSET=UTF-8:'+D.n,D.t?'TITLE;CHARSET=UTF-8:'+D.t:'',tel?'TEL;TYPE=CELL:'+tel:'',D.e?'EMAIL:'+D.e:'',web?'URL:'+web:'',ig?'URL:https://instagram.com/'+ig:'',D.l?'ADR;CHARSET=UTF-8:;;'+D.l+';;;;':'','END:VCARD'].filter(Boolean).join('\r\n');
+$('#sv').onclick=()=>{const v=['BEGIN:VCARD','VERSION:3.0','N;CHARSET=UTF-8:'+D.n+';;;;','FN;CHARSET=UTF-8:'+D.n,D.t?'TITLE;CHARSET=UTF-8:'+D.t:'',D.c?'ORG;CHARSET=UTF-8:'+D.c:'',tel?'TEL;TYPE=CELL:'+tel:'',D.e?'EMAIL:'+D.e:'',web?'URL:'+web:'',ig?'URL:https://instagram.com/'+ig:'',D.l?'ADR;CHARSET=UTF-8:;;'+D.l+';;;;':'','END:VCARD'].filter(Boolean).join('\r\n');
  const b=new Blob([v],{type:'text/vcard;charset=utf-8'}),f=new File([b],'contact.vcf',{type:'text/vcard'});
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(D.n.replace(/[\\/:*?"<>|]/g,'')||'contact')+'.vcf';a.click();toast('Open the file to save the contact')};
 $('#sh').onclick=()=>{const u=location.href;navigator.share?navigator.share({title:D.n,url:u}).catch(()=>{}):(navigator.clipboard&&navigator.clipboard.writeText(u).then(()=>toast('Link copied')))};
