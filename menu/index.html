@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>منيو إلكتروني بـ QR للمطاعم والكافيهات · كرت</title>
+<meta name="description" content="منيو مطعمك أو الكافيه على QR: الزبون بيمسح من الطاولة وبيشوف الأصناف والأسعار بالعربي والإنجليزي، وأي تعديل بيبين فوراً بدون طباعة. اشتراك من 5 دنانير بالشهر.">
+<link rel="canonical" href="https://kart-zm.com/menu/">
+<meta property="og:title" content="منيو إلكتروني بـ QR للمطاعم والكافيهات · كرت">
+<meta property="og:description" content="الزبون بيمسح من الطاولة وبيشوف المنيو، وأي تعديل بيبين فوراً بدون طباعة.">
+<meta property="og:image" content="https://kart-zm.com/brand/og.jpg">
+<meta property="og:url" content="https://kart-zm.com/menu/">
+<meta name="theme-color" content="#0e0c0a">
+<link rel="icon" href="/brand/favicon-48.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#0e0c0a;color:#f3ead8;font:400 16.5px/1.75 Tajawal,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.gold{background:linear-gradient(135deg,#fbe7a6,#e2ad3e 50%,#b07818);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px max(5vw,16px);background:#0e0c0acc;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.logo{display:inline-flex;align-items:center;gap:8px;font:700 30px/1 "Aref Ruqaa",serif}.logo img{width:40px;height:40px;border-radius:50%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:16px;background:linear-gradient(135deg,#fbe7a6,#e2ad3e 50%,#b07818);color:#1a1206;font:800 16px Tajawal;border:0;cursor:pointer}
+.btn.s{min-height:40px;padding:0 16px;font-size:14px;border-radius:12px}
+.btn.gl{background:#ffffff10;color:#f3ead8;border:1px solid #ffffff22;font-weight:700}
+.btn.wa{background:#25d366;color:#fff}
+main{max-width:1100px;margin:auto;padding:0 18px 90px}
+.hero{text-align:center;padding:34px 0 10px}
+.tag{display:inline-block;font-size:14px;color:#e8c46a;border:1px solid #c9973f55;border-radius:999px;padding:4px 14px;background:#c9973f14}
+h1{font:700 clamp(38px,8vw,64px)/1.25 "Aref Ruqaa",serif;margin:14px 0 6px}
+.hero p{max-width:640px;margin:0 auto;color:#cfc3ad;font-size:18px}
+.price{display:inline-flex;align-items:baseline;gap:8px;margin-top:18px;padding:8px 22px;border:1.5px solid #e2ad3e;border-radius:999px;color:#fbe7a6;font-weight:700}
+.price b{font-size:34px;line-height:1}
+.show{margin:30px auto 0;max-width:760px;position:relative}
+.show img{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 30px 60px -20px #000}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+h2{font:700 34px/1.3 "Aref Ruqaa",serif;text-align:center;margin:64px 0 6px}
+.sub{text-align:center;color:#a99d88;margin:0 0 26px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.f{background:#15120f;border:1px solid #2b241b;border-radius:20px;padding:20px}
+.f i{font-style:normal;font-size:26px}.f b{display:block;font-size:18px;margin:6px 0 2px}.f p{margin:0;color:#a99d88;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+.st{position:relative;background:#15120f;border:1px solid #2b241b;border-radius:20px;padding:22px 20px 20px}
+.st:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;right:20px;width:30px;height:30px;border-radius:50%;background:#e2ad3e;color:#1a1206;font-weight:800;display:grid;place-items:center}
+.st b{display:block;font-size:18px}.st p{margin:4px 0 0;color:#a99d88;font-size:15px}
+.pcs{padding-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;max-width:1000px;margin:auto;align-items:start}
+.pcs .pc{border-color:#3a3124;box-shadow:none}.pcs .pc.top{border-color:#e2ad3e;box-shadow:0 0 50px #e2ad3e22;position:relative}
+.pc h3{margin:0 0 10px;font-size:20px;color:#e8c46a}.pc .tg{position:absolute;top:-13px;inset-inline-start:50%;transform:translateX(50%);background:linear-gradient(135deg,#fbe7a6,#e2ad3e 50%,#b07818);color:#1a1206;font-weight:800;font-size:13px;padding:3px 14px;border-radius:999px}
+.pc{max-width:420px;margin:auto;background:#15120f;border:1.5px solid #e2ad3e;border-radius:24px;padding:26px;text-align:center;box-shadow:0 0 50px #e2ad3e22}
+.pc .n{font:800 60px/1 Tajawal}.pc .n small{font-size:20px;color:#a99d88;font-weight:500}
+.pc ul{list-style:none;padding:0;margin:16px 0;text-align:start}.pc li{padding:7px 0;border-top:1px solid #ffffff0d}.pc li:before{content:"✓ ";color:#e2ad3e;font-weight:800}
+.faq details{background:#15120f;border:1px solid #2b241b;border-radius:16px;padding:14px 18px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer}.faq p{margin:8px 0 0;color:#a99d88}
+.bar{position:fixed;bottom:0;inset-inline:0;z-index:40;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0e0c0ae6;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid #2b241b}
+.bar .btn{flex:1;min-height:48px}
+
+.phone{width:300px;max-width:82vw;aspect-ratio:9/18.5;margin:30px auto 0;border-radius:42px;padding:10px;background:linear-gradient(145deg,#3a3124,#15120f);box-shadow:0 30px 70px -20px #000,0 0 0 1px #4a3d2a;position:relative}
+.phone:before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:90px;height:22px;border-radius:12px;background:#000;z-index:2}
+.phone iframe{width:100%;height:100%;border:0;border-radius:33px;background:#0e0c0a}
+.cmp{max-width:760px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cmp div{background:#15120f;border:1px solid #2b241b;border-radius:20px;padding:18px}.cmp div.k{border-color:#e2ad3e}
+.cmp b{display:block;font-size:18px;margin-bottom:8px}.cmp ul{margin:0;padding:0 18px 0 0;color:#cfc3ad}.cmp li{margin:4px 0}
+@media(max-width:640px){.cmp{grid-template-columns:1fr}}
+.note{text-align:center;color:#e8c46a;margin:16px 0 0;font-weight:700}
+</style></head><body>
+<nav><a class="logo" href="../"><img src="../brand/logo.png" alt=""><span class="gold">كرت</span></a><a class="btn s wa" id="nwa" target="_blank" rel="noopener">اطلب على واتساب</a></nav>
+<main>
+<section class="hero">
+ <span class="tag">جديد · للمطاعم والكافيهات</span>
+ <h1 class="gold">منيو مطعمك… على QR</h1>
+ <p>الزبون بيمسح الـ QR عن الطاولة، وبيطلعله المنيو على تلفونه بالعربي والإنجليزي، بالأصناف والأسعار والصور. وأي تغيير بالأسعار أو الأصناف بيبين فوراً، بدون ما تطبع منيو جديد.</p>
+ <div class="price"><b>5</b> دنانير بالشهر بالاشتراك السنوي · وأول أسبوعين ببلاش</div>
+ <div class="phone"><iframe src="../m/demo/" title="مثال منيو" loading="lazy"></iframe></div>
+ <div class="row"><a class="btn" href="../m/demo/" target="_blank" rel="noopener">📱 افتح المثال على تلفونك</a><a class="btn gl" href="#price">الأسعار</a></div>
+</section>
+
+<h2 class="gold">شو بياخذ مطعمك</h2><p class="sub">كل إشي جاهز، وإحنا بنجهّزه عنك</p>
+<div class="feat">
+ <div class="f"><i>📱</i><b>منيو على التلفون</b><p>بيفتح ديريكت من الكاميرا، بدون تطبيق وبدون تسجيل.</p></div>
+ <div class="f"><i>🌐</i><b>عربي وإنجليزي</b><p>الزبون بيبدّل اللغة بكبسة، مناسب للسياح والزباين الأجانب.</p></div>
+ <div class="f"><i>🗂️</i><b>أقسام وبحث</b><p>فطور، رئيسي، مشروبات… وشريط أقسام فوق، وبحث عن أي صنف.</p></div>
+ <div class="f"><i>🖼️</i><b>صور وأسعار ووصف</b><p>كل صنف بصورته وسعره ووصف قصير، وعلامات "جديد" و"الأكثر طلباً" و"حار".</p></div>
+ <div class="f"><i>⛔</i><b>"خلصان اليوم"</b><p>الصنف اللي خلص بيبين عليه، فالزبون ما بيطلب إشي مش موجود.</p></div>
+ <div class="f"><i>📞</i><b>تواصل بكبسة</b><p>اتصال، واتساب، الموقع عالخريطة، انستغرام، وأوقات الدوام.</p></div>
+ <div class="f"><i>🎨</i><b>بهوية مطعمك</b><p>لوجو المطعم وألوانه، بستايل فخم يليق بالمكان.</p></div>
+ <div class="f"><i>🔳</i><b>QR جاهز للطباعة</b><p>بنعطيك صورة الـ QR بجودة عالية، بتطبعها وبتحطها عالطاولات والواجهة.</p></div>
+</div>
+
+<h2 class="gold">ليش بدل المنيو الورق؟</h2><p class="sub"></p>
+<div class="cmp">
+ <div><b>📄 المنيو الورق</b><ul><li>كل ما يتغيّر سعر بدك تطبع من جديد</li><li>بيتوسّخ وبيتلف وبدو تبديل</li><li>ما في صور لكل صنف</li><li>لغة وحدة غالباً</li></ul></div>
+ <div class="k"><b>✨ منيو كرت</b><ul><li>أي تعديل بيبين فوراً، ونفس الـ QR</li><li>دايماً نظيف وجديد</li><li>صورة لكل صنف بتفتح النفس</li><li>عربي وإنجليزي بكبسة</li></ul></div>
+</div>
+
+<h2 class="gold">كيف بنشتغل</h2><p class="sub"></p>
+<div class="steps">
+ <div class="st"><b>ابعتلنا المنيو</b><p>صورة المنيو الحالي أو قائمة الأصناف والأسعار، واللوجو، وصور الأكل إذا عندك.</p></div>
+ <div class="st"><b>بنجهّزه خلال يوم</b><p>بندخّل كل الأصناف ونرتبها بأقسام، وبنبعتلك الرابط تشوفه.</p></div>
+ <div class="st"><b>استلم الـ QR</b><p>صورة الـ QR جاهزة تطبعها وتحطها عالطاولات.</p></div>
+ <div class="st"><b>بدك تغيّر إشي؟</b><p>ابعتلنا عالواتساب، ومنعدّله بنفس اليوم.</p></div>
+</div>
+
+<h2 class="gold" id="price">الأسعار</h2><p class="sub">التجهيز وإدخال الأصناف علينا، بدون رسوم إضافية</p>
+<div class="pcs">
+<div class="pc top">
+ <span class="tg">الأوفر</span>
+ <h3>اشتراك سنوي</h3>
+ <div class="n">59 <small>دينار بالسنة</small></div>
+ <ul><li>يعني أقل من 5 دنانير بالشهر</li><li>منيو بعدد أصناف مفتوح</li><li>عربي وإنجليزي</li><li>تعديلات الأسعار والأصناف بدون حد</li><li>QR جاهز للطباعة</li><li>بلوجو المطعم وألوانه</li></ul>
+ <a class="btn wa" data-p="اشتراك سنوي (59 دينار)" target="_blank" rel="noopener" style="width:100%">اشترك سنوي</a>
+</div>
+<div class="pc">
+ <h3>اشتراك شهري</h3>
+ <div class="n">7 <small>دنانير بالشهر</small></div>
+ <ul><li>كل ميزات الاشتراك السنوي</li><li>بتوقفه وقت ما بدك</li></ul>
+ <a class="btn gl" data-p="اشتراك شهري (7 دنانير)" target="_blank" rel="noopener" style="width:100%">اشترك شهري</a>
+</div>
+</div>
+<p class="note">🎁 أول أسبوعين ببلاش: بنجهّزلك المنيو وبتجرّبه مع زباينك قبل ما تدفع</p>
+
+<h2 class="gold">أسئلة</h2><p class="sub"></p>
+<div class="faq">
+ <details><summary>الزبون لازم ينزّل تطبيق؟</summary><p>لا، بيفتح الكاميرا وبيمسح الـ QR، وبيفتحله المنيو ديريكت.</p></details>
+ <details><summary>إذا تغيّرت الأسعار، بدي QR جديد؟</summary><p>لا، الـ QR بيضل نفسه دايماً. بتبعتلنا التعديل، وبيبين فوراً لكل الزباين.</p></details>
+ <details><summary>ما عندي صور للأكل، عادي؟</summary><p>عادي، المنيو بيطلع مرتب بدون صور كمان، وبتقدر تضيف صور بعدين وقت ما بدك.</p></details>
+ <details><summary>مين بيطبع الـ QR؟</summary><p>إنتو. بنعطيكم صورة الـ QR بجودة عالية، وبتطبعوها بأي مطبعة وبالحجم اللي بدكم.</p></details>
+ <details><summary>شو بيصير إذا وقفت الاشتراك؟</summary><p>المنيو بيوقف بنهاية المدة المدفوعة. وإذا رجعت اشتركت بيرجع شغّال على نفس الـ QR.</p></details>
+ <details><summary>قديش بياخذ وقت؟</summary><p>غالباً خلال يوم من ما توصلنا الأصناف.</p></details>
+</div>
+</main>
+<div class="bar"><a class="btn gl" href="../m/demo/" target="_blank" rel="noopener">شوف المثال</a><a class="btn wa" id="order2" target="_blank" rel="noopener">اطلب الآن</a></div>
+<script>
+(()=>{const wa=t=>'https://wa.me/962793300700?text='+encodeURIComponent(t),$=id=>document.getElementById(id);
+$('nwa').href=$('order2').href=wa('مرحبا، بدي منيو إلكتروني بـ QR لمطعمي');
+document.querySelectorAll('.pc [data-p]').forEach(b=>b.href=wa('مرحبا، بدي منيو إلكتروني بـ QR · '+b.dataset.p))})();
+</script>
+</body>
+</html>
