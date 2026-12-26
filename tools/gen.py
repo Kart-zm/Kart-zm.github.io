@@ -685,7 +685,9 @@ _AQ=[# key, اسم, وصف, مركز x,y وعرض وطول منطقة الكتا
  ('aq-curtain','Golden Curtain','ستارة ذهبية بتنفتح على نور دافي وكرت بإطار ناعم',360,650,520,760,'#4a3a22','#8a6424','background:#fffaf2d9;border:1.5px solid #c9a06a;border-radius:18px;padding:.6em .5em;box-sizing:border-box;box-shadow:0 10px 30px #0003',180,dict(groom='نزار',bride='جنى',dur=31)),
  ('aq-petals','White Petals','ورد أبيض على ميّ هادية وكرت أبيض بنص الموج',367,632,380,580,'#3a3a36','#9a7a3a','',36,dict(groom='فارس',bride='لمى',dur=31)),
  ('aq-book','Vintage Book','كتاب قديم بنقشات ورد بينفتح على صفحة بيضا',358,657,560,470,'#3a2e22','#7a5a2a','',156,dict(groom='زيد',bride='هيا',dur=31)),
- ('aq-heaven','Heaven Arch','قوس رخام بين الغيوم ونور ناعم بينزل عليه',360,705,300,440,'#4a3e2e','#a07a34','background:#fffcf6b3;border-radius:150px 150px 14px 14px;padding:2.2em .4em .6em;box-sizing:border-box;box-shadow:0 0 24px 10px #fffcf680',48,dict(groom='غيث',bride='تيا',dur=31))]
+ ('aq-heaven','Heaven Arch','قوس رخام بين الغيوم ونور ناعم بينزل عليه',360,705,300,440,'#4a3e2e','#a07a34','background:#fffcf6b3;border-radius:150px 150px 14px 14px;padding:2.2em .4em .6em;box-sizing:border-box;box-shadow:0 0 24px 10px #fffcf680',48,dict(groom='غيث',bride='تيا',dur=31)),
+ ('aq-garden','Garden Gate','بوابة ذهبية بتنفتح على حديقة ورد وفراشات ونافورة',360,700,500,700,'#3a2e22','#8a6424','background:#fffaf2d9;border:1.5px solid #c9a06a;border-radius:18px;padding:.6em .5em;box-sizing:border-box;box-shadow:0 10px 30px #0003',204,dict(groom='وسيم',bride='رزان',dur=31)),
+ ('aq-fireworks','Golden Fireworks','ألعاب نارية ذهبية بسما الليل فوق النخيل',360,690,500,720,'#f6ecd0','#f0c878','background:#0b143066;border-radius:22px;padding:.6em .5em;box-sizing:border-box;box-shadow:0 0 30px 16px #0b143055;text-shadow:0 0 8px #0b1430,0 0 3px #0b1430',30,dict(groom='معاذ',bride='سدين',dur=31))]
 for key,name,desc,cx,cy,bw,bh,ink,acc,st,*_o in _AQ:
     f0=_o[0] if _o else 300;ov=dict(_o[1]) if len(_o)>1 else {};dur=ov.pop('dur',15)
     _P[key]=dict(occ='w',title='دعوة عقد قران',name=name,scheme='light',video=1,

@@ -557,3 +557,6 @@
 - صفحة لصاحب كرت فيها كل الدعوات و Business Cards المحفوظة على الحساب (a:invites)، بحث وفلترة، افتح/انسخ الرابط/شوف.
 - business/make صار يحفظ كل كرت على الحساب (a:save, s="bc:N") ويرفع الكروت القديمة اللي على الجهاز مرة وحدة.
 - زر "📂 طلبات الزباين" بـ make و business/make و studio.
+
+## تصميمين أعراس جداد (31 ثانية)
+- aq-garden Garden Gate (وسيم & رزان)، aq-fireworks Golden Fireworks (معاذ & سدين).
