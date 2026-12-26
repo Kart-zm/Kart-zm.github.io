@@ -25,9 +25,11 @@
 <script src="../assets/menu.js?v=7"></script>
 <script>
 // منيو مطعم: kart-zm.com/m/?e=<رمز>  ·  المعاينة من صفحة "جهّز منيو": ?preview (بتستقبل المنيو برسالة)
-(()=>{const U=new URLSearchParams(location.search),e=window.__E,app=document.getElementById('app');
-const show=M=>{document.body.style.background='';KMENU.render(M);const n=M.name&&(M.name.ar||M.name.en);if(n)document.title=n};
-if(U.has('preview')){addEventListener('message',ev=>{if(ev.origin===location.origin&&ev.data&&ev.data.kmenu){const y=scrollY;show(ev.data.kmenu);scrollTo(0,y)}});parent.postMessage({kready:1},location.origin);return}
+(()=>{const U=new URLSearchParams(location.search),e=window.__E,app=document.getElementById('app'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const over=M=>M.exp&&new Date()>new Date(M.exp+'T23:59:59');
+const show=M=>{if(over(M)){const n=esc(M.name&&(M.name.ar||M.name.en)||'');document.body.style.background='#0e0c0a';app.innerHTML=`<div class="ld"><div><div style="font-size:42px">🍽️</div><b style="display:block;font-size:20px;color:#f3ead8;margin:6px 0">${n}</b>المنيو الإلكتروني موقوف مؤقتاً<br><small>The digital menu is temporarily unavailable</small></div></div>`;if(n)document.title=n;return}
+ document.body.style.background='';KMENU.render(M);const n=M.name&&(M.name.ar||M.name.en);if(n)document.title=n};
+if(U.has('preview')){addEventListener('message',ev=>{if(ev.origin===location.origin&&ev.data&&ev.data.kmenu){const y=scrollY;show(Object.assign({},ev.data.kmenu,{exp:''}));scrollTo(0,y)}});parent.postMessage({kready:1},location.origin);return}
 if(!e){app.innerHTML='<div class="ld">الرابط ناقص</div>';return}
 const K='kart-menu-'+e;let had='';try{const c=localStorage.getItem(K);if(c){show(JSON.parse(c));had=c}}catch(_){}
 (window.__MP||kartCall({a:'menu',e})).then(r=>{if(r.m===had)return;localStorage.setItem(K,r.m);const y=scrollY;show(JSON.parse(r.m));if(had)scrollTo(0,y)})

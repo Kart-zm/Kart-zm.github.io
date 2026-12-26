@@ -80,6 +80,12 @@ details.en{margin-top:8px}details.en summary{cursor:pointer;color:#a99d88;font-s
   <p class="hint" id="imx"></p>
  </div>
 
+ <div class="box"><h2>⏳ الاشتراك</h2>
+  <label>المنيو شغّال لحد <small>(فاضي = بدون انتهاء)</small><input id="exp" type="date"></label>
+  <div class="tg" id="expq"><button type="button" data-d="7">تجربة أسبوع من اليوم</button><button type="button" data-d="30">شهر</button><button type="button" data-d="365">سنة</button><button type="button" data-d="0">بدون انتهاء</button></div>
+  <p class="hint" id="expn"></p>
+ </div>
+
  <div class="box"><h2>📞 التواصل <small style="color:#a99d88;font-size:13px;font-weight:400">(اللي بتعبّيه بيطلع كبسة)</small></h2>
   <div class="g2"><label>رقم الاتصال<input id="phone" dir="ltr" inputmode="tel" placeholder="0791234567"></label><label>واتساب<input id="wa" dir="ltr" inputmode="tel" placeholder="0791234567"></label></div>
   <div class="g2"><label>رابط الموقع عالخريطة<input id="map" dir="ltr" placeholder="https://maps.app.goo.gl/..."></label><label>انستغرام<input id="ig" dir="ltr" placeholder="@restaurant"></label></div>
@@ -125,6 +131,11 @@ function changed(){dirty=1;try{localStorage.setItem(DRAFT,JSON.stringify({M,E}))
 const FLD=['name_ar','name_en','tag_ar','tag_en','hours_ar','hours_en','phone','wa','map','ig'];
 FLD.forEach(k=>$(k).oninput=()=>{const [a,b]=k.split('_');if(b)M[a][b]=$(k).value;else M[k]=$(k).value;changed()});
 $('lang').onchange=()=>{M.lang=$('lang').value;changed()};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function expNote(){const v=M.exp||'',n=$('expn');if(!v){n.textContent='المنيو شغّال دايماً.';n.style.color='';return}
+ const t0=new Date();t0.setHours(0,0,0,0);const left=Math.round((new Date(v+'T00:00:00')-t0)/864e5),dl=new Date(v+'T00:00:00').toLocaleDateString('ar-JO-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});n.textContent=left<0?'⛔ خلصت المدة: الزباين بيشوفوا "المنيو موقوف مؤقتاً". مدّد التاريخ واحفظ عشان يرجع.':(left===0?'✅ شغّال، اليوم آخر يوم.':'✅ شغّال لحد '+dl+' (باقي '+left+(left<11&&left>2?' أيام':' يوم')+').')+' بعدها الزباين بيشوفوا "المنيو موقوف مؤقتاً".';n.style.color=left<0?'#e0675a':''}
+$('exp').onchange=()=>{M.exp=$('exp').value||'';expNote();changed()};
+$('expq').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d;if(!d)M.exp='';else{const t=new Date();t.setDate(t.getDate()+d);M.exp=ymd(t)}$('exp').value=M.exp;expNote();changed()};
 $('lys').innerHTML=LY.map(([k,n,i])=>`<button type="button" data-l="${k}"><img src="../../assets/menu/d${i}.jpg?v=1" alt="">${n}</button>`).join('');
 $('ths').innerHTML=TH.map(([k,a,b])=>`<button type="button" data-t="${k}" title="${k}" style="background:linear-gradient(135deg,${a} 50%,${b} 50%)"></button>`).join('');
 $('lys').onclick=e=>{const b=e.target.closest('button');if(!b)return;M.layout=b.dataset.l;const d={classic:'gold',grid:'cream',paper:'paper',bold:'orange',hero:'olive',slide:'white'}[M.layout];if(d)M.theme=d;sync();changed()};
@@ -164,7 +175,7 @@ $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('cats').addEventListener('change',async e=>{if(e.target.dataset.a!=='img')return;const f=e.target.files[0];if(!f)return;const [ci,ii]=where(e.target);M.cats[ci].items[ii].img=await pick(f,700);cats();changed()});
 $('addc').onclick=()=>{M.cats.push({id:uid(),e:'🍽️',ar:'',en:'',items:[newItem()]});cats();changed();const l=$('cats').querySelectorAll('.cat');l[l.length-1].querySelector('.nm').focus()};
 // ===== تعبئة الشاشة =====
-function sync(){FLD.forEach(k=>{const [a,b]=k.split('_');$(k).value=b?(M[a]||{})[b]||'':M[k]||''});$('lang').value=M.lang||'ar';
+function sync(){FLD.forEach(k=>{const [a,b]=k.split('_');$(k).value=b?(M[a]||{})[b]||'':M[k]||''});$('lang').value=M.lang||'ar';$('exp').value=M.exp||'';expNote();
  document.querySelectorAll('#lys button').forEach(b=>b.classList.toggle('on',b.dataset.l===M.layout));document.querySelectorAll('#ths button').forEach(b=>b.classList.toggle('on',b.dataset.t===M.theme));
  pkSet($('pk_logo'),M.logo);pkSet($('pk_cover'),M.cover);$('imx').innerHTML=(M.logo||M.cover)?'<a href="#" id="imr" style="color:#e0675a">شيل اللوجو والغلاف</a>':'';const r=$('imr');if(r)r.onclick=ev=>{ev.preventDefault();M.logo='';M.cover='';sync();changed()}}
 function load(m,e){M=Object.assign(blank(),m||{});['name','tag','hours'].forEach(k=>M[k]=Object.assign({ar:'',en:''},M[k]||{}));if(!M.cats||!M.cats.length)M.cats=blank().cats;
@@ -190,7 +201,7 @@ $('sv').onclick=async()=>{if(busy)return;const pass=localStorage.getItem('kart-p
   msg('بحفظ المنيو…',1);const js=JSON.stringify(clean);
   await kartCall({a:'upload',pass,e:E,kind:'menu',name:'menu.json',mime:'application/json',data:b64u(js)});
   localStorage.setItem('kart-menu-'+E,js);
-  try{await kartCall({a:'save',pass,id:'mn'+E,s:'menu',n:M.name.ar||M.name.en,d:'',L:link(),o:{e:E,n:M.name.ar,ne:M.name.en,l:M.layout,t:M.theme,c:clean.cats.reduce((a,c)=>a+c.items.length,0)}})}catch(e){console.warn(e)}
+  try{await kartCall({a:'save',pass,id:'mn'+E,s:'menu',n:M.name.ar||M.name.en,d:'',L:link(),o:{e:E,x:M.exp||'',n:M.name.ar,ne:M.name.en,l:M.layout,t:M.theme,c:clean.cats.reduce((a,c)=>a+c.items.length,0)}})}catch(e){console.warn(e)}
   dirty=0;localStorage.setItem(DRAFT,JSON.stringify({M,E}));location.hash='e='+E;showOut();msg('انحفظ ✅ ونزل عند الزباين');$('out').scrollIntoView({behavior:'smooth',block:'start'})}
  catch(e){msg('⚠️ '+(e.message==='unknown'?'لازم تحدّث السيرفر (Apps Script) أول':e.message),1)}
  finally{busy=0;$('sv').disabled=false}};
