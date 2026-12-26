@@ -85,3 +85,35 @@ footer{text-align:center;padding:10px 0 40px;font-size:13px;color:var(--soft)}fo
 .ly-grid .lo,.ly-hero .lo{grid-row:1/4;width:78px;height:78px;margin:0}
 .ly-grid .acts,.ly-hero .acts{grid-column:1/-1;justify-content:space-between}.ly-grid .tg,.ly-grid .hr,.ly-hero .tg,.ly-hero .hr{margin:0}
 .ly-hero h1{font:800 28px Tajawal;color:var(--acc2)}
+/* ===== ميزات: الطاولة، العروض، الأكثر طلباً، التفاصيل ===== */
+.tbl{position:absolute;top:0;inset-inline-start:0;background:var(--acc);color:var(--btn);border-radius:999px;padding:4px 12px;font:700 12.5px Tajawal}
+.tbl b{font-size:14px}
+.ly-bold .tbl{background:#fff;color:var(--acc)}
+.it{cursor:pointer;transition:transform .15s}.it:active{transform:scale(.985)}
+.offs .its{display:flex;flex-direction:column;gap:10px}
+.offs .it.of{display:flex;align-items:center;gap:12px;margin:0;padding:12px;border:1.5px solid var(--acc);border-inline-start-width:5px;border-radius:16px;background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--acc) 10%,var(--card)));box-shadow:0 6px 20px color-mix(in srgb,var(--acc) 18%,transparent)}
+.offs .it.of .im{width:70px;height:70px;border-radius:12px;flex:none}
+.offs .it.of .tx{flex:1;min-width:0}.offs .it.of b{display:block;font-size:16.5px;color:var(--acc2)}
+.offs .it.of p{margin:2px 0 0;font-size:13.5px;color:var(--soft)}.offs .it.of small{display:block;margin-top:4px;font-size:11.5px;font-weight:700;color:var(--acc);letter-spacing:.3px}
+.opr{flex:none;background:linear-gradient(135deg,var(--acc2),var(--acc));color:var(--btn);font-weight:800;border-radius:999px;padding:6px 14px;white-space:nowrap}.opr small{font-weight:600;font-size:11px}
+/* الأكثر طلباً: بطاقات بالعرض بتتمرّر */
+.tops .its{display:flex!important;flex-direction:row!important;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;margin-inline:-14px;padding-inline:14px}.tops .its::-webkit-scrollbar{display:none}
+.tops .it{flex:none!important;width:150px!important;flex-direction:column!important;padding:0!important;gap:0!important;overflow:hidden;margin:0!important;scroll-snap-align:start;position:static!important}
+.tops .it .im{width:100%!important;height:auto!important;aspect-ratio:1;border-radius:0!important;border:0!important}
+.tops .it .tx{padding:8px 10px 10px!important;position:static!important;background:none!important;color:var(--ink)!important}.tops .it .nm{flex-direction:column!important;gap:2px!important}.tops .it .nm b{font-size:14px}.tops .it p,.tops .it .tgs,.tops .it .dots{display:none!important}
+.tops .it.ni .tx{padding:12px!important}
+.ly-paper .tops .it{border:1px solid var(--line)!important;border-radius:14px}
+/* نافذة التفاصيل */
+#dlg{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center}#dlg.on{display:flex}
+#dlg .dbg{position:absolute;inset:0;background:#000a;animation:fd .2s}
+#dlg .dbox{position:relative;width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:24px 24px 0 0;animation:up .25s ease-out;padding-bottom:env(safe-area-inset-bottom)}
+@media(min-width:620px){#dlg{align-items:center}#dlg .dbox{border-radius:24px}}
+#dlg img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+#dlg .dx{position:absolute;top:10px;inset-inline-end:10px;width:38px;height:38px;border-radius:50%;border:0;background:#000000a0;color:#fff;font-size:16px;cursor:pointer;z-index:1}
+#dlg .dtx{padding:16px 18px 22px}#dlg h3{margin:0;font:800 22px Tajawal;color:var(--acc2)}#dlg .dalt{color:var(--soft);font-size:14px}
+#dlg .dpr{margin:8px 0}#dlg .dpr .pr{font-size:20px}#dlg p{margin:8px 0 0;line-height:1.7;color:var(--ink)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}@keyframes fd{from{opacity:0}}
+.offs .it.of{flex-direction:row!important;width:auto!important;max-width:none!important;overflow:visible}
+.offs .it.of .tx{position:static!important;background:none!important;padding:0!important;color:inherit!important}
+.ly-slide .offs .its,.ly-slide .tops .its{padding-inline:16px}.ly-slide .offs .its{max-width:640px;margin:auto}
+.opr{display:inline-flex;align-items:baseline;gap:4px;border-radius:999px!important;line-height:1.2}
