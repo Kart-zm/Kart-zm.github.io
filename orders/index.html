@@ -54,7 +54,8 @@ const KN={all:'الكل',inv:'💌 دعوات',bc:'💼 Business Card',mn:'🍽�
 const day=t=>{try{return new Date(t).toLocaleDateString('ar-JO',{day:'numeric',month:'short',year:'numeric'})}catch(e){return''}};
 const who=m=>m.n||KART.who(m.o||{})||'—';
 const thumb=m=>isMN(m)?'../assets/menu/d'+({classic:1,grid:2,paper:3,bold:4,hero:5,slide:6}[(m.o||{}).l]||1)+'.jpg':isBC(m)?'../assets/bc/t'+encodeURIComponent(m.s.slice(3))+'.jpg':'../'+encodeURIComponent(m.s)+'/thumb.jpg';
-const sub=m=>isMN(m)?'منيو · '+esc((m.o||{}).c||0)+' صنف'+((m.o||{}).ne?'<br>'+esc(m.o.ne):''):isBC(m)?'Business Card · '+esc(KBC.NAMES[+m.s.slice(3)]||('#'+m.s.slice(3)))+(m.o&&(m.o.c||m.o.t)?'<br>'+esc([m.o.c,m.o.t].filter(Boolean).join(' · ')):''):esc(NAME[m.s]||m.s)+(m.d?' · '+esc(String(m.d).split('T')[0]):'');
+const xs=x=>{if(!x)return '';const t0=new Date();t0.setHours(0,0,0,0);const l=Math.round((new Date(x+'T00:00:00')-t0)/864e5);return l<0?' · ⛔ خلصت':' · ⏳ باقي '+l+' يوم'};
+const sub=m=>isMN(m)?'منيو · '+esc((m.o||{}).c||0)+' صنف'+xs((m.o||{}).x)+((m.o||{}).ne?'<br>'+esc(m.o.ne):''):isBC(m)?'Business Card · '+esc(KBC.NAMES[+m.s.slice(3)]||('#'+m.s.slice(3)))+(m.o&&(m.o.c||m.o.t)?'<br>'+esc([m.o.c,m.o.t].filter(Boolean).join(' · ')):''):esc(NAME[m.s]||m.s)+(m.d?' · '+esc(String(m.d).split('T')[0]):'');
 const link=async m=>isMN(m)?(m.L||'https://kart-zm.com/m/?e='+(m.o||{}).e):isBC(m)?KART.SHARE+'/bc/?i=j'+KBC.enc(m.o||{}):KART.invite(m.s,await KART.pack(m.o||{}));
 function open(m){if(isMN(m)){location.href='../menu/make/#e='+encodeURIComponent((m.o||{}).e||'');return}if(isBC(m)){localStorage.setItem('kart-bc-open',JSON.stringify(Object.assign({},m.o,{id:m.id})));location.href='../business/make/'}
  else{localStorage.setItem('kart-make',JSON.stringify({s:m.s,o:m.o,id:m.id}));location.href='../make/'}}
