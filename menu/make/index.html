@@ -198,7 +198,15 @@ $('sv').onclick=async()=>{if(busy)return;const pass=localStorage.getItem('kart-p
 $('nw').onclick=()=>{if(dirty&&!confirm('في تعديلات مش محفوظة، بدك تبلش منيو جديد؟'))return;LOC={};localStorage.removeItem(DRAFT);history.replaceState(null,'',location.pathname);load(null,'');dirty=0;scrollTo(0,0)};
 $('pvo').onclick=()=>$('pvw').classList.add('on');$('pvc').onclick=()=>$('pvw').classList.remove('on');
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
-(async()=>{const h=(location.hash.match(/e=([a-z0-9]+)/i)||[])[1];let d=null;try{d=JSON.parse(localStorage.getItem(DRAFT)||'null')}catch(_){}
+// منيو جهّزه Claude: #imp=<اسم> بيفتح m/drafts/<اسم>/menu.json جاهز، والصور بتنرفع لما تكبس حفظ
+async function imp(slug){const base='../../m/drafts/'+slug+'/';msg('بفتح المنيو الجاهز…',1);
+ const m=await (await fetch(base+'menu.json',{cache:'no-store'})).json();
+ const toLoc=async v=>{if(!v||/^(https?:|data:|loc:)/.test(v)||!/\.(jpe?g|png|webp)$/i.test(v))return v;const b=await (await fetch(base+v)).blob();
+  const d=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});const k=uid();LOC[k]=d;return 'loc:'+k};
+ m.logo=await toLoc(m.logo);m.cover=await toLoc(m.cover);for(const c of m.cats||[])for(const i of c.items||[])i.img=await toLoc(i.img);
+ load(m,'');dirty=1;history.replaceState(null,'',location.pathname);msg('المنيو جاهز 👌 راجعه واكبس احفظ',1)}
+(async()=>{const ip=(location.hash.match(/imp=([a-z0-9-]+)/i)||[])[1];if(ip){try{await imp(ip)}catch(e){msg('⚠️ ما قدرت أفتح المنيو الجاهز',1);load(null,'')}return}
+const h=(location.hash.match(/e=([a-z0-9]+)/i)||[])[1];let d=null;try{d=JSON.parse(localStorage.getItem(DRAFT)||'null')}catch(_){}
  if(h){if(d&&d.E===h){load(d.M,h);return}
   load(null,h);msg('بفتح المنيو…',1);try{const c=localStorage.getItem('kart-menu-'+h);if(c)load(JSON.parse(c),h);const r=await kartCall({a:'menu',e:h});load(JSON.parse(r.m),h);msg('')}catch(e){msg('⚠️ ما قدرت أفتح المنيو: '+e.message,1)}return}
  if(d&&d.M){load(d.M,d.E);if(Object.values(LOC).length===0){const hasLoc=JSON.stringify(d.M).includes('"loc:');if(hasLoc)msg('في صور ما انحفظت من قبل، اختارها من جديد',1)}return}
