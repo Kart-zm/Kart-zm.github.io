@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كرت · جهّز منيو</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e0c0a">
+<link rel="icon" href="/brand/favicon-48.png">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="../../assets/gate.js?v=6"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#0e0c0a;color:#f3ead8;font:400 15px/1.6 Tajawal,sans-serif}
+button,input,select,textarea{font:inherit}
+header{display:flex;align-items:center;gap:10px;padding:12px max(3vw,14px);border-bottom:1px solid #2b241b;position:sticky;top:0;z-index:20;background:#0e0c0aee;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+header h1{font:700 26px "Aref Ruqaa",serif;margin:0;color:#e8c46a;flex:1}
+header a,.sb{border:1px solid #3a3124;background:#ffffff0d;color:#f3ead8;border-radius:12px;padding:7px 12px;font-weight:700;font-size:13.5px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:22px;max-width:1180px;margin:auto;padding:18px max(3vw,14px) 120px;align-items:start}
+.pvw{position:sticky;top:76px}
+.phone{width:100%;aspect-ratio:9/18.5;max-height:calc(100vh - 100px);border-radius:40px;padding:9px;background:linear-gradient(145deg,#3a3124,#15120f);box-shadow:0 30px 70px -20px #000,0 0 0 1px #4a3d2a;margin:auto}
+.phone iframe{width:100%;height:100%;border:0;border-radius:32px;background:#fff}
+.pvb{display:none}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.pvw{display:none;position:fixed;inset:0;z-index:50;background:#000d;padding:14px;top:0}.pvw.on{display:flex;flex-direction:column;gap:10px}
+ .phone{max-height:none;flex:1;aspect-ratio:auto;width:min(100%,420px)}.pvb{display:inline-flex}.pvx{align-self:center}}
+.pvx{display:none}@media(max-width:600px){header{gap:6px}header h1{font-size:21px}header a,.sb{padding:6px 9px;font-size:12.5px}.it{grid-template-columns:64px minmax(0,1fr)}.it .pk span{width:64px;height:64px}.ir input.p{width:80px}}.pvw.on .pvx{display:block}
+.box{background:#17140f;border:1px solid #2b241b;border-radius:18px;padding:16px;margin-bottom:14px}
+.box>h2{margin:0 0 10px;font-size:18px;color:#e8c46a;display:flex;align-items:center;gap:8px}
+label{display:block;margin:8px 0 0;font-weight:700;font-size:14px}label small{color:#a99d88;font-weight:400}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border-radius:11px;border:1px solid #3a3124;background:#0e0c0a;color:#fff;font-size:16px}
+textarea{min-height:54px;resize:vertical}input[hidden]{display:none}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+details.en{margin-top:8px}details.en summary{cursor:pointer;color:#a99d88;font-size:13.5px}
+.imgs{display:flex;gap:12px;flex-wrap:wrap}
+.pk{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:#a99d88;cursor:pointer}
+.pk span{width:84px;height:84px;border-radius:16px;border:1.5px dashed #4a3d2a;background:#0e0c0a center/cover no-repeat;display:grid;place-items:center;font-size:26px;color:#6b5d47}
+.pk.has span{border-style:solid;color:transparent}
+.lys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lys button{background:#0e0c0a;border:1.5px solid #3a3124;color:#f3ead8;border-radius:12px;padding:6px;cursor:pointer;font-weight:700;font-size:12.5px}
+.lys img{width:100%;aspect-ratio:390/500;object-fit:cover;object-position:top;border-radius:8px;display:block;margin-bottom:4px}
+.lys button.on{border-color:#e2ad3e;box-shadow:0 0 0 2px #e2ad3e55}
+.ths{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.ths button{width:38px;height:38px;border-radius:50%;border:2px solid #3a3124;cursor:pointer}.ths button.on{border-color:#fff;box-shadow:0 0 0 2px #e2ad3e}
+.cat{background:#120f0b;border:1px solid #2b241b;border-radius:16px;padding:12px;margin-top:12px}
+.ch{display:flex;gap:8px;align-items:center}.ch input.em{width:56px;text-align:center;flex:none}.ch input.nm{flex:1;font-weight:800}
+.ib{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid #3a3124;background:#ffffff0a;color:#f3ead8;cursor:pointer;font-size:15px;display:grid;place-items:center}
+.ib.del{color:#e0675a}
+.it{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;background:#17140f;border:1px solid #2b241b;border-radius:14px;padding:10px;margin-top:10px}
+.it .pk span{width:76px;height:76px;font-size:22px}
+.ir{display:flex;gap:8px}.ir input.p{width:96px;flex:none}
+.tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tg button{border:1px solid #3a3124;background:#0e0c0a;color:#a99d88;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;cursor:pointer}
+.tg button.on{background:#e2ad3e;border-color:#e2ad3e;color:#1a1206}.tg button.out.on{background:#c0392b;border-color:#c0392b;color:#fff}
+.itb{display:flex;gap:6px;justify-content:flex-end;margin-top:8px;grid-column:1/-1}
+.add{display:block;width:100%;margin-top:10px;padding:10px;border-radius:12px;border:1.5px dashed #4a3d2a;background:none;color:#e8c46a;font-weight:800;cursor:pointer}
+.save{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;gap:10px;justify-content:center;padding:10px max(3vw,14px) calc(10px + env(safe-area-inset-bottom));background:#0e0c0aee;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid #2b241b}
+.save button{min-height:50px;border-radius:14px;border:0;padding:0 22px;font-weight:800;font-size:16px;cursor:pointer}
+.save .go{flex:1;max-width:520px;background:linear-gradient(135deg,#fbe7a6,#e2ad3e 50%,#b07818);color:#1a1206}
+.save .go:disabled{opacity:.6}
+#msg{font-size:14px;color:#e8c46a;margin-top:6px;min-height:20px}
+.done{display:none}.done.on{display:block}
+.lnk{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lnk code{flex:1;min-width:200px;direction:ltr;text-align:left;background:#0e0c0a;border:1px solid #3a3124;border-radius:10px;padding:9px 12px;font-size:14px;word-break:break-all}
+.lnk a,.lnk button{border:0;border-radius:11px;padding:9px 14px;font-weight:800;cursor:pointer;text-decoration:none;font-size:14px;background:#ffffff14;color:#f3ead8}
+.lnk .q{background:#e2ad3e;color:#1a1206}
+.hint{color:#a99d88;font-size:13px;margin:4px 0 0}
+</style></head><body>
+<header><h1>جهّز منيو</h1><button class="sb pvb" id="pvo" type="button">👁 معاينة</button><button class="sb" id="nw" type="button">➕ جديد</button><a href="../../orders/">📂</a><a href="../../studio/">🎨</a></header>
+<div class="wrap">
+<div>
+ <div class="box done" id="out"><h2>✅ انحفظ المنيو</h2>
+  <div class="lnk"><code id="url"></code><button id="cp" type="button">📋 انسخ</button><a id="op" target="_blank" rel="noopener">افتح</a><a class="q" id="qr" target="_blank" rel="noopener">🔳 صورة الـ QR</a></div>
+  <p class="hint">الرابط والـ QR ما بيتغيروا أبداً. أي تعديل بعدين بتعمله هون وبتكبس حفظ، وبيبين فوراً عند الزباين.</p></div>
+
+ <div class="box"><h2>🏪 المطعم</h2>
+  <div class="g2"><label>اسم المطعم<input id="name_ar" placeholder="مثلاً: مطعم السنديان"></label><label>بالإنجليزي<input id="name_en" dir="ltr" placeholder="Al Sindian"></label></div>
+  <div class="g2"><label>وصف قصير <small>(اختياري)</small><input id="tag_ar" placeholder="مشاوي ومقبلات شامية"></label><label>بالإنجليزي<input id="tag_en" dir="ltr"></label></div>
+  <div class="g2"><label>أوقات الدوام <small>(اختياري)</small><input id="hours_ar" placeholder="يومياً من 12 الظهر لـ 12 بالليل"></label><label>بالإنجليزي<input id="hours_en" dir="ltr"></label></div>
+  <div class="imgs" style="margin-top:12px">
+   <label class="pk" id="pk_logo"><span>➕</span>اللوجو<input type="file" accept="image/*" hidden data-img="logo"></label>
+   <label class="pk" id="pk_cover"><span>➕</span>صورة غلاف <small>(اختياري)</small><input type="file" accept="image/*" hidden data-img="cover"></label>
+  </div>
+  <p class="hint" id="imx"></p>
+ </div>
+
+ <div class="box"><h2>📞 التواصل <small style="color:#a99d88;font-size:13px;font-weight:400">(اللي بتعبّيه بيطلع كبسة)</small></h2>
+  <div class="g2"><label>رقم الاتصال<input id="phone" dir="ltr" inputmode="tel" placeholder="0791234567"></label><label>واتساب<input id="wa" dir="ltr" inputmode="tel" placeholder="0791234567"></label></div>
+  <div class="g2"><label>رابط الموقع عالخريطة<input id="map" dir="ltr" placeholder="https://maps.app.goo.gl/..."></label><label>انستغرام<input id="ig" dir="ltr" placeholder="@restaurant"></label></div>
+ </div>
+
+ <div class="box"><h2>🎨 التصميم</h2>
+  <div class="lys" id="lys"></div>
+  <label style="margin-top:12px">الألوان</label><div class="ths" id="ths"></div>
+  <label>لغة المنيو لما يفتح<select id="lang"><option value="ar">عربي</option><option value="en">English</option></select></label>
+ </div>
+
+ <div class="box"><h2>📋 الأصناف</h2>
+  <p class="hint">كل قسم (مقبلات، رئيسي، مشروبات…) وتحته أصنافه. الأسعار بالدينار، والإنجليزي اختياري.</p>
+  <div id="cats"></div>
+  <button class="add" id="addc" type="button">➕ زيد قسم</button>
+ </div>
+</div>
+<div class="pvw" id="pvw"><button class="sb pvx" id="pvc" type="button">✕ سكّر المعاينة</button><div class="phone"><iframe id="pv" src="../../m/?preview" title="معاينة"></iframe></div></div>
+</div>
+<div class="save"><button class="go" id="sv" type="button">💾 احفظ المنيو</button></div>
+<div style="position:fixed;bottom:76px;left:0;right:0;text-align:center;pointer-events:none;z-index:31"><span id="msg"></span></div>
+<script src="../../assets/api.js?v=0e91be07"></script>
+<script>
+(()=>{const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LY=[['classic','فخم كلاسيكي',1],['grid','مربعات صور',2],['paper','ورق مطبوع',3],['bold','عصري ملوّن',4],['hero','صور عريضة',5],['slide','سلايدات',6]];
+const TH=[['gold','#0e0c0a','#e2ad3e'],['cream','#f7f1e7','#a8742a'],['paper','#f3ead7','#8a2e1c'],['orange','#fff7ef','#ff6a1a'],['olive','#10140f','#a9c46a'],['white','#f6f6f4','#1b1b1b'],['rose','#fbf4f2','#c0646a']];
+const TAGS=[['best','الأكثر طلباً'],['new','جديد'],['hot','حار'],['veg','نباتي']];
+const DRAFT='kart-menu-draft',SITE='https://kart-zm.com';
+const blank=()=>({name:{ar:'',en:''},tag:{ar:'',en:''},hours:{ar:'',en:''},phone:'',wa:'',map:'',ig:'',logo:'',cover:'',layout:'classic',theme:'gold',lang:'ar',cats:[{id:uid(),e:'🍽️',ar:'',en:'',items:[newItem()]}]});
+function uid(){return Math.random().toString(36).slice(2,8)}
+function newItem(){return {ar:'',en:'',dar:'',den:'',p:'',img:'',tags:[]}}
+let M,E='',LOC={},UP={},busy=0,dirty=0;// UP: صور انرفعت بهالجلسة {id:dataURL} للمعاينة// LOC: صور لسا ما انرفعت {key:dataURL}
+const isLoc=v=>typeof v==='string'&&v.startsWith('loc:');
+const src=v=>!v?'':isLoc(v)?(LOC[v.slice(4)]||''):UP[v]||(/[/:.]/.test(v)?v:kartImg(v,400));
+// ===== معاينة =====
+const pv=$('pv');let ready=0,pend=0;
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.kready){ready=1;push()}});
+function out(){const o=JSON.parse(JSON.stringify(M));const fx=v=>isLoc(v)?(LOC[v.slice(4)]||''):UP[v]||v;o.logo=fx(o.logo);o.cover=fx(o.cover);
+ o.cats.forEach(c=>c.items.forEach(i=>i.img=fx(i.img)));o.cats=o.cats.map(c=>Object.assign(c,{items:c.items.filter(i=>i.ar||i.en)})).filter(c=>c.ar||c.en||c.items.length);if(!o.name.ar&&!o.name.en)o.name.ar='اسم المطعم';return o}
+function push(){clearTimeout(pend);pend=setTimeout(()=>{if(ready)pv.contentWindow.postMessage({kmenu:out()},location.origin)},150)}
+function changed(){dirty=1;try{localStorage.setItem(DRAFT,JSON.stringify({M,E}))}catch(_){}push()}
+// ===== حقول المطعم =====
+const FLD=['name_ar','name_en','tag_ar','tag_en','hours_ar','hours_en','phone','wa','map','ig'];
+FLD.forEach(k=>$(k).oninput=()=>{const [a,b]=k.split('_');if(b)M[a][b]=$(k).value;else M[k]=$(k).value;changed()});
+$('lang').onchange=()=>{M.lang=$('lang').value;changed()};
+$('lys').innerHTML=LY.map(([k,n,i])=>`<button type="button" data-l="${k}"><img src="../../assets/menu/d${i}.jpg?v=1" alt="">${n}</button>`).join('');
+$('ths').innerHTML=TH.map(([k,a,b])=>`<button type="button" data-t="${k}" title="${k}" style="background:linear-gradient(135deg,${a} 50%,${b} 50%)"></button>`).join('');
+$('lys').onclick=e=>{const b=e.target.closest('button');if(!b)return;M.layout=b.dataset.l;const d={classic:'gold',grid:'cream',paper:'paper',bold:'orange',hero:'olive',slide:'white'}[M.layout];if(d)M.theme=d;sync();changed()};
+$('ths').onclick=e=>{const b=e.target.closest('button');if(!b)return;M.theme=b.dataset.t;sync();changed()};
+// ===== صور =====
+async function pick(file,max){const b=await kartShrink(file,max,.82);const k=uid();LOC[k]='data:image/jpeg;base64,'+b;return 'loc:'+k}
+document.querySelectorAll('[data-img]').forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;M[inp.dataset.img]=await pick(f,inp.dataset.img==='cover'?1400:600);inp.value='';sync();changed()});
+function pkSet(el,v){el.classList.toggle('has',!!v);el.querySelector('span').style.backgroundImage=v?`url("${src(v)}")`:''}
+// ===== الأقسام والأصناف =====
+function cats(){$('cats').innerHTML=M.cats.map((c,ci)=>`<div class="cat" data-c="${ci}">
+ <div class="ch"><input class="em" data-k="e" value="${esc(c.e)}" maxlength="4" aria-label="إيموجي"><input class="nm" data-k="ar" value="${esc(c.ar)}" placeholder="اسم القسم (مثلاً: مقبلات)">
+  <button class="ib" data-a="cu" type="button" title="لفوق">↑</button><button class="ib" data-a="cd" type="button" title="لتحت">↓</button><button class="ib del" data-a="cx" type="button" title="احذف القسم">🗑</button></div>
+ <details class="en"><summary>🌐 اسم القسم بالإنجليزي</summary><input data-k="en" dir="ltr" value="${esc(c.en)}" placeholder="Starters"></details>
+ ${c.items.map((it,ii)=>`<div class="it" data-i="${ii}">
+  <label class="pk${it.img?' has':''}"><span style="${it.img?`background-image:url('${esc(src(it.img))}')`:''}">📷</span><input type="file" accept="image/*" hidden data-a="img"></label>
+  <div><div class="ir"><input data-k="ar" value="${esc(it.ar)}" placeholder="اسم الصنف"><input class="p" data-k="p" value="${esc(it.p)}" inputmode="decimal" placeholder="السعر"></div>
+   <textarea data-k="dar" placeholder="وصف قصير (اختياري)">${esc(it.dar)}</textarea>
+   <details class="en"><summary>🌐 بالإنجليزي</summary><input data-k="en" dir="ltr" value="${esc(it.en)}" placeholder="Item name"><textarea data-k="den" dir="ltr" placeholder="Description">${esc(it.den)}</textarea></details>
+   <div class="tg">${TAGS.map(([k,n])=>`<button type="button" data-tag="${k}" class="${(it.tags||[]).includes(k)?'on':''}">${n}</button>`).join('')}<button type="button" data-tag="out" class="out${it.out?' on':''}">⛔ خلصان اليوم</button></div></div>
+  <div class="itb">${it.img?'<button class="ib" data-a="ix" type="button" title="شيل الصورة">🖼✕</button>':''}<button class="ib" data-a="iu" type="button" title="لفوق">↑</button><button class="ib" data-a="id" type="button" title="لتحت">↓</button><button class="ib" data-a="ic" type="button" title="نسخة">⧉</button><button class="ib del" data-a="iX" type="button" title="احذف">🗑</button></div>
+ </div>`).join('')}
+ <button class="add" data-a="ai" type="button">➕ زيد صنف</button></div>`).join('')}
+const where=el=>{const c=el.closest('.cat'),i=el.closest('.it');return [c?+c.dataset.c:-1,i?+i.dataset.i:-1]};
+const mv=(a,i,d)=>{const j=i+d;if(j<0||j>=a.length)return 0;[a[i],a[j]]=[a[j],a[i]];return 1};
+$('cats').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const [ci,ii]=where(e.target);const o=ii>=0?M.cats[ci].items[ii]:M.cats[ci];o[k]=e.target.value;changed()});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const [ci,ii]=where(b),C=M.cats[ci];let r=0;
+ if(b.dataset.tag){const it=C.items[ii];if(b.dataset.tag==='out')it.out=!it.out;else{it.tags=it.tags||[];const k=b.dataset.tag,x=it.tags.indexOf(k);x<0?it.tags.push(k):it.tags.splice(x,1)}b.classList.toggle('on');changed();return}
+ switch(b.dataset.a){
+  case 'cu':r=mv(M.cats,ci,-1);break;case 'cd':r=mv(M.cats,ci,1);break;
+  case 'cx':if(confirm('تحذف القسم "'+(C.ar||'بدون اسم')+'" وكل أصنافه؟')){M.cats.splice(ci,1);r=1}break;
+  case 'ai':C.items.push(newItem());r=1;break;
+  case 'iu':r=mv(C.items,ii,-1);break;case 'id':r=mv(C.items,ii,1);break;
+  case 'ic':C.items.splice(ii+1,0,JSON.parse(JSON.stringify(C.items[ii])));r=1;break;
+  case 'iX':if(confirm('تحذف "'+(C.items[ii].ar||'الصنف')+'"؟')){C.items.splice(ii,1);r=1}break;
+  case 'ix':C.items[ii].img='';r=1;break}
+ if(r){cats();changed();if(b.dataset.a==='ai'){const l=$('cats').querySelectorAll(`.cat[data-c="${ci}"] .it`);const n=l[l.length-1];n&&n.querySelector('input[data-k="ar"]').focus()}}});
+$('cats').addEventListener('change',async e=>{if(e.target.dataset.a!=='img')return;const f=e.target.files[0];if(!f)return;const [ci,ii]=where(e.target);M.cats[ci].items[ii].img=await pick(f,700);cats();changed()});
+$('addc').onclick=()=>{M.cats.push({id:uid(),e:'🍽️',ar:'',en:'',items:[newItem()]});cats();changed();const l=$('cats').querySelectorAll('.cat');l[l.length-1].querySelector('.nm').focus()};
+// ===== تعبئة الشاشة =====
+function sync(){FLD.forEach(k=>{const [a,b]=k.split('_');$(k).value=b?(M[a]||{})[b]||'':M[k]||''});$('lang').value=M.lang||'ar';
+ document.querySelectorAll('#lys button').forEach(b=>b.classList.toggle('on',b.dataset.l===M.layout));document.querySelectorAll('#ths button').forEach(b=>b.classList.toggle('on',b.dataset.t===M.theme));
+ pkSet($('pk_logo'),M.logo);pkSet($('pk_cover'),M.cover);$('imx').innerHTML=(M.logo||M.cover)?'<a href="#" id="imr" style="color:#e0675a">شيل اللوجو والغلاف</a>':'';const r=$('imr');if(r)r.onclick=ev=>{ev.preventDefault();M.logo='';M.cover='';sync();changed()}}
+function load(m,e){M=Object.assign(blank(),m||{});['name','tag','hours'].forEach(k=>M[k]=Object.assign({ar:'',en:''},M[k]||{}));if(!M.cats||!M.cats.length)M.cats=blank().cats;
+ M.cats.forEach(c=>{c.id=c.id||uid();c.items=(c.items||[]).map(i=>Object.assign(newItem(),i))});E=e||'';sync();cats();push();showOut()}
+function link(){return SITE+'/m/?e='+E}
+function showOut(){$('out').classList.toggle('on',!!E);if(!E)return;const u=link();$('url').textContent=u;$('op').href='../../m/?e='+E;
+ $('qr').href='../qr/?u='+encodeURIComponent(u)+'&na='+encodeURIComponent(M.name.ar||'')+'&ne='+encodeURIComponent(M.name.en||'')+'&th='+encodeURIComponent(M.theme)}
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(link());msg('انسخ الرابط ✅')}catch(_){prompt('انسخ الرابط:',link())}};
+function msg(t,keep){$('msg').textContent=t;$('msg').style.cssText='background:#1d1710;border:1px solid #e2ad3e66;border-radius:999px;padding:6px 14px;display:inline-block'+(t?'':';display:none');clearTimeout(msg.t);if(!keep&&t)msg.t=setTimeout(()=>msg(''),3500)}
+msg('');
+// ===== الحفظ =====
+const b64u=s=>{const b=new TextEncoder().encode(s);let x='';for(let i=0;i<b.length;i+=8192)x+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(x)};
+$('sv').onclick=async()=>{if(busy)return;const pass=localStorage.getItem('kart-pass')||'';
+ if(!M.name.ar.trim()&&!M.name.en.trim()){msg('اكتب اسم المطعم أول');$('name_ar').focus();return}
+ if(!pass){msg('افتح رابط التجهيز من جديد عشان كلمة السر');return}
+ busy=1;$('sv').disabled=true;
+ try{if(!E){msg('بجهّز المنيو…',1);E=(await kartCall({a:'new',pass})).e}
+  const locs=[];const scan=(o,k)=>{if(isLoc(o[k]))locs.push([o,k])};scan(M,'logo');scan(M,'cover');M.cats.forEach(c=>c.items.forEach(i=>scan(i,'img')));
+  for(let n=0;n<locs.length;n++){const [o,k]=locs[n],key=o[k].slice(4);if(!LOC[key]){o[k]='';continue}msg(`برفع الصور ${n+1} من ${locs.length}…`,1);
+   const r=await kartCall({a:'upload',pass,e:E,kind:'img',name:'img.jpg',mime:'image/jpeg',data:LOC[key].split(',')[1]});UP[r.id]=LOC[key];o[k]=r.id;changed()}
+  const clean=JSON.parse(JSON.stringify(M));clean.cats=clean.cats.filter(c=>c.ar||c.en||c.items.some(i=>i.ar||i.en)).map(c=>Object.assign(c,{items:c.items.filter(i=>i.ar||i.en)}));
+  clean.cats.forEach(c=>c.items.forEach(i=>{if(!i.tags||!i.tags.length)delete i.tags;if(!i.out)delete i.out;['en','dar','den','img','p'].forEach(k=>{if(!i[k])delete i[k]})}));
+  msg('بحفظ المنيو…',1);const js=JSON.stringify(clean);
+  await kartCall({a:'upload',pass,e:E,kind:'menu',name:'menu.json',mime:'application/json',data:b64u(js)});
+  localStorage.setItem('kart-menu-'+E,js);
+  try{await kartCall({a:'save',pass,id:'mn'+E,s:'menu',n:M.name.ar||M.name.en,d:'',L:link(),o:{e:E,n:M.name.ar,ne:M.name.en,l:M.layout,t:M.theme,c:clean.cats.reduce((a,c)=>a+c.items.length,0)}})}catch(e){console.warn(e)}
+  dirty=0;localStorage.setItem(DRAFT,JSON.stringify({M,E}));location.hash='e='+E;showOut();msg('انحفظ ✅ ونزل عند الزباين');$('out').scrollIntoView({behavior:'smooth',block:'start'})}
+ catch(e){msg('⚠️ '+(e.message==='unknown'?'لازم تحدّث السيرفر (Apps Script) أول':e.message),1)}
+ finally{busy=0;$('sv').disabled=false}};
+// ===== بداية =====
+$('nw').onclick=()=>{if(dirty&&!confirm('في تعديلات مش محفوظة، بدك تبلش منيو جديد؟'))return;LOC={};localStorage.removeItem(DRAFT);history.replaceState(null,'',location.pathname);load(null,'');dirty=0;scrollTo(0,0)};
+$('pvo').onclick=()=>$('pvw').classList.add('on');$('pvc').onclick=()=>$('pvw').classList.remove('on');
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+(async()=>{const h=(location.hash.match(/e=([a-z0-9]+)/i)||[])[1];let d=null;try{d=JSON.parse(localStorage.getItem(DRAFT)||'null')}catch(_){}
+ if(h){if(d&&d.E===h){load(d.M,h);return}
+  load(null,h);msg('بفتح المنيو…',1);try{const c=localStorage.getItem('kart-menu-'+h);if(c)load(JSON.parse(c),h);const r=await kartCall({a:'menu',e:h});load(JSON.parse(r.m),h);msg('')}catch(e){msg('⚠️ ما قدرت أفتح المنيو: '+e.message,1)}return}
+ if(d&&d.M){load(d.M,d.E);if(Object.values(LOC).length===0){const hasLoc=JSON.stringify(d.M).includes('"loc:');if(hasLoc)msg('في صور ما انحفظت من قبل، اختارها من جديد',1)}return}
+ load(null,'')})();
+})();
+</script>
+</body></html>

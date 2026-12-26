@@ -566,3 +566,5 @@
 - المنيو نفسه: `assets/menu.js` + `assets/menu.css`. كل مطعم صفحته `m/<اسم>/index.html` فيها `window.MENU` (layout: classic/grid/paper/bold/hero/slide، theme: gold/cream/olive/rose/orange/white/paper). مثال: `m/demo/` (بيقبل ?l=&t= للعرض).
 - صور الأصناف التجريبية من Pexels (رخصة مجانية). للمطعم الحقيقي بنحط صوره هو بـ `m/<اسم>/img/`.
 - صورة الـ QR للطباعة: `menu/qr/` (مقفولة برابط التجهيز، ومربوطة من الاستوديو).
+- **جهّز منيو** `menu/make/` (مقفولة، من الاستوديو): صاحب كرت بيدخّل المطعم والأقسام والأصناف والصور، مع معاينة حية. الحفظ: `new` (مرة وحدة) ← `upload` لكل صورة (kind img) ← `upload` للمنيو كـ JSON (kind menu) ← `save` بالجدول (s='menu') عشان يبين بطلبات الزباين. الرابط الثابت `kart-zm.com/m/?e=<رمز>` وصفحته `m/index.html` بتقرأ بـ `a:'menu'`.
+- الخادم: لازم يكون فيه `upload_` و `menuGet_` و `case 'menu'` (بآخر `tools/kart-backend.gs`).

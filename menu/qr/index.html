@@ -57,6 +57,7 @@ async function draw(){await document.fonts.ready;const [bg,bg2,ac,ac2,ink,soft]=
  y=qy+qs+110;x.fillStyle=ink;x.font='800 64px Tajawal';x.fillText('امسح الكود وشوف المنيو 📱',W/2,y);
  x.fillStyle=soft;x.font='500 44px Tajawal';x.fillText('Scan for the menu',W/2,y+76);
  x.fillStyle=soft+'cc';x.font='500 28px Tajawal';x.fillText('Kart · kart-zm.com',W/2,H-100)}
+{const Q=new URLSearchParams(location.search);['u','na','ne'].forEach(k=>{if(Q.get(k))$(k).value=Q.get(k)});if(TH[Q.get('th')])$('th').value=Q.get('th')}
 ['u','na','ne','th'].forEach(k=>$(k).oninput=draw);$('th').onchange=draw;
 $('lg').onchange=()=>{const f=$('lg').files[0];if(!f)return;const i=new Image();i.onload=()=>{logo=i;draw()};i.src=URL.createObjectURL(f)};
 $('dl').onclick=()=>{cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='QR-'+($('ne').value||'menu').replace(/[^\w-]+/g,'-')+'.png';a.click()},'image/png')};

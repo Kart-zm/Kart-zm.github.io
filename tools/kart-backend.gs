@@ -31,7 +31,8 @@ function handle_(p) {
       case 'invites': admin_(p); return invites_();
       case 'del': admin_(p); return delInvite_(p);
       case 'new': admin_(p); return newEvent_();
-      case 'upload': admin_(p); event_(p.e); return { ok: true, id: save_(p.e, p.kind || 'file', p) };
+      case 'upload': admin_(p); event_(p.e); return upload_(p);
+      case 'menu': return menuGet_(p);
       case 'rsvp': return rsvp_(p);
       case 'list': return list_(p);
       case 'album_add': return albumAdd_(p);
@@ -180,4 +181,28 @@ function wishes_(p) {
   const rows = sheet_('التهاني', WISH_HEAD).getDataRange().getValues(), out = [];
   for (let i = rows.length - 1; i >= 1 && out.length < 100; i--) if (rows[i][1] === p.e) out.push({ n: String(rows[i][2]), m: String(rows[i][3]) });
   return { ok: true, rows: out };
+}
+
+// منيو المطاعم: المنيو بينحفظ كملف JSON بمجلد المناسبة، وأي حدا معه الرابط بيقرأه (المنيوهات بس)
+function upload_(p) {
+  const id = save_(p.e, p.kind || 'file', p);
+  if (p.kind === 'menu') {
+    const it = event_(p.e).folder.getFiles();
+    while (it.hasNext()) { const f = it.next(); if (f.getDescription() === 'menu' && f.getId() !== id) f.setTrashed(true); }
+    CacheService.getScriptCache().remove('menu:' + p.e);
+  }
+  return { ok: true, id: id };
+}
+function menuGet_(p) {
+  const c = CacheService.getScriptCache(), k = 'menu:' + p.e;
+  let m = c.get(k);
+  if (!m) {
+    const it = event_(p.e).folder.getFiles();
+    let best = null;
+    while (it.hasNext()) { const f = it.next(); if (f.getDescription() === 'menu' && (!best || f.getDateCreated() > best.getDateCreated())) best = f; }
+    if (!best) throw new Error('no menu');
+    m = best.getBlob().getDataAsString('UTF-8');
+    if (m.length < 90000) c.put(k, m, 600);
+  }
+  return { ok: true, m: m };
 }
