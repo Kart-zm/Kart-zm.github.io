@@ -202,7 +202,7 @@ function menuGet_(p) {
     while (it.hasNext()) { const f = it.next(); if (f.getDescription() === 'menu' && (!best || f.getDateCreated() > best.getDateCreated())) best = f; }
     if (!best) throw new Error('no menu');
     m = best.getBlob().getDataAsString('UTF-8');
-    if (m.length < 90000) c.put(k, m, 600);
+    if (m.length < 90000) c.put(k, m, 21600);
   }
   return { ok: true, m: m };
 }

@@ -7,22 +7,30 @@
 <meta property="og:description" content="امسح وشوف المنيو">
 <meta property="og:image" content="https://kart-zm.com/brand/menu-og.jpg?v=1">
 <meta name="theme-color" content="#0e0c0a">
+<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="preconnect" href="https://lh3.googleusercontent.com">
+<script src="../assets/api.js?v=0e91be07"></script>
+<script>
+// بنطلب المنيو من السيرفر أول ما تفتح الصفحة، قبل الخطوط والتصميم، عشان ما نضيّع وقت
+(()=>{const e=(new URLSearchParams(location.search).get('e')||'').replace(/[^a-z0-9]/gi,'');window.__E=e;
+ if(e&&!location.search.includes('preview'))window.__MP=kartCall({a:'menu',e})})();
+</script>
 <link rel="icon" href="/brand/favicon-48.png">
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/menu.css?v=6">
-<style>.ld{min-height:90vh;display:grid;place-items:center;text-align:center;color:#a99d88;font:500 16px Tajawal;padding:20px}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../assets/menu.css?v=7">
+<style>.ld{min-height:90vh;display:grid;place-items:center;text-align:center;color:#a99d88;font:500 16px Tajawal,sans-serif;padding:20px}
 .ld i{display:block;width:38px;height:38px;margin:0 auto 12px;border-radius:50%;border:3px solid #e2ad3e33;border-top-color:#e2ad3e;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}</style>
 </head><body style="background:#0e0c0a"><div id="app"><div class="ld"><div><i></i>بحمّل المنيو…</div></div></div>
-<script src="../assets/api.js?v=0e91be07"></script>
-<script src="../assets/menu.js?v=6"></script>
+<script src="../assets/menu.js?v=7"></script>
 <script>
 // منيو مطعم: kart-zm.com/m/?e=<رمز>  ·  المعاينة من صفحة "جهّز منيو": ?preview (بتستقبل المنيو برسالة)
-(()=>{const U=new URLSearchParams(location.search),e=(U.get('e')||'').replace(/[^a-z0-9]/gi,''),app=document.getElementById('app');
+(()=>{const U=new URLSearchParams(location.search),e=window.__E,app=document.getElementById('app');
 const show=M=>{document.body.style.background='';KMENU.render(M);const n=M.name&&(M.name.ar||M.name.en);if(n)document.title=n};
 if(U.has('preview')){addEventListener('message',ev=>{if(ev.origin===location.origin&&ev.data&&ev.data.kmenu){const y=scrollY;show(ev.data.kmenu);scrollTo(0,y)}});parent.postMessage({kready:1},location.origin);return}
 if(!e){app.innerHTML='<div class="ld">الرابط ناقص</div>';return}
-const K='kart-menu-'+e;let had=0;try{const c=JSON.parse(localStorage.getItem(K)||'null');if(c){show(c);had=1}}catch(_){}
-kartCall({a:'menu',e}).then(r=>{const M=JSON.parse(r.m);localStorage.setItem(K,r.m);const y=scrollY;show(M);if(had)scrollTo(0,y)})
+const K='kart-menu-'+e;let had='';try{const c=localStorage.getItem(K);if(c){show(JSON.parse(c));had=c}}catch(_){}
+(window.__MP||kartCall({a:'menu',e})).then(r=>{if(r.m===had)return;localStorage.setItem(K,r.m);const y=scrollY;show(JSON.parse(r.m));if(had)scrollTo(0,y)})
  .catch(err=>{if(!had)app.innerHTML='<div class="ld">ما قدرت أفتح المنيو، جرّب كمان شوي 🙏</div>';console.warn(err)})})();
 </script>
 </body></html>
