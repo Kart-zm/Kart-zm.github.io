@@ -2,7 +2,9 @@
  MENU={name:{ar,en},tag:{ar,en},logo,cover,theme:'gold'|'cream'|'olive'|'rose',cur:'د.أ',phone,wa,map,ig,hours:{ar,en},
   cats:[{id,e,ar,en,items:[{ar,en,dar,den,p,img,tags:['new','hot','veg','best'],out:true}]}]} */
 window.KMENU={render(M){if(!M)return;M.cats=(M.cats||[]).map(c=>Object.assign({items:[]},c));
-const DI=v=>v&&!/[/:.]/.test(v)&&v.length>=20?'https://drive.google.com/thumbnail?id='+encodeURIComponent(v)+'&sz=w700':v;
+// صور الدرايف: lh3 أسرع (بدون تحويل)، وإذا فشلت بنرجع لرابط الدرايف العادي
+const isD=v=>v&&!/[/:.]/.test(v)&&v.length>=20,DI=v=>isD(v)?'https://lh3.googleusercontent.com/d/'+encodeURIComponent(v)+'=w700':v;
+const FB=v=>isD(v)?` onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=${encodeURIComponent(v)}&amp;sz=w700'"`:'';
 const TH={gold:{bg:'#0e0c0a',card:'#17130e',line:'#2b241b',ink:'#f3ead8',soft:'#a99d88',acc:'#e2ad3e',acc2:'#fbe7a6',btn:'#1a1206'},
  cream:{bg:'#f7f1e7',card:'#fffdf9',line:'#e8dccb',ink:'#2e2419',soft:'#8a7a66',acc:'#a8742a',acc2:'#c99a45',btn:'#fff'},
  olive:{bg:'#10140f',card:'#171d15',line:'#283224',ink:'#eef0e6',soft:'#9aa58f',acc:'#a9c46a',acc2:'#d6e8a8',btn:'#141a0e'},
@@ -26,7 +28,7 @@ function draw(){R.lang=L;R.dir=L==='ar'?'rtl':'ltr';document.title=tx(M.name)+' 
  document.getElementById('app').innerHTML=`
  <header class="hd"${M.cover?` style="--cv:url('${esc(DI(M.cover))}')"`:''}><div class="hdi">
   <button class="lg" id="lng" type="button">${T('English','عربي')}</button>
-  ${M.logo?`<img class="lo" src="${esc(DI(M.logo))}" alt="">`:`<div class="lo li">${esc(tx(M.name).trim()[0]||'')}</div>`}
+  ${M.logo?`<img class="lo" src="${esc(DI(M.logo))}"${FB(M.logo)} alt="">`:`<div class="lo li">${esc(tx(M.name).trim()[0]||'')}</div>`}
   <h1>${esc(tx(M.name))}</h1>${tx(M.tag)?`<p class="tg">${esc(tx(M.tag))}</p>`:''}
   ${tx(M.hours)?`<p class="hr">🕒 ${esc(tx(M.hours))}</p>`:''}
   ${acts.length?`<div class="acts">${acts.map(([k,h,n])=>`<a href="${esc(h)}" target="_blank" rel="noopener">${svg(k)}<span>${n}</span></a>`).join('')}</div>`:''}
@@ -34,7 +36,7 @@ function draw(){R.lang=L;R.dir=L==='ar'?'rtl':'ltr';document.title=tx(M.name)+' 
  <div class="bar"><input id="q" type="search" placeholder="${T('🔎 دوّر على صنف…','🔎 Search the menu…')}"><nav id="ch">${M.cats.map(c=>`<a href="#c-${esc(c.id)}" data-c="${esc(c.id)}">${c.e?c.e+' ':''}${esc(tx(c))}</a>`).join('')}</nav></div>
  <main id="ls">${M.cats.map(c=>`<section id="c-${esc(c.id)}" class="cat"><h2>${c.e?`<i>${c.e}</i>`:''}${esc(tx(c))}</h2><div class="its">${c.items.map(it=>`
   <article class="it${it.out?' out':''}${it.img?'':' ni'}" data-s="${esc((it.ar||'')+' '+(it.en||'')+' '+(it.dar||'')+' '+(it.den||'')).toLowerCase()}">
-   ${it.img?`<div class="im"><img src="${esc(DI(it.img))}" alt="" loading="lazy"></div>`:''}
+   ${it.img?`<div class="im"><img src="${esc(DI(it.img))}"${FB(it.img)} alt="" loading="lazy" decoding="async"></div>`:''}
    <div class="tx"><div class="nm"><b>${esc(tx(it))}</b>${LY==='paper'?'<i class="dots"></i>':''}${price(it.p)}</div>${(it.dar||it.den)?`<p>${esc(L==='ar'?it.dar||it.den:it.den||it.dar)}</p>`:''}
    ${(it.tags||[]).length||it.out?`<div class="tgs">${it.out?`<span class="so">${T('خلصان اليوم','Sold out today')}</span>`:''}${(it.tags||[]).map(g=>TG[g]?`<span class="t-${g}">${T(...TG[g])}</span>`:'').join('')}</div>`:''}</div>
   </article>`).join('')}</div></section>`).join('')}<p class="none" id="none" hidden>${T('ما في صنف بهاد الاسم','No items found')}</p></main>
