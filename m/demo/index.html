@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0e0c0a">
 <link rel="icon" href="/brand/favicon-48.png">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/menu.css?v=1">
+<link rel="stylesheet" href="../../assets/menu.css?v=4">
 </head><body><div id="app"></div>
 <script>
 // مثال: مطعم وهمي، الأسماء والأسعار للعرض بس
@@ -16,28 +16,28 @@ window.MENU={name:{ar:'مقهى الياسمين',en:'Yasmine Café'},tag:{ar:'�
  theme:'gold',lang:'ar',phone:'0793300700',wa:'962793300700',map:'https://maps.google.com/?q=Amman',ig:'kart.zm',hours:{ar:'يومياً من 8 الصبح لـ 12 بالليل',en:'Daily 8 AM to 12 AM'},
  cats:[
   {id:'bf',e:'🍳',ar:'فطور',en:'Breakfast',items:[
-   {ar:'صحن فول',en:'Foul plate',dar:'فول مدمس بزيت الزيتون والليمون، مع خبز طابون',den:'Fava beans with olive oil and lemon, with taboon bread',p:'2.50',tags:['best']},
-   {ar:'حمص بالطحينة',en:'Hummus',dar:'حمص ناعم مع صنوبر محمّص',den:'Smooth hummus with toasted pine nuts',p:'2.25'},
-   {ar:'شكشوكة',en:'Shakshuka',dar:'بيض بصلصة البندورة والفلفل',den:'Eggs poached in tomato and pepper sauce',p:'3.50',tags:['hot']},
-   {ar:'فطور الياسمين',en:'Yasmine breakfast',dar:'تشكيلة لشخصين: فول، حمص، بيض، جبنة، زيتون، وشاي',den:'For two: foul, hummus, eggs, cheese, olives and tea',p:'9.00',tags:['new']}]},
+   {ar:'صحن فلافل',img:'img/falafel.jpg',en:'Falafel plate',dar:'فلافل مقرمشة مع خضار وخبز وطحينة',den:'Crispy falafel with vegetables, bread and tahini',p:'2.50',tags:['best','veg']},
+   {ar:'حمص بالطحينة',img:'img/hummus.jpg',en:'Hummus',dar:'حمص ناعم مع صنوبر محمّص',den:'Smooth hummus with toasted pine nuts',p:'2.25'},
+   {ar:'شكشوكة',img:'img/shak.jpg',en:'Shakshuka',dar:'بيض بصلصة البندورة والفلفل',den:'Eggs poached in tomato and pepper sauce',p:'3.50',tags:['hot']},
+   {ar:'فطور الياسمين',img:'img/bfast.jpg',en:'Yasmine breakfast',dar:'تشكيلة لشخصين: فول، حمص، بيض، جبنة، زيتون، وشاي',den:'For two: foul, hummus, eggs, cheese, olives and tea',p:'9.00',tags:['new']}]},
   {id:'sw',e:'🥪',ar:'سندويشات',en:'Sandwiches',items:[
-   {ar:'سندويشة زعتر وجبنة',en:'Zaatar & cheese',dar:'بخبز الصاج',den:'In saj bread',p:'1.75',tags:['veg']},
-   {ar:'سندويشة حلومي',en:'Halloumi sandwich',dar:'حلومي مشوي مع بندورة ونعنع',den:'Grilled halloumi, tomato and mint',p:'3.25'},
-   {ar:'شاورما دجاج',en:'Chicken shawarma',dar:'مع ثومية ومخلل',den:'With garlic sauce and pickles',p:'2.75',tags:['best'],out:true}]},
+   {ar:'كرواسون جبنة',img:'img/croissant.jpg',en:'Cheese croissant',dar:'كرواسون بالزبدة مع جبنة',den:'Butter croissant with cheese',p:'1.75'},
+   {ar:'سندويشة حلومي',img:'img/halloumi.jpg',en:'Halloumi sandwich',dar:'حلومي مشوي مع بندورة ونعنع',den:'Grilled halloumi, tomato and mint',p:'3.25'},
+   {ar:'شاورما دجاج',img:'img/shawarma.jpg',en:'Chicken shawarma',dar:'مع ثومية ومخلل',den:'With garlic sauce and pickles',p:'2.75',tags:['best'],out:true}]},
   {id:'hot',e:'☕',ar:'مشروبات ساخنة',en:'Hot drinks',items:[
-   {ar:'قهوة عربية',en:'Arabic coffee',dar:'بالهيل',den:'With cardamom',p:'1.50'},
-   {ar:'إسبريسو',en:'Espresso',p:'1.75'},
-   {ar:'كابتشينو',en:'Cappuccino',p:'2.75'},
-   {ar:'لاتيه بالياسمين',en:'Jasmine latte',dar:'لاتيه بنكهة الياسمين والفانيلا',den:'Latte with jasmine and vanilla',p:'3.25',tags:['new']},
-   {ar:'شاي بالنعنع',en:'Mint tea',p:'1.25'}]},
+   {ar:'قهوة عربية',img:'img/qahwa.jpg',en:'Arabic coffee',dar:'بالهيل',den:'With cardamom',p:'1.50'},
+   {ar:'إسبريسو',img:'img/espresso.jpg',en:'Espresso',p:'1.75'},
+   {ar:'كابتشينو',img:'img/cappu.jpg',en:'Cappuccino',p:'2.75'},
+   {ar:'لاتيه بالياسمين',img:'img/latte.jpg',en:'Jasmine latte',dar:'لاتيه بنكهة الياسمين والفانيلا',den:'Latte with jasmine and vanilla',p:'3.25',tags:['new']},
+   {ar:'شاي بالنعنع',img:'img/mint.jpg',en:'Mint tea',p:'1.25'}]},
   {id:'cold',e:'🧊',ar:'مشروبات باردة',en:'Cold drinks',items:[
-   {ar:'ليمون ونعنع',en:'Lemon mint',p:'2.50',tags:['best']},
-   {ar:'آيس لاتيه',en:'Iced latte',p:'3.00'},
-   {ar:'عصير برتقال طازة',en:'Fresh orange juice',p:'2.75'}]},
+   {ar:'ليمون ونعنع',img:'img/lemon.jpg',en:'Lemon mint',p:'2.50',tags:['best']},
+   {ar:'آيس لاتيه',img:'img/iced.jpg',en:'Iced latte',p:'3.00'},
+   {ar:'عصير برتقال طازة',img:'img/orange.jpg',en:'Fresh orange juice',p:'2.75'}]},
   {id:'ds',e:'🍰',ar:'حلويات',en:'Desserts',items:[
-   {ar:'كنافة نابلسية',en:'Nabulsi knafeh',dar:'سخنة بالجبنة والقطر',den:'Warm, with cheese and syrup',p:'3.50',tags:['best']},
-   {ar:'أم علي',en:'Om Ali',p:'3.00'},
-   {ar:'تشيز كيك توت',en:'Berry cheesecake',p:'3.75'}]}]};
+   {ar:'كنافة نابلسية',img:'img/knafeh.jpg',en:'Nabulsi knafeh',dar:'سخنة بالجبنة والقطر',den:'Warm, with cheese and syrup',p:'3.50',tags:['best']},
+   {ar:'أم علي',img:'img/omali.jpg',en:'Om Ali',p:'3.00'},
+   {ar:'تشيز كيك توت',img:'img/cheese.jpg',en:'Berry cheesecake',p:'3.75'}]}]};
 </script>
-<script src="../../assets/menu.js?v=1"></script>
+<script src="../../assets/menu.js?v=2"></script>
 </body></html>
