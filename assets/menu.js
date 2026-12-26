@@ -37,7 +37,7 @@ function draw(){R.lang=L;R.dir=L==='ar'?'rtl':'ltr';document.title=tx(M.name)+' 
    <div class="tx"><div class="nm"><b>${esc(tx(it))}</b>${LY==='paper'?'<i class="dots"></i>':''}${price(it.p)}</div>${(it.dar||it.den)?`<p>${esc(L==='ar'?it.dar||it.den:it.den||it.dar)}</p>`:''}
    ${(it.tags||[]).length||it.out?`<div class="tgs">${it.out?`<span class="so">${T('خلصان اليوم','Sold out today')}</span>`:''}${(it.tags||[]).map(g=>TG[g]?`<span class="t-${g}">${T(...TG[g])}</span>`:'').join('')}</div>`:''}</div>
   </article>`).join('')}</div></section>`).join('')}<p class="none" id="none" hidden>${T('ما في صنف بهاد الاسم','No items found')}</p></main>
- <footer><a href="https://kart-zm.com/" target="_blank" rel="noopener">${T('منيو إلكتروني من','Digital menu by')} <b>Kart · كرت</b></a></footer>`;
+ <footer><a href="https://kart-zm.com/menu/" target="_blank" rel="noopener">${T('منيو إلكتروني من','Digital menu by')} <b>Kart · كرت</b></a></footer>`;
  document.getElementById('lng').onclick=()=>{L=L==='ar'?'en':'ar';localStorage.setItem('kart-menu-lang',L);draw()};
  const q=document.getElementById('q');q.oninput=()=>{const v=q.value.trim().toLowerCase();let n=0;
   document.querySelectorAll('.it').forEach(a=>{const ok=!v||a.dataset.s.includes(v);a.hidden=!ok;if(ok)n++});

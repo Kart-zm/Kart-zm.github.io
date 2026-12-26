@@ -560,3 +560,9 @@
 
 ## تصميمين أعراس جداد (31 ثانية)
 - aq-garden Garden Gate (وسيم & رزان)، aq-fireworks Golden Fireworks (معاذ & سدين).
+
+## منيو QR للمطاعم (ديسمبر 2026)
+- صفحة القسم: `menu/index.html` (اشتراك شهري 7، سنوي 59، أول أسبوعين ببلاش). بانر بالرئيسية فوق بانر Business Card.
+- المنيو نفسه: `assets/menu.js` + `assets/menu.css`. كل مطعم صفحته `m/<اسم>/index.html` فيها `window.MENU` (layout: classic/grid/paper/bold/hero/slide، theme: gold/cream/olive/rose/orange/white/paper). مثال: `m/demo/` (بيقبل ?l=&t= للعرض).
+- صور الأصناف التجريبية من Pexels (رخصة مجانية). للمطعم الحقيقي بنحط صوره هو بـ `m/<اسم>/img/`.
+- صورة الـ QR للطباعة: `menu/qr/` (مقفولة برابط التجهيز، ومربوطة من الاستوديو).
