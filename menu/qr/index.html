@@ -26,10 +26,14 @@ p.n{color:#a99d88;margin:6px 0 0;font-size:13.5px}
  <label>رابط المنيو<input id="u" dir="ltr" value="https://kart-zm.com/m/demo/"></label>
  <label>اسم المطعم بالعربي<input id="na" value="مقهى الياسمين"></label>
  <label>اسم المطعم بالإنجليزي<input id="ne" dir="ltr" value="Yasmine Café"></label>
- <label>الستايل<select id="th"><option value="gold">أسود وذهبي</option><option value="cream">كريمي</option><option value="olive">زيتي</option><option value="rose">وردي</option></select></label>
+ <label>الستايل<select id="th"><option value="gold">أسود وذهبي</option><option value="cream">كريمي</option><option value="olive">زيتي</option><option value="rose">وردي</option><option value="emerald">كريمي زيتي</option><option value="paper">ورق مطبوع</option><option value="white">أبيض</option><option value="orange">برتقالي</option></select></label>
  <label>اللوجو <small>(اختياري)</small><input id="lg" type="file" accept="image/*"></label>
  <button class="b" id="dl" type="button">⬇️ نزّل صورة الـ QR</button>
  <p class="n">نصيحة: جرّب تمسح الـ QR من الشاشة بتلفونك قبل ما تبعته.</p>
+ <h2 style="margin:18px 0 0;font-size:17px;color:#e8c46a">🪑 QR لكل طاولة <small style="color:#a99d88;font-weight:400">(بيطلع فوق المنيو رقم الطاولة)</small></h2>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>من طاولة<input id="t1" type="number" min="1" value="1" inputmode="numeric"></label><label>لحد طاولة<input id="t2" type="number" min="1" value="10" inputmode="numeric"></label></div>
+ <button class="b" id="tp" type="button">🖨️ جهّز QR الطاولات للطباعة</button>
+ <p class="n">بتفتح صفحة فيها كل الطاولات، كل ورقة A4 فيها 4، وبتطبعها أو بتحفظها PDF.</p>
 </div>
 <div class="box"><canvas id="cv" width="1200" height="1600"></canvas></div>
 </main>
@@ -37,9 +41,10 @@ p.n{color:#a99d88;margin:6px 0 0;font-size:13.5px}
 <script>
 (()=>{const $=id=>document.getElementById(id),cv=$('cv'),x=cv.getContext('2d');let logo=null;
 const TH={gold:['#0e0c0a','#1d1710','#e2ad3e','#fbe7a6','#f3ead8','#a99d88'],cream:['#f7f1e7','#efe4d2','#a8742a','#c99a45','#2e2419','#8a7a66'],
- olive:['#10140f','#1b2318','#a9c46a','#d6e8a8','#eef0e6','#9aa58f'],rose:['#fbf4f2','#f3e1dc','#c0646a','#e3989c','#3a2522','#9a7d78']};
+ olive:['#10140f','#1b2318','#a9c46a','#d6e8a8','#eef0e6','#9aa58f'],rose:['#fbf4f2','#f3e1dc','#c0646a','#e3989c','#3a2522','#9a7d78'],
+ emerald:['#f3ecdc','#e9dfc6','#a07a2c','#1f4a33','#1e2a20','#6b6a55'],paper:['#f3ead7','#eadcc0','#8a2e1c','#5a1e10','#3b2a17','#7a6446'],white:['#ffffff','#f3f3f0','#1b1b1b','#1b1b1b','#1b1b1b','#77776f'],orange:['#fff7ef','#ffe9d6','#ff6a1a','#e2550a','#2a1a0c','#8a6d55']};
 function rr(X,Y,W,H,R){x.beginPath();x.roundRect(X,Y,W,H,R)}
-async function draw(){await document.fonts.ready;const [bg,bg2,ac,ac2,ink,soft]=TH[$('th').value],W=1200,H=1600;
+async function draw(tb){await document.fonts.ready;tb=tb||'';const [bg,bg2,ac,ac2,ink,soft]=TH[$('th').value],W=1200,H=1600;
  const g=x.createRadialGradient(W/2,0,100,W/2,H/2,1200);g.addColorStop(0,bg2);g.addColorStop(1,bg);x.fillStyle=g;x.fillRect(0,0,W,H);
  x.strokeStyle=ac+'88';x.lineWidth=4;rr(40,40,W-80,H-80,48);x.stroke();x.strokeStyle=ac+'44';x.lineWidth=2;rr(58,58,W-116,H-116,38);x.stroke();
  x.textAlign='center';x.textBaseline='middle';let y=160;
@@ -48,7 +53,7 @@ async function draw(){await document.fonts.ready;const [bg,bg2,ac,ac2,ink,soft]=
  x.fillStyle=ac2;x.font='700 84px "Aref Ruqaa"';x.fillText($('na').value,W/2,y+30);
  x.fillStyle=soft;x.font='500 44px Tajawal';x.fillText($('ne').value,W/2,y+115);y+=190;
  // QR
- qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];const Q=qrcode(0,'M');Q.addData($('u').value.trim()||'https://kart-zm.com/','Byte');Q.make();
+ qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];const Q=qrcode(0,'M');const base=$('u').value.trim()||'https://kart-zm.com/';Q.addData(tb?base+(base.includes('?')?'&':'?')+'tb='+encodeURIComponent(tb):base,'Byte');Q.make();
  const N=Q.getModuleCount(),S=Math.min(700,H-y-330),cell=Math.floor(S/(N+8)),qs=cell*(N+8),qx=(W-qs)/2,qy=y;
  x.fillStyle='#fff';rr(qx,qy,qs,qs,36);x.fill();x.fillStyle='#111';
  for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(Q.isDark(r,c))x.fillRect(qx+(c+4)*cell,qy+(r+4)*cell,cell+.5,cell+.5);
@@ -56,11 +61,16 @@ async function draw(){await document.fonts.ready;const [bg,bg2,ac,ac2,ink,soft]=
  x.strokeStyle=ac;x.lineWidth=8;x.lineCap='round';const m=26,L=70;[[qx-m,qy-m,1,1],[qx+qs+m,qy-m,-1,1],[qx-m,qy+qs+m,1,-1],[qx+qs+m,qy+qs+m,-1,-1]].forEach(([a,b,dx,dy])=>{x.beginPath();x.moveTo(a,b+dy*L);x.lineTo(a,b);x.lineTo(a+dx*L,b);x.stroke()});
  y=qy+qs+110;x.fillStyle=ink;x.font='800 64px Tajawal';x.fillText('امسح الكود وشوف المنيو 📱',W/2,y);
  x.fillStyle=soft;x.font='500 44px Tajawal';x.fillText('Scan for the menu',W/2,y+76);
- x.fillStyle=soft+'cc';x.font='500 28px Tajawal';x.fillText('Kart · kart-zm.com',W/2,H-100)}
+ x.fillStyle=soft+'cc';x.font='500 28px Tajawal';x.fillText('Kart · kart-zm.com',W/2,H-100);
+ if(tb){x.save();x.direction='rtl';x.font='800 44px Tajawal';const t='طاولة '+tb,w=x.measureText(t).width+80;x.fillStyle=ac;rr(W/2-w/2,70,w,68,34);x.fill();x.fillStyle=bg;x.fillText(t,W/2,106);x.restore()}}
 {const Q=new URLSearchParams(location.search);['u','na','ne'].forEach(k=>{if(Q.get(k))$(k).value=Q.get(k)});if(TH[Q.get('th')])$('th').value=Q.get('th')}
 ['u','na','ne','th'].forEach(k=>$(k).oninput=draw);$('th').onchange=draw;
 $('lg').onchange=()=>{const f=$('lg').files[0];if(!f)return;const i=new Image();i.onload=()=>{logo=i;draw()};i.src=URL.createObjectURL(f)};
-$('dl').onclick=()=>{cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='QR-'+($('ne').value||'menu').replace(/[^\w-]+/g,'-')+'.png';a.click()},'image/png')};
+$('tp').onclick=async()=>{const a=Math.max(1,+$('t1').value||1),b=Math.min(a+199,Math.max(a,+$('t2').value||a));const w=window.open('','_blank');if(!w){alert('اسمح بفتح النوافذ وجرّب كمان مرة');return}
+ w.document.write('<p style="font:16px sans-serif;text-align:center;margin-top:40vh">بجهّز QR الطاولات…</p>');const L=[];
+ for(let n=a;n<=b;n++){await draw(String(n));L.push(cv.toDataURL('image/jpeg',.9))}await draw();
+ w.document.open();w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>QR الطاولات · '+($('ne').value||$('na').value).replace(/</g,'')+'</title><style>@page{size:A4;margin:8mm}body{margin:0;font:14px sans-serif}.g{display:grid;grid-template-columns:1fr 1fr;gap:6mm}img{width:100%;display:block;break-inside:avoid}.bar{position:sticky;top:0;background:#fff;padding:10px;text-align:center}.bar button{font-size:16px;padding:10px 24px}@media print{.bar{display:none}}</style></head><body><div class="bar"><button onclick="print()">🖨️ اطبع / احفظ PDF</button></div><div class="g">'+L.map(u=>'<img src="'+u+'">').join('')+'</div></body></html>');w.document.close()};
+$('dl').onclick=async()=>{await draw();cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='QR-'+($('ne').value||'menu').replace(/[^\w-]+/g,'-')+'.png';a.click()},'image/png')};
 draw()})();
 </script>
 </body></html>

@@ -50,6 +50,7 @@ details.en{margin-top:8px}details.en summary{cursor:pointer;color:#a99d88;font-s
 .tg button{border:1px solid #3a3124;background:#0e0c0a;color:#a99d88;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;cursor:pointer}
 .tg button.on{background:#e2ad3e;border-color:#e2ad3e;color:#1a1206}.tg button.out.on{background:#c0392b;border-color:#c0392b;color:#fff}
 .itb{display:flex;gap:6px;justify-content:flex-end;margin-top:8px;grid-column:1/-1}
+.ofc{border-color:#e2ad3e88;background:#1a150c}.ofl{font-size:13px;font-weight:800;color:#e8c46a;margin-bottom:8px}.tg[hidden]{display:none}
 .add{display:block;width:100%;margin-top:10px;padding:10px;border-radius:12px;border:1.5px dashed #4a3d2a;background:none;color:#e8c46a;font-weight:800;cursor:pointer}
 .save{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;gap:10px;justify-content:center;padding:10px max(3vw,14px) calc(10px + env(safe-area-inset-bottom));background:#0e0c0aee;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid #2b241b}
 .save button{min-height:50px;border-radius:14px;border:0;padding:0 22px;font-weight:800;font-size:16px;cursor:pointer}
@@ -101,6 +102,8 @@ details.en{margin-top:8px}details.en summary{cursor:pointer;color:#a99d88;font-s
   <p class="hint">كل قسم (مقبلات، رئيسي، مشروبات…) وتحته أصنافه. الأسعار بالدينار، والإنجليزي اختياري.</p>
   <div id="cats"></div>
   <button class="add" id="addc" type="button">➕ زيد قسم</button>
+  <button class="add" id="addo" type="button">🎁 زيد قسم عروض</button>
+  <label style="margin-top:12px;display:flex;align-items:center;gap:8px;font-weight:500"><input type="checkbox" id="trend" style="width:auto;margin:0"> اعرض قسم "الأكثر طلباً" أول المنيو <small>(من الأصناف المعلّم عليها)</small></label>
  </div>
 </div>
 <div class="pvw" id="pvw"><button class="sb pvx" id="pvc" type="button">✕ سكّر المعاينة</button><div class="phone"><iframe id="pv" src="../../m/?preview" title="معاينة"></iframe></div></div>
@@ -145,19 +148,19 @@ async function pick(file,max){const b=await kartShrink(file,max,.82);const k=uid
 document.querySelectorAll('[data-img]').forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;M[inp.dataset.img]=await pick(f,inp.dataset.img==='cover'?1400:600);inp.value='';sync();changed()});
 function pkSet(el,v){el.classList.toggle('has',!!v);el.querySelector('span').style.backgroundImage=v?`url("${src(v)}")`:''}
 // ===== الأقسام والأصناف =====
-function cats(){$('cats').innerHTML=M.cats.map((c,ci)=>`<div class="cat" data-c="${ci}">
- <div class="ch"><input class="em" data-k="e" value="${esc(c.e)}" maxlength="4" aria-label="إيموجي"><input class="nm" data-k="ar" value="${esc(c.ar)}" placeholder="اسم القسم (مثلاً: مقبلات)">
+function cats(){$('cats').innerHTML=M.cats.map((c,ci)=>`<div class="cat${c.kind==='offers'?' ofc':''}" data-c="${ci}">${c.kind==='offers'?'<div class="ofl">🎁 قسم عروض: بيطلع أول المنيو ببطاقات مميزة</div>':''}
+ <div class="ch"><input class="em" data-k="e" value="${esc(c.e)}" maxlength="4" aria-label="إيموجي"><input class="nm" data-k="ar" value="${esc(c.ar)}" placeholder="${c.kind==='offers'?'العروض':'اسم القسم (مثلاً: مقبلات)'}">
   <button class="ib" data-a="cu" type="button" title="لفوق">↑</button><button class="ib" data-a="cd" type="button" title="لتحت">↓</button><button class="ib del" data-a="cx" type="button" title="احذف القسم">🗑</button></div>
  <details class="en"><summary>🌐 اسم القسم بالإنجليزي</summary><input data-k="en" dir="ltr" value="${esc(c.en)}" placeholder="Starters"></details>
  ${c.items.map((it,ii)=>`<div class="it" data-i="${ii}">
   <label class="pk${it.img?' has':''}"><span style="${it.img?`background-image:url('${esc(src(it.img))}')`:''}">📷</span><input type="file" accept="image/*" hidden data-a="img"></label>
-  <div><div class="ir"><input data-k="ar" value="${esc(it.ar)}" placeholder="اسم الصنف"><input class="p" data-k="p" value="${esc(it.p)}" inputmode="decimal" placeholder="السعر"></div>
-   <textarea data-k="dar" placeholder="وصف قصير (اختياري)">${esc(it.dar)}</textarea>
+  <div><div class="ir"><input data-k="ar" value="${esc(it.ar)}" placeholder="${c.kind==='offers'?'اسم العرض (مثلاً: عرض الغداء)':'اسم الصنف'}"><input class="p" data-k="p" value="${esc(it.p)}" inputmode="decimal" placeholder="السعر"></div>
+   <textarea data-k="dar" placeholder="${c.kind==='offers'?'شو فيه (مثلاً: ساندويش + سلطة + مشروب)':'وصف قصير (اختياري)'}">${esc(it.dar)}</textarea>
    <details class="en"><summary>🌐 بالإنجليزي</summary><input data-k="en" dir="ltr" value="${esc(it.en)}" placeholder="Item name"><textarea data-k="den" dir="ltr" placeholder="Description">${esc(it.den)}</textarea></details>
-   <div class="tg">${TAGS.map(([k,n])=>`<button type="button" data-tag="${k}" class="${(it.tags||[]).includes(k)?'on':''}">${n}</button>`).join('')}<button type="button" data-tag="out" class="out${it.out?' on':''}">⛔ خلصان اليوم</button></div></div>
+   <div class="tg"${c.kind==='offers'?' hidden':''}>${TAGS.map(([k,n])=>`<button type="button" data-tag="${k}" class="${(it.tags||[]).includes(k)?'on':''}">${n}</button>`).join('')}<button type="button" data-tag="out" class="out${it.out?' on':''}">⛔ خلصان اليوم</button></div></div>
   <div class="itb">${it.img?'<button class="ib" data-a="ix" type="button" title="شيل الصورة">🖼✕</button>':''}<button class="ib" data-a="iu" type="button" title="لفوق">↑</button><button class="ib" data-a="id" type="button" title="لتحت">↓</button><button class="ib" data-a="ic" type="button" title="نسخة">⧉</button><button class="ib del" data-a="iX" type="button" title="احذف">🗑</button></div>
  </div>`).join('')}
- <button class="add" data-a="ai" type="button">➕ زيد صنف</button></div>`).join('')}
+ <button class="add" data-a="ai" type="button">➕ ${c.kind==='offers'?'زيد عرض':'زيد صنف'}</button></div>`).join('')}
 const where=el=>{const c=el.closest('.cat'),i=el.closest('.it');return [c?+c.dataset.c:-1,i?+i.dataset.i:-1]};
 const mv=(a,i,d)=>{const j=i+d;if(j<0||j>=a.length)return 0;[a[i],a[j]]=[a[j],a[i]];return 1};
 $('cats').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const [ci,ii]=where(e.target);const o=ii>=0?M.cats[ci].items[ii]:M.cats[ci];o[k]=e.target.value;changed()});
@@ -173,9 +176,11 @@ $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   case 'ix':C.items[ii].img='';r=1;break}
  if(r){cats();changed();if(b.dataset.a==='ai'){const l=$('cats').querySelectorAll(`.cat[data-c="${ci}"] .it`);const n=l[l.length-1];n&&n.querySelector('input[data-k="ar"]').focus()}}});
 $('cats').addEventListener('change',async e=>{if(e.target.dataset.a!=='img')return;const f=e.target.files[0];if(!f)return;const [ci,ii]=where(e.target);M.cats[ci].items[ii].img=await pick(f,700);cats();changed()});
+$('addo').onclick=()=>{if(M.cats.some(c=>c.kind==='offers')){msg('في قسم عروض، زيد العروض جوّاه');return}M.cats.unshift({id:uid(),kind:'offers',e:'🎁',ar:'العروض',en:'Offers',items:[newItem()]});cats();changed();$('cats').querySelector('.cat').scrollIntoView({behavior:'smooth',block:'center'})};
+$('trend').onchange=()=>{M.trend=$('trend').checked;changed()};
 $('addc').onclick=()=>{M.cats.push({id:uid(),e:'🍽️',ar:'',en:'',items:[newItem()]});cats();changed();const l=$('cats').querySelectorAll('.cat');l[l.length-1].querySelector('.nm').focus()};
 // ===== تعبئة الشاشة =====
-function sync(){FLD.forEach(k=>{const [a,b]=k.split('_');$(k).value=b?(M[a]||{})[b]||'':M[k]||''});$('lang').value=M.lang||'ar';$('exp').value=M.exp||'';expNote();
+function sync(){FLD.forEach(k=>{const [a,b]=k.split('_');$(k).value=b?(M[a]||{})[b]||'':M[k]||''});$('lang').value=M.lang||'ar';$('trend').checked=M.trend!==false;$('exp').value=M.exp||'';expNote();
  document.querySelectorAll('#lys button').forEach(b=>b.classList.toggle('on',b.dataset.l===M.layout));document.querySelectorAll('#ths button').forEach(b=>b.classList.toggle('on',b.dataset.t===M.theme));
  pkSet($('pk_logo'),M.logo);pkSet($('pk_cover'),M.cover);$('imx').innerHTML=(M.logo||M.cover)?'<a href="#" id="imr" style="color:#e0675a">شيل اللوجو والغلاف</a>':'';const r=$('imr');if(r)r.onclick=ev=>{ev.preventDefault();M.logo='';M.cover='';sync();changed()}}
 function load(m,e){M=Object.assign(blank(),m||{});['name','tag','hours'].forEach(k=>M[k]=Object.assign({ar:'',en:''},M[k]||{}));if(!M.cats||!M.cats.length)M.cats=blank().cats;
