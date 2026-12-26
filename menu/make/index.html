@@ -111,7 +111,7 @@ details.en{margin-top:8px}details.en summary{cursor:pointer;color:#a99d88;font-s
 <script>
 (()=>{const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LY=[['classic','فخم كلاسيكي',1],['grid','مربعات صور',2],['paper','ورق مطبوع',3],['bold','عصري ملوّن',4],['hero','صور عريضة',5],['slide','سلايدات',6]];
-const TH=[['gold','#0e0c0a','#e2ad3e'],['cream','#f7f1e7','#a8742a'],['paper','#f3ead7','#8a2e1c'],['orange','#fff7ef','#ff6a1a'],['olive','#10140f','#a9c46a'],['white','#f6f6f4','#1b1b1b'],['rose','#fbf4f2','#c0646a']];
+const TH=[['gold','#0e0c0a','#e2ad3e'],['cream','#f7f1e7','#a8742a'],['paper','#f3ead7','#8a2e1c'],['orange','#fff7ef','#ff6a1a'],['olive','#10140f','#a9c46a'],['white','#f6f6f4','#1b1b1b'],['rose','#fbf4f2','#c0646a'],['emerald','#f3ecdc','#1f4a33']];
 const TAGS=[['best','الأكثر طلباً'],['new','جديد'],['hot','حار'],['veg','نباتي']];
 const DRAFT='kart-menu-draft',SITE='https://kart-zm.com';
 const blank=()=>({name:{ar:'',en:''},tag:{ar:'',en:''},hours:{ar:'',en:''},phone:'',wa:'',map:'',ig:'',logo:'',cover:'',layout:'classic',theme:'gold',lang:'ar',cats:[{id:uid(),e:'🍽️',ar:'',en:'',items:[newItem()]}]});
@@ -214,7 +214,7 @@ async function imp(slug){const base='../../m/drafts/'+slug+'/';msg('بفتح ا�
  const m=await (await fetch(base+'menu.json',{cache:'no-store'})).json();
  const toLoc=async v=>{if(!v||/^(https?:|data:|loc:)/.test(v)||!/\.(jpe?g|png|webp)$/i.test(v))return v;const b=await (await fetch(base+v)).blob();
   const d=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});const k=uid();LOC[k]=d;return 'loc:'+k};
- m.logo=await toLoc(m.logo);m.cover=await toLoc(m.cover);for(const c of m.cats||[])for(const i of c.items||[])i.img=await toLoc(i.img);
+ if(m.expDays){const t=new Date();t.setDate(t.getDate()+(+m.expDays));m.exp=ymd(t);delete m.expDays}m.logo=await toLoc(m.logo);m.cover=await toLoc(m.cover);for(const c of m.cats||[])for(const i of c.items||[])i.img=await toLoc(i.img);
  load(m,'');dirty=1;history.replaceState(null,'',location.pathname);msg('المنيو جاهز 👌 راجعه واكبس احفظ',1)}
 (async()=>{const ip=(location.hash.match(/imp=([a-z0-9-]+)/i)||[])[1];if(ip){try{await imp(ip)}catch(e){msg('⚠️ ما قدرت أفتح المنيو الجاهز',1);load(null,'')}return}
 const h=(location.hash.match(/e=([a-z0-9]+)/i)||[])[1];let d=null;try{d=JSON.parse(localStorage.getItem(DRAFT)||'null')}catch(_){}
