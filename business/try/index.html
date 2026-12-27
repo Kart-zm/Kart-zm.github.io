@@ -53,6 +53,7 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;background:#000;-
 @media(max-width:900px){.bar{display:block}}
 .price{display:inline-block;margin-top:10px;border:1.5px solid #e2ad3e;border-radius:999px;padding:3px 16px;color:#fbe7a6;font-weight:700}
 </style>
+<script src="/assets/i18n.js?v=1"></script>
 </head>
 <body>
 <nav><a class="logo" href="/"><img src="/brand/logo.png" alt="كرت">كرت</a><a class="back" href="../">← كل الستايلات</a></nav>
@@ -96,7 +97,7 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;background:#000;-
 let D={s:KBC.KEYS[KBC.KEYS.length-1]},logo=null;
 try{Object.assign(D,JSON.parse(localStorage.getItem(SK)||'{}'))}catch(e){}
 const q=+new URLSearchParams(location.search).get('s');if(KBC.T[q])D.s=q;
-const EX={n:'اسمك هون',t:'شغلك أو شركتك',p:'0790000000',e:'name@example.com'};
+const KEN=localStorage.getItem('kart-lang')==='en';const EX={n:KEN?'Your Name':'اسمك هون',t:KEN?'Your job or company':'شغلك أو شركتك',p:'0790000000',e:'name@example.com'};
 $('st').innerHTML=KBC.KEYS.map(k=>`<button type="button" data-s="${k}"><img src="../../assets/bc/s${k}.jpg?v=${KBC.V}" alt="" loading="lazy"><small>${KBC.NAMES[k]}</small></button>`).join('');
 const pick=k=>{D.s=k;[...$('st').children].forEach(b=>b.classList.toggle('on',+b.dataset.s===k));$('rn').textContent=KBC.nRows(KBC.T[k]);save();draw()};
 $('st').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.s)};
@@ -107,9 +108,9 @@ $('lgx').onclick=()=>{logo=null;$('lgf').value='';$('lgp').classList.remove('on'
 // علامة "معاينة" على كل الكرت
 function mark(cv){const x=cv.getContext('2d'),W=cv.width,H=cv.height,s=Math.round(Math.max(W,H)*.038);x.save();
  x.translate(W/2,H/2);x.rotate(-.42);x.font='800 '+s+'px Tajawal';x.textAlign='center';x.textBaseline='middle';
- const t='معاينة · KART',tw=x.measureText(t).width+s*3,R=Math.hypot(W,H);
+ const t=KEN?'PREVIEW · KART':'معاينة · KART',tw=x.measureText(t).width+s*3,R=Math.hypot(W,H);
  for(let y=-R,r=0;y<R;y+=s*5.2,r++)for(let xx=-R+(r%2)*tw/2;xx<R;xx+=tw){x.lineWidth=s*.1;x.strokeStyle='rgba(0,0,0,.16)';x.strokeText(t,xx,y);x.fillStyle='rgba(255,255,255,.26)';x.fillText(t,xx,y)}
- x.rotate(.42);x.translate(0,-H/2+s*2.4);const b=s*1.5;x.font='800 '+b+'px Tajawal';const bt='معاينة',bw=x.measureText(bt).width+b*1.4;
+ x.rotate(.42);x.translate(0,-H/2+s*2.4);const b=s*1.5;x.font='800 '+b+'px Tajawal';const bt=KEN?'PREVIEW':'معاينة',bw=x.measureText(bt).width+b*1.4;
  x.fillStyle='rgba(12,11,9,.62)';x.beginPath();x.roundRect(-bw/2,-b*.85,bw,b*1.7,b*.85);x.fill();x.strokeStyle='rgba(232,196,106,.9)';x.lineWidth=b*.07;x.stroke();
  x.fillStyle='#f3dfa6';x.fillText(bt,0,b*.05);x.restore()}
 let dn=0;async function draw(){const n=++dn,d={s:D.s};F.forEach(f=>{d[f]=D[f]||''});if(!d.n&&!d.t&&!d.p&&!d.e)Object.assign(d,EX);
