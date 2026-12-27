@@ -113,8 +113,8 @@ details.en{margin-top:8px}details.en summary{cursor:pointer;color:#a99d88;font-s
 <script src="../../assets/api.js?v=0e91be07"></script>
 <script>
 (()=>{const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LY=[['classic','فخم كلاسيكي',1],['grid','مربعات صور',2],['paper','ورق مطبوع',3],['bold','عصري ملوّن',4],['hero','صور عريضة',5],['slide','سلايدات',6]];
-const TH=[['gold','#0e0c0a','#e2ad3e'],['cream','#f7f1e7','#a8742a'],['paper','#f3ead7','#8a2e1c'],['orange','#fff7ef','#ff6a1a'],['olive','#10140f','#a9c46a'],['white','#f6f6f4','#1b1b1b'],['rose','#fbf4f2','#c0646a'],['emerald','#f3ecdc','#1f4a33']];
+const LY=[['classic','فخم كلاسيكي',1],['grid','مربعات صور',2],['paper','ورق مطبوع',3],['bold','عصري ملوّن',4],['hero','صور عريضة',5],['slide','سلايدات',6],['elegant','فاخر هادي',7],['magazine','مجلة',8],['neon','سهرة نيون',9],['compact','قائمة مختصرة',10],['polaroid','بولارويد',11],['bento','بينتو',12]];
+const TH=[['gold','#0e0c0a','#e2ad3e'],['cream','#f7f1e7','#a8742a'],['paper','#f3ead7','#8a2e1c'],['orange','#fff7ef','#ff6a1a'],['olive','#10140f','#a9c46a'],['white','#f6f6f4','#1b1b1b'],['rose','#fbf4f2','#c0646a'],['emerald','#f3ecdc','#1f4a33'],['navy','#0f1a2e','#d4af6a'],['neon','#0a0a14','#ff3d8b'],['coffee','#f4ede4','#6b3e26']];
 const TAGS=[['best','الأكثر طلباً'],['new','جديد'],['hot','حار'],['veg','نباتي']];
 const DRAFT='kart-menu-draft',SITE='https://kart-zm.com';
 const blank=()=>({name:{ar:'',en:''},tag:{ar:'',en:''},hours:{ar:'',en:''},phone:'',wa:'',map:'',ig:'',logo:'',cover:'',layout:'classic',theme:'gold',lang:'ar',cats:[{id:uid(),e:'🍽️',ar:'',en:'',items:[newItem()]}]});
@@ -141,7 +141,7 @@ $('exp').onchange=()=>{M.exp=$('exp').value||'';expNote();changed()};
 $('expq').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d;if(!d)M.exp='';else{const t=new Date();t.setDate(t.getDate()+d);M.exp=ymd(t)}$('exp').value=M.exp;expNote();changed()};
 $('lys').innerHTML=LY.map(([k,n,i])=>`<button type="button" data-l="${k}"><img src="../../assets/menu/d${i}.jpg?v=1" alt="">${n}</button>`).join('');
 $('ths').innerHTML=TH.map(([k,a,b])=>`<button type="button" data-t="${k}" title="${k}" style="background:linear-gradient(135deg,${a} 50%,${b} 50%)"></button>`).join('');
-$('lys').onclick=e=>{const b=e.target.closest('button');if(!b)return;M.layout=b.dataset.l;const d={classic:'gold',grid:'cream',paper:'paper',bold:'orange',hero:'olive',slide:'white'}[M.layout];if(d)M.theme=d;sync();changed()};
+$('lys').onclick=e=>{const b=e.target.closest('button');if(!b)return;M.layout=b.dataset.l;const d={classic:'gold',grid:'cream',paper:'paper',bold:'orange',hero:'olive',slide:'white',elegant:'navy',magazine:'cream',neon:'neon',compact:'white',polaroid:'rose',bento:'coffee'}[M.layout];if(d)M.theme=d;sync();changed()};
 $('ths').onclick=e=>{const b=e.target.closest('button');if(!b)return;M.theme=b.dataset.t;sync();changed()};
 // ===== صور =====
 async function pick(file,max){const b=await kartShrink(file,max,.82);const k=uid();LOC[k]='data:image/jpeg;base64,'+b;return 'loc:'+k}
