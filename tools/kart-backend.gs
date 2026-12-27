@@ -33,6 +33,10 @@ function handle_(p) {
       case 'new': admin_(p); return newEvent_();
       case 'upload': admin_(p); event_(p.e); return upload_(p);
       case 'menu': return menuGet_(p);
+      case 'mv': return mview_(p);
+      case 'mstats': return mstats_(p);
+      case 'mkey': admin_(p); return { ok: true, k: event_(p.e).key };
+      case 'mall': admin_(p); return mall_();
       case 'rsvp': return rsvp_(p);
       case 'list': return list_(p);
       case 'album_add': return albumAdd_(p);
@@ -205,4 +209,52 @@ function menuGet_(p) {
     if (m.length < 90000) c.put(k, m, 21600);
   }
   return { ok: true, m: m };
+}
+
+// عدّاد زيارات المنيو: كل فتحة منيو (v)، كل صنف انفتح (i)، وكل طلب انبعت عالواتساب (o)
+const MV_HEAD = ['الوقت', 'المنيو', 'النوع', 'الصنف', 'الطاولة', 'الزائر', 'العدد', 'المجموع'];
+function mview_(p) {
+  const e = String(p.e || '').replace(/[^a-z0-9]/gi, '').slice(0, 20); if (!e) throw new Error('no event');
+  const c = CacheService.getScriptCache();
+  if (!c.get('ev:' + e)) { event_(e); c.put('ev:' + e, '1', 21600); }
+  const t = { v: 'v', i: 'i', o: 'o' }[p.t]; if (!t) throw new Error('bad type');
+  const clip = (x, n) => String(x == null ? '' : x).slice(0, n);
+  sheet_('زيارات المنيو', MV_HEAD).appendRow([new Date(), e, t, clip(p.i, 80), clip(p.tb, 8), clip(p.u, 16), Math.max(0, Math.min(999, Number(p.n) || 0)), Math.max(0, Math.min(99999, Number(p.s) || 0))]);
+  return { ok: true };
+}
+const day_ = d => Utilities.formatDate(new Date(d), 'Asia/Amman', 'yyyy-MM-dd');
+function mrows_() { return sheet_('زيارات المنيو', MV_HEAD).getDataRange().getValues(); }
+// الإحصائيات لمطعم واحد: المطعم بمفتاحه (k) أو صاحب كرت بكلمة السر
+function mstats_(p) {
+  const ev = event_(p.e);
+  if (!(p.pass && p.pass === PASS) && !(p.k && p.k === ev.key)) throw new Error('المفتاح غلط');
+  const rows = mrows_(), days = {}, items = {}, tables = {}, hours = new Array(24).fill(0), all = {};
+  let views = 0, orders = 0, osum = 0, first = 0;
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i]; if (r[1] !== p.e) continue;
+    const d = day_(r[0]), u = String(r[5] || '');
+    if (!first) first = new Date(r[0]).getTime();
+    if (r[2] === 'v') {
+      views++; const D = days[d] || (days[d] = { v: 0, u: {} }); D.v++; if (u) { D.u[u] = 1; all[u] = 1; }
+      hours[Number(Utilities.formatDate(new Date(r[0]), 'Asia/Amman', 'H'))]++;
+      if (r[4]) tables[r[4]] = (tables[r[4]] || 0) + 1;
+    } else if (r[2] === 'i') { const n = String(r[3]); if (n) items[n] = (items[n] || 0) + 1; }
+    else if (r[2] === 'o') { orders++; osum += Number(r[7]) || 0; const D = days[d] || (days[d] = { v: 0, u: {} }); D.o = (D.o || 0) + 1; }
+  }
+  const out = {}; Object.keys(days).forEach(d => out[d] = { v: days[d].v, u: Object.keys(days[d].u).length, o: days[d].o || 0 });
+  const top = Object.keys(items).map(n => [n, items[n]]).sort((a, b) => b[1] - a[1]).slice(0, 15);
+  const tb = Object.keys(tables).map(n => [n, tables[n]]).sort((a, b) => b[1] - a[1]).slice(0, 30);
+  return { ok: true, views: views, people: Object.keys(all).length, orders: orders, osum: Math.round(osum * 100) / 100, first: first, today: day_(new Date()), days: out, top: top, tables: tb, hours: hours };
+}
+// لصاحب كرت: ملخص كل المنيوهات (الكل، آخر 7 أيام، اليوم)
+function mall_() {
+  const rows = mrows_(), out = {}, now = Date.now(), today = day_(now);
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i]; if (r[2] !== 'v') continue;
+    const o = out[r[1]] || (out[r[1]] = { all: 0, week: 0, today: 0 });
+    o.all++; const t = new Date(r[0]).getTime();
+    if (now - t < 7 * 864e5) o.week++;
+    if (day_(t) === today) o.today++;
+  }
+  return { ok: true, m: out };
 }
