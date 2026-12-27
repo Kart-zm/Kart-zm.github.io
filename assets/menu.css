@@ -117,3 +117,59 @@ footer{text-align:center;padding:10px 0 40px;font-size:13px;color:var(--soft)}fo
 .offs .it.of .tx{position:static!important;background:none!important;padding:0!important;color:inherit!important}
 .ly-slide .offs .its,.ly-slide .tops .its{padding-inline:16px}.ly-slide .offs .its{max-width:640px;margin:auto}
 .opr{display:inline-flex;align-items:baseline;gap:4px;border-radius:999px!important;line-height:1.2}
+/* ===== 6 تصاميم إضافية ===== */
+/* 7 · فاخر هادي (مطاعم راقية) */
+.ly-elegant .hd:after{background:linear-gradient(180deg,transparent 40%,var(--bg))}
+.ly-elegant .lo{border-width:1px;outline:1px solid var(--acc);outline-offset:5px}
+.ly-elegant h1{font:700 30px/1.3 "Aref Ruqaa",serif}
+.ly-elegant .cat h2{justify-content:center;flex-direction:column;gap:4px;font:700 26px "Aref Ruqaa",serif;color:var(--acc);margin:34px 0 8px}
+.ly-elegant .cat h2 i{font-size:14px;opacity:.8}.ly-elegant .cat h2:after{content:"◆";font-size:9px;color:var(--acc);letter-spacing:12px}
+.ly-elegant .it{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:18px 6px;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.ly-elegant .its .it:last-child{border-bottom:0}
+.ly-elegant .im{width:88px;height:88px;border-radius:50%;border:1px solid var(--acc)}
+.ly-elegant .nm{flex-direction:column;align-items:center;gap:2px}.ly-elegant .nm b{font-size:18px}
+.ly-elegant .pr{font-size:16px}.ly-elegant .tgs{justify-content:center}.ly-elegant .tx p{max-width:420px;margin-inline:auto}
+.ly-elegant nav a{border-radius:4px;background:none}.ly-elegant nav a.on{background:none;color:var(--acc);border-color:var(--acc)}
+/* 8 · مجلة (صور كبيرة بالتبادل) */
+.ly-magazine .it{padding:0;overflow:hidden;gap:0;min-height:136px;border-radius:18px;align-items:stretch}
+.ly-magazine .cat:not(.tops) .its .it:nth-child(even){flex-direction:row-reverse}
+.ly-magazine .im{width:44%;height:auto;border-radius:0;align-self:stretch;min-height:136px}
+.ly-magazine .tx{padding:14px 14px 12px;display:flex;flex-direction:column;justify-content:center}
+.ly-magazine .nm{flex-direction:column;gap:4px}.ly-magazine .nm b{font:800 18px/1.3 Tajawal}.ly-magazine .pr{font-size:17px}
+.ly-magazine .it.ni{min-height:0;padding:14px}.ly-magazine .it.ni .tx{padding:0}
+.ly-magazine .cat h2{font:900 26px Tajawal;border-bottom:3px solid var(--acc);display:inline-flex;padding-bottom:4px}
+/* 9 · سهرة نيون (كافيهات وأراجيل) */
+.ly-neon h1,.ly-neon .cat h2{color:var(--acc2);text-shadow:0 0 10px var(--acc2),0 0 26px color-mix(in srgb,var(--acc2) 50%,transparent)}
+.ly-neon h1{font:800 32px Tajawal}
+.ly-neon .lo{border-color:var(--acc);box-shadow:0 0 18px var(--acc),0 0 40px color-mix(in srgb,var(--acc) 40%,transparent)}
+.ly-neon .it{border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--acc) 20%,transparent),inset 0 0 20px color-mix(in srgb,var(--acc) 6%,transparent)}
+.ly-neon .pr{color:var(--acc2);text-shadow:0 0 8px var(--acc2)}
+.ly-neon nav a.on{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 0 14px var(--acc)}
+.ly-neon .acts svg{color:var(--acc2);box-shadow:0 0 10px color-mix(in srgb,var(--acc2) 25%,transparent)}
+.ly-neon .tgs span{background:color-mix(in srgb,var(--acc) 22%,transparent);color:#ffb3d1}
+/* 10 · قائمة مختصرة (للمنيوهات الكبيرة) */
+.ly-compact .cat h2{background:var(--acc);color:var(--btn);border-radius:12px;padding:8px 14px;font:800 18px Tajawal;margin:20px 0 4px}
+.ly-compact .it{background:none;border:0;border-bottom:1px dashed var(--line);border-radius:0;margin:0;padding:10px 2px;align-items:center;gap:10px}
+.ly-compact .im{width:46px;height:46px;border-radius:10px}
+.ly-compact .nm b{font-size:15.5px}.ly-compact .tx p{margin:1px 0 0;font-size:12.5px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.ly-compact .tgs{margin-top:3px}.ly-compact .tgs span{font-size:10.5px}
+@media(min-width:700px){.ly-compact main{max-width:980px}.ly-compact .its{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}}
+/* 11 · بولارويد (حلويات وكافيهات) */
+.ly-polaroid .its{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;padding:4px 2px}
+.ly-polaroid .it{flex-direction:column;gap:0;margin:0;padding:8px 8px 12px;background:#fff;border:0;border-radius:3px;box-shadow:0 8px 20px #0000001f;transform:rotate(-1.6deg);color:#2a2220}
+.ly-polaroid .its .it:nth-child(even){transform:rotate(1.4deg)}.ly-polaroid .tops .it{transform:none!important;background:#fff}.ly-polaroid .it:active{transform:scale(.98)}
+.ly-polaroid .im{width:100%;height:auto;aspect-ratio:1;border-radius:2px}
+.ly-polaroid .tx{padding-top:9px;text-align:center}.ly-polaroid .nm{flex-direction:column;align-items:center;gap:0}
+.ly-polaroid .nm b{font:700 19px/1.25 "Aref Ruqaa",serif;color:#2a2220}.ly-polaroid .tx p{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ly-polaroid .tgs{justify-content:center}.ly-polaroid .it.ni{padding:16px 10px}
+.ly-polaroid .cat h2{justify-content:center;font:700 28px "Aref Ruqaa",serif}
+/* 12 · بينتو (مربعات بأحجام مختلفة) */
+.ly-bento .its{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ly-bento .it{flex-direction:column;gap:0;margin:0;padding:0;overflow:hidden;border-radius:22px;border:0;box-shadow:0 4px 16px #0000000f}
+.ly-bento .im{width:100%;height:auto;aspect-ratio:1;border-radius:0}
+.ly-bento .cat:not(.tops) .its .it:first-child{grid-column:span 2}.ly-bento .cat:not(.tops) .its .it:first-child .im{aspect-ratio:16/9}
+.ly-bento .tx{padding:10px 12px 12px}.ly-bento .nm{flex-direction:column;gap:2px}.ly-bento .nm b{font:800 15px/1.3 Tajawal}
+.ly-bento .tx p{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ly-bento .cat:not(.tops) .its .it:first-child .nm{flex-direction:row;justify-content:space-between}.ly-bento .cat:not(.tops) .its .it:first-child .nm b{font-size:18px}
+.ly-bento .cat h2{font:900 24px Tajawal}.ly-bento nav a{border:0;box-shadow:0 2px 8px #0000000d}
+@media(min-width:560px){.ly-bento .its{grid-template-columns:repeat(3,1fr)}}
