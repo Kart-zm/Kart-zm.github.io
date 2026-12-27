@@ -26,7 +26,7 @@ p.n{color:#a99d88;margin:6px 0 0;font-size:13.5px}
  <label>رابط المنيو<input id="u" dir="ltr" value="https://kart-zm.com/m/demo/"></label>
  <label>اسم المطعم بالعربي<input id="na" value="مقهى الياسمين"></label>
  <label>اسم المطعم بالإنجليزي<input id="ne" dir="ltr" value="Yasmine Café"></label>
- <label>الستايل<select id="th"><option value="gold">أسود وذهبي</option><option value="cream">كريمي</option><option value="olive">زيتي</option><option value="rose">وردي</option><option value="emerald">كريمي زيتي</option><option value="paper">ورق مطبوع</option><option value="white">أبيض</option><option value="orange">برتقالي</option></select></label>
+ <label>الستايل<select id="th"><option value="gold">أسود وذهبي</option><option value="cream">كريمي</option><option value="olive">زيتي</option><option value="rose">وردي</option><option value="emerald">كريمي زيتي</option><option value="paper">ورق مطبوع</option><option value="white">أبيض</option><option value="orange">برتقالي</option><option value="navy">كحلي وذهبي</option><option value="neon">نيون</option><option value="coffee">بني قهوة</option></select></label>
  <label>اللوجو <small>(اختياري)</small><input id="lg" type="file" accept="image/*"></label>
  <button class="b" id="dl" type="button">⬇️ نزّل صورة الـ QR</button>
  <p class="n">نصيحة: جرّب تمسح الـ QR من الشاشة بتلفونك قبل ما تبعته.</p>
@@ -42,7 +42,7 @@ p.n{color:#a99d88;margin:6px 0 0;font-size:13.5px}
 (()=>{const $=id=>document.getElementById(id),cv=$('cv'),x=cv.getContext('2d');let logo=null;
 const TH={gold:['#0e0c0a','#1d1710','#e2ad3e','#fbe7a6','#f3ead8','#a99d88'],cream:['#f7f1e7','#efe4d2','#a8742a','#c99a45','#2e2419','#8a7a66'],
  olive:['#10140f','#1b2318','#a9c46a','#d6e8a8','#eef0e6','#9aa58f'],rose:['#fbf4f2','#f3e1dc','#c0646a','#e3989c','#3a2522','#9a7d78'],
- emerald:['#f3ecdc','#e9dfc6','#a07a2c','#1f4a33','#1e2a20','#6b6a55'],paper:['#f3ead7','#eadcc0','#8a2e1c','#5a1e10','#3b2a17','#7a6446'],white:['#ffffff','#f3f3f0','#1b1b1b','#1b1b1b','#1b1b1b','#77776f'],orange:['#fff7ef','#ffe9d6','#ff6a1a','#e2550a','#2a1a0c','#8a6d55']};
+ emerald:['#f3ecdc','#e9dfc6','#a07a2c','#1f4a33','#1e2a20','#6b6a55'],paper:['#f3ead7','#eadcc0','#8a2e1c','#5a1e10','#3b2a17','#7a6446'],white:['#ffffff','#f3f3f0','#1b1b1b','#1b1b1b','#1b1b1b','#77776f'],orange:['#fff7ef','#ffe9d6','#ff6a1a','#e2550a','#2a1a0c','#8a6d55'],navy:['#0f1a2e','#1a2a48','#d4af6a','#f1d9a6','#eef1f7','#9aa6bd'],neon:['#0a0a14','#1a1236','#ff3d8b','#3ef2ff','#f2f2ff','#9a9ac8'],coffee:['#f4ede4','#ebdfd0','#6b3e26','#8f5a3a','#2b1d14','#8a7462']};
 function rr(X,Y,W,H,R){x.beginPath();x.roundRect(X,Y,W,H,R)}
 async function draw(tb){await document.fonts.ready;tb=tb||'';const [bg,bg2,ac,ac2,ink,soft]=TH[$('th').value],W=1200,H=1600;
  const g=x.createRadialGradient(W/2,0,100,W/2,H/2,1200);g.addColorStop(0,bg2);g.addColorStop(1,bg);x.fillStyle=g;x.fillRect(0,0,W,H);

@@ -12,6 +12,9 @@ const TH={gold:{bg:'#0e0c0a',card:'#17130e',line:'#2b241b',ink:'#f3ead8',soft:'#
  white:{bg:'#f6f6f4',card:'#ffffff',line:'#e7e7e2',ink:'#1b1b1b',soft:'#77776f',acc:'#1b1b1b',acc2:'#1b1b1b',btn:'#fff'},
  paper:{bg:'#f3ead7',card:'#f3ead7',line:'#cdb994',ink:'#3b2a17',soft:'#7a6446',acc:'#8a2e1c',acc2:'#5a1e10',btn:'#fff'},
  emerald:{bg:'#f3ecdc',card:'#f3ecdc',line:'#cdbb8f',ink:'#1e2a20',soft:'#6b6a55',acc:'#1f4a33',acc2:'#a07a2c',btn:'#fff'},
+ navy:{bg:'#0f1a2e',card:'#14223b',line:'#26385a',ink:'#eef1f7',soft:'#9aa6bd',acc:'#d4af6a',acc2:'#f1d9a6',btn:'#0f1a2e'},
+ neon:{bg:'#0a0a14',card:'#12122a',line:'#2a2a55',ink:'#f2f2ff',soft:'#9a9ac8',acc:'#ff3d8b',acc2:'#3ef2ff',btn:'#0a0a14'},
+ coffee:{bg:'#f4ede4',card:'#ffffff',line:'#e6d9c8',ink:'#2b1d14',soft:'#8a7462',acc:'#6b3e26',acc2:'#8f5a3a',btn:'#fff'},
  rose:{bg:'#fbf4f2',card:'#ffffff',line:'#f0dcd6',ink:'#3a2522',soft:'#9a7d78',acc:'#c0646a',acc2:'#e3989c',btn:'#fff'}};
 const U=new URLSearchParams(location.search);if(U.get('l'))M.layout=U.get('l');if(U.get('t'))M.theme=U.get('t');
 const LY=M.layout||'classic';document.body.className=document.body.className.replace(/\bly-\S+/g,'').trim();document.body.classList.add('ly-'+LY);
