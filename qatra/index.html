@@ -58,6 +58,20 @@ section{padding:56px 0 10px}
 .price:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:#ffffff0a;left:-120px;top:-160px}
 .price .k{display:inline-block;background:#ffffff1a;border-radius:999px;padding:4px 14px;font-size:14px;color:#cfe0f2}
 .price h2{font-size:clamp(30px,5vw,44px);margin:14px 0 6px}.price p{color:#b9cbe0;margin:0 auto 22px;max-width:520px}
+#prices{scroll-margin-top:70px}
+.bill{display:flex;justify-content:center;gap:4px;background:#eef2f6;border-radius:12px;padding:4px;width:max-content;margin:0 auto 22px}
+.bill button{border:0;background:none;font:600 15px "IBM Plex Sans Arabic",sans-serif;color:var(--ink2);padding:8px 20px;border-radius:9px;cursor:pointer}
+.bill button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0f1e2e22}.bill em{font-style:normal;font-size:11.5px;color:var(--wa);margin-inline-start:4px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+.plan{position:relative;border:1px solid var(--line);border-radius:22px;padding:24px 22px;display:flex;flex-direction:column;background:#fff}
+.plan.hot{border:2px solid var(--pri);box-shadow:0 14px 36px #0b6bcb1f}
+.plan .badge{position:absolute;top:-13px;right:22px;background:var(--pri);color:#fff;font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 12px}
+.plan .pn{font-size:20px}.plan .pl{color:var(--mut);font-size:14.5px}
+.plan .pp{margin:14px 0 16px;display:flex;align-items:baseline;gap:8px}.plan .pp span{font-size:44px;font-weight:700;line-height:1}.plan .pp small{color:var(--mut);font-size:15px}
+.plan ul{list-style:none;padding:0;margin:0 0 20px;flex:1}.plan li{display:flex;gap:8px;padding:5px 0;color:var(--ink2);font-size:15px}.plan li:before{content:"✓";color:var(--pri);font-weight:700}
+.plan .btn{width:100%}
+.setup{display:flex;gap:14px;align-items:flex-start;margin-top:16px;border-radius:20px;padding:20px;background:var(--pri-s);border:1px solid #cfe1f6}
+.setup .ic{width:44px;height:44px;border-radius:13px;background:#fff;color:var(--pri);display:grid;place-items:center;flex:none}.setup b{font-size:17px}.setup p{margin:4px 0 0;color:var(--ink2);font-size:15px}
 .faq details{border-bottom:1px solid var(--line);padding:16px 2px}.faq summary{cursor:pointer;font-weight:600;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:10px}
 .faq summary:after{content:"+";color:var(--pri);font-size:22px;line-height:1}.faq details[open] summary:after{content:"−"}
 .faq p{margin:8px 0 0;color:var(--ink2)}
@@ -66,7 +80,7 @@ footer a{color:var(--pri);font-weight:600}
 .float{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:40;display:none;box-shadow:0 10px 30px #1fa85566;white-space:nowrap}
 @media(max-width:860px){.hero{grid-template-columns:1fr;gap:10px;padding-top:30px;text-align:center}.hero p{margin-left:auto;margin-right:auto}.cta,.trust{justify-content:center}
  .phones{height:440px;max-width:380px;width:100%;margin:16px auto 0}.ph{width:190px;border-radius:28px;padding:6px}.ph img{border-radius:23px}.ph.a{right:4%}.ph.b{left:4%;top:40px}
- .vs,.steps,.feats{grid-template-columns:1fr}.step .im{height:260px}.float{display:inline-flex}}
+ .vs,.steps,.feats,.plans{grid-template-columns:1fr}.plans{gap:22px}.step .im{height:260px}.float{display:inline-flex}}
 @media(max-width:860px) and (min-width:560px){.feats{grid-template-columns:1fr 1fr}}
 </style>
 </head><body>
@@ -84,7 +98,7 @@ footer a{color:var(--pri);font-weight:600}
 <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
 </defs></svg>
 <nav><div class="in"><a class="brand" href="/qatra/"><span class="lg"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2.5C9 7 5.5 10.5 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.5 15 7 12 2.5Z" fill="#fff"/></svg></span>Qatra <small>من كرت</small></a>
-<span style="display:flex;gap:8px"><a class="btn s gh" href="/">كرت</a><a class="btn s" href="demo/">جرّبه</a></span></div></nav>
+<span style="display:flex;gap:8px"><a class="btn s gh" href="#prices">الأسعار</a><a class="btn s" href="demo/">جرّبه</a></span></div></nav>
 <main>
 <header class="hero">
  <div>
@@ -126,9 +140,18 @@ footer a{color:var(--pri);font-weight:600}
  </div>
 </section>
 
-<section>
- <div class="price"><span class="k">🎁 جرّب ببلاش</span><h2>الشهر الأول مجاني</h2><p>بنجهزلك المحل بنفس اليوم. بعد الشهر بتكمل باشتراك شهري أو سنوي بسعر بسيط، وإذا ما عجبك ما بتدفع إشي.</p>
- <div class="cta" style="justify-content:center"><a class="btn wa js-wa" href="#"><svg class="i"><use href="#wa"/></svg>احكينا عالواتساب</a><a class="btn gh" href="demo/" style="background:#ffffff14;color:#fff;border-color:#ffffff33">جرّب النسخة التجريبية</a></div></div>
+<section id="prices">
+ <div class="center"><h2 class="h2">الأسعار</h2><p class="lead">الشهر الأول مجاني بكل الباقات. بعدها بتختار شهري أو سنوي، وبتقدر تغيّر الباقة أي وقت.</p></div>
+ <div class="bill"><button class="on" data-b="m">شهري</button><button data-b="y">سنوي <em>وفّر أكثر</em></button></div>
+ <div class="plans">
+  <div class="plan"><b class="pn">أساسي</b><span class="pl">لحد 150 زبون</span><div class="pp"><span data-m="3" data-y="25">3</span><small data-m="د.أ بالشهر" data-y="د.أ بالسنة">د.أ بالشهر</small></div>
+   <ul><li>موزّعين بدون حد</li><li>رابط وكود QR لكل زبون</li><li>ستيكرات QR للطباعة</li><li>الديون والدفعات والتقارير</li></ul><a class="btn gh js-wa" data-plan="أساسي" href="#">ابدأ شهر مجاني</a></div>
+  <div class="plan hot"><span class="badge">الأكثر طلباً</span><b class="pn">محل</b><span class="pl">لحد 500 زبون</span><div class="pp"><span data-m="5" data-y="45">5</span><small data-m="د.أ بالشهر" data-y="د.أ بالسنة">د.أ بالشهر</small></div>
+   <ul><li>كل اللي بالأساسي</li><li>موزّعين بدون حد</li><li>تقارير لكل موزّع ومنطقة</li><li>دعم مباشر عالواتساب</li></ul><a class="btn js-wa" data-plan="محل" href="#">ابدأ شهر مجاني</a></div>
+  <div class="plan"><b class="pn">مفتوح</b><span class="pl">زباين بدون حد</span><div class="pp"><span data-m="8" data-y="70">8</span><small data-m="د.أ بالشهر" data-y="د.أ بالسنة">د.أ بالشهر</small></div>
+   <ul><li>كل اللي بمحل</li><li>زباين وموزّعين بدون حد</li><li>للمحطات والفروع الكبيرة</li><li>أولوية بالدعم</li></ul><a class="btn gh js-wa" data-plan="مفتوح" href="#">ابدأ شهر مجاني</a></div>
+ </div>
+ <div class="setup"><div class="ic"><svg class="i"><use href="#users"/></svg></div><div><b>إحنا منجهّزلك كلشي</b><p>بتبعتلنا صور دفاترك، ومنضيف زباينك ورصيدهم، ومنصمّملك ستيكرات QR جاهزة للطباعة. <strong>مجاناً مع الاشتراك السنوي</strong>، أو 10 د.أ مرة وحدة مع الشهري.</p></div></div>
 </section>
 
 <section class="faq">
@@ -137,11 +160,13 @@ footer a{color:var(--pri);font-weight:600}
  <details><summary>إذا الزبون ما عنده جوال ذكي؟</summary><p>بتطبعله ستيكر QR وبتلزقه عالباب، والموزّع بيعمل سكان للستيكر. أو الموزّع بيدوّر على اسمه بالقائمة.</p></details>
  <details><summary>شو بصير إذا الموزّع غلط بالخصم؟</summary><p>في زر "تراجع" بعد كل تسليم. وكل خصم بينسجل باسم الموزّع ووقته، فما في مجال للتلاعب.</p></details>
  <details><summary>بقدر أبيع دفاتر بأحجام مختلفة؟</summary><p>أكيد: 20 أو 30 أو 50 كوبون أو أي عدد بدك، وبسعر إنت بتحدده، مدفوع أو على الحساب.</p></details>
+ <details><summary>كم السعر بعد الشهر المجاني؟</summary><p>من 3 د.أ بالشهر أو 25 د.أ بالسنة للأساسي (لحد 150 زبون). وإذا ما عجبك بعد الشهر المجاني ما بتدفع إشي.</p></details>
  <details><summary>البيانات تبعتي آمنة؟</summary><p>رابط المحل إلك بس، والزبون بيشوف رصيده هو بس. وإذا موزّع ترك الشغل بتشيله وبيوقف رابطه فوراً.</p></details>
 </section>
 </main>
 <footer>Qatra خدمة من <a href="/">كرت</a> · <a class="js-wa" href="#">واتساب 0793300700</a></footer>
 <a class="btn wa float js-wa" href="#"><svg class="i"><use href="#wa"/></svg>اطلب شهر مجاني</a>
-<script>document.querySelectorAll('.js-wa').forEach(a=>{a.href='https://wa.me/962793300700?text='+encodeURIComponent('مرحبا كرت 👋\nبدي أجرّب Qatra لمحل المي تبعي شهر مجاني 💧');a.target='_blank';a.rel='noopener'})</script>
+<script>document.querySelectorAll('.js-wa').forEach(a=>{const pl=a.dataset.plan;a.href='https://wa.me/962793300700?text='+encodeURIComponent('مرحبا كرت 👋\nبدي أجرّب Qatra لمحل المي تبعي شهر مجاني 💧'+(pl?'\nالباقة: '+pl:''));a.target='_blank';a.rel='noopener'});
+document.querySelectorAll('.bill button').forEach(b=>b.onclick=()=>{const y=b.dataset.b==='y';document.querySelectorAll('.bill button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pp [data-m]').forEach(e=>e.textContent=y?e.dataset.y:e.dataset.m)})</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3378d0f63f22458c93b6e294b2dc0340"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
