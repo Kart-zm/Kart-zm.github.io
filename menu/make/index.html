@@ -61,6 +61,7 @@ details.en{margin-top:8px}details.en summary{cursor:pointer;color:#a99d88;font-s
 .lnk{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lnk code{flex:1;min-width:200px;direction:ltr;text-align:left;background:#0e0c0a;border:1px solid #3a3124;border-radius:10px;padding:9px 12px;font-size:14px;word-break:break-all}
 .lnk a,.lnk button{border:0;border-radius:11px;padding:9px 14px;font-weight:800;cursor:pointer;text-decoration:none;font-size:14px;background:#ffffff14;color:#f3ead8}
 .lnk .q{background:#e2ad3e;color:#1a1206}
+.ordl{display:flex!important;align-items:center;gap:10px;font-weight:700;background:#25d36614;border:1px solid #25d36655;border-radius:12px;padding:12px;cursor:pointer}.ordl input{width:22px!important;height:22px;margin:0!important;accent-color:#25d366;flex:none}
 .hint{color:#a99d88;font-size:13px;margin:4px 0 0}
 </style></head><body>
 <header><h1>جهّز منيو</h1><button class="sb pvb" id="pvo" type="button">👁 معاينة</button><button class="sb" id="nw" type="button">➕ جديد</button><a href="../../orders/">📂</a><a href="../../studio/">🎨</a></header>
@@ -70,8 +71,10 @@ details.en{margin-top:8px}details.en summary{cursor:pointer;color:#a99d88;font-s
   <div class="lnk"><code id="url"></code><button id="cp" type="button">📋 انسخ</button><a id="op" target="_blank" rel="noopener">افتح</a><a class="q" id="qr" target="_blank" rel="noopener">🔳 صورة الـ QR</a></div>
   <p class="hint">الرابط والـ QR ما بيتغيروا أبداً. أي تعديل بعدين بتعمله هون وبتكبس حفظ، وبيبين فوراً عند الزباين.</p>
   <h2 style="margin-top:16px">📊 الزيارات</h2>
-  <div class="lnk"><span id="vw" style="flex:1;min-width:200px;color:#d8c9a8">…</span><a id="st" target="_blank" rel="noopener">📊 الإحصائيات</a><button id="stc" type="button" class="q">📋 رابط الإحصائيات للمطعم</button></div>
-  <p class="hint">ابعت رابط الإحصائيات لصاحب المطعم عشان يشوف كم حدا فتح المنيو. هاد الرابط إله بس، مش للزباين.</p></div>
+  <div class="lnk"><span id="vw" style="flex:1;min-width:200px;color:#d8c9a8">…</span><a id="st" target="_blank" rel="noopener">📊 افتح الإحصائيات</a></div>
+  <label style="margin-top:12px">🔗 رابط الإحصائيات لصاحب المطعم</label>
+  <div class="lnk"><code id="surl">…</code><button id="stc" type="button">📋 انسخ</button><a class="q" id="swa" target="_blank" rel="noopener">💬 ابعته عالواتساب</a></div>
+  <p class="hint">هاد الرابط لصاحب المطعم بس (مش للزباين): بيفتح منه ويشوف كم حدا فتح المنيو وشو أكثر صنف انطلب.</p></div>
 
  <div class="box"><h2>🏪 المطعم</h2>
   <div class="g2"><label>اسم المطعم<input id="name_ar" placeholder="مثلاً: مطعم السنديان"></label><label>بالإنجليزي<input id="name_en" dir="ltr" placeholder="Al Sindian"></label></div>
@@ -92,6 +95,8 @@ details.en{margin-top:8px}details.en summary{cursor:pointer;color:#a99d88;font-s
 
  <div class="box"><h2>📞 التواصل <small style="color:#a99d88;font-size:13px;font-weight:400">(اللي بتعبّيه بيطلع كبسة)</small></h2>
   <div class="g2"><label>رقم الاتصال<input id="phone" dir="ltr" inputmode="tel" placeholder="0791234567"></label><label>واتساب<input id="wa" dir="ltr" inputmode="tel" placeholder="0791234567"></label></div>
+  <label class="ordl" style="margin-top:10px"><input type="checkbox" id="order"> <span>🛒 الزباين بيقدروا يطلبوا من المنيو ويوصل الطلب على هاد الواتساب</span></label>
+  <p class="hint" id="ordn" style="margin-top:6px"></p>
   <div class="g2"><label>رابط الموقع عالخريطة<input id="map" dir="ltr" placeholder="https://maps.app.goo.gl/..."></label><label>انستغرام<input id="ig" dir="ltr" placeholder="@restaurant"></label></div>
  </div>
 
@@ -106,7 +111,6 @@ details.en{margin-top:8px}details.en summary{cursor:pointer;color:#a99d88;font-s
   <div id="cats"></div>
   <button class="add" id="addc" type="button">➕ زيد قسم</button>
   <button class="add" id="addo" type="button">🎁 زيد قسم عروض</button>
-  <label style="margin-top:12px;display:flex;align-items:center;gap:8px;font-weight:500"><input type="checkbox" id="order" style="width:auto;margin:0"> 🛒 الزباين بيقدروا يطلبوا عالواتساب <small>(لازم تكتب رقم الواتساب فوق)</small></label>
   <label style="margin-top:12px;display:flex;align-items:center;gap:8px;font-weight:500"><input type="checkbox" id="trend" style="width:auto;margin:0"> اعرض قسم "الأكثر طلباً" أول المنيو <small>(من الأصناف المعلّم عليها)</small></label>
  </div>
 </div>
@@ -136,7 +140,7 @@ function push(){clearTimeout(pend);pend=setTimeout(()=>{if(ready)pv.contentWindo
 function changed(){dirty=1;try{localStorage.setItem(DRAFT,JSON.stringify({M,E}))}catch(_){}push()}
 // ===== حقول المطعم =====
 const FLD=['name_ar','name_en','tag_ar','tag_en','hours_ar','hours_en','phone','wa','map','ig'];
-FLD.forEach(k=>$(k).oninput=()=>{const [a,b]=k.split('_');if(b)M[a][b]=$(k).value;else M[k]=$(k).value;changed()});
+FLD.forEach(k=>$(k).oninput=()=>{const [a,b]=k.split('_');if(b)M[a][b]=$(k).value;else M[k]=$(k).value;if(k==='wa'){ordNote();swaH()}changed()});
 $('lang').onchange=()=>{M.lang=$('lang').value;changed()};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function expNote(){const v=M.exp||'',n=$('expn');if(!v){n.textContent='المنيو شغّال دايماً.';n.style.color='';return}
@@ -182,17 +186,18 @@ $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('cats').addEventListener('change',async e=>{if(e.target.dataset.a!=='img')return;const f=e.target.files[0];if(!f)return;const [ci,ii]=where(e.target);M.cats[ci].items[ii].img=await pick(f,700);cats();changed()});
 $('addo').onclick=()=>{if(M.cats.some(c=>c.kind==='offers')){msg('في قسم عروض، زيد العروض جوّاه');return}M.cats.unshift({id:uid(),kind:'offers',e:'🎁',ar:'العروض',en:'Offers',items:[newItem()]});cats();changed();$('cats').querySelector('.cat').scrollIntoView({behavior:'smooth',block:'center'})};
 $('trend').onchange=()=>{M.trend=$('trend').checked;changed()};
-$('order').onchange=()=>{M.order=$('order').checked;if(M.order&&!String(M.wa||'').replace(/\D/g,'')){msg('اكتب رقم الواتساب تحت "المطعم" عشان توصل الطلبات');$('wa').focus()}changed()};
+function ordNote(){const w=String(M.wa||'').replace(/\D/g,'');$('ordn').textContent=!M.order?'مطفي. حط ✔️ واكبس حفظ عشان يشتغل.':!w?'⚠️ اكتب رقم الواتساب تحت "المطعم" عشان توصل الطلبات.':'✅ شغّال بعد الحفظ: بيطلع للزبون زر "أضف للطلب" بكل صنف، والطلب بيوصل على واتساب '+M.wa+'.'}
+$('order').onchange=()=>{M.order=$('order').checked;if(M.order&&!String(M.wa||'').replace(/\D/g,'')){msg('اكتب رقم الواتساب تحت "المطعم" عشان توصل الطلبات');$('wa').focus()}ordNote();changed()};
 $('addc').onclick=()=>{M.cats.push({id:uid(),e:'🍽️',ar:'',en:'',items:[newItem()]});cats();changed();const l=$('cats').querySelectorAll('.cat');l[l.length-1].querySelector('.nm').focus()};
 // ===== تعبئة الشاشة =====
-function sync(){FLD.forEach(k=>{const [a,b]=k.split('_');$(k).value=b?(M[a]||{})[b]||'':M[k]||''});$('lang').value=M.lang||'ar';$('trend').checked=M.trend!==false;$('order').checked=!!M.order;$('exp').value=M.exp||'';expNote();
+function sync(){FLD.forEach(k=>{const [a,b]=k.split('_');$(k).value=b?(M[a]||{})[b]||'':M[k]||''});$('lang').value=M.lang||'ar';$('trend').checked=M.trend!==false;$('order').checked=!!M.order;ordNote();$('exp').value=M.exp||'';expNote();
  document.querySelectorAll('#lys button').forEach(b=>b.classList.toggle('on',b.dataset.l===M.layout));document.querySelectorAll('#ths button').forEach(b=>b.classList.toggle('on',b.dataset.t===M.theme));
  pkSet($('pk_logo'),M.logo);pkSet($('pk_cover'),M.cover);$('imx').innerHTML=(M.logo||M.cover)?'<a href="#" id="imr" style="color:#e0675a">شيل اللوجو والغلاف</a>':'';const r=$('imr');if(r)r.onclick=ev=>{ev.preventDefault();M.logo='';M.cover='';sync();changed()}}
 function load(m,e){M=Object.assign(blank(),m||{});['name','tag','hours'].forEach(k=>M[k]=Object.assign({ar:'',en:''},M[k]||{}));if(!M.cats||!M.cats.length)M.cats=blank().cats;
  M.cats.forEach(c=>{c.id=c.id||uid();c.items=(c.items||[]).map(i=>Object.assign(newItem(),i))});E=e||'';sync();cats();push();showOut()}
 function link(){return SITE+'/m/?e='+E}
 function showOut(){$('out').classList.toggle('on',!!E);if(!E)return;const u=link();$('url').textContent=u;$('op').href='../../m/?e='+E;
- $('qr').href='../qr/?u='+encodeURIComponent(u)+'&na='+encodeURIComponent(M.name.ar||'')+'&ne='+encodeURIComponent(M.name.en||'')+'&th='+encodeURIComponent(M.theme);stats()}
+ $('qr').href='../qr/?u='+encodeURIComponent(u)+'&na='+encodeURIComponent(M.name.ar||'')+'&ne='+encodeURIComponent(M.name.en||'')+'&th='+encodeURIComponent(M.theme);stats();skey()}
 // الإحصائيات: صاحب كرت بيفتحها بكلمة السر، والمطعم برابط فيه مفتاحه (k)
 let SK={};const pass_=()=>localStorage.getItem('kart-pass')||'';
 const slink=k=>SITE+'/m/stats/?e='+E+'&k='+k;
@@ -200,9 +205,15 @@ async function stats(){const e=E;$('st').href='../../m/stats/?e='+e;$('vw').text
  try{const r=await kartCall({a:'mstats',pass:pass_(),e});if(e!==E)return;const w=Object.entries(r.days).filter(([d])=>Date.now()-new Date(d+'T12:00:00')<7*864e5).reduce((a,[,x])=>a+x.v,0);
   $('vw').textContent=`👀 ${r.views} فتحة للمنيو · ${w} هالأسبوع`+(r.orders?` · 🛒 ${r.orders} طلب`:'')}
  catch(err){$('vw').textContent=err.message==='unknown'?'⚠️ حدّث السيرفر (Apps Script) عشان تشتغل الإحصائيات':'لسا ما في زيارات'}}
-$('stc').onclick=async()=>{try{const k=SK[E]||(SK[E]=(await kartCall({a:'mkey',pass:pass_(),e:E})).k);const u=slink(k);
-  try{await navigator.clipboard.writeText(u);msg('انسخ رابط الإحصائيات ✅')}catch(_){prompt('رابط الإحصائيات للمطعم:',u)}}
- catch(err){msg('⚠️ '+(err.message==='unknown'?'حدّث السيرفر (Apps Script) أول':err.message))}};
+async function skey(){const e=E;$('surl').textContent='…';$('swa').removeAttribute('href');
+ try{const k=SK[e]||(SK[e]=(await kartCall({a:'mkey',pass:pass_(),e})).k);if(e!==E)return;const u=slink(k);$('surl').textContent=u;
+  swaH()}
+ catch(err){$('surl').textContent=err.message==='unknown'?'⚠️ حدّث السيرفر (Apps Script) أول':'⚠️ '+err.message}}
+function swaH(){const u=$('surl').textContent;if(!/^https/.test(u))return;const w=String(M.wa||'').replace(/\D/g,'').replace(/^0/,'962');
+  $('swa').href='https://wa.me/'+w+'?text='+encodeURIComponent('أهلاً 👋 هاد رابط إحصائيات منيو '+(M.name.ar||'')+' من كرت 📊\nمنه بتشوف كم حدا فتح المنيو، أكثر الأصناف اللي انشافت، والطلبات اللي إجت عالواتساب:\n'+u)}
+$('swa').onmouseenter=$('swa').ontouchstart=swaH;
+$('stc').onclick=async()=>{const u=$('surl').textContent;if(!/^https/.test(u))return msg('استنى شوي لحد ما يطلع الرابط');
+ try{await navigator.clipboard.writeText(u);msg('انسخ رابط الإحصائيات ✅')}catch(_){prompt('رابط الإحصائيات للمطعم:',u)}};
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(link());msg('انسخ الرابط ✅')}catch(_){prompt('انسخ الرابط:',link())}};
 function msg(t,keep){$('msg').textContent=t;$('msg').style.cssText='background:#1d1710;border:1px solid #e2ad3e66;border-radius:999px;padding:6px 14px;display:inline-block'+(t?'':';display:none');clearTimeout(msg.t);if(!keep&&t)msg.t=setTimeout(()=>msg(''),3500)}
 msg('');
