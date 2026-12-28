@@ -23,6 +23,7 @@ p.n{color:#a99d88;margin:6px 0 0;font-size:13.5px}
 <main>
 <div class="box">
  <h1>QR المنيو</h1><p class="n">جهّز صورة الـ QR للمطعم، وابعتله إياها يطبعها ويحطها عالطاولات.</p>
+ <label>اختار المطعم <small id="pks">(جاري التحميل…)</small><select id="pk"><option value="">— المناوي اللي جهّزتها —</option></select></label>
  <label>رابط المنيو<input id="u" dir="ltr" value="https://kart-zm.com/m/demo/"></label>
  <label>اسم المطعم بالعربي<input id="na" value="مقهى الياسمين"></label>
  <label>اسم المطعم بالإنجليزي<input id="ne" dir="ltr" value="Yasmine Café"></label>
@@ -37,6 +38,7 @@ p.n{color:#a99d88;margin:6px 0 0;font-size:13.5px}
 </div>
 <div class="box"><canvas id="cv" width="1200" height="1600"></canvas></div>
 </main>
+<script src="../../assets/api.js?v=0e91be07"></script>
 <script src="../../assets/qr.js"></script>
 <script>
 (()=>{const $=id=>document.getElementById(id),cv=$('cv'),x=cv.getContext('2d');let logo=null;
@@ -64,7 +66,14 @@ async function draw(tb){await document.fonts.ready;tb=tb||'';const [bg,bg2,ac,ac
  x.fillStyle=soft+'cc';x.font='500 28px Tajawal';x.fillText('Kart · kart-zm.com',W/2,H-100);
  if(tb){x.save();x.direction='rtl';x.font='800 44px Tajawal';const t='طاولة '+tb,w=x.measureText(t).width+80;x.fillStyle=ac;rr(W/2-w/2,70,w,68,34);x.fill();x.fillStyle=bg;x.fillText(t,W/2,106);x.restore()}}
 {const Q=new URLSearchParams(location.search);['u','na','ne'].forEach(k=>{if(Q.get(k))$(k).value=Q.get(k)});if(TH[Q.get('th')])$('th').value=Q.get('th')}
-['u','na','ne','th'].forEach(k=>$(k).oninput=draw);$('th').onchange=draw;
+['u','na','ne','th'].forEach(k=>$(k).oninput=draw);
+// قائمة المناوي اللي انعملت، عشان تختار المطعم بدل ما تنسخ الرابط
+(async()=>{const pk=$('pk'),st=$('pks');try{const r=await kartCall({a:'invites',pass:localStorage.getItem('kart-pass')||''});
+ const M=(r.rows||[]).filter(m=>m&&m.s==='menu'&&(m.o||{}).e).sort((a,b)=>String(a.n||'').localeCompare(String(b.n||''),'ar'));
+ M.forEach((m,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(m.n||(m.o||{}).ne||'منيو')+((m.o||{}).ne&&m.n?' · '+m.o.ne:'');pk.appendChild(o)});
+ st.textContent=M.length?'('+M.length+' مطعم)':'(لسا ما في مناوي)';
+ pk.onchange=()=>{const m=M[pk.value];if(!m)return;$('u').value=m.L||('https://kart-zm.com/m/?e='+m.o.e);$('na').value=m.n||'';$('ne').value=(m.o||{}).ne||'';draw()};
+}catch(e){st.textContent='(ما قدرنا نجيب المناوي، الصق الرابط تحت)'}})();$('th').onchange=draw;
 $('lg').onchange=()=>{const f=$('lg').files[0];if(!f)return;const i=new Image();i.onload=()=>{logo=i;draw()};i.src=URL.createObjectURL(f)};
 $('tp').onclick=async()=>{const a=Math.max(1,+$('t1').value||1),b=Math.min(a+199,Math.max(a,+$('t2').value||a));const w=window.open('','_blank');if(!w){alert('اسمح بفتح النوافذ وجرّب كمان مرة');return}
  w.document.write('<p style="font:16px sans-serif;text-align:center;margin-top:40vh">بجهّز QR الطاولات…</p>');const L=[];
