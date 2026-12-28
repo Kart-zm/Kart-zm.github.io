@@ -3,7 +3,7 @@
 <title>رصيد كوبونات المي · Qatra</title><meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/brand/favicon-48.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/qatra.css?v=2">
+<link rel="stylesheet" href="/assets/qatra.css?v=3">
 </head><body>
 <div class="bar"><div class="in"><div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2.5C9 7 5.5 10.5 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.5 15 7 12 2.5Z" fill="#fff"/></svg></div><div class="t"><b id="tT">Qatra</b><small id="tS">كوبونات المي</small></div><div class="act"><button class="ib" id="rf" title="تحديث"></button></div></div></div>
 <main id="app" style="padding-bottom:40px"><div class="load"><div class="spin"></div>لحظة…</div></main>
@@ -38,10 +38,19 @@ function qual(){const q=R.qa||{},ks=Object.keys(QK).filter(k=>q[k]);if(!ks.lengt
  const w=q.w,fresh=w&&Date.now()-w.t<8*864e5;
  return `<div class="card pad qa" style="margin-top:12px">${fresh?`<div style="display:flex;align-items:center;gap:8px;color:var(--ok,#14804a);font-weight:700;margin-bottom:8px">${I('check','width:20px;height:20px')}مي مفحوصة: ${ago(w.t)}</div>`:''}
  ${ks.map(k=>`<div class="kv"><span>${QK[k][1]} ${QK[k][0]}</span><b>${ago(q[k].t)}${q[k].m?` <small style="color:var(--mut);font-weight:400">· ${esc(q[k].m)}</small>`:''}</b></div>`).join('')}</div>`}
+/* أيام التوزيع (0 الأحد … 6 السبت) */
+const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],WK=[6,0,1,2,3,4,5];
+const dset=v=>String(v||'').split(',').filter(x=>x!=='').map(Number);
+const daysTxt=v=>{const a=dset(v).sort((x,y)=>WK.indexOf(x)-WK.indexOf(y)).map(i=>DN[i]);return a.length>1?a.slice(0,-1).join('، ')+' و'+a[a.length-1]:a[0]||''};
+function nextDays(v,n){const ds=dset(v),out=[];if(!ds.length)return out;const d=new Date();d.setHours(12,0,0,0);
+ for(let i=0;i<21&&out.length<n;i++){const x=new Date(d.getTime()+i*864e5);if(ds.includes(x.getDay()))out.push({i,lbl:i===0?'اليوم':i===1?'بكرا':DN[x.getDay()],dt:x.toLocaleDateString('ar-JO-u-nu-latn',{day:'numeric',month:'long'}),full:DN[x.getDay()]+' '+x.toLocaleDateString('ar-JO-u-nu-latn',{day:'numeric',month:'long'})})}return out}
+function dayCard(c){if(!c.dy)return '';const nx=nextDays(c.dy,1)[0];
+ return `<div class="card pad" style="display:flex;align-items:center;gap:12px;margin-top:12px"><span style="font-size:24px">🚚</span><div class="mm"><b style="white-space:normal">التوزيع عندك: ${daysTxt(c.dy)}</b><small style="white-space:normal">${nx?'الجاي: '+(nx.i<2?nx.lbl+' · '+nx.full:nx.full):''}</small></div></div>`}
 function draw(){const s=R.shop,c=R.c;$('#tT').textContent=s.n;document.title=s.n+' · رصيد كوبونات المي';
  $('#app').innerHTML=`<div class="wallet"><div class="top"><span class="sn">${esc(s.n)}</span><span class="br">${I('drop','width:14px;height:14px')}QATRA</span></div>
   <div class="bal"><span>رصيدك</span><b>${c.bal}<small>${c.bal<0?'كوبون عليك':'من '+c.tot+' كوبون'}</small></b></div>
   <div class="prog"><i style="width:${pct(c)}%"></i></div><div class="nm"><span>${esc(c.n)}</span><span>${esc(c.a)}</span></div></div>
+ ${dayCard(c)}
  ${qual()}
  ${s.bt&&c.bot>0?`<div class="card pad" style="display:flex;align-items:center;gap:12px;margin-top:12px"><span style="font-size:24px">🫙</span><div class="mm"><b>عندك ${c.bot} ${c.bot===1?'قارورة':c.bot<=10?'قوارير':'قارورة'} للمحل</b><small style="white-space:normal">رجّعهم للموزّع وهو جايبلك المي</small></div></div>`:''}
  ${c.bal<=3?`<div class="note ${c.bal<=0?'bad':'warn'}" style="margin-top:12px">${I('alert','width:18px;height:18px')}${c.bal<=0?'رصيدك خلص':'رصيدك قرّب يخلص'}، اطلب دفتر جديد من المحل.</div>`:''}
@@ -53,14 +62,15 @@ function draw(){const s=R.shop,c=R.c;$('#tT').textContent=s.n;document.title=s.n
  <a class="foot" href="/qatra/">${I('drop','width:14px;height:14px')}Qatra · من كرت</a>`;
  const w=$('#want');if(w)w.onclick=order;
  $('#myqr').onclick=()=>sheet('الكود تبعك',`<div class="bigqr">${qrSvg(SELF)}<b>${esc(c.n)}</b><div style="color:var(--mut);font-size:13px">خلي الموزّع يعمل سكان لهاد الكود</div></div>`)}
-function order(){const s=R.shop,c=R.c;let q=c.lastQ||2,tm='أي وقت';
+function order(){const s=R.shop,c=R.c;let q=c.lastQ||2,tm='أي وقت';const ND=nextDays(c.dy,3);let dd=ND.length?ND[0].full:'';
  const dr=()=>{const nt=($('#nt')||{}).value||'';sheet('طلب مي',`<div class="stepper"><button id="mn">${I('minus')}</button><div><b>${q}</b><small>غالون</small></div><button id="pl">${I('plus')}</button></div>
- <div class="card pad" style="margin-top:12px"><div class="field"><span>الوقت المناسب</span><div class="opts">${['الصبح','الظهر','المسا','أي وقت'].map(t=>`<button class="opt ${t===tm?'on':''}" data-tm="${t}">${t}</button>`).join('')}</div></div>
+ <div class="card pad" style="margin-top:12px">${ND.length?`<div class="field"><span>يوم التوصيل <small style="color:var(--mut);font-weight:400">· التوزيع بمنطقتك ${daysTxt(c.dy)}</small></span><div class="opts">${ND.map(x=>`<button class="opt ${x.full===dd?'on':''}" data-dd="${esc(x.full)}">${x.lbl}<small style="display:block;font-weight:400;font-size:11.5px;opacity:.8">${x.dt}</small></button>`).join('')}</div></div>`:''}<div class="field"><span>الوقت المناسب</span><div class="opts">${['الصبح','الظهر','المسا','أي وقت'].map(t=>`<button class="opt ${t===tm?'on':''}" data-tm="${t}">${t}</button>`).join('')}</div></div>
  <label class="field" style="margin:0"><span>ملاحظة (اختياري)</span><input class="inp" id="nt" placeholder="مثلاً: رن الجرس مرتين" value="${esc(nt)}"></label></div>
  <a class="btn wa" id="snd" target="_blank" style="margin-top:14px">${I('wa')}ابعت الطلب عالواتساب</a>`);
  $('#mn').onclick=()=>{if(q>1){q--;dr()}};$('#pl').onclick=()=>{if(q<20){q++;dr()}};
  $$('[data-tm]').forEach(b=>b.onclick=()=>{tm=b.dataset.tm;dr()});
- $('#snd').onclick=()=>{const nt=$('#nt').value.trim();$('#snd').href=wa(s.wa,`💧 طلب مي جديد\n👤 ${c.n}\n📍 ${[c.a,c.ad].filter(Boolean).join(' · ')||'—'}\n🫙 ${q} غالون\n🕒 ${tm}${nt?'\n📝 '+nt:''}\n🎫 رصيده: ${c.bal} كوبون`);setTimeout(close_,300)}};dr()}
+ $$('[data-dd]').forEach(b=>b.onclick=()=>{dd=b.dataset.dd;dr()});
+ $('#snd').onclick=()=>{const nt=$('#nt').value.trim();$('#snd').href=wa(s.wa,`💧 طلب مي جديد\n👤 ${c.n}\n📍 ${[c.a,c.ad].filter(Boolean).join(' · ')||'—'}\n🫙 ${q} غالون${dd?'\n📅 '+dd:''}\n🕒 ${tm}${nt?'\n📝 '+nt:''}\n🎫 رصيده: ${c.bal} كوبون`);setTimeout(close_,300)}};dr()}
 load();
 </script>
 </body></html>
