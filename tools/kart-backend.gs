@@ -37,6 +37,18 @@ function handle_(p) {
       case 'mstats': return mstats_(p);
       case 'mkey': admin_(p); return { ok: true, k: event_(p.e).key };
       case 'mall': admin_(p); return mall_();
+      case 'qnew': admin_(p); return qnew_(p);
+      case 'qshops': admin_(p); return qshops_();
+      case 'qexp': admin_(p); return qexp_(p);
+      case 'qget': return qget_(p);
+      case 'qset': return qset_(p);
+      case 'qcust': return qcust_(p);
+      case 'qdel': return qdel_(p);
+      case 'qbook': return qbook_(p);
+      case 'qpay': return qpay_(p);
+      case 'qd': return qdeliver_(p);
+      case 'qundo': return qundo_(p);
+      case 'qme': return qme_(p);
       case 'rsvp': return rsvp_(p);
       case 'list': return list_(p);
       case 'album_add': return albumAdd_(p);
@@ -257,4 +269,144 @@ function mall_() {
     if (day_(t) === today) o.today++;
   }
   return { ok: true, m: out };
+}
+
+
+/* ═══════════ Qatra: كوبونات المي الإلكترونية لمحلات المي ═══════════
+ * المحل: رابطه فيه مفتاح المحل (k). كل موزّع إله مفتاح لحاله. الزبون رابطه فيه رمزه (c) وبيشوف رصيده بس.
+ * الرصيد محفوظ بسطر الزبون، وكل حركة (تسليم، دفتر، دفعة) بتنسجل بورقة "قطرة الحركات".
+ */
+const QS_HEAD = ['الرمز', 'اسم المحل', 'مفتاح المحل', 'واتساب', 'حجم الدفتر', 'سعر الدفتر', 'الموزعين', 'الاشتراك لحد', 'التاريخ'];
+const QC_HEAD = ['المحل', 'الرمز', 'الاسم', 'الجوال', 'المنطقة', 'العنوان', 'الرصيد', 'آخر دفتر', 'الدين', 'آخر كمية', 'التاريخ', 'محذوف'];
+const QL_HEAD = ['الوقت', 'المحل', 'الزبون', 'النوع', 'الكمية', 'المبلغ', 'مدفوع', 'الموزّع'];
+const qclip_ = (x, n) => String(x == null ? '' : x).trim().slice(0, n);
+const qnum_ = (x, lo, hi) => Math.max(lo, Math.min(hi, Math.round((Number(x) || 0) * 100) / 100));
+const qlock_ = f => { const l = LockService.getScriptLock(); l.waitLock(15000); try { return f(); } finally { l.releaseLock(); } };
+function qshopRow_(s) {
+  const sh = sheet_('قطرة المحلات', QS_HEAD), rows = sh.getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) if (rows[i][0] === s) {
+    const r = rows[i]; let d = []; try { d = JSON.parse(r[6] || '[]'); } catch (_) {}
+    return { row: i + 1, sh: sh, s: s, n: String(r[1]), key: String(r[2]), wa: String(r[3]), book: Number(r[4]) || 20, price: Number(r[5]) || 0, drivers: d, exp: r[7] ? new Date(r[7]).getTime() : 0 };
+  }
+  throw new Error('المحل مش موجود');
+}
+// مين صاحب الطلب: المحل (o) أو موزّع (d)
+function qauth_(p, ownerOnly) {
+  const sh = qshopRow_(String(p.s || ''));
+  if (p.k && p.k === sh.key) return { shop: sh, role: 'o', me: 'صاحب المحل' };
+  if (!ownerOnly && p.k) { const d = sh.drivers.find(x => x.k === p.k); if (d) return { shop: sh, role: 'd', me: d.n }; }
+  if (p.pass && p.pass === PASS) return { shop: sh, role: 'o', me: 'كرت' };
+  if (ownerOnly && p.k && sh.drivers.some(x => x.k === p.k)) throw new Error('هاي لصاحب المحل بس');
+  throw new Error('الرابط مش صحيح');
+}
+function qlive_(sh) { if (sh.exp && Date.now() > sh.exp + 3 * 864e5) throw new Error('الاشتراك خلص. احكي مع كرت عشان تجدده'); }
+function qsaveShop_(sh) { sh.sh.getRange(sh.row, 2, 1, 7).setValues([[sh.n, sh.key, sh.wa, sh.book, sh.price, JSON.stringify(sh.drivers), sh.exp ? new Date(sh.exp) : '']]); }
+function qcustRows_() { const sh = sheet_('قطرة الزباين', QC_HEAD); return { sh: sh, rows: sh.getDataRange().getValues() }; }
+const qcObj_ = r => ({ id: String(r[1]), n: String(r[2]), p: String(r[3]), a: String(r[4]), ad: String(r[5]), bal: Number(r[6]) || 0, tot: Number(r[7]) || 0, debt: Number(r[8]) || 0, lastQ: Number(r[9]) || 0, t: r[10] ? new Date(r[10]).getTime() : 0 });
+function qfind_(s, c) {
+  const X = qcustRows_();
+  for (let i = 1; i < X.rows.length; i++) if (X.rows[i][0] === s && X.rows[i][1] === c && !X.rows[i][11]) return { sh: X.sh, row: i + 1, r: X.rows[i] };
+  throw new Error('الزبون مش موجود');
+}
+function qlog_(s, c, k, q, amt, paid, drv) { const t = new Date(); sheet_('قطرة الحركات', QL_HEAD).appendRow([t, s, c, k, q || 0, amt || 0, paid === false ? 'لا' : 'نعم', drv || '']); return t.getTime(); }
+// كل بيانات المحل للوحة التحكم أو للموزّع (حركات آخر 62 يوم)
+function qstate_(A) {
+  const sh = A.shop, X = qcustRows_(), C = [];
+  for (let i = 1; i < X.rows.length; i++) if (X.rows[i][0] === sh.s && !X.rows[i][11]) C.push(qcObj_(X.rows[i]));
+  const lr = sheet_('قطرة الحركات', QL_HEAD).getDataRange().getValues(), L = [], from = Date.now() - 62 * 864e5;
+  for (let i = 1; i < lr.length; i++) { const r = lr[i]; if (r[1] !== sh.s) continue; const t = new Date(r[0]).getTime(); if (t < from) continue;
+    L.push({ t: t, c: String(r[2]), k: String(r[3]), q: Number(r[4]) || 0, amt: Number(r[5]) || 0, paid: r[6] !== 'لا', drv: String(r[7] || '') }); }
+  const shop = { n: sh.n, wa: sh.wa, book: sh.book, price: sh.price, exp: sh.exp };
+  return { ok: true, role: A.role, me: A.me, shop: shop, drivers: A.role === 'o' ? sh.drivers : sh.drivers.map(d => ({ n: d.n })), C: C, L: L };
+}
+function qnew_(p) {
+  const n = qclip_(p.n, 60); if (!n) throw new Error('اكتب اسم المحل');
+  const s = 'q' + rnd_(7), k = 'k' + rnd_(15), days = qnum_(p.days || 30, 1, 400);
+  sheet_('قطرة المحلات', QS_HEAD).appendRow([s, n, k, qclip_(p.wa, 20), 20, 0, JSON.stringify([]), new Date(Date.now() + days * 864e5), new Date()]);
+  return { ok: true, s: s, k: k };
+}
+function qshops_() {
+  const rows = sheet_('قطرة المحلات', QS_HEAD).getDataRange().getValues(), X = qcustRows_(), cnt = {}, out = [];
+  for (let i = 1; i < X.rows.length; i++) if (!X.rows[i][11]) cnt[X.rows[i][0]] = (cnt[X.rows[i][0]] || 0) + 1;
+  const lr = sheet_('قطرة الحركات', QL_HEAD).getDataRange().getValues(), dm = {}, m0 = Date.now() - 30 * 864e5;
+  for (let i = 1; i < lr.length; i++) if (lr[i][3] === 'd' && new Date(lr[i][0]).getTime() > m0) dm[lr[i][1]] = (dm[lr[i][1]] || 0) + (Number(lr[i][4]) || 0);
+  for (let i = 1; i < rows.length; i++) { const r = rows[i]; let d = []; try { d = JSON.parse(r[6] || '[]'); } catch (_) {}
+    out.push({ s: r[0], n: String(r[1]), k: String(r[2]), wa: String(r[3]), drivers: d, exp: r[7] ? new Date(r[7]).getTime() : 0, t: r[8] ? new Date(r[8]).getTime() : 0, cust: cnt[r[0]] || 0, month: dm[r[0]] || 0 }); }
+  return { ok: true, shops: out.reverse() };
+}
+function qexp_(p) { return qlock_(() => { const sh = qshopRow_(p.s); const base = Math.max(Date.now(), sh.exp || 0); sh.exp = base + qnum_(p.days, -400, 800) * 864e5; qsaveShop_(sh); return { ok: true, exp: sh.exp }; }); }
+function qget_(p) { return qstate_(qauth_(p)); }
+// إعدادات المحل (صاحب المحل بس): الاسم، الواتساب، حجم وسعر الدفتر، الموزّعين
+function qset_(p) {
+  return qlock_(() => {
+    const A = qauth_(p, true), sh = A.shop;
+    if (p.n != null) sh.n = qclip_(p.n, 60) || sh.n;
+    if (p.wa != null) sh.wa = qclip_(p.wa, 20);
+    if (p.book != null) sh.book = qnum_(p.book, 1, 500);
+    if (p.price != null) sh.price = qnum_(p.price, 0, 1000);
+    if (p.addDriver) { const n = qclip_(p.addDriver, 40); if (sh.drivers.some(d => d.n === n)) throw new Error('الاسم موجود'); if (sh.drivers.length >= 20) throw new Error('كثير موزّعين'); sh.drivers.push({ n: n, k: 'd' + rnd_(11) }); }
+    if (p.delDriver) sh.drivers = sh.drivers.filter(d => d.k !== p.delDriver);
+    qsaveShop_(sh); return qstate_(A);
+  });
+}
+function qcust_(p) {
+  return qlock_(() => {
+    const A = qauth_(p, true); qlive_(A.shop);
+    const n = qclip_(p.n, 60); if (!n) throw new Error('اكتب اسم الزبون');
+    const X = qcustRows_();
+    for (let i = 1; i < X.rows.length; i++) if (X.rows[i][0] === A.shop.s && !X.rows[i][11] && String(X.rows[i][2]) === n && X.rows[i][1] !== p.c) throw new Error('في زبون بنفس الاسم');
+    const d = [n, qclip_(p.p, 20), qclip_(p.ar, 40), qclip_(p.ad, 120)]; // المنطقة بـ ar عشان a هي نوع الطلب
+    if (p.c) { const f = qfind_(A.shop.s, p.c); f.sh.getRange(f.row, 3, 1, 4).setValues([d]); return qstate_(A); }
+    const c = 'c' + rnd_(9), q = qnum_(p.q, 0, 500), amt = qnum_(p.amt, 0, 1000), paid = p.paid !== false;
+    X.sh.appendRow([A.shop.s, c].concat(d, [q, q, paid ? 0 : amt, 0, new Date(), '']));
+    if (q) qlog_(A.shop.s, c, 'b', q, amt, paid, A.me);
+    const st = qstate_(A); st.c = c; return st;
+  });
+}
+function qdel_(p) { return qlock_(() => { const A = qauth_(p, true); const f = qfind_(A.shop.s, p.c); f.sh.getRange(f.row, 12).setValue(new Date()); return qstate_(A); }); }
+function qbook_(p) {
+  return qlock_(() => {
+    const A = qauth_(p, true); qlive_(A.shop);
+    const f = qfind_(A.shop.s, p.c), q = qnum_(p.q, 1, 500), amt = qnum_(p.amt, 0, 1000), paid = p.paid !== false;
+    const bal = (Number(f.r[6]) || 0) + q, debt = (Number(f.r[8]) || 0) + (paid ? 0 : amt);
+    f.sh.getRange(f.row, 7, 1, 3).setValues([[bal, Math.max(bal, 1), debt]]);
+    qlog_(A.shop.s, p.c, 'b', q, amt, paid, A.me); return qstate_(A);
+  });
+}
+function qpay_(p) {
+  return qlock_(() => {
+    const A = qauth_(p, true), f = qfind_(A.shop.s, p.c), amt = qnum_(p.amt, 0.01, 10000);
+    f.sh.getRange(f.row, 9).setValue(Math.max(0, (Number(f.r[8]) || 0) - amt));
+    qlog_(A.shop.s, p.c, 'p', 0, amt, true, A.me); return qstate_(A);
+  });
+}
+// تسليم مي: الموزّع أو صاحب المحل بيخصم من رصيد الزبون
+function qdeliver_(p) {
+  return qlock_(() => {
+    const A = qauth_(p); qlive_(A.shop);
+    const f = qfind_(A.shop.s, p.c), q = qnum_(p.q, 1, 50), bal = (Number(f.r[6]) || 0) - q;
+    f.sh.getRange(f.row, 7).setValue(bal); f.sh.getRange(f.row, 10).setValue(q);
+    const t = qlog_(A.shop.s, p.c, 'd', q, 0, true, A.me);
+    const st = qstate_(A); st.done = { t: t, c: p.c, q: q, bal: bal }; return st;
+  });
+}
+// تراجع عن تسليم خلال 15 دقيقة، من نفس الشخص اللي سجّله (أو صاحب المحل)
+function qundo_(p) {
+  return qlock_(() => {
+    const A = qauth_(p), sh = sheet_('قطرة الحركات', QL_HEAD), rows = sh.getDataRange().getValues(), t = Number(p.t);
+    if (Date.now() - t > 15 * 60000) throw new Error('فات وقت التراجع');
+    for (let i = rows.length - 1; i >= 1; i--) { const r = rows[i];
+      if (r[1] === A.shop.s && r[2] === p.c && r[3] === 'd' && Math.abs(new Date(r[0]).getTime() - t) < 1000) {
+        if (A.role !== 'o' && String(r[7]) !== A.me) throw new Error('ما بتقدر تلغي تسليم غيرك');
+        const f = qfind_(A.shop.s, p.c); f.sh.getRange(f.row, 7).setValue((Number(f.r[6]) || 0) + (Number(r[4]) || 0));
+        sh.deleteRow(i + 1); return qstate_(A); } }
+    throw new Error('ما لقينا التسليم');
+  });
+}
+// صفحة الزبون: رصيده وآخر تسليماته بس
+function qme_(p) {
+  const sh = qshopRow_(String(p.s || '')), f = qfind_(sh.s, String(p.c || '')), c = qcObj_(f.r);
+  const lr = sheet_('قطرة الحركات', QL_HEAD).getDataRange().getValues(), L = [];
+  for (let i = lr.length - 1; i >= 1 && L.length < 8; i--) if (lr[i][1] === sh.s && lr[i][2] === c.id && lr[i][3] === 'd') L.push({ t: new Date(lr[i][0]).getTime(), q: Number(lr[i][4]) || 0 });
+  return { ok: true, shop: { n: sh.n, wa: sh.wa }, c: { n: c.n, a: c.a, ad: c.ad, bal: c.bal, tot: c.tot, lastQ: c.lastQ }, L: L };
 }

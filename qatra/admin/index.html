@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Qatra · محلات المي (كرت)</title><meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/brand/favicon-48.png">
+<script src="../../assets/gate.js?v=6"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/qatra.css?v=1">
+</head><body>
+<div class="bar"><div class="in"><div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2.5C9 7 5.5 10.5 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.5 15 7 12 2.5Z" fill="#fff"/></svg></div><div class="t"><b>محلات Qatra</b><small id="sub">لوحة كرت</small></div><div class="act"><a class="ib" href="/orders/" title="الطلبات">📂</a><button class="ib" id="add" title="محل جديد"></button></div></div></div>
+<main id="app" style="padding-bottom:40px"><div class="load"><div class="spin"></div>لحظة…</div></main>
+<div class="sheet" id="sheet"><div class="sbg" id="sbg"></div><div class="sbody" id="sb"></div></div>
+<div id="toast"></div>
+<script src="/assets/api.js?v=3"></script>
+<script src="/assets/qatra-icons.js?v=1"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SITE='https://kart-zm.com',D=864e5,pass=()=>localStorage.getItem('kart-pass')||'';
+const waN=p=>'962'+String(p||'').replace(/\D/g,'').replace(/^(962|0)/,'');
+const wa=(p,t)=>'https://wa.me/'+(p?waN(p):'')+'?text='+encodeURIComponent(t);
+const own=x=>SITE+'/qatra/app/?s='+x.s+'#k='+x.k;
+const dt=t=>new Date(t).toLocaleDateString('ar-JO-u-nu-latn',{day:'numeric',month:'short',year:'numeric'});
+function toast(m,bad){const t=$('#toast');t.innerHTML=I(bad?'alert':'check','width:16px;height:16px')+esc(m);t.style.background=bad?'var(--bad)':'';t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2600)}
+function sheet(title,h){$('#sb').innerHTML=`<div class="shd"><h3>${title}</h3><button class="ib" onclick="close_()">${I('x')}</button></div><div class="sct">${h}</div>`;$('#sheet').classList.add('on')}
+function close_(){$('#sheet').classList.remove('on')}
+$('#sbg').onclick=close_;$('#add').innerHTML=I('plus');$('#add').onclick=()=>newShop();
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('انسخ الرابط')}catch(_){prompt('انسخ الرابط:',t)}}
+let SH=[];
+async function load(){try{SH=(await kartCall({a:'qshops',pass:pass()})).shops;draw()}
+ catch(e){$('#app').innerHTML=`<div class="load"><b style="color:var(--ink)">${e.message==='unknown'?'لازم تحدّث سكربت الخادم (Apps Script) أول':esc(e.message)}</b><button class="btn-s" onclick="location.reload()">جرّب كمان مرة</button></div>`}}
+function left(x){if(!x.exp)return'<span class="pill ok">مفتوح</span>';const d=Math.ceil((x.exp-Date.now())/D);
+ return d<=0?'<span class="pill bad">خلص</span>':d<=5?`<span class="pill warn">${d} أيام</span>`:`<span class="pill ok">لحد ${dt(x.exp)}</span>`}
+function draw(){$('#sub').textContent=SH.length+' محل';
+ $('#app').innerHTML=`<div class="stats2"><div class="card stat"><span>محلات</span><b>${SH.length}</b></div><div class="card stat"><span>زباين عندهم</span><b>${SH.reduce((a,x)=>a+x.cust,0)}</b></div></div>
+ <div class="sec"><h2>المحلات</h2><a href="/qatra/" target="_blank">صفحة Qatra ←</a></div>
+ <div class="card list">${SH.map((x,i)=>`<div class="clk" data-i="${i}"><div class="av">${I('store')}</div><div class="mm"><b>${esc(x.n)}</b><small>${x.cust} زبون · ${x.month} غالون آخر 30 يوم · ${x.drivers.length} موزّع</small></div>${left(x)}</div>`).join('')||`<div class="empty">لسا ما في محلات.<br><button class="btn-s" style="margin-top:10px" onclick="newShop()">${I('plus','width:16px;height:16px')}أضف أول محل</button></div>`}</div>`;
+ $$('[data-i]').forEach(r=>r.onclick=()=>openShop(SH[+r.dataset.i]))}
+function ownerMsg(x){return `مرحبا 👋\nهاد رابط لوحة Qatra لمحل ${x.n} 💧\nمنه بتضيف الزباين ودفاترهم، وبتضيف الموزّعين، وبتشوف كلشي:\n${own(x)}\n\nالرابط إلك بس، لا تبعته لحدا.\nأول شهر مجاني 🎁`}
+function openShop(x){
+ sheet(esc(x.n),`<div class="card pad"><div class="kv"><span>الزباين</span><b>${x.cust}</b></div><div class="kv"><span>غالونات آخر 30 يوم</span><b>${x.month}</b></div><div class="kv"><span>الموزّعين</span><b>${x.drivers.map(d=>esc(d.n)).join('، ')||'—'}</b></div><div class="kv"><span>الاشتراك</span><b>${x.exp?dt(x.exp):'مفتوح'}</b></div><div class="kv"><span>بلّش</span><b>${x.t?dt(x.t):'—'}</b></div></div>
+ <div class="sec"><h2>رابط صاحب المحل</h2></div><div class="card pad"><div class="lnkbox" style="margin:0"><code>${esc(own(x))}</code><button class="btn-s ghost" id="cp">${I('copy','width:16px;height:16px')}</button></div>
+ <div class="links"><a class="btn wa" target="_blank" href="${wa(x.wa,ownerMsg(x))}">${I('wa','width:18px;height:18px')}ابعته للمحل</a><a class="btn sec2" target="_blank" href="${esc(own(x))}">${I('ext','width:18px;height:18px')}افتح اللوحة</a></div></div>
+ <div class="sec"><h2>تمديد الاشتراك</h2></div><div class="opts">${[[30,'+ شهر'],[365,'+ سنة'],[7,'+ أسبوع'],[-30,'− شهر']].map(([d,t])=>`<button class="opt" data-d="${d}">${t}</button>`).join('')}</div>`);
+ $('#cp').onclick=()=>copy(own(x));
+ $$('[data-d]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{const r=await kartCall({a:'qexp',pass:pass(),s:x.s,days:+b.dataset.d});x.exp=r.exp;toast('صار لحد '+dt(r.exp));draw();openShop(x)}catch(e){toast(e.message,1)}b.disabled=false})}
+function newShop(){sheet('محل مي جديد',`<div class="card pad"><label class="field"><span>اسم المحل</span><input class="inp" id="n" placeholder="مثلاً: مياه الينبوع"></label>
+ <label class="field"><span>واتساب المحل</span><input class="inp" id="w" dir="ltr" inputmode="tel" placeholder="079xxxxxxx" style="text-align:right"></label>
+ <div class="field" style="margin:0"><span>الفترة المجانية</span><div class="opts" id="dd"><button class="opt" data-v="7">أسبوع</button><button class="opt on" data-v="30">شهر</button></div></div></div>
+ <button class="btn" id="ok" style="margin-top:14px">جهّز المحل</button>`);
+ let days=30;$$('#dd [data-v]').forEach(b=>b.onclick=()=>{$$('#dd .opt').forEach(o=>o.classList.remove('on'));b.classList.add('on');days=+b.dataset.v});
+ $('#ok').onclick=async e=>{const n=$('#n').value.trim();if(!n)return toast('اكتب اسم المحل',1);const b=e.currentTarget;b.disabled=true;
+  try{const r=await kartCall({a:'qnew',pass:pass(),n,wa:$('#w').value.trim(),days});await load();const x=SH.find(s=>s.s===r.s);if(x)openShop(x);toast('انعمل المحل')}catch(er){toast(er.message,1)}b.disabled=false}}
+addEventListener('kart-unlock',load);load();
+</script>
+</body></html>
