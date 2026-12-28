@@ -3,14 +3,14 @@
 <title>رصيد كوبونات المي · Qatra</title><meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/brand/favicon-48.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/qatra.css?v=1">
+<link rel="stylesheet" href="/assets/qatra.css?v=2">
 </head><body>
 <div class="bar"><div class="in"><div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2.5C9 7 5.5 10.5 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.5 15 7 12 2.5Z" fill="#fff"/></svg></div><div class="t"><b id="tT">Qatra</b><small id="tS">كوبونات المي</small></div><div class="act"><button class="ib" id="rf" title="تحديث"></button></div></div></div>
 <main id="app" style="padding-bottom:40px"><div class="load"><div class="spin"></div>لحظة…</div></main>
 <div class="sheet" id="sheet"><div class="sbg" id="sbg"></div><div class="sbody" id="sb"></div></div>
 <div id="toast"></div>
 <script src="/assets/api.js?v=3"></script>
-<script src="/assets/qatra-icons.js?v=1"></script>
+<script src="/assets/qatra-icons.js?v=2"></script>
 <script src="/assets/qr.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -32,10 +32,18 @@ let R=null;
 async function load(){if(!SID||!CID)return fail('الرابط ناقص');
  try{R=await kartCall({a:'qme',s:SID,c:CID});draw()}catch(e){if(!R)fail(/موجود/.test(e.message)?'الرابط مش صحيح':'ما قدرنا نوصل، جرّب كمان شوي')}}
 function fail(m){$('#app').innerHTML=`<div class="load"><div class="av" style="width:56px;height:56px;background:var(--bad-s);color:var(--bad)">${I('alert')}</div><b style="color:var(--ink);font-size:17px">${esc(m)}</b><span>إذا المشكلة ضلّت احكي مع المحل.</span></div>`}
+const QK={w:['آخر فحص للمي','💧'],f:['آخر تغيير فلتر','🔄'],s:['آخر تعقيم للخزانات','🧴']};
+const ago=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<=0?'اليوم':d===1?'مبارح':'قبل '+d+' يوم'};
+function qual(){const q=R.qa||{},ks=Object.keys(QK).filter(k=>q[k]);if(!ks.length)return '';
+ const w=q.w,fresh=w&&Date.now()-w.t<8*864e5;
+ return `<div class="card pad qa" style="margin-top:12px">${fresh?`<div style="display:flex;align-items:center;gap:8px;color:var(--ok,#14804a);font-weight:700;margin-bottom:8px">${I('check','width:20px;height:20px')}مي مفحوصة: ${ago(w.t)}</div>`:''}
+ ${ks.map(k=>`<div class="kv"><span>${QK[k][1]} ${QK[k][0]}</span><b>${ago(q[k].t)}${q[k].m?` <small style="color:var(--mut);font-weight:400">· ${esc(q[k].m)}</small>`:''}</b></div>`).join('')}</div>`}
 function draw(){const s=R.shop,c=R.c;$('#tT').textContent=s.n;document.title=s.n+' · رصيد كوبونات المي';
  $('#app').innerHTML=`<div class="wallet"><div class="top"><span class="sn">${esc(s.n)}</span><span class="br">${I('drop','width:14px;height:14px')}QATRA</span></div>
   <div class="bal"><span>رصيدك</span><b>${c.bal}<small>${c.bal<0?'كوبون عليك':'من '+c.tot+' كوبون'}</small></b></div>
   <div class="prog"><i style="width:${pct(c)}%"></i></div><div class="nm"><span>${esc(c.n)}</span><span>${esc(c.a)}</span></div></div>
+ ${qual()}
+ ${s.bt&&c.bot>0?`<div class="card pad" style="display:flex;align-items:center;gap:12px;margin-top:12px"><span style="font-size:24px">🫙</span><div class="mm"><b>عندك ${c.bot} ${c.bot===1?'قارورة':c.bot<=10?'قوارير':'قارورة'} للمحل</b><small style="white-space:normal">رجّعهم للموزّع وهو جايبلك المي</small></div></div>`:''}
  ${c.bal<=3?`<div class="note ${c.bal<=0?'bad':'warn'}" style="margin-top:12px">${I('alert','width:18px;height:18px')}${c.bal<=0?'رصيدك خلص':'رصيدك قرّب يخلص'}، اطلب دفتر جديد من المحل.</div>`:''}
  <div style="margin-top:14px">${s.wa?`<button class="btn" id="want">${I('drop')}بدي مي</button><a class="btn sec2" target="_blank" href="${wa(s.wa,`مرحبا ${s.n} 👋\nأنا ${c.n}${c.a?' ('+c.a+')':''}\nبدي دفتر كوبونات جديد 🎫\nرصيدي الحالي: ${c.bal}`)}">${I('ticket')}بدي دفتر جديد</a>`:''}</div>
  <div class="sec"><h2>الكود تبعك</h2></div>
