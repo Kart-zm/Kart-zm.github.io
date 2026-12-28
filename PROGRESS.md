@@ -589,3 +589,9 @@
 - الخادم: أوراق "قطرة المحلات" و"قطرة الزباين" و"قطرة الحركات". طلبات qnew/qshops/qexp (كلمة السر)، qget/qset/qcust/qdel/qbook/qpay/qd/qundo (مفتاح المحل أو الموزّع)، qme (الزبون). المنطقة بتنبعت بـ ar (لأنه a نوع الطلب).
 - بعد انتهاء الاشتراك بـ 3 أيام بيوقف الخصم وإضافة الزباين والدفاتر.
 - ستايل مشترك: assets/qatra.css و assets/qatra-icons.js.
+
+## 11 فيديو أعراس 20 ثانية (`_WV5` بـ gen.py)
+- wv-chandelier "Chandelier Glow"، wv-thread "Golden Thread"، wv-horizon "Pink Horizon"، wv-halos "Twin Halos"، wv-bower "Rose Bower"، wv-petalseal "Petal Seal"، wv-burgundy "Burgundy Bloom"، wv-candle "Candlelight Card" (طولي)، wv-inlaid "Inlaid Box"، wv-parchment "Royal Parchment"، wv-petalpath "Petal Path".
+- كلهم بالعرض 1280×720 (ما انقصّوا عشان التصميم يضل زي ما هو) إلا candle طولي (انقصّت أطرافه عشان علامة CapCut).
+- 20 ثانية: الفيديو كامل وبعدين آخره ذهاب وإياب (inlaid و parchment و petalpath انبطّأوا ×2 بـ minterpolate، و petalpath بيتكرر بـ crossfade). الصوت الأصلي انشال، وانحطت موسيقى أعراس أصلية من كرت (بيانو ووتريات، 3 نسخ بالدور: scratchpad wv5/wedmus.py).
+- الكتابة بتطلع بهدوء بآخر الفيديو؛ inlaid و parchment بتلحق حركة الكرت (`tools/wv5-kf.json`). أسماء عرسان مختلفة لكل تصميم.
