@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رصيد كوبونات المي · Qatra</title><meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/brand/favicon-48.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/qatra.css?v=1">
+</head><body>
+<div class="bar"><div class="in"><div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2.5C9 7 5.5 10.5 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.5 15 7 12 2.5Z" fill="#fff"/></svg></div><div class="t"><b id="tT">Qatra</b><small id="tS">كوبونات المي</small></div><div class="act"><button class="ib" id="rf" title="تحديث"></button></div></div></div>
+<main id="app" style="padding-bottom:40px"><div class="load"><div class="spin"></div>لحظة…</div></main>
+<div class="sheet" id="sheet"><div class="sbg" id="sbg"></div><div class="sbody" id="sb"></div></div>
+<div id="toast"></div>
+<script src="/assets/api.js?v=3"></script>
+<script src="/assets/qatra-icons.js?v=1"></script>
+<script src="/assets/qr.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const U=new URLSearchParams(location.search),SID=U.get('s')||'',CID=U.get('c')||'',D=864e5;
+const waN=p=>'962'+String(p||'').replace(/\D/g,'').replace(/^(962|0)/,'');
+const wa=(p,t)=>'https://wa.me/'+(p?waN(p):'')+'?text='+encodeURIComponent(t);
+const pct=c=>Math.max(0,Math.min(100,c.bal/(c.tot||1)*100));
+const SELF='https://kart-zm.com/qatra/c/?s='+SID+'&c='+CID;
+function when(t){const d=new Date(t),n=new Date(),hm=d.toLocaleTimeString('ar-JO-u-nu-latn',{hour:'numeric',minute:'2-digit'});
+ const day=Math.round((new Date(n.toDateString())-new Date(d.toDateString()))/D);
+ return day===0?'اليوم '+hm:day===1?'مبارح '+hm:day<7?'قبل '+day+' أيام':d.toLocaleDateString('ar-JO-u-nu-latn',{day:'numeric',month:'numeric'})}
+function sheet(title,h){$('#sb').innerHTML=`<div class="shd"><h3>${title}</h3><button class="ib" onclick="close_()" aria-label="سكّر">${I('x')}</button></div><div class="sct">${h}</div>`;$('#sheet').classList.add('on')}
+function close_(){$('#sheet').classList.remove('on')}
+$('#sbg').onclick=close_;
+function qrSvg(u){const q=qrcode(0,'M');q.addData(u);q.make();return q.createSvgTag({cellSize:6,margin:1,scalable:true})}
+$('#rf').innerHTML=I('refresh');$('#rf').onclick=()=>load();
+let R=null;
+async function load(){if(!SID||!CID)return fail('الرابط ناقص');
+ try{R=await kartCall({a:'qme',s:SID,c:CID});draw()}catch(e){if(!R)fail(/موجود/.test(e.message)?'الرابط مش صحيح':'ما قدرنا نوصل، جرّب كمان شوي')}}
+function fail(m){$('#app').innerHTML=`<div class="load"><div class="av" style="width:56px;height:56px;background:var(--bad-s);color:var(--bad)">${I('alert')}</div><b style="color:var(--ink);font-size:17px">${esc(m)}</b><span>إذا المشكلة ضلّت احكي مع المحل.</span></div>`}
+function draw(){const s=R.shop,c=R.c;$('#tT').textContent=s.n;document.title=s.n+' · رصيد كوبونات المي';
+ $('#app').innerHTML=`<div class="wallet"><div class="top"><span class="sn">${esc(s.n)}</span><span class="br">${I('drop','width:14px;height:14px')}QATRA</span></div>
+  <div class="bal"><span>رصيدك</span><b>${c.bal}<small>${c.bal<0?'كوبون عليك':'من '+c.tot+' كوبون'}</small></b></div>
+  <div class="prog"><i style="width:${pct(c)}%"></i></div><div class="nm"><span>${esc(c.n)}</span><span>${esc(c.a)}</span></div></div>
+ ${c.bal<=3?`<div class="note ${c.bal<=0?'bad':'warn'}" style="margin-top:12px">${I('alert','width:18px;height:18px')}${c.bal<=0?'رصيدك خلص':'رصيدك قرّب يخلص'}، اطلب دفتر جديد من المحل.</div>`:''}
+ <div style="margin-top:14px">${s.wa?`<button class="btn" id="want">${I('drop')}بدي مي</button><a class="btn sec2" target="_blank" href="${wa(s.wa,`مرحبا ${s.n} 👋\nأنا ${c.n}${c.a?' ('+c.a+')':''}\nبدي دفتر كوبونات جديد 🎫\nرصيدي الحالي: ${c.bal}`)}">${I('ticket')}بدي دفتر جديد</a>`:''}</div>
+ <div class="sec"><h2>الكود تبعك</h2></div>
+ <div class="card pad qrc" id="myqr"><div class="q">${qrSvg(SELF)}</div><div class="mm"><b style="white-space:normal">فرجيه للموزّع لما يجيب المي</b><small style="white-space:normal;margin-top:3px">بيعمل سكان وبينخصم من رصيدك. اكبس عليه لتكبّره.</small></div></div>
+ <div class="sec"><h2>آخر التسليمات</h2></div><div class="card list tl">${R.L.map(l=>`<div class="d"><span class="ti">${I('drop',"width:18px;height:18px")}</span><div class="mm"><b>استلمت ${l.q} غالون</b><small>${when(l.t)}</small></div></div>`).join('')||'<div class="empty">لسا ما في تسليمات</div>'}</div>
+ <div class="note inf" style="margin-top:14px">${I('link','width:18px;height:18px')}<span>احفظ هالرابط عندك، أو ضيفه عالشاشة الرئيسية، عشان تشوف رصيدك أي وقت.</span></div>
+ <a class="foot" href="/qatra/">${I('drop','width:14px;height:14px')}Qatra · من كرت</a>`;
+ const w=$('#want');if(w)w.onclick=order;
+ $('#myqr').onclick=()=>sheet('الكود تبعك',`<div class="bigqr">${qrSvg(SELF)}<b>${esc(c.n)}</b><div style="color:var(--mut);font-size:13px">خلي الموزّع يعمل سكان لهاد الكود</div></div>`)}
+function order(){const s=R.shop,c=R.c;let q=c.lastQ||2,tm='أي وقت';
+ const dr=()=>{const nt=($('#nt')||{}).value||'';sheet('طلب مي',`<div class="stepper"><button id="mn">${I('minus')}</button><div><b>${q}</b><small>غالون</small></div><button id="pl">${I('plus')}</button></div>
+ <div class="card pad" style="margin-top:12px"><div class="field"><span>الوقت المناسب</span><div class="opts">${['الصبح','الظهر','المسا','أي وقت'].map(t=>`<button class="opt ${t===tm?'on':''}" data-tm="${t}">${t}</button>`).join('')}</div></div>
+ <label class="field" style="margin:0"><span>ملاحظة (اختياري)</span><input class="inp" id="nt" placeholder="مثلاً: رن الجرس مرتين" value="${esc(nt)}"></label></div>
+ <a class="btn wa" id="snd" target="_blank" style="margin-top:14px">${I('wa')}ابعت الطلب عالواتساب</a>`);
+ $('#mn').onclick=()=>{if(q>1){q--;dr()}};$('#pl').onclick=()=>{if(q<20){q++;dr()}};
+ $$('[data-tm]').forEach(b=>b.onclick=()=>{tm=b.dataset.tm;dr()});
+ $('#snd').onclick=()=>{const nt=$('#nt').value.trim();$('#snd').href=wa(s.wa,`💧 طلب مي جديد\n👤 ${c.n}\n📍 ${[c.a,c.ad].filter(Boolean).join(' · ')||'—'}\n🫙 ${q} غالون\n🕒 ${tm}${nt?'\n📝 '+nt:''}\n🎫 رصيده: ${c.bal} كوبون`);setTimeout(close_,300)}};dr()}
+load();
+</script>
+</body></html>
