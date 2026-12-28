@@ -142,3 +142,6 @@ main{max-width:600px;margin:auto;padding:16px 16px 110px}
 .btn[disabled],.btn-s[disabled]{opacity:.6;pointer-events:none}
 .tabs.t5 button{font-size:11px}
 .lnkbox{display:flex;gap:8px;align-items:center;margin-top:8px}.lnkbox code{flex:1;min-width:0;direction:ltr;text-align:left;font-size:12px;background:#f4f6f9;border:1px solid var(--line);border-radius:10px;padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tgl{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:12px;border-radius:14px;background:var(--bg,#f4f7fb);cursor:pointer}
+.tgl input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--pri);flex:none}.tgl span{display:flex;flex-direction:column;gap:2px}.tgl small{color:var(--mut);font-size:13px}
+.stepper.sm{padding:8px 10px}.stepper.sm b{font-size:28px}.stepper.sm button{width:42px;height:42px}

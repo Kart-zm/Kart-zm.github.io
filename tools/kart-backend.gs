@@ -49,6 +49,7 @@ function handle_(p) {
       case 'qd': return qdeliver_(p);
       case 'qundo': return qundo_(p);
       case 'qme': return qme_(p);
+      case 'qqual': return qqual_(p);
       case 'rsvp': return rsvp_(p);
       case 'list': return list_(p);
       case 'album_add': return albumAdd_(p);
@@ -276,17 +277,21 @@ function mall_() {
  * المحل: رابطه فيه مفتاح المحل (k). كل موزّع إله مفتاح لحاله. الزبون رابطه فيه رمزه (c) وبيشوف رصيده بس.
  * الرصيد محفوظ بسطر الزبون، وكل حركة (تسليم، دفتر، دفعة) بتنسجل بورقة "قطرة الحركات".
  */
-const QS_HEAD = ['الرمز', 'اسم المحل', 'مفتاح المحل', 'واتساب', 'حجم الدفتر', 'سعر الدفتر', 'الموزعين', 'الاشتراك لحد', 'التاريخ'];
-const QC_HEAD = ['المحل', 'الرمز', 'الاسم', 'الجوال', 'المنطقة', 'العنوان', 'الرصيد', 'آخر دفتر', 'الدين', 'آخر كمية', 'التاريخ', 'محذوف'];
-const QL_HEAD = ['الوقت', 'المحل', 'الزبون', 'النوع', 'الكمية', 'المبلغ', 'مدفوع', 'الموزّع'];
+const QS_HEAD = ['الرمز', 'اسم المحل', 'مفتاح المحل', 'واتساب', 'حجم الدفتر', 'سعر الدفتر', 'الموزعين', 'الاشتراك لحد', 'التاريخ', 'الإعدادات'];
+const QC_HEAD = ['المحل', 'الرمز', 'الاسم', 'الجوال', 'المنطقة', 'العنوان', 'الرصيد', 'آخر دفتر', 'الدين', 'آخر كمية', 'التاريخ', 'محذوف', 'القوارير عنده'];
+const QL_HEAD = ['الوقت', 'المحل', 'الزبون', 'النوع', 'الكمية', 'المبلغ', 'مدفوع', 'الموزّع', 'رجّع قوارير'];
+const QQ_HEAD = ['الوقت', 'المحل', 'النوع', 'ملاحظة'];
+// أوراق Qatra: لو الورقة قديمة وناقصها أعمدة جديدة، بنكمّل العناوين
+function qsh_(name, head) { const sh = sheet_(name, head); if (sh.getLastColumn() < head.length) sh.getRange(1, 1, 1, head.length).setValues([head]); return sh; }
 const qclip_ = (x, n) => String(x == null ? '' : x).trim().slice(0, n);
 const qnum_ = (x, lo, hi) => Math.max(lo, Math.min(hi, Math.round((Number(x) || 0) * 100) / 100));
 const qlock_ = f => { const l = LockService.getScriptLock(); l.waitLock(15000); try { return f(); } finally { l.releaseLock(); } };
 function qshopRow_(s) {
-  const sh = sheet_('قطرة المحلات', QS_HEAD), rows = sh.getDataRange().getValues();
+  const sh = qsh_('قطرة المحلات', QS_HEAD), rows = sh.getDataRange().getValues();
   for (let i = 1; i < rows.length; i++) if (rows[i][0] === s) {
     const r = rows[i]; let d = []; try { d = JSON.parse(r[6] || '[]'); } catch (_) {}
-    return { row: i + 1, sh: sh, s: s, n: String(r[1]), key: String(r[2]), wa: String(r[3]), book: Number(r[4]) || 20, price: Number(r[5]) || 0, drivers: d, exp: r[7] ? new Date(r[7]).getTime() : 0 };
+    let o = {}; try { o = JSON.parse(r[9] || '{}'); } catch (_) {}
+    return { row: i + 1, sh: sh, s: s, n: String(r[1]), key: String(r[2]), wa: String(r[3]), book: Number(r[4]) || 20, price: Number(r[5]) || 0, drivers: d, exp: r[7] ? new Date(r[7]).getTime() : 0, opt: o };
   }
   throw new Error('المحل مش موجود');
 }
@@ -301,34 +306,38 @@ function qauth_(p, ownerOnly) {
 }
 function qlive_(sh) { if (sh.exp && Date.now() > sh.exp + 3 * 864e5) throw new Error('الاشتراك خلص. احكي مع كرت عشان تجدده'); }
 function qsaveShop_(sh) { sh.sh.getRange(sh.row, 2, 1, 7).setValues([[sh.n, sh.key, sh.wa, sh.book, sh.price, JSON.stringify(sh.drivers), sh.exp ? new Date(sh.exp) : '']]); }
-function qcustRows_() { const sh = sheet_('قطرة الزباين', QC_HEAD); return { sh: sh, rows: sh.getDataRange().getValues() }; }
-const qcObj_ = r => ({ id: String(r[1]), n: String(r[2]), p: String(r[3]), a: String(r[4]), ad: String(r[5]), bal: Number(r[6]) || 0, tot: Number(r[7]) || 0, debt: Number(r[8]) || 0, lastQ: Number(r[9]) || 0, t: r[10] ? new Date(r[10]).getTime() : 0 });
+function qsaveOpt_(sh) { sh.sh.getRange(sh.row, 10).setValue(JSON.stringify(sh.opt || {})); }
+const qbt_ = sh => (sh.opt || {}).bt !== false; // تتبّع القوارير الفاضية (شغّال إلا إذا المحل طفّاه)
+function qcustRows_() { const sh = qsh_('قطرة الزباين', QC_HEAD); return { sh: sh, rows: sh.getDataRange().getValues() }; }
+const qcObj_ = r => ({ id: String(r[1]), n: String(r[2]), p: String(r[3]), a: String(r[4]), ad: String(r[5]), bal: Number(r[6]) || 0, tot: Number(r[7]) || 0, debt: Number(r[8]) || 0, lastQ: Number(r[9]) || 0, t: r[10] ? new Date(r[10]).getTime() : 0, bot: Number(r[12]) || 0 });
 function qfind_(s, c) {
   const X = qcustRows_();
   for (let i = 1; i < X.rows.length; i++) if (X.rows[i][0] === s && X.rows[i][1] === c && !X.rows[i][11]) return { sh: X.sh, row: i + 1, r: X.rows[i] };
   throw new Error('الزبون مش موجود');
 }
-function qlog_(s, c, k, q, amt, paid, drv) { const t = new Date(); sheet_('قطرة الحركات', QL_HEAD).appendRow([t, s, c, k, q || 0, amt || 0, paid === false ? 'لا' : 'نعم', drv || '']); return t.getTime(); }
+function qlog_(s, c, k, q, amt, paid, drv, ret) { const t = new Date(); qsh_('قطرة الحركات', QL_HEAD).appendRow([t, s, c, k, q || 0, amt || 0, paid === false ? 'لا' : 'نعم', drv || '', ret == null ? '' : ret]); return t.getTime(); }
 // كل بيانات المحل للوحة التحكم أو للموزّع (حركات آخر 62 يوم)
 function qstate_(A) {
   const sh = A.shop, X = qcustRows_(), C = [];
   for (let i = 1; i < X.rows.length; i++) if (X.rows[i][0] === sh.s && !X.rows[i][11]) C.push(qcObj_(X.rows[i]));
-  const lr = sheet_('قطرة الحركات', QL_HEAD).getDataRange().getValues(), L = [], from = Date.now() - 62 * 864e5;
+  const lr = qsh_('قطرة الحركات', QL_HEAD).getDataRange().getValues(), L = [], from = Date.now() - 62 * 864e5;
   for (let i = 1; i < lr.length; i++) { const r = lr[i]; if (r[1] !== sh.s) continue; const t = new Date(r[0]).getTime(); if (t < from) continue;
-    L.push({ t: t, c: String(r[2]), k: String(r[3]), q: Number(r[4]) || 0, amt: Number(r[5]) || 0, paid: r[6] !== 'لا', drv: String(r[7] || '') }); }
-  const shop = { n: sh.n, wa: sh.wa, book: sh.book, price: sh.price, exp: sh.exp };
-  return { ok: true, role: A.role, me: A.me, shop: shop, drivers: A.role === 'o' ? sh.drivers : sh.drivers.map(d => ({ n: d.n })), C: C, L: L };
+    L.push({ t: t, c: String(r[2]), k: String(r[3]), q: Number(r[4]) || 0, amt: Number(r[5]) || 0, paid: r[6] !== 'لا', drv: String(r[7] || ''), r: r[8] === '' || r[8] == null ? null : Number(r[8]) }); }
+  const shop = { n: sh.n, wa: sh.wa, book: sh.book, price: sh.price, exp: sh.exp, bt: qbt_(sh) };
+  const qr = qsh_('قطرة الجودة', QQ_HEAD).getDataRange().getValues(), Qa = [];
+  for (let i = qr.length - 1; i >= 1 && Qa.length < 30; i--) if (qr[i][1] === sh.s) Qa.push({ t: new Date(qr[i][0]).getTime(), k: String(qr[i][2]), m: String(qr[i][3] || '') });
+  return { ok: true, role: A.role, me: A.me, shop: shop, drivers: A.role === 'o' ? sh.drivers : sh.drivers.map(d => ({ n: d.n })), C: C, L: L, Qa: Qa };
 }
 function qnew_(p) {
   const n = qclip_(p.n, 60); if (!n) throw new Error('اكتب اسم المحل');
   const s = 'q' + rnd_(7), k = 'k' + rnd_(15), days = qnum_(p.days || 30, 1, 400);
-  sheet_('قطرة المحلات', QS_HEAD).appendRow([s, n, k, qclip_(p.wa, 20), 20, 0, JSON.stringify([]), new Date(Date.now() + days * 864e5), new Date()]);
+  qsh_('قطرة المحلات', QS_HEAD).appendRow([s, n, k, qclip_(p.wa, 20), 20, 0, JSON.stringify([]), new Date(Date.now() + days * 864e5), new Date(), '{}']);
   return { ok: true, s: s, k: k };
 }
 function qshops_() {
-  const rows = sheet_('قطرة المحلات', QS_HEAD).getDataRange().getValues(), X = qcustRows_(), cnt = {}, out = [];
+  const rows = qsh_('قطرة المحلات', QS_HEAD).getDataRange().getValues(), X = qcustRows_(), cnt = {}, out = [];
   for (let i = 1; i < X.rows.length; i++) if (!X.rows[i][11]) cnt[X.rows[i][0]] = (cnt[X.rows[i][0]] || 0) + 1;
-  const lr = sheet_('قطرة الحركات', QL_HEAD).getDataRange().getValues(), dm = {}, m0 = Date.now() - 30 * 864e5;
+  const lr = qsh_('قطرة الحركات', QL_HEAD).getDataRange().getValues(), dm = {}, m0 = Date.now() - 30 * 864e5;
   for (let i = 1; i < lr.length; i++) if (lr[i][3] === 'd' && new Date(lr[i][0]).getTime() > m0) dm[lr[i][1]] = (dm[lr[i][1]] || 0) + (Number(lr[i][4]) || 0);
   for (let i = 1; i < rows.length; i++) { const r = rows[i]; let d = []; try { d = JSON.parse(r[6] || '[]'); } catch (_) {}
     out.push({ s: r[0], n: String(r[1]), k: String(r[2]), wa: String(r[3]), drivers: d, exp: r[7] ? new Date(r[7]).getTime() : 0, t: r[8] ? new Date(r[8]).getTime() : 0, cust: cnt[r[0]] || 0, month: dm[r[0]] || 0 }); }
@@ -346,6 +355,7 @@ function qset_(p) {
     if (p.price != null) sh.price = qnum_(p.price, 0, 1000);
     if (p.addDriver) { const n = qclip_(p.addDriver, 40); if (sh.drivers.some(d => d.n === n)) throw new Error('الاسم موجود'); if (sh.drivers.length >= 20) throw new Error('كثير موزّعين'); sh.drivers.push({ n: n, k: 'd' + rnd_(11) }); }
     if (p.delDriver) sh.drivers = sh.drivers.filter(d => d.k !== p.delDriver);
+    if (p.bt != null) { sh.opt = sh.opt || {}; sh.opt.bt = !!p.bt; qsaveOpt_(sh); }
     qsaveShop_(sh); return qstate_(A);
   });
 }
@@ -356,9 +366,9 @@ function qcust_(p) {
     const X = qcustRows_();
     for (let i = 1; i < X.rows.length; i++) if (X.rows[i][0] === A.shop.s && !X.rows[i][11] && String(X.rows[i][2]) === n && X.rows[i][1] !== p.c) throw new Error('في زبون بنفس الاسم');
     const d = [n, qclip_(p.p, 20), qclip_(p.ar, 40), qclip_(p.ad, 120)]; // المنطقة بـ ar عشان a هي نوع الطلب
-    if (p.c) { const f = qfind_(A.shop.s, p.c); f.sh.getRange(f.row, 3, 1, 4).setValues([d]); return qstate_(A); }
+    if (p.c) { const f = qfind_(A.shop.s, p.c); f.sh.getRange(f.row, 3, 1, 4).setValues([d]); if (p.bot != null) f.sh.getRange(f.row, 13).setValue(qnum_(p.bot, 0, 999)); return qstate_(A); }
     const c = 'c' + rnd_(9), q = qnum_(p.q, 0, 500), amt = qnum_(p.amt, 0, 1000), paid = p.paid !== false;
-    X.sh.appendRow([A.shop.s, c].concat(d, [q, q, paid ? 0 : amt, 0, new Date(), '']));
+    X.sh.appendRow([A.shop.s, c].concat(d, [q, q, paid ? 0 : amt, 0, new Date(), '', qnum_(p.bot, 0, 999)]));
     if (q) qlog_(A.shop.s, c, 'b', q, amt, paid, A.me);
     const st = qstate_(A); st.c = c; return st;
   });
@@ -386,19 +396,22 @@ function qdeliver_(p) {
     const A = qauth_(p); qlive_(A.shop);
     const f = qfind_(A.shop.s, p.c), q = qnum_(p.q, 1, 50), bal = (Number(f.r[6]) || 0) - q;
     f.sh.getRange(f.row, 7).setValue(bal); f.sh.getRange(f.row, 10).setValue(q);
-    const t = qlog_(A.shop.s, p.c, 'd', q, 0, true, A.me);
-    const st = qstate_(A); st.done = { t: t, c: p.c, q: q, bal: bal }; return st;
+    let ret = null, bot = Number(f.r[12]) || 0;
+    if (qbt_(A.shop)) { ret = p.r == null ? q : qnum_(p.r, 0, 99); bot = Math.max(0, bot + q - ret); f.sh.getRange(f.row, 13).setValue(bot); }
+    const t = qlog_(A.shop.s, p.c, 'd', q, 0, true, A.me, ret);
+    const st = qstate_(A); st.done = { t: t, c: p.c, q: q, bal: bal, r: ret, bot: bot }; return st;
   });
 }
 // تراجع عن تسليم خلال 15 دقيقة، من نفس الشخص اللي سجّله (أو صاحب المحل)
 function qundo_(p) {
   return qlock_(() => {
-    const A = qauth_(p), sh = sheet_('قطرة الحركات', QL_HEAD), rows = sh.getDataRange().getValues(), t = Number(p.t);
+    const A = qauth_(p), sh = qsh_('قطرة الحركات', QL_HEAD), rows = sh.getDataRange().getValues(), t = Number(p.t);
     if (Date.now() - t > 15 * 60000) throw new Error('فات وقت التراجع');
     for (let i = rows.length - 1; i >= 1; i--) { const r = rows[i];
       if (r[1] === A.shop.s && r[2] === p.c && r[3] === 'd' && Math.abs(new Date(r[0]).getTime() - t) < 1000) {
         if (A.role !== 'o' && String(r[7]) !== A.me) throw new Error('ما بتقدر تلغي تسليم غيرك');
         const f = qfind_(A.shop.s, p.c); f.sh.getRange(f.row, 7).setValue((Number(f.r[6]) || 0) + (Number(r[4]) || 0));
+        if (r[8] !== '' && r[8] != null) f.sh.getRange(f.row, 13).setValue(Math.max(0, (Number(f.r[12]) || 0) - (Number(r[4]) || 0) + (Number(r[8]) || 0)));
         sh.deleteRow(i + 1); return qstate_(A); } }
     throw new Error('ما لقينا التسليم');
   });
@@ -406,7 +419,18 @@ function qundo_(p) {
 // صفحة الزبون: رصيده وآخر تسليماته بس
 function qme_(p) {
   const sh = qshopRow_(String(p.s || '')), f = qfind_(sh.s, String(p.c || '')), c = qcObj_(f.r);
-  const lr = sheet_('قطرة الحركات', QL_HEAD).getDataRange().getValues(), L = [];
+  const lr = qsh_('قطرة الحركات', QL_HEAD).getDataRange().getValues(), L = [];
   for (let i = lr.length - 1; i >= 1 && L.length < 8; i--) if (lr[i][1] === sh.s && lr[i][2] === c.id && lr[i][3] === 'd') L.push({ t: new Date(lr[i][0]).getTime(), q: Number(lr[i][4]) || 0 });
-  return { ok: true, shop: { n: sh.n, wa: sh.wa }, c: { n: c.n, a: c.a, ad: c.ad, bal: c.bal, tot: c.tot, lastQ: c.lastQ }, L: L };
+  const qr = qsh_('قطرة الجودة', QQ_HEAD).getDataRange().getValues(), qa = {};
+  for (let i = qr.length - 1; i >= 1; i--) if (qr[i][1] === sh.s && !qa[qr[i][2]]) qa[qr[i][2]] = { t: new Date(qr[i][0]).getTime(), m: String(qr[i][3] || '') };
+  return { ok: true, shop: { n: sh.n, wa: sh.wa, bt: qbt_(sh) }, c: { n: c.n, a: c.a, ad: c.ad, bal: c.bal, tot: c.tot, lastQ: c.lastQ, bot: c.bot }, L: L, qa: qa };
+}
+// جودة المي: المحل بيسجّل فحص المي (w) أو تغيير فلتر (f) أو تعقيم (s)، وآخر وحدة من كل نوع بتطلع للزبون
+function qqual_(p) {
+  const A = qauth_(p, true), k = { w: 'w', f: 'f', s: 's' }[p.t]; if (!k) throw new Error('bad type');
+  if (p.del) { const sh = qsh_('قطرة الجودة', QQ_HEAD), rows = sh.getDataRange().getValues();
+    for (let i = rows.length - 1; i >= 1; i--) if (rows[i][1] === A.shop.s && Math.abs(new Date(rows[i][0]).getTime() - Number(p.del)) < 1000) { sh.deleteRow(i + 1); break; }
+    return qstate_(A); }
+  qsh_('قطرة الجودة', QQ_HEAD).appendRow([new Date(), A.shop.s, k, qclip_(p.m, 120)]);
+  return qstate_(A);
 }
