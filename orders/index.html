@@ -32,6 +32,7 @@ main{padding:12px max(4vw,14px) 60px}
 .it em{position:absolute;top:8px;right:8px;font-style:normal;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#000b;color:#fbe7a6}
 .it .ac{display:flex;gap:6px;padding:8px 10px 10px;margin-top:auto}
 .it .ac button,.it .ac a{flex:1;padding:7px 4px;border-radius:10px;border:1px solid #3a3124;background:#0e0c0a;color:#f3ead8;font:700 12px Tajawal;cursor:pointer;text-align:center}
+.it .ac .x{flex:0 0 40px;padding:7px 0}.it .ac .x:hover{border-color:#a33}
 .it .ac .p{background:linear-gradient(135deg,#fbe7a6,#e2ad3e 50%,#b07818);color:#1a1206;border-color:transparent}
 .none{color:#a99d88;text-align:center;padding:30px;line-height:2}
 .none input{display:block;margin:10px auto;max-width:280px;width:100%;padding:11px 14px;border-radius:12px;border:1px solid #3a3124;background:#17140f;color:#fff;font:inherit;font-size:16px;text-align:center}
@@ -64,12 +65,17 @@ function chips(){const c={all:ALL.length,inv:0,bc:0,mn:0};ALL.forEach(m=>{const 
  $('#ch').innerHTML=Object.keys(KN).map(k=>`<button data-k="${k}" class="${k===F?'on':''}">${KN[k]} <i>${c[k]}</i></button>`).join('')}
 function draw(){const q=$('#q').value.trim().toLowerCase(),L=ALL.filter(m=>(F==='all'||kind(m)===F)&&(!q||(who(m)+' '+((m.o||{}).t||'')+' '+((m.o||{}).c||'')).toLowerCase().includes(q)));
  $('#g').innerHTML=L.map(m=>`<div class="it" data-id="${esc(m.id)}"><div class="im" style="background-image:url('${thumb(m)}')"></div><em>${isMN(m)?'🍽️ منيو':isBC(m)?'💼 كرت شغل':'💌 دعوة'}</em><b>${esc(who(m))}</b><small>${sub(m)}</small><small>📅 ${day(m.t)}</small>
-  <div class="ac"><button class="p" data-a="o">✏️ افتح</button><button data-a="c">🔗 الرابط</button>${isMN(m)?'<button data-a="s" title="الإحصائيات">📊</button>':''}<button data-a="v">👁️</button></div></div>`).join('');
+  <div class="ac"><button class="p" data-a="o">✏️ افتح</button><button data-a="c">🔗 الرابط</button>${isMN(m)?'<button data-a="s" title="الإحصائيات">📊</button>':''}<button data-a="v">👁️</button><button data-a="x" class="x" title="احذف">🗑️</button></div></div>`).join('');
  $('#no').hidden=!!L.length;if(!L.length)$('#no').textContent=ALL.length?'ما في نتائج':'لسا ما في طلبات محفوظة. الدعوة بتنحفظ هون من «💾 احفظ بدعواتي»، والـ Business Card من «💾 احفظ بطلبات الزباين».'}
 $('#ch').onclick=e=>{const b=e.target.closest('button');if(!b)return;F=b.dataset.k;chips();draw()};
 $('#q').oninput=draw;
 $('#g').onclick=async e=>{const it=e.target.closest('.it');if(!it)return;const m=ALL.find(x=>x.id===it.dataset.id);if(!m)return;const b=e.target.closest('button'),a=b?b.dataset.a:(e.target.closest('.im')?'o':'');
- if(a==='o')open(m);else if(a==='c')KART.copy(await link(m),b);else if(a==='v')window.open(await link(m),'_blank');else if(a==='s')window.open('../m/stats/?e='+encodeURIComponent((m.o||{}).e||''),'_blank')};
+ if(a==='o')open(m);else if(a==='c')KART.copy(await link(m),b);else if(a==='v')window.open(await link(m),'_blank');else if(a==='s')window.open('../m/stats/?e='+encodeURIComponent((m.o||{}).e||''),'_blank');
+ else if(a==='x'){if(!confirm('تحذف «'+who(m)+'» من الطلبات المحفوظة؟\n\nالرابط اللي بعتته للزبون بضل شغّال، بس بينشال من هاي القائمة.'))return;
+  b.disabled=true;b.textContent='…';
+  try{await kartCall({a:'del',pass:localStorage.getItem('kart-pass')||'',id:m.id});ALL=ALL.filter(x=>x.id!==m.id);
+   if(isBC(m))try{const B=JSON.parse(localStorage.getItem('kart-bc-mine')||'[]').filter(x=>x.id!==m.id);localStorage.setItem('kart-bc-mine',JSON.stringify(B))}catch(_){}
+   chips();draw()}catch(err){alert('ما انحذف: '+err.message);b.disabled=false;b.textContent='🗑️'}}};
 async function load(){const pass=localStorage.getItem('kart-pass')||'';
  if(!pass){$('#no').innerHTML='اكتب كلمة سر كرت مشان تبيّن طلباتك<input id="pw" type="password" autocomplete="current-password"><button id="go">فتح</button>';
   $('#go').onclick=()=>{const v=$('#pw').value.trim();if(v){localStorage.setItem('kart-pass',v);$('#no').textContent='بحمّل الطلبات…';load()}};return}
