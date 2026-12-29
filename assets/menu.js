@@ -1,7 +1,8 @@
 /* كرت · منيو المطاعم (QR). كل مطعم صفحته m/<الاسم>/index.html فيها window.MENU، وهاد الملف بيرسم المنيو.
  MENU={name:{ar,en},tag:{ar,en},logo,cover,theme:'gold'|'cream'|'olive'|'rose',cur:'د.أ',phone,wa,map,ig,hours:{ar,en},
-  cats:[{id,e,ar,en,items:[{ar,en,dar,den,p,img,tags:['new','hot','veg','best'],out:true}]}]} */
-window.KMENU={render(M){if(!M)return;M.cats=(M.cats||[]).map(c=>Object.assign({items:[]},c));
+  cats:[{id,e,ar,en,items:[{ar,en,dar,den,p,img,tags:['new','hot','veg','best'],out:true,hide:true,opts:[{ar,en,multi,req,ch:[{ar,en,p}]}]}]}],
+  order,kitchen,otypes:['take','del'],codes:[{c,pct|amt,min}],branches:[{ar,en,wa}],loy:{n,ar,en}} */
+window.KMENU={render(M){if(!M)return;M.cats=(M.cats||[]).map(c=>Object.assign({items:[]},c)).map(c=>Object.assign({},c,{items:(c.items||[]).filter(i=>!i.hide)})).filter(c=>!c.hide);
 // صور الدرايف: lh3 أسرع (بدون تحويل)، وإذا فشلت بنرجع لرابط الدرايف العادي
 const isD=v=>v&&!/[/:.]/.test(v)&&v.length>=20,DI=v=>isD(v)?'https://lh3.googleusercontent.com/d/'+encodeURIComponent(v)+'=w700':v;
 const FB=v=>isD(v)?` onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=${encodeURIComponent(v)}&amp;sz=w700'"`:'';
@@ -43,23 +44,37 @@ function offer(it){return `<article class="it of${it.img?'':' ni'}" data-k="${ke
    <div class="tx"><b>${esc(tx(it))}</b>${desc(it)?`<p>${esc(desc(it))}</p>`:''}<small>${T('اضغط للتفاصيل','Tap to view')}</small></div>${it.p?`<span class="opr">${esc(it.p)} <small>${T(M.cur||'د.أ','JD')}</small></span>`:''}</article>`}
 // رقم الطاولة من الـ QR: ?tb=12
 const TB=String(U.get('tb')||'').replace(/[^\w-]/g,'').slice(0,6);
-// اطلب عالواتساب: الزبون بيضيف أصناف لطلبه، وبتنبعت رسالة جاهزة لواتساب المطعم
-const WA=(d=>!d?'':d.startsWith('00')?d.slice(2):d.startsWith('0')?'962'+d.slice(1):d)(String(M.wa||'').replace(/\D/g,''));
-const ORD=!!(M.order&&WA),CUR=()=>T(M.cur||'د.أ','JD'),CK='kart-cart-'+(window.__E||'p');
+// الطلب: الزبون بيضيف أصناف (مع الإضافات والخيارات)، وبيبعت الطلب عالواتساب أو لشاشة المطبخ (M.kitchen)
+const waN=v=>(d=>!d?'':d.startsWith('00')?d.slice(2):d.startsWith('0')?'962'+d.slice(1):d)(String(v||'').replace(/\D/g,''));
+const BR=(M.branches||[]).filter(b=>b&&(b.ar||b.en));
+let BI=Math.min(BR.length-1,Math.max(0,+(sessionStorage.getItem('kart-br-'+(window.__E||'p'))||0)));
+const WA=()=>waN(BR.length&&BR[BI]&&BR[BI].wa||M.wa);
+const KIT=!!(M.kitchen&&window.__E&&window.kartCall);
+const ORD=!!(M.order&&(waN(M.wa)||BR.some(b=>waN(b.wa))||KIT)),CUR=()=>T(M.cur||'د.أ','JD'),CK='kart-cart-'+(window.__E||'p');
 let CART=[];try{CART=JSON.parse(sessionStorage.getItem(CK)||'[]')}catch(_){}
 const num=p=>{const m=String(p??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).match(/\d+(\.\d+)?/);return m?+m[0]:0};
 const fmt=n=>String(Math.round(n*100)/100);
 const cid=it=>(it.ar||it.en||'')+'|'+(it.p||'');
-const qOf=it=>(CART.find(x=>x.id===cid(it))||{}).q||0;
+const qOf=it=>CART.filter(x=>x.id===cid(it)||x.id.startsWith(cid(it)+'|')).reduce((a,x)=>a+x.q,0);
 const cnm=c=>L==='ar'?c.ar||c.en:c.en||c.ar;
+const onm=c=>c.o?(L==='ar'?c.o.ar||c.o.en:c.o.en||c.o.ar):'';
 const sum=()=>CART.reduce((a,c)=>a+c.q*num(c.p),0),cnt=()=>CART.reduce((a,c)=>a+c.q,0);
-function setQ(it,q){let c=CART.find(x=>x.id===cid(it));if(!c){if(q<=0)return;c={id:cid(it),ar:it.ar||'',en:it.en||'',p:it.p||'',q:0};CART.push(c)}
- c.q=Math.max(0,Math.min(99,q));CART=CART.filter(x=>x.q>0);try{sessionStorage.setItem(CK,JSON.stringify(CART))}catch(_){}paint()}
+const keepC=()=>{CART=CART.filter(x=>x.q>0);try{sessionStorage.setItem(CK,JSON.stringify(CART))}catch(_){}};
+// إضافة سطر للطلب: id الصنف + الخيارات اللي انختارت (نفس الخيارات = نفس السطر)
+function addLine(it,q,o,unit){const id=cid(it)+(o&&o.k?'|'+o.k:'');let c=CART.find(x=>x.id===id);
+ if(!c){if(q<=0)return;c={id,ar:it.ar||'',en:it.en||'',p:fmt(unit),q:0};if(o&&o.k)c.o={ar:o.ar,en:o.en};CART.push(c)}c.q=Math.max(0,Math.min(99,q));keepC();paint()}
+function setQ(it,q){addLine(it,q,null,num(it.p))}
+// كود الخصم: M.codes=[{c:'WELCOME',pct:10}|{c,amt},min]
+const CODES=(M.codes||[]).filter(x=>x&&x.c);let CODE=sessionStorage.getItem('kart-code-'+(window.__E||'p'))||'';
+const codeOf=v=>CODES.find(x=>String(x.c).trim().toUpperCase()===String(v||'').trim().toUpperCase());
+const disc=s=>{const c=codeOf(CODE);if(!c||s<(+c.min||0))return 0;return Math.min(s,c.pct?s*(+c.pct)/100:(+c.amt||0))};
+// بطاقة الولاء: كل N طلبات من نفس الجوال = هدية (M.loy={n,ar,en})
+const LOY=M.loy&&+M.loy.n>1?M.loy:null,LK='kart-loy-'+(window.__E||'p');const loyN=()=>+(localStorage.getItem(LK)||0);
 function paint(){if(!ORD)return;document.querySelectorAll('.it[data-k]').forEach(a=>{const it=ALL[+a.dataset.k],q=it?qOf(it):0;let b=a.querySelector('.qb');
   if(q){if(!b){b=document.createElement('span');b.className='qb';a.appendChild(b)}b.textContent='×'+q}else if(b)b.remove()});
  let bar=document.getElementById('cbar');if(!bar){bar=document.createElement('button');bar.id='cbar';bar.type='button';document.body.appendChild(bar);bar.onclick=()=>openCart()}
  const n=cnt(),s=sum();bar.hidden=!n;document.body.classList.toggle('has-cart',!!n);
- bar.innerHTML=`<span class="cn">${n}</span><b>🛒 ${T('شوف طلبك','View order')}</b><span class="cs">${s?fmt(s)+' '+CUR():''}</span>`}
+ bar.innerHTML=`<span class="cn">${n}</span><b>🛒 ${T('شوف طلبك','View order')}</b><span class="cs">${s?fmt(s-disc(s))+' '+CUR():''}</span>`}
 // نافذة من تحت (للصنف وللطلب): بتنفتح مرة وحدة بالـ history، وبتتعبّى من جديد لما يتغيّر إشي
 function sheet(html){let d=document.getElementById('dlg');if(!d){d=document.createElement('div');d.id='dlg';document.body.appendChild(d)}
  d.innerHTML=`<div class="dbg"></div><div class="dbox" role="dialog" aria-modal="true"><button class="dx" type="button" aria-label="${T('سكّر','Close')}">✕</button>${html}</div>`;
@@ -68,23 +83,48 @@ function sheet(html){let d=document.getElementById('dlg');if(!d){d=document.crea
  d.querySelector('.dbg').onclick=cl;d.querySelector('.dx').onclick=cl;if(!was){history.pushState({kdlg:1},'');onpopstate=()=>{d.className='';document.body.style.overflow=''}}
  d.close=cl;return d}
 const wai='<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
-let NOTE='',WHO='';
+// نوع الطلب: بالطاولة (من الـ QR) أو سفري أو توصيل
+const OT={in:['صالة','Dine in'],take:['سفري','Takeaway'],del:['توصيل','Delivery']};
+const OTS=(M.otypes&&M.otypes.length?M.otypes:['take','del']).filter(k=>OT[k]);
+let NOTE='',WHO='',PH='',TY=TB?'in':(OTS[0]||'take'),SENT=0;
 function openCart(){if(!CART.length){const d=document.getElementById('dlg');if(d&&d.close)d.close();return}
- const s=sum(),d=sheet(`<div class="dtx ctx"><h3>🛒 ${T('طلبك','Your order')}</h3>
-  <ul class="cl">${CART.map((c,i)=>`<li><div><b>${esc(cnm(c))}</b>${c.p?`<small>${esc(c.p)} ${CUR()}</small>`:''}</div><div class="qs"><button type="button" data-i="${i}" data-d="-1" aria-label="-">−</button><b>${c.q}</b><button type="button" data-i="${i}" data-d="1" aria-label="+">+</button></div></li>`).join('')}</ul>
-  ${s?`<div class="ctot"><span>${T('المجموع','Total')}</span><b>${fmt(s)} ${CUR()}</b></div>`:''}
-  ${TB?`<div class="ctb">🪑 ${T('طاولة','Table')} <b>${esc(TB)}</b></div>`:`<input id="cwho" maxlength="120" value="${esc(WHO)}" placeholder="${T('اسمك أو عنوانك (اختياري)','Your name or address (optional)')}">`}
+ const s=sum(),ds=disc(s),cd=codeOf(CODE);
+ const d=sheet(`<div class="dtx ctx"><h3>🛒 ${T('طلبك','Your order')}</h3>
+  <ul class="cl">${CART.map((c,i)=>`<li><div><b>${esc(cnm(c))}</b>${onm(c)?`<em>${esc(onm(c))}</em>`:''}${num(c.p)?`<small>${esc(c.p)} ${CUR()}</small>`:''}</div><div class="qs"><button type="button" data-i="${i}" data-d="-1" aria-label="-">−</button><b>${c.q}</b><button type="button" data-i="${i}" data-d="1" aria-label="+">+</button></div></li>`).join('')}</ul>
+  ${s?`<div class="ctot"><span>${T('المجموع','Total')}</span><b>${ds?`<s>${fmt(s)}</s> `:''}${fmt(s-ds)} ${CUR()}</b></div>`:''}
+  ${CODES.length?`<div class="ccode"><input id="ccd" maxlength="24" value="${esc(CODE)}" placeholder="${T('كود خصم (إذا معك)','Discount code (optional)')}" dir="ltr"><button type="button" id="ccb">${T('طبّق','Apply')}</button></div>${CODE?`<p class="cmsg ${ds?'ok':''}">${ds?`🎉 ${T('خصم','Discount')} ${fmt(ds)} ${CUR()}`:cd?`${T('الكود بيشتغل على طلب من','Code needs a minimum of')} ${cd.min} ${CUR()}`:T('الكود مش صحيح','Invalid code')}</p>`:''}`:''}
+  ${LOY?`<div class="cloy">⭐ ${T('بطاقة الولاء','Loyalty card')}: <b>${(loyN()%LOY.n)+1}/${LOY.n}</b> ${((loyN()%LOY.n)+1)===+LOY.n?`· 🎁 ${T('هاد الطلب إلك عليه','This order earns you')}: ${esc(tx(LOY))}`:`· ${T('على الطلب رقم','On order')} ${LOY.n}: ${esc(tx(LOY))}`}</div>`:''}
+  ${BR.length>1?`<label class="cbr">📍 ${T('الفرع','Branch')}<select id="cbrs">${BR.map((b,i)=>`<option value="${i}"${i===BI?' selected':''}>${esc(tx(b))}</option>`).join('')}</select></label>`:''}
+  ${TB?`<div class="ctb">🪑 ${T('طاولة','Table')} <b>${esc(TB)}</b></div>`:`${OTS.length>1?`<div class="cty">${OTS.map(k=>`<button type="button" data-t="${k}" class="${TY===k?'on':''}">${T(...OT[k])}</button>`).join('')}</div>`:''}
+  <input id="cwho" maxlength="120" value="${esc(WHO)}" placeholder="${TY==='del'?T('الاسم والعنوان','Name and address'):T('اسمك (اختياري)','Your name (optional)')}">${KIT||TY==='del'?`<input id="cph" maxlength="20" inputmode="tel" dir="ltr" value="${esc(PH)}" placeholder="${T('رقم جوالك','Your phone number')}">`:''}`}
   <textarea id="cnote" rows="2" maxlength="300" placeholder="${T('ملاحظات على الطلب (اختياري)','Notes for the order (optional)')}">${esc(NOTE)}</textarea>
-  <button class="csend" type="button">${wai} ${T('أرسل الطلب عالواتساب','Send order on WhatsApp')}</button>
-  <p class="cnote">${T('بينفتح الواتساب والرسالة جاهزة، بس اكبس إرسال','WhatsApp opens with your order ready, just tap send')}</p>
+  ${KIT?`<button class="csend ckit" type="button">✅ ${T('أرسل الطلب','Send order')}</button>${WA()?`<button class="cwa" type="button">${T('أو ابعته عالواتساب','or send it on WhatsApp')}</button>`:''}`:`<button class="csend" type="button">${wai} ${T('أرسل الطلب عالواتساب','Send order on WhatsApp')}</button>
+  <p class="cnote">${T('بينفتح الواتساب والرسالة جاهزة، بس اكبس إرسال','WhatsApp opens with your order ready, just tap send')}</p>`}
   <button class="cclr" type="button">${T('فضّي الطلب','Clear order')}</button></div>`);
- const keep=()=>{const n=d.querySelector('#cnote'),w=d.querySelector('#cwho');if(n)NOTE=n.value;if(w)WHO=w.value};
- d.querySelectorAll('.qs button').forEach(b=>b.onclick=()=>{keep();const c=CART[+b.dataset.i];c.q+= +b.dataset.d;CART=CART.filter(x=>x.q>0);try{sessionStorage.setItem(CK,JSON.stringify(CART))}catch(_){}paint();openCart()});
+ const keep=()=>{const n=d.querySelector('#cnote'),w=d.querySelector('#cwho'),p=d.querySelector('#cph'),c=d.querySelector('#ccd');if(n)NOTE=n.value;if(w)WHO=w.value;if(p)PH=p.value;if(c)CODE=c.value.trim()};
+ d.querySelectorAll('.cl .qs button').forEach(b=>b.onclick=()=>{keep();const c=CART[+b.dataset.i];c.q+= +b.dataset.d;keepC();paint();openCart()});
+ d.querySelectorAll('.cty button').forEach(b=>b.onclick=()=>{keep();TY=b.dataset.t;openCart()});
+ const cb=d.querySelector('#ccb');if(cb)cb.onclick=()=>{keep();try{sessionStorage.setItem('kart-code-'+(window.__E||'p'),CODE)}catch(_){}paint();openCart()};
+ const bs=d.querySelector('#cbrs');if(bs)bs.onchange=()=>{BI=+bs.value;try{sessionStorage.setItem('kart-br-'+(window.__E||'p'),BI)}catch(_){}};
  d.querySelector('.cclr').onclick=()=>{if(!confirm(T('أكيد بدك تفضّي الطلب؟','Clear your order?')))return;CART=[];NOTE='';try{sessionStorage.removeItem(CK)}catch(_){}paint();d.close()};
- d.querySelector('.csend').onclick=()=>{keep();const s=sum(),n=cnt(),line='━━━━━━━━';
-  const m=[`🍽️ ${T('طلب جديد من المنيو','New order from the menu')} · ${tx(M.name)}`,TB?`🪑 ${T('طاولة','Table')} ${TB}`:WHO.trim()?`👤 ${WHO.trim()}`:'',line,
-   ...CART.map(c=>`${c.q} × ${cnm(c)}${num(c.p)?` — ${fmt(c.q*num(c.p))}`:''}`),line,s?`${T('المجموع','Total')}: ${fmt(s)} ${CUR()}`:'',NOTE.trim()?`📝 ${T('ملاحظات','Notes')}: ${NOTE.trim()}`:''].filter(Boolean).join('\n');
-  if(window.kmLog)kmLog('o',{n:n,s:s});const u='https://wa.me/'+WA+'?text='+encodeURIComponent(m);if(!window.open(u,'_blank'))location.href=u}}
+ const need=()=>{if(!TB&&TY==='del'&&(!WHO.trim()||(d.querySelector('#cph')&&!PH.trim()))){alert(T('اكتب الاسم والعنوان ورقم الجوال للتوصيل','Please add your name, address and phone for delivery'));return 1}};
+ const body=()=>{const s=sum(),ds=disc(s),line='━━━━━━━━',ln=LOY?(loyN()%LOY.n)+1:0;
+  return [`🍽️ ${T('طلب جديد من المنيو','New order from the menu')} · ${tx(M.name)}`,BR.length?`📍 ${tx(BR[BI])}`:'',TB?`🪑 ${T('طاولة','Table')} ${TB}`:`🛍️ ${T(...OT[TY])}`,!TB&&WHO.trim()?`👤 ${WHO.trim()}`:'',!TB&&PH.trim()?`📞 ${PH.trim()}`:'',line,
+   ...CART.map(c=>`${c.q} × ${cnm(c)}${onm(c)?` (${onm(c)})`:''}${num(c.p)?` — ${fmt(c.q*num(c.p))}`:''}`),line,s?`${T('المجموع','Total')}: ${fmt(s)} ${CUR()}`:'',
+   ds?`🏷️ ${T('كود','Code')} ${CODE.toUpperCase()}: −${fmt(ds)} · ${T('المطلوب','To pay')}: ${fmt(s-ds)} ${CUR()}`:'',
+   LOY?`⭐ ${T('بطاقة الولاء','Loyalty')}: ${ln}/${LOY.n}${ln===+LOY.n?` 🎁 ${tx(LOY)}`:''}`:'',NOTE.trim()?`📝 ${T('ملاحظات','Notes')}: ${NOTE.trim()}`:''].filter(Boolean).join('\n')};
+ const done=no=>{if(LOY)localStorage.setItem(LK,loyN()+1);if(window.kmLog)kmLog('o',{n:cnt(),s:sum()-disc(sum())});CART=[];NOTE='';keepC();paint();
+  if(no!=null)sheet(`<div class="dtx cdone"><div class="cbig">✅</div><h3>${T('وصل طلبك','Order received')}</h3><p>${T('رقم الطلب','Order number')}</p><b class="cno">#${no}</b><p class="cnote">${TB?T('بنجيبه عالطاولة','We will bring it to your table'):T('بنجهّزه إلك هلأ','We are preparing it now')}</p></div>`)};
+ const toWA=()=>{const u='https://wa.me/'+WA()+'?text='+encodeURIComponent(body());done(null);if(!window.open(u,'_blank'))location.href=u};
+ const w=d.querySelector('.cwa');if(w)w.onclick=()=>{keep();if(need())return;toWA()};
+ d.querySelector('.csend').onclick=async()=>{keep();if(need())return;if(!KIT)return toWA();if(SENT)return;SENT=1;const b=d.querySelector('.csend');b.disabled=true;b.textContent=T('عم يتبعت…','Sending…');
+  const s=sum(),ds=disc(s);
+  try{const r=await kartCall({a:'mord',e:window.__E,ty:TB?'in':TY,tb:TB,n:WHO.trim(),ph:PH.trim(),br:BR.length?tx(BR[BI]):'',s:fmt(s-ds),
+    nt:[NOTE.trim(),ds?`كود ${CODE.toUpperCase()} −${fmt(ds)}`:'',LOY&&(loyN()%LOY.n)+1===+LOY.n?`🎁 ${tx(LOY)}`:''].filter(Boolean).join(' · '),
+    it:JSON.stringify(CART.map(c=>({n:c.ar||c.en,q:c.q,o:c.o?c.o.ar||c.o.en:'',s:num(c.p)*c.q})))});SENT=0;done(r.no)}
+  catch(e){SENT=0;b.disabled=false;b.textContent=T('أرسل الطلب','Send order');if(WA()&&confirm(T('ما قدرنا نوصل للمطعم. نبعت الطلب عالواتساب؟','Could not reach the restaurant. Send on WhatsApp instead?')))toWA()}}}
+// الخيارات والإضافات للصنف: it.opts=[{ar,en,multi,req,ch:[{ar,en,p}]}]
+const OPS=it=>(it.opts||[]).filter(g=>g&&(g.ch||[]).length);
 function draw(){R.lang=L;R.dir=L==='ar'?'rtl':'ltr';document.title=tx(M.name)+' · '+T('المنيو','Menu');
  const acts=[M.phone&&['call','tel:'+M.phone,T('اتصال','Call')],M.wa&&['wa','https://wa.me/'+(d=>d.startsWith('00')?d.slice(2):d.startsWith('0')?'962'+d.slice(1):d)(String(M.wa).replace(/\D/g,'')),T('واتساب','WhatsApp')],M.map&&['map',/^https?:/.test(M.map)?M.map:'https://maps.google.com/?q='+encodeURIComponent(M.map),T('الموقع','Location')],M.ig&&['ig','https://instagram.com/'+M.ig.trim().replace(/^.*instagram\.com\//,'').replace(/^@/,'').replace(/[/?].*$/,''),'Instagram']].filter(Boolean);
  document.getElementById('app').innerHTML=`
@@ -99,12 +139,24 @@ function draw(){R.lang=L;R.dir=L==='ar'?'rtl':'ltr';document.title=tx(M.name)+' 
  <main id="ls">${ORD?`<p class="ohint">🛒 ${T('اضغط على أي صنف وأضفه لطلبك، وابعت الطلب للمطعم عالواتساب','Tap any item to add it to your order, then send it to the restaurant on WhatsApp')}</p>`:''}${SECS.map(c=>`<section id="c-${esc(c.id)}" class="cat${c.kind==='offers'?' offs':''}${c.top?' tops':''}"><h2>${c.e?`<i>${c.e}</i>`:''}${esc(tx(c))}</h2><div class="its">${c.items.map(it=>c.kind==='offers'?offer(it):item(it)).join('')}</div></section>`).join('')}<p class="none" id="none" hidden>${T('ما في صنف بهاد الاسم','No items found')}</p></main>
  <footer><a href="https://kart-zm.com/menu/" target="_blank" rel="noopener">${T('منيو إلكتروني من','Digital menu by')} <b>Kart · كرت</b></a></footer>`;
  const ls=document.getElementById('ls');const openIt=k=>{const it=ALL[+k];if(!it)return;if(window.kmLog&&!SEEN.has(k)){SEEN.add(k);kmLog('i',{i:it.ar||it.en||''})}
-  let q=Math.max(1,qOf(it));const had=qOf(it);
+  const G=OPS(it),hasO=G.length>0;let q=hasO?1:Math.max(1,qOf(it));const had=hasO?0:qOf(it);
+  const sel=G.map(g=>g.multi?[]:(g.req!==false&&!g.multi?[0]:[]));
+  const extra=()=>G.reduce((a,g,gi)=>a+sel[gi].reduce((b,ci)=>b+num(g.ch[ci].p),0),0);
+  const og=()=>G.map((g,gi)=>`<div class="dopt"><b>${esc(tx(g))}${g.multi?` <small>${T('(اختار اللي بدك)','(choose any)')}</small>`:''}</b>${g.ch.map((c,ci)=>`<button type="button" data-g="${gi}" data-c="${ci}" class="${sel[gi].includes(ci)?'on':''}${g.multi?' m':''}"><span>${esc(tx(c))}</span>${num(c.p)?`<small>+${fmt(num(c.p))} ${CUR()}</small>`:''}</button>`).join('')}</div>`).join('');
   const d=sheet(`${it.img?`<img src="${esc(DI(it.img).replace('=w700','=w1200'))}"${FB(it.img)} alt="">`:''}
    <div class="dtx"><h3>${esc(tx(it))}</h3>${it.ar&&it.en?`<div class="dalt">${esc(L==='ar'?it.en:it.ar)}</div>`:''}${it.p?`<div class="dpr">${price(it.p)}</div>`:''}${desc(it)?`<p>${esc(desc(it))}</p>`:''}${tagsH(it)}
-   ${ORD&&!it.out?`<div class="dord"><div class="qs"><button type="button" data-d="-1" aria-label="-">−</button><b>${q}</b><button type="button" data-d="1" aria-label="+">+</button></div><button class="dadd" type="button">${had?T('حدّث الطلب','Update order'):T('أضف للطلب','Add to order')}</button></div>${had?`<button class="drm" type="button">${T('شيله من الطلب','Remove from order')}</button>`:''}`:''}</div>`);
-  if(ORD&&!it.out){const qb=d.querySelector('.dord .qs b');d.querySelectorAll('.dord .qs button').forEach(b=>b.onclick=()=>{q=Math.max(1,Math.min(99,q+ +b.dataset.d));qb.textContent=q});
-   d.querySelector('.dadd').onclick=()=>{setQ(it,q);d.close()};const rm=d.querySelector('.drm');if(rm)rm.onclick=()=>{setQ(it,0);d.close()}}};
+   ${hasO&&!it.out?`<div class="dopts">${og()}</div>`:''}
+   ${ORD&&!it.out?`<div class="dord"><div class="qs"><button type="button" data-d="-1" aria-label="-">−</button><b>${q}</b><button type="button" data-d="1" aria-label="+">+</button></div><button class="dadd" type="button">${had?T('حدّث الطلب','Update order'):T('أضف للطلب','Add to order')}<span class="dtot"></span></button></div>${had?`<button class="drm" type="button">${T('شيله من الطلب','Remove from order')}</button>`:''}`:''}</div>`);
+  const tot=()=>{const t=d.querySelector('.dtot');if(t){const u=num(it.p)+extra();t.textContent=u?' · '+fmt(u*q)+' '+CUR():''}};tot();
+  const box=d.querySelector('.dopts');if(box)box.onclick=e=>{const b=e.target.closest('button[data-g]');if(!b)return;const gi=+b.dataset.g,ci=+b.dataset.c,g=G[gi],S=sel[gi];
+   if(g.multi){const x=S.indexOf(ci);x<0?S.push(ci):S.splice(x,1)}else{if(S[0]===ci&&g.req===false)S.length=0;else{S.length=0;S.push(ci)}}
+   box.querySelectorAll(`button[data-g="${gi}"]`).forEach(x=>x.classList.toggle('on',S.includes(+x.dataset.c)));tot()};
+  if(ORD&&!it.out){const qb=d.querySelector('.dord .qs b');d.querySelectorAll('.dord .qs button').forEach(b=>b.onclick=()=>{q=Math.max(1,Math.min(99,q+ +b.dataset.d));qb.textContent=q;tot()});
+   d.querySelector('.dadd').onclick=()=>{if(!hasO){setQ(it,q);d.close();return}
+    const ch=G.flatMap((g,gi)=>sel[gi].map(ci=>g.ch[ci])),k=G.map((g,gi)=>sel[gi].slice().sort().join('.')).join('-');
+    const id=cid(it)+'|'+k,ex=(CART.find(x=>x.id===id)||{}).q||0;
+    addLine(it,ex+q,ch.length?{k,ar:ch.map(c=>c.ar||c.en).join('، '),en:ch.map(c=>c.en||c.ar).join(', ')}:{k},num(it.p)+extra());d.close()};
+   const rm=d.querySelector('.drm');if(rm)rm.onclick=()=>{setQ(it,0);d.close()}}};
  ls.onclick=e=>{const a=e.target.closest('.it');if(a)openIt(a.dataset.k)};ls.onkeydown=e=>{if(e.key==='Enter'){const a=e.target.closest('.it');if(a)openIt(a.dataset.k)}};
  document.getElementById('lng').onclick=()=>{L=L==='ar'?'en':'ar';localStorage.setItem('kart-menu-lang',L);draw()};
  const q=document.getElementById('q');q.oninput=()=>{const v=q.value.trim().toLowerCase();let n=0;

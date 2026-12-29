@@ -37,6 +37,11 @@ function handle_(p) {
       case 'mstats': return mstats_(p);
       case 'mkey': admin_(p); return { ok: true, k: event_(p.e).key };
       case 'mall': admin_(p); return mall_();
+      case 'mord': return mord_(p);
+      case 'mords': return mords_(p);
+      case 'mdone': return mdone_(p);
+      case 'msave': return msave_(p);
+      case 'mimg': return mimg_(p);
       case 'qnew': admin_(p); return qnew_(p);
       case 'qshops': admin_(p); return qshops_();
       case 'qexp': admin_(p); return qexp_(p);
@@ -270,6 +275,60 @@ function mall_() {
     if (day_(t) === today) o.today++;
   }
   return { ok: true, m: out };
+}
+
+
+// طلبات المنيو لشاشة المطبخ: كل طلب بينحفظ برقم، والمطعم (بمفتاحه k) بيشوف الطلبات الجديدة وبيطبعها
+const MO_HEAD = ['الوقت', 'المنيو', 'الرقم', 'النوع', 'الطاولة', 'الزبون', 'الجوال', 'الأصناف', 'المجموع', 'ملاحظات', 'الحالة', 'الفرع'];
+function mord_(p) {
+  const e = String(p.e || '').replace(/[^a-z0-9]/gi, '').slice(0, 20); if (!e) throw new Error('no event');
+  const c = CacheService.getScriptCache();
+  if (!c.get('ev:' + e)) { event_(e); c.put('ev:' + e, '1', 21600); }
+  const clip = (x, n) => String(x == null ? '' : x).slice(0, n);
+  let items = []; try { items = JSON.parse(p.it || '[]'); } catch (_) {}
+  items = (Array.isArray(items) ? items : []).slice(0, 60).map(x => ({ n: clip(x.n, 120), q: Math.max(1, Math.min(99, Number(x.q) || 1)), o: clip(x.o, 200), s: Math.max(0, Math.min(9999, Number(x.s) || 0)) }));
+  if (!items.length) throw new Error('empty');
+  return qlock_(() => {
+    const sh = sheet_('طلبات المنيو', MO_HEAD), rows = sh.getDataRange().getValues(), today = day_(new Date());
+    let no = 0; for (let i = rows.length - 1; i >= 1; i--) { if (rows[i][1] !== e) continue; if (day_(rows[i][0]) !== today) break; no = Math.max(no, Number(rows[i][2]) || 0); }
+    no++;
+    sh.appendRow([new Date(), e, no, clip(p.ty, 12), clip(p.tb, 8), clip(p.n, 80), clip(p.ph, 20), JSON.stringify(items), Math.max(0, Math.min(99999, Number(p.s) || 0)), clip(p.nt, 300), 'new', clip(p.br, 40)]);
+    return { ok: true, no: no };
+  });
+}
+function mkeyOk_(p) { const ev = event_(p.e); if (!(p.pass && p.pass === PASS) && !(p.k && p.k === ev.key)) throw new Error('المفتاح غلط'); return ev; }
+function mords_(p) {
+  mkeyOk_(p);
+  const rows = sheet_('طلبات المنيو', MO_HEAD).getDataRange().getValues(), out = [], since = Date.now() - 36 * 3600e3;
+  for (let i = rows.length - 1; i >= 1 && out.length < 150; i--) {
+    const r = rows[i]; if (r[1] !== p.e) continue; const t = new Date(r[0]).getTime(); if (t < since) break;
+    let it = []; try { it = JSON.parse(r[7]); } catch (_) {}
+    out.push({ r: i + 1, t: t, no: r[2], ty: r[3], tb: String(r[4]), n: String(r[5]), ph: String(r[6]), it: it, s: r[8], nt: String(r[9]), st: String(r[10]), br: String(r[11] || '') });
+  }
+  return { ok: true, rows: out };
+}
+function mdone_(p) {
+  mkeyOk_(p);
+  const sh = sheet_('طلبات المنيو', MO_HEAD), r = Number(p.r) || 0;
+  if (r < 2 || r > sh.getLastRow() || sh.getRange(r, 2).getValues()[0][0] !== p.e) throw new Error('no order');
+  sh.getRange(r, 11).setValue(p.st === 'new' ? 'new' : 'done');
+  return { ok: true };
+}
+// المطعم بيعدّل منيوه بنفسه (أسعار، خلصان، أصناف) برابطه الخاص (k)
+function msave_(p) {
+  mkeyOk_(p);
+  let js = String(p.m || ''); if (js.length < 10 || js.length > 400000) throw new Error('bad menu');
+  const m = JSON.parse(js);
+  // مدة الاشتراك بتضل زي ما حطها كرت (المطعم ما بيقدر يغيّرها)
+  let old = {}; try { old = JSON.parse(menuGet_({ e: p.e }).m); } catch (_) {}
+  if (old.exp) m.exp = old.exp; else delete m.exp;
+  js = JSON.stringify(m);
+  return upload_({ e: p.e, kind: 'menu', name: 'menu.json', mime: 'application/json', data: Utilities.base64Encode(js, Utilities.Charset.UTF_8) });
+}
+function mimg_(p) {
+  mkeyOk_(p);
+  if (String(p.data || '').length > 2.5 * 1024 * 1024) throw new Error('الصورة كبيرة');
+  return { ok: true, id: save_(p.e, 'img', { data: p.data, mime: 'image/jpeg', name: 'img.jpg' }) };
 }
 
 
