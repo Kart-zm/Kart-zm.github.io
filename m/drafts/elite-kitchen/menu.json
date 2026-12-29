@@ -1,0 +1,933 @@
+{
+ "name": {
+  "ar": "مطبخ إيليت",
+  "en": "Elite Kitchen"
+ },
+ "tag": {
+  "ar": "أكل بيتي طازة كل يوم · عمّان مول · اطلب توصيل أو استلام من المحل",
+  "en": "Fresh home-style food every day · Amman Mall · Delivery or pick-up"
+ },
+ "hours": {
+  "ar": "",
+  "en": ""
+ },
+ "phone": "+962799941006",
+ "wa": "+962799941006",
+ "map": "",
+ "ig": "elitekitchen.jo",
+ "logo": "logo.jpg",
+ "cover": "img/tray.jpg",
+ "layout": "bold",
+ "theme": "ruby",
+ "lang": "ar",
+ "expDays": 7,
+ "order": true,
+ "otypes": [
+  "take",
+  "del"
+ ],
+ "cats": [
+  {
+   "id": "meals",
+   "e": "🍛",
+   "ar": "الوجبات الفردية",
+   "en": "Single Meals",
+   "items": [
+    {
+     "ar": "وجبة إيليت",
+     "en": "Elite Meal",
+     "p": "2.75"
+    },
+    {
+     "ar": "وجبة كانون",
+     "en": "Kanoon Meal",
+     "p": "3.00"
+    },
+    {
+     "ar": "حراء بأصبعو",
+     "en": "Harraq Osbao",
+     "p": "2.00",
+     "dar": "عدس مع عجين ودبس رمان وكزبرة مقلية",
+     "den": "Lentils with dough, pomegranate molasses and fried coriander",
+     "opts": [
+      {
+       "ar": "الحجم",
+       "en": "Size",
+       "ch": [
+        {
+         "ar": "وجبة فردية",
+         "en": "Single meal"
+        },
+        {
+         "ar": "صدر كبير",
+         "en": "Large tray",
+         "p": 10
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "يالنجي",
+     "en": "Yalanji",
+     "p": "2.00",
+     "img": "img/warak.jpg",
+     "dar": "ورق عنب محشي أرز وخضار، بدون لحمة",
+     "den": "Vine leaves stuffed with rice and vegetables, no meat",
+     "tags": [
+      "veg"
+     ],
+     "opts": [
+      {
+       "ar": "الكمية",
+       "en": "Amount",
+       "ch": [
+        {
+         "ar": "وجبة",
+         "en": "Meal"
+        },
+        {
+         "ar": "1 كيلو",
+         "en": "1 kg",
+         "p": 8
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "فتة يالنجي",
+     "en": "Yalanji Fatteh",
+     "p": "2.50",
+     "tags": [
+      "veg"
+     ]
+    },
+    {
+     "ar": "ربع دجاجة مشوية مع خضار",
+     "en": "Quarter Grilled Chicken with Vegetables",
+     "p": "3.50",
+     "img": "img/chicken.jpg"
+    },
+    {
+     "ar": "كبسة مع ربع دجاجة",
+     "en": "Kabsa with Quarter Chicken",
+     "p": "3.50",
+     "img": "img/madchicken.jpg",
+     "dar": "مع صوص",
+     "den": "With sauce"
+    },
+    {
+     "ar": "مندي مع ربع دجاجة",
+     "en": "Mandi with Quarter Chicken",
+     "p": "3.50",
+     "img": "img/mandichicken.jpg",
+     "dar": "مع صوص",
+     "den": "With sauce",
+     "tags": [
+      "best"
+     ]
+    },
+    {
+     "ar": "ملوخية مع ربع دجاجة",
+     "en": "Mulukhiyah with Quarter Chicken",
+     "p": "3.50",
+     "dar": "مع أرز",
+     "den": "With rice"
+    },
+    {
+     "ar": "أوزي مع ربع دجاجة",
+     "en": "Ouzi with Quarter Chicken",
+     "p": "3.50",
+     "dar": "مع علبة لبن",
+     "den": "With a cup of yogurt"
+    },
+    {
+     "ar": "فريكة مع ربع دجاجة",
+     "en": "Freekeh with Quarter Chicken",
+     "p": "4.00",
+     "dar": "مع علبة لبن",
+     "den": "With a cup of yogurt"
+    },
+    {
+     "ar": "وجبة فوتشيني",
+     "en": "Fettuccine Meal",
+     "p": "4.00",
+     "img": "img/alfredo.jpg"
+    },
+    {
+     "ar": "وجبة لازانيا",
+     "en": "Lasagna Meal",
+     "p": "4.00"
+    },
+    {
+     "ar": "ماش بوتيتو مع ربع دجاجة",
+     "en": "Mashed Potato with Quarter Chicken",
+     "p": "5.00",
+     "dar": "مع أرز",
+     "den": "With rice"
+    },
+    {
+     "ar": "مقلوبة مع ربع دجاجة",
+     "en": "Maqluba with Quarter Chicken",
+     "p": "5.00",
+     "dar": "مع علبة لبن",
+     "den": "With a cup of yogurt"
+    },
+    {
+     "ar": "كبة لبنية",
+     "en": "Kibbeh Labanieh",
+     "p": "5.00",
+     "dar": "مع أرز",
+     "den": "With rice"
+    },
+    {
+     "ar": "شاكرية لحمة",
+     "en": "Shakriyah (Meat in Yogurt)",
+     "p": "6.00",
+     "dar": "مع أرز",
+     "den": "With rice"
+    },
+    {
+     "ar": "كفتة بطحينية",
+     "en": "Kofta with Tahini",
+     "p": "6.00",
+     "dar": "مع أرز",
+     "den": "With rice"
+    },
+    {
+     "ar": "كوسا بلبن (شيخ المحشي)",
+     "en": "Sheikh El Mahshi (Zucchini in Yogurt)",
+     "p": "6.00",
+     "dar": "مع أرز",
+     "den": "With rice"
+    }
+   ]
+  },
+  {
+   "id": "trays",
+   "e": "🍲",
+   "ar": "الصدور والطناجر",
+   "en": "Trays & Pots",
+   "items": [
+    {
+     "ar": "صدر كبسة",
+     "en": "Kabsa Tray",
+     "p": "10.00",
+     "img": "img/tray.jpg",
+     "dar": "مع صوص",
+     "den": "With sauce",
+     "tags": [
+      "best"
+     ],
+     "opts": [
+      {
+       "ar": "الدجاج",
+       "en": "Chicken",
+       "ch": [
+        {
+         "ar": "دجاجة وحدة",
+         "en": "One chicken"
+        },
+        {
+         "ar": "دجاجتين",
+         "en": "Two chickens",
+         "p": 8
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "صدر مندي",
+     "en": "Mandi Tray",
+     "p": "10.00",
+     "img": "img/mandichicken.jpg",
+     "dar": "مع صوص",
+     "den": "With sauce",
+     "opts": [
+      {
+       "ar": "الدجاج",
+       "en": "Chicken",
+       "ch": [
+        {
+         "ar": "دجاجة وحدة",
+         "en": "One chicken"
+        },
+        {
+         "ar": "دجاجتين",
+         "en": "Two chickens",
+         "p": 8
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "صدر أوزي",
+     "en": "Ouzi Tray",
+     "p": "10.00",
+     "img": "img/zarb.jpg",
+     "dar": "مع لبن",
+     "den": "With yogurt",
+     "opts": [
+      {
+       "ar": "الدجاج",
+       "en": "Chicken",
+       "ch": [
+        {
+         "ar": "دجاجة وحدة",
+         "en": "One chicken"
+        },
+        {
+         "ar": "دجاجتين",
+         "en": "Two chickens",
+         "p": 8
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "طنجرة مقلوبة",
+     "en": "Maqluba Pot",
+     "p": "13.00",
+     "opts": [
+      {
+       "ar": "الدجاج",
+       "en": "Chicken",
+       "ch": [
+        {
+         "ar": "دجاجة وحدة",
+         "en": "One chicken"
+        },
+        {
+         "ar": "دجاجتين",
+         "en": "Two chickens",
+         "p": 7
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "محاشي كوسا (1 كيلو)",
+     "en": "Stuffed Zucchini (1 kg)",
+     "p": "8.00"
+    },
+    {
+     "ar": "ورق عنب باللحمة (1 كيلو)",
+     "en": "Vine Leaves with Meat (1 kg)",
+     "p": "12.00"
+    },
+    {
+     "ar": "صدر دوالي",
+     "en": "Dawali Tray",
+     "p": "50.00",
+     "dar": "2 كيلو ورق عنب و1 كيلو لحمة ريش بلدي",
+     "den": "2 kg vine leaves and 1 kg local lamb ribs",
+     "tags": [
+      "hot"
+     ],
+     "img": "img/warak.jpg"
+    }
+   ]
+  },
+  {
+   "id": "sand",
+   "e": "🍔",
+   "ar": "السندويشات",
+   "en": "Sandwiches",
+   "items": [
+    {
+     "ar": "ميني برغر سكالوب (حبة)",
+     "en": "Mini Escalope Burger (1 pc)",
+     "p": "0.75"
+    },
+    {
+     "ar": "ساندويش فاهيتا",
+     "en": "Fajita Sandwich",
+     "p": "2.00",
+     "img": "img/shawarma.jpg",
+     "dar": "بخبز التورتيلا",
+     "den": "In tortilla bread"
+    },
+    {
+     "ar": "وجبة برغر لحمة 150غ",
+     "en": "Beef Burger Meal 150g",
+     "p": "6.50",
+     "img": "img/burger.jpg",
+     "dar": "مع بطاطا وماتركس",
+     "den": "With fries and Matrix",
+     "tags": [
+      "best"
+     ]
+    },
+    {
+     "ar": "ميني برغر للفطور (25 حبة)",
+     "en": "Mini Breakfast Burgers (25 pcs)",
+     "p": "10.00"
+    }
+   ]
+  },
+  {
+   "id": "apps",
+   "e": "🥟",
+   "ar": "المقبلات",
+   "en": "Appetizers",
+   "items": [
+    {
+     "ar": "معجنات مشكلة (الحبة)",
+     "en": "Mixed Pastries (per piece)",
+     "p": "0.35",
+     "img": "img/pastry.jpg"
+    },
+    {
+     "ar": "كبة مقلية (الحبة)",
+     "en": "Fried Kibbeh (per piece)",
+     "p": "0.35",
+     "img": "img/kibbehf.jpg",
+     "opts": [
+      {
+       "ar": "الحجم",
+       "en": "Size",
+       "ch": [
+        {
+         "ar": "لقيمات",
+         "en": "Bite size"
+        },
+        {
+         "ar": "حبة كبيرة",
+         "en": "Large",
+         "p": 0.25
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "سمبوسك (الحبة)",
+     "en": "Sambousek (per piece)",
+     "p": "0.45",
+     "opts": [
+      {
+       "ar": "الحشوة",
+       "en": "Filling",
+       "ch": [
+        {
+         "ar": "جبنة بيضاء",
+         "en": "White cheese"
+        },
+        {
+         "ar": "لحمة",
+         "en": "Meat",
+         "p": 0.05
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "برك (الحبة)",
+     "en": "Borek (per piece)",
+     "p": "0.50",
+     "opts": [
+      {
+       "ar": "الحشوة",
+       "en": "Filling",
+       "ch": [
+        {
+         "ar": "جبنة بيضاء",
+         "en": "White cheese"
+        },
+        {
+         "ar": "لحمة",
+         "en": "Meat",
+         "p": 0.05
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "رولات مسخن (الحبة)",
+     "en": "Musakhan Rolls (per piece)",
+     "p": "0.50"
+    }
+   ]
+  },
+  {
+   "id": "frz",
+   "e": "❄️",
+   "ar": "المفرّزات",
+   "en": "Frozen, Ready to Fry",
+   "items": [
+    {
+     "ar": "كبة لقيمات سوارية (الحبة)",
+     "en": "Kibbeh Bites (per piece)",
+     "p": "0.35",
+     "img": "img/frozen.jpg",
+     "dar": "مفرّزة وجاهزة للقلي",
+     "den": "Frozen, ready to fry"
+    },
+    {
+     "ar": "كبة حبة كبيرة (الحبة)",
+     "en": "Large Kibbeh (per piece)",
+     "p": "0.50",
+     "dar": "مفرّزة وجاهزة للقلي",
+     "den": "Frozen, ready to fry"
+    },
+    {
+     "ar": "سمبوسك مفرّز (الحبة)",
+     "en": "Frozen Sambousek (per piece)",
+     "p": "0.40",
+     "opts": [
+      {
+       "ar": "الحشوة",
+       "en": "Filling",
+       "ch": [
+        {
+         "ar": "جبنة بيضاء",
+         "en": "White cheese"
+        },
+        {
+         "ar": "لحمة",
+         "en": "Meat",
+         "p": 0.05
+        },
+        {
+         "ar": "لحمة مع خضار",
+         "en": "Meat with vegetables",
+         "p": 0.05
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "برك مفرّز (الحبة)",
+     "en": "Frozen Borek (per piece)",
+     "p": "0.45",
+     "opts": [
+      {
+       "ar": "الحشوة",
+       "en": "Filling",
+       "ch": [
+        {
+         "ar": "جبنة",
+         "en": "Cheese"
+        },
+        {
+         "ar": "لحمة",
+         "en": "Meat",
+         "p": 0.05
+        },
+        {
+         "ar": "لحمة مع خضار",
+         "en": "Meat with vegetables",
+         "p": 0.05
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "شيشبرك (50 حبة)",
+     "en": "Shish Barak (50 pcs)",
+     "p": "6.00"
+    }
+   ]
+  },
+  {
+   "id": "sal",
+   "e": "🥗",
+   "ar": "السلطات",
+   "en": "Salads",
+   "items": [
+    {
+     "ar": "تبولة",
+     "en": "Tabbouleh",
+     "p": "2.00",
+     "img": "img/tabbouleh.jpg",
+     "opts": [
+      {
+       "ar": "الحجم",
+       "en": "Size",
+       "ch": [
+        {
+         "ar": "فردي",
+         "en": "Single"
+        },
+        {
+         "ar": "كبير (للمشاركة)",
+         "en": "Large (to share)",
+         "p": 8
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "فتوش",
+     "en": "Fattoush",
+     "p": "2.00",
+     "img": "img/fattoush.jpg",
+     "opts": [
+      {
+       "ar": "الحجم",
+       "en": "Size",
+       "ch": [
+        {
+         "ar": "فردي",
+         "en": "Single"
+        },
+        {
+         "ar": "كبير (للمشاركة)",
+         "en": "Large (to share)",
+         "p": 8
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "سلطة عربية",
+     "en": "Arabic Salad",
+     "p": "2.00",
+     "img": "img/arabsalad.jpg",
+     "opts": [
+      {
+       "ar": "الحجم",
+       "en": "Size",
+       "ch": [
+        {
+         "ar": "فردي",
+         "en": "Single"
+        },
+        {
+         "ar": "كبير (للمشاركة)",
+         "en": "Large (to share)",
+         "p": 8
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "سلطة يونانية",
+     "en": "Greek Salad",
+     "p": "2.00",
+     "img": "img/greek.jpg",
+     "opts": [
+      {
+       "ar": "الحجم",
+       "en": "Size",
+       "ch": [
+        {
+         "ar": "فردي",
+         "en": "Single"
+        },
+        {
+         "ar": "كبير (للمشاركة)",
+         "en": "Large (to share)",
+         "p": 10
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "سلطة شمندر",
+     "en": "Beetroot Salad",
+     "p": "2.00",
+     "opts": [
+      {
+       "ar": "الحجم",
+       "en": "Size",
+       "ch": [
+        {
+         "ar": "فردي",
+         "en": "Single"
+        },
+        {
+         "ar": "كبير (للمشاركة)",
+         "en": "Large (to share)",
+         "p": 10
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "سلطة معكرونة",
+     "en": "Pasta Salad",
+     "p": "2.50",
+     "opts": [
+      {
+       "ar": "الحجم",
+       "en": "Size",
+       "ch": [
+        {
+         "ar": "فردي",
+         "en": "Single"
+        },
+        {
+         "ar": "كبير (للمشاركة)",
+         "en": "Large (to share)",
+         "p": 9.5
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "سلطة سيزر",
+     "en": "Caesar Salad",
+     "p": "3.50",
+     "img": "img/caesar.jpg",
+     "opts": [
+      {
+       "ar": "الحجم",
+       "en": "Size",
+       "ch": [
+        {
+         "ar": "فردي",
+         "en": "Single"
+        },
+        {
+         "ar": "كبير (للمشاركة)",
+         "en": "Large (to share)",
+         "p": 11.5
+        }
+       ],
+       "req": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sw",
+   "e": "🍰",
+   "ar": "الحلويات",
+   "en": "Desserts",
+   "items": [
+    {
+     "ar": "كاسات حلو",
+     "en": "Dessert Cups",
+     "p": "0.75",
+     "img": "img/sweet.jpg",
+     "opts": [
+      {
+       "ar": "النوع",
+       "en": "Type",
+       "ch": [
+        {
+         "ar": "تارت",
+         "en": "Tart"
+        },
+        {
+         "ar": "تشيز كيك",
+         "en": "Cheesecake"
+        },
+        {
+         "ar": "موس كيك",
+         "en": "Mousse cake"
+        },
+        {
+         "ar": "براونيز",
+         "en": "Brownies"
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "بوبز كيك (الحبة)",
+     "en": "Cake Pops (per piece)",
+     "p": "0.65"
+    },
+    {
+     "ar": "قطع كيك مشكلة",
+     "en": "Mixed Cake Slices",
+     "p": "1.00"
+    },
+    {
+     "ar": "ليالي لبنان (كاسة)",
+     "en": "Layali Lubnan (cup)",
+     "p": "1.00",
+     "img": "img/muhallabia.jpg"
+    },
+    {
+     "ar": "تارت كبير (الحبة)",
+     "en": "Large Tart (per piece)",
+     "p": "1.50"
+    },
+    {
+     "ar": "تشيز كيك (الحبة)",
+     "en": "Cheesecake (per piece)",
+     "p": "1.50",
+     "img": "img/cheesecake.jpg"
+    },
+    {
+     "ar": "سان سيباستيان",
+     "en": "San Sebastian Cheesecake",
+     "p": "1.80",
+     "tags": [
+      "new"
+     ]
+    },
+    {
+     "ar": "قالب كيك",
+     "en": "Whole Cake",
+     "p": "8.00",
+     "opts": [
+      {
+       "ar": "الحجم",
+       "en": "Size",
+       "ch": [
+        {
+         "ar": "صغير",
+         "en": "Small"
+        },
+        {
+         "ar": "وسط",
+         "en": "Medium",
+         "p": 2
+        },
+        {
+         "ar": "كبير",
+         "en": "Large",
+         "p": 8
+        }
+       ],
+       "req": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dr",
+   "e": "🥤",
+   "ar": "العصائر والمشروبات",
+   "en": "Juices & Drinks",
+   "items": [
+    {
+     "ar": "ليمون طبيعي",
+     "en": "Fresh Lemonade",
+     "p": "1.00",
+     "img": "img/lemon.jpg",
+     "opts": [
+      {
+       "ar": "الحجم",
+       "en": "Size",
+       "ch": [
+        {
+         "ar": "330 مل",
+         "en": "330 ml"
+        },
+        {
+         "ar": "1 لتر",
+         "en": "1 Liter",
+         "p": 1.5
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "ليمون مع ريحان أو نعناع",
+     "en": "Lemonade with Basil or Mint",
+     "p": "1.25",
+     "img": "img/mint.jpg",
+     "opts": [
+      {
+       "ar": "النكهة",
+       "en": "Flavor",
+       "ch": [
+        {
+         "ar": "ريحان",
+         "en": "Basil"
+        },
+        {
+         "ar": "نعناع",
+         "en": "Mint"
+        }
+       ],
+       "req": true
+      },
+      {
+       "ar": "الحجم",
+       "en": "Size",
+       "ch": [
+        {
+         "ar": "330 مل",
+         "en": "330 ml"
+        },
+        {
+         "ar": "1 لتر",
+         "en": "1 Liter",
+         "p": 1.5
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "جلاب بالحبايب",
+     "en": "Jallab",
+     "p": "0.75",
+     "opts": [
+      {
+       "ar": "الحجم",
+       "en": "Size",
+       "ch": [
+        {
+         "ar": "330 مل",
+         "en": "330 ml"
+        },
+        {
+         "ar": "1 لتر",
+         "en": "1 Liter",
+         "p": 0.75
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "ماتركس",
+     "en": "Matrix",
+     "p": "0.40"
+    },
+    {
+     "ar": "مياه معدنية",
+     "en": "Mineral Water",
+     "p": "0.35"
+    }
+   ]
+  }
+ ]
+}
