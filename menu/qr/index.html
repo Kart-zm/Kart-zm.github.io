@@ -27,8 +27,8 @@ p.n{color:#a99d88;margin:6px 0 0;font-size:13.5px}
  <label>رابط المنيو<input id="u" dir="ltr" value="https://kart-zm.com/m/demo/"></label>
  <label>اسم المطعم بالعربي<input id="na" value="مقهى الياسمين"></label>
  <label>اسم المطعم بالإنجليزي<input id="ne" dir="ltr" value="Yasmine Café"></label>
- <label>الستايل<select id="th"><option value="gold">أسود وذهبي</option><option value="cream">كريمي</option><option value="olive">زيتي</option><option value="rose">وردي</option><option value="emerald">كريمي زيتي</option><option value="paper">ورق مطبوع</option><option value="white">أبيض</option><option value="orange">برتقالي</option><option value="navy">كحلي وذهبي</option><option value="neon">نيون</option><option value="coffee">بني قهوة</option><option value="teal">تيل وبيج</option><option value="ruby">أحمر</option></select></label>
- <label>اللوجو <small>(اختياري)</small><input id="lg" type="file" accept="image/*"></label>
+ <label>الستايل<select id="th"><option value="logo">🎨 من لوجو المطعم</option><option value="gold">أسود وذهبي</option><option value="cream">كريمي</option><option value="olive">زيتي</option><option value="rose">وردي</option><option value="emerald">كريمي زيتي</option><option value="paper">ورق مطبوع</option><option value="white">أبيض</option><option value="orange">برتقالي</option><option value="navy">كحلي وذهبي</option><option value="neon">نيون</option><option value="coffee">بني قهوة</option><option value="teal">تيل وبيج</option><option value="ruby">أحمر</option></select></label>
+ <label>اللوجو <small id="lgs">(اختياري، وبينزل لحاله لما تختار المطعم)</small><input id="lg" type="file" accept="image/*"></label>
  <button class="b" id="dl" type="button">⬇️ نزّل صورة الـ QR</button>
  <p class="n">نصيحة: جرّب تمسح الـ QR من الشاشة بتلفونك قبل ما تبعته.</p>
  <h2 style="margin:18px 0 0;font-size:17px;color:#e8c46a">🪑 QR لكل طاولة <small style="color:#a99d88;font-weight:400">(بيطلع فوق المنيو رقم الطاولة)</small></h2>
@@ -46,12 +46,23 @@ const TH={gold:['#0e0c0a','#1d1710','#e2ad3e','#fbe7a6','#f3ead8','#a99d88'],cre
  olive:['#10140f','#1b2318','#a9c46a','#d6e8a8','#eef0e6','#9aa58f'],rose:['#fbf4f2','#f3e1dc','#c0646a','#e3989c','#3a2522','#9a7d78'],
  emerald:['#f3ecdc','#e9dfc6','#a07a2c','#1f4a33','#1e2a20','#6b6a55'],paper:['#f3ead7','#eadcc0','#8a2e1c','#5a1e10','#3b2a17','#7a6446'],white:['#ffffff','#f3f3f0','#1b1b1b','#1b1b1b','#1b1b1b','#77776f'],orange:['#fff7ef','#ffe9d6','#ff6a1a','#e2550a','#2a1a0c','#8a6d55'],navy:['#0f1a2e','#1a2a48','#d4af6a','#f1d9a6','#eef1f7','#9aa6bd'],neon:['#0a0a14','#1a1236','#ff3d8b','#3ef2ff','#f2f2ff','#9a9ac8'],coffee:['#f4ede4','#ebdfd0','#6b3e26','#8f5a3a','#2b1d14','#8a7462'],ruby:['#faf5f3','#f3e3df','#b5121b','#8e0e15','#2a1c1b','#87706b'],teal:['#f6f3f1','#ece6df','#a68d69','#3e5c66','#24363d','#857a70']};
 function rr(X,Y,W,H,R){x.beginPath();x.roundRect(X,Y,W,H,R)}
+// ستايل "من لوجو المطعم": اللون الغالب باللوجو بيصير الخلفية، واللوجو بيتكرر خفيف وراها
+const hx=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+function logoTheme(){let c=[142,27,27];if(logo)try{const k=document.createElement('canvas');k.width=k.height=40;const q=k.getContext('2d');q.drawImage(logo,0,0,40,40);const d=q.getImageData(0,0,40,40).data;let t=[0,0,0],w=0;
+  for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),sat=mx?(mx-mn)/mx:0,ww=sat*sat*(mx>40&&mx<250?1:.1);t[0]+=r*ww;t[1]+=g*ww;t[2]+=b*ww;w+=ww}
+  if(w>20)c=t.map(v=>v/w)}catch(_){}
+ const L=.299*c[0]+.587*c[1]+.114*c[2];if(L>150)c=c.map(v=>v*.55);
+ TH.logo=[hx(c.map(v=>v*.55)),hx(c),'#ffffff','#ffffff','#ffffff',hx(c.map(v=>v+(255-v)*.8))]}
+logoTheme();
 async function draw(tb){await document.fonts.ready;tb=tb||'';const [bg,bg2,ac,ac2,ink,soft]=TH[$('th').value],W=1200,H=1600;
  const g=x.createRadialGradient(W/2,0,100,W/2,H/2,1200);g.addColorStop(0,bg2);g.addColorStop(1,bg);x.fillStyle=g;x.fillRect(0,0,W,H);
+ const LG=$('th').value==='logo';
+ if(LG&&logo){x.save();x.globalAlpha=.08;x.translate(W/2,H/2);x.rotate(-.2);const t=170,s=t/Math.max(logo.width,logo.height);
+  for(let r=-6;r<=6;r++)for(let c=-5;c<=5;c++){const X=c*230+(r%2?115:0),Y=r*210;x.save();x.beginPath();x.arc(X,Y,t/2,0,7);x.clip();x.drawImage(logo,X-logo.width*s/2,Y-logo.height*s/2,logo.width*s,logo.height*s);x.restore()}x.restore()}
  x.strokeStyle=ac+'88';x.lineWidth=4;rr(40,40,W-80,H-80,48);x.stroke();x.strokeStyle=ac+'44';x.lineWidth=2;rr(58,58,W-116,H-116,38);x.stroke();
  x.textAlign='center';x.textBaseline='middle';let y=160;
- if(logo){const r=90;x.save();x.beginPath();x.arc(W/2,y+20,r,0,7);x.clip();const s=Math.max(2*r/logo.width,2*r/logo.height);x.drawImage(logo,W/2-logo.width*s/2,y+20-logo.height*s/2,logo.width*s,logo.height*s);x.restore();
-  x.strokeStyle=ac;x.lineWidth=5;x.beginPath();x.arc(W/2,y+20,r,0,7);x.stroke();y+=170}
+ if(logo){const r=LG?120:90;if(LG)y+=20;x.save();x.beginPath();x.arc(W/2,y+20,r,0,7);x.clip();const s=Math.max(2*r/logo.width,2*r/logo.height);x.drawImage(logo,W/2-logo.width*s/2,y+20-logo.height*s/2,logo.width*s,logo.height*s);x.restore();
+  x.strokeStyle=ac;x.lineWidth=LG?8:5;x.beginPath();x.arc(W/2,y+20,r,0,7);x.stroke();y+=LG?200:170}
  x.fillStyle=ac2;x.font='700 84px "Aref Ruqaa"';x.fillText($('na').value,W/2,y+30);
  x.fillStyle=soft;x.font='500 44px Tajawal';x.fillText($('ne').value,W/2,y+115);y+=190;
  // QR
@@ -72,9 +83,14 @@ async function draw(tb){await document.fonts.ready;tb=tb||'';const [bg,bg2,ac,ac
  const M=(r.rows||[]).filter(m=>m&&m.s==='menu'&&(m.o||{}).e).sort((a,b)=>String(a.n||'').localeCompare(String(b.n||''),'ar'));
  M.forEach((m,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(m.n||(m.o||{}).ne||'منيو')+((m.o||{}).ne&&m.n?' · '+m.o.ne:'');pk.appendChild(o)});
  st.textContent=M.length?'('+M.length+' مطعم)':'(لسا ما في مناوي)';
- pk.onchange=()=>{const m=M[pk.value];if(!m)return;$('u').value=m.L||('https://kart-zm.com/m/?e='+m.o.e);$('na').value=m.n||'';$('ne').value=(m.o||{}).ne||'';draw()};
+ pk.onchange=()=>{const m=M[pk.value];if(!m)return;$('u').value=m.L||('https://kart-zm.com/m/?e='+m.o.e);$('na').value=m.n||'';$('ne').value=(m.o||{}).ne||'';draw();autoLogo(m.o.e)};
 }catch(e){st.textContent='(ما قدرنا نجيب المناوي، الصق الرابط تحت)'}})();$('th').onchange=draw;
-$('lg').onchange=()=>{const f=$('lg').files[0];if(!f)return;const i=new Image();i.onload=()=>{logo=i;draw()};i.src=URL.createObjectURL(f)};
+const setLogo=i=>{logo=i;logoTheme();if(TH[$('th').value]&&$('th').dataset.auto!=='0')$('th').value='logo';draw()};
+$('th').addEventListener('change',()=>{$('th').dataset.auto='0'});
+async function autoLogo(e){const st=$('lgs');try{const r=await kartCall({a:'menu',e}),m=JSON.parse(r.m||'{}'),v=m.logo||'';if(!v){st.textContent='(المنيو ما فيه لوجو، ارفعه من هون)';return}
+ const src=/[/:.]/.test(v)?v:'https://lh3.googleusercontent.com/d/'+encodeURIComponent(v)+'=w600';const i=new Image();i.crossOrigin='anonymous';
+ i.onload=()=>{st.textContent='(نزل لوجو المطعم ✅)';setLogo(i)};i.onerror=()=>{st.textContent='(ما قدرت أنزّل اللوجو لحاله، ارفعه من هون)'};i.src=src}catch(_){st.textContent='(ما قدرت أنزّل اللوجو لحاله، ارفعه من هون)'}}
+$('lg').onchange=()=>{const f=$('lg').files[0];if(!f)return;const i=new Image();i.onload=()=>setLogo(i);i.src=URL.createObjectURL(f)};
 $('tp').onclick=async()=>{const a=Math.max(1,+$('t1').value||1),b=Math.min(a+199,Math.max(a,+$('t2').value||a));const w=window.open('','_blank');if(!w){alert('اسمح بفتح النوافذ وجرّب كمان مرة');return}
  w.document.write('<p style="font:16px sans-serif;text-align:center;margin-top:40vh">بجهّز QR الطاولات…</p>');const L=[];
  for(let n=a;n<=b;n++){await draw(String(n));L.push(cv.toDataURL('image/jpeg',.9))}await draw();
