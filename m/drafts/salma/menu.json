@@ -1,0 +1,1128 @@
+{
+ "name": {
+  "ar": "مطعم سلمى",
+  "en": "Salma Restaurant"
+ },
+ "tag": {
+  "ar": "حكاية وطن · مطعم فلسطيني · دوار خلدا، شارع وصفي التل، بجانب فندق سراي",
+  "en": "A story of home · Palestinian restaurant · Khalda Circle, Wasfi Al-Tal St, next to Saray Hotel"
+ },
+ "hours": {
+  "ar": "",
+  "en": ""
+ },
+ "phone": "+962798001666",
+ "wa": "+962798001666",
+ "map": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85+%D8%B3%D9%84%D9%85%D9%89+%D8%AE%D9%84%D8%AF%D8%A7+%D8%B9%D9%85%D8%A7%D9%86",
+ "ig": "salma_restaurant",
+ "fb": "https://www.facebook.com/share/1HtHzZ5Cvs/",
+ "logo": "logo.jpg",
+ "cover": "img/tray.jpg",
+ "layout": "paper",
+ "theme": "salma",
+ "lang": "ar",
+ "expDays": 7,
+ "order": true,
+ "otypes": [
+  "in",
+  "take",
+  "del"
+ ],
+ "cats": [
+  {
+   "id": "bf",
+   "e": "🍳",
+   "ar": "صينية فطور سلمى",
+   "en": "Salma Breakfast Tray",
+   "items": [
+    {
+     "ar": "صينية فطور سلمى (لشخصين)",
+     "en": "Salma Breakfast Tray (for two)",
+     "p": "13.50",
+     "img": "img/tray.jpg",
+     "dar": "منقوشة ميكس جبنة وزعتر، كرات لبنة بلدية بزيت الزيتون، حمص، فلافل، أومليت، حلوم مقلي، فول مدمس عالأصول، قلاية بندورة، طحينة ودبس، زيتون أخضر، خضار طازة، مهلبية أو بطيخ، خبز طازة، شاي وماء",
+     "den": "Cheese & zaatar manakish, labneh balls in olive oil, hummus, falafel, omelette, fried halloumi, foul, tomato qalayet, tahini & molasses, green olives, fresh vegetables, muhallabia or watermelon, fresh bread, tea and water",
+     "tags": [
+      "best"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sp",
+   "e": "🥣",
+   "ar": "الشوربة",
+   "en": "Soup",
+   "items": [
+    {
+     "ar": "شوربة اليوم",
+     "en": "Soup of the Day",
+     "p": "2.55"
+    }
+   ]
+  },
+  {
+   "id": "sl",
+   "e": "🥗",
+   "ar": "السلطات",
+   "en": "Salads",
+   "items": [
+    {
+     "ar": "سلطة البوملي",
+     "en": "Pomelo Salad",
+     "p": "4.95",
+     "tags": [
+      "new"
+     ]
+    },
+    {
+     "ar": "تبولة",
+     "en": "Tabbouleh",
+     "p": "2.85",
+     "img": "img/tabb.jpg",
+     "tags": [
+      "best"
+     ]
+    },
+    {
+     "ar": "تبولة العدس",
+     "en": "Lentil Tabbouleh",
+     "p": "3.65"
+    },
+    {
+     "ar": "تبولة الكينوا",
+     "en": "Quinoa Tabbouleh",
+     "p": "3.75"
+    },
+    {
+     "ar": "سلطة الشنكليش",
+     "en": "Shanklish Salad",
+     "p": "4.85"
+    },
+    {
+     "ar": "سلطة الحرائن",
+     "en": "Harayen Salad",
+     "p": "2.75"
+    },
+    {
+     "ar": "سلطة الكينوا",
+     "en": "Quinoa Salad",
+     "p": "3.95"
+    },
+    {
+     "ar": "فتوش بدبس الرمان",
+     "en": "Fattoush with Pomegranate Molasses",
+     "p": "3.85",
+     "img": "img/fattoush.jpg"
+    },
+    {
+     "ar": "السلطة الموسمية",
+     "en": "Seasonal Salad",
+     "p": "4.50"
+    },
+    {
+     "ar": "سلطة الجرجير",
+     "en": "Rocca Salad",
+     "p": "3.65",
+     "img": "img/green.jpg",
+     "opts": [
+      {
+       "ar": "مع",
+       "en": "With",
+       "ch": [
+        {
+         "ar": "الجبنة",
+         "en": "Cheese"
+        },
+        {
+         "ar": "دبس الرمان",
+         "en": "Pomegranate molasses",
+         "p": 0.1
+        },
+        {
+         "ar": "اللبنة",
+         "en": "Labneh",
+         "p": 0.3
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "سلطة البطاطا الحلوة",
+     "en": "Sweet Potato Salad",
+     "p": "4.65"
+    },
+    {
+     "ar": "سلطة الشمندر بالكيل والكاجو",
+     "en": "Beetroot Salad with Kale & Cashew",
+     "p": "5.25"
+    }
+   ]
+  },
+  {
+   "id": "cold",
+   "e": "🫒",
+   "ar": "المقبلات الباردة",
+   "en": "Cold Appetizers",
+   "items": [
+    {
+     "ar": "حمص",
+     "en": "Hummus",
+     "p": "2.25",
+     "img": "img/hummus.jpg",
+     "opts": [
+      {
+       "ar": "النوع",
+       "en": "Type",
+       "ch": [
+        {
+         "ar": "عادي",
+         "en": "Classic"
+        },
+        {
+         "ar": "حمص الشيف",
+         "en": "Chef's hummus"
+        },
+        {
+         "ar": "حمص بكماز",
+         "en": "Hummus with Kamaz"
+        },
+        {
+         "ar": "حمص بالريحان",
+         "en": "Hummus with basil",
+         "p": 0.05
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "حمصيات سلمى",
+     "en": "Salma Hummus Selection",
+     "p": "3.95",
+     "tags": [
+      "best"
+     ]
+    },
+    {
+     "ar": "متبل",
+     "en": "Moutabal",
+     "p": "2.30",
+     "img": "img/baba.jpg",
+     "opts": [
+      {
+       "ar": "النوع",
+       "en": "Type",
+       "ch": [
+        {
+         "ar": "متبل باذنجان",
+         "en": "Eggplant"
+        },
+        {
+         "ar": "متبل سلمى",
+         "en": "Salma moutabal",
+         "p": 0.1
+        },
+        {
+         "ar": "متبل شمندر بالجوز",
+         "en": "Beetroot with walnuts",
+         "p": 0.35
+        },
+        {
+         "ar": "متبل أفوكادو",
+         "en": "Avocado",
+         "p": 1.65
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "متبلات سلمى",
+     "en": "Salma Moutabal Selection",
+     "p": "4.15"
+    },
+    {
+     "ar": "مشوية خضار سلمى",
+     "en": "Salma Grilled Vegetables",
+     "p": "2.75"
+    },
+    {
+     "ar": "محمرة",
+     "en": "Muhammara",
+     "p": "2.85",
+     "img": "img/muhammara.jpg"
+    },
+    {
+     "ar": "شنكليش",
+     "en": "Shanklish",
+     "p": "4.65"
+    },
+    {
+     "ar": "بابا غنوج",
+     "en": "Baba Ghanouj",
+     "p": "2.75"
+    },
+    {
+     "ar": "ورق عنب بالزيت",
+     "en": "Vine Leaves in Olive Oil",
+     "p": "3.35",
+     "img": "img/grape.jpg"
+    }
+   ]
+  },
+  {
+   "id": "hot",
+   "e": "🥟",
+   "ar": "المقبلات الساخنة",
+   "en": "Hot Appetizers",
+   "items": [
+    {
+     "ar": "صاجية الباذنجان",
+     "en": "Eggplant Sajieh",
+     "p": "4.85"
+    },
+    {
+     "ar": "صاجية اللحمة",
+     "en": "Meat Sajieh",
+     "p": "4.95"
+    },
+    {
+     "ar": "فطر مبهر",
+     "en": "Spiced Mushrooms",
+     "p": "2.95"
+    },
+    {
+     "ar": "كبة نية",
+     "en": "Raw Kibbeh",
+     "p": "6.50"
+    },
+    {
+     "ar": "كبة ملوكية",
+     "en": "Malukiyeh Kibbeh",
+     "p": "0.95",
+     "img": "img/kibbeh.jpg",
+     "dar": "بالحبة",
+     "den": "Per piece",
+     "tags": [
+      "best"
+     ]
+    },
+    {
+     "ar": "ميني عرايس",
+     "en": "Mini Arayes",
+     "p": "0.55",
+     "dar": "بالحبة",
+     "den": "Per piece"
+    },
+    {
+     "ar": "دجاج بالعثملية",
+     "en": "Chicken with Othmalliyeh",
+     "p": "1.25",
+     "dar": "بالحبة",
+     "den": "Per piece"
+    },
+    {
+     "ar": "قريدس بالعثملية",
+     "en": "Shrimp with Othmalliyeh",
+     "p": "1.45",
+     "dar": "بالحبة",
+     "den": "Per piece"
+    },
+    {
+     "ar": "رقائق جبنة",
+     "en": "Cheese Rolls",
+     "p": "0.75",
+     "dar": "بالحبة",
+     "den": "Per piece"
+    },
+    {
+     "ar": "حلوم عثملية",
+     "en": "Halloumi with Othmalliyeh",
+     "p": "3.85"
+    },
+    {
+     "ar": "حلوم مشوي",
+     "en": "Grilled Halloumi",
+     "p": "2.95",
+     "img": "img/halloumi.jpg"
+    },
+    {
+     "ar": "شيخ المحشي",
+     "en": "Sheikh El Mahshi",
+     "p": "4.65"
+    },
+    {
+     "ar": "كبة لبنية",
+     "en": "Kibbeh Labanieh",
+     "p": "3.95"
+    },
+    {
+     "ar": "شيشبرك",
+     "en": "Shish Barak",
+     "p": "4.25",
+     "img": "img/shish.jpg"
+    },
+    {
+     "ar": "قلاية بندورة",
+     "en": "Tomato Qalayet",
+     "p": "3.15",
+     "opts": [
+      {
+       "ar": "النوع",
+       "en": "Type",
+       "ch": [
+        {
+         "ar": "عادي",
+         "en": "Classic"
+        },
+        {
+         "ar": "باللحمة",
+         "en": "With meat",
+         "p": 1.6
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "فريكة بالفخارة",
+     "en": "Freekeh in Clay Pot",
+     "p": "4.85"
+    },
+    {
+     "ar": "بامية بالفخارة",
+     "en": "Okra in Clay Pot",
+     "p": "3.95"
+    },
+    {
+     "ar": "قريدس بالفخارة",
+     "en": "Shrimp in Clay Pot",
+     "p": "6.95"
+    },
+    {
+     "ar": "جوانح الدجاج",
+     "en": "Chicken Wings",
+     "p": "3.35",
+     "opts": [
+      {
+       "ar": "الطريقة",
+       "en": "Style",
+       "ch": [
+        {
+         "ar": "مشوية",
+         "en": "Grilled"
+        },
+        {
+         "ar": "بروفنسال",
+         "en": "Provençal"
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "البطاطا الحارة",
+     "en": "Spicy Potatoes",
+     "p": "3.15",
+     "tags": [
+      "hot"
+     ]
+    },
+    {
+     "ar": "مسخن رول",
+     "en": "Musakhan Rolls",
+     "p": "2.85"
+    },
+    {
+     "ar": "كبدة الدجاج البلدية",
+     "en": "Chicken Liver",
+     "p": "3.95",
+     "dar": "بدبس الرمان",
+     "den": "With pomegranate molasses"
+    },
+    {
+     "ar": "مسقعة الباذنجان",
+     "en": "Eggplant Musaqa'a",
+     "p": "4.95"
+    },
+    {
+     "ar": "حمص باللحمة أو بالدجاج",
+     "en": "Hummus with Meat or Chicken",
+     "p": "4.95",
+     "opts": [
+      {
+       "ar": "مع",
+       "en": "With",
+       "ch": [
+        {
+         "ar": "لحمة",
+         "en": "Meat"
+        },
+        {
+         "ar": "دجاج",
+         "en": "Chicken"
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "صحن أرز",
+     "en": "Rice Plate",
+     "p": "2.35"
+    }
+   ]
+  },
+  {
+   "id": "fat",
+   "e": "🍲",
+   "ar": "فتات وفخارات",
+   "en": "Fatteh & Clay Pots",
+   "items": [
+    {
+     "ar": "فتة المكدوس",
+     "en": "Makdous Fatteh",
+     "p": "4.15"
+    },
+    {
+     "ar": "فتة الغزاوية",
+     "en": "Gazan Fatteh",
+     "p": "4.25"
+    },
+    {
+     "ar": "فتة المسخن",
+     "en": "Musakhan Fatteh",
+     "p": "4.00"
+    },
+    {
+     "ar": "فتة الفلافل",
+     "en": "Falafel Fatteh",
+     "p": "2.95"
+    },
+    {
+     "ar": "كفتة لحمة",
+     "en": "Meat Kofta",
+     "p": "7.75",
+     "img": "img/kofta.jpg",
+     "opts": [
+      {
+       "ar": "الصوص",
+       "en": "Sauce",
+       "ch": [
+        {
+         "ar": "بالبندورة",
+         "en": "Tomato"
+        },
+        {
+         "ar": "بالطحينية",
+         "en": "Tahini"
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "فخارة ريش",
+     "en": "Lamb Chops Clay Pot",
+     "p": "11.45",
+     "img": "img/meatcass.jpg"
+    }
+   ]
+  },
+  {
+   "id": "main",
+   "e": "🍛",
+   "ar": "طبخات سلمى",
+   "en": "Salma Dishes",
+   "items": [
+    {
+     "ar": "منسف",
+     "en": "Mansaf",
+     "p": "8.95",
+     "img": "img/mansaf.jpg",
+     "tags": [
+      "best"
+     ]
+    },
+    {
+     "ar": "مسخن بلدي",
+     "en": "Baladi Musakhan",
+     "p": "7.95",
+     "tags": [
+      "best"
+     ]
+    },
+    {
+     "ar": "مفتول بلدي",
+     "en": "Baladi Maftoul",
+     "p": "7.95",
+     "opts": [
+      {
+       "ar": "مع",
+       "en": "With",
+       "ch": [
+        {
+         "ar": "دجاج",
+         "en": "Chicken"
+        },
+        {
+         "ar": "لحمة",
+         "en": "Meat",
+         "p": 1
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "مقلوبة",
+     "en": "Maqluba",
+     "p": "7.95",
+     "opts": [
+      {
+       "ar": "مع",
+       "en": "With",
+       "ch": [
+        {
+         "ar": "دجاج",
+         "en": "Chicken"
+        },
+        {
+         "ar": "لحمة",
+         "en": "Meat",
+         "p": 1
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "صرر الأوزي",
+     "en": "Ouzi Parcels",
+     "p": "8.95"
+    },
+    {
+     "ar": "صرر الفريكة",
+     "en": "Freekeh Parcels",
+     "p": "7.95"
+    },
+    {
+     "ar": "طاجن مغربي",
+     "en": "Moroccan Tagine",
+     "p": "8.95",
+     "opts": [
+      {
+       "ar": "مع",
+       "en": "With",
+       "ch": [
+        {
+         "ar": "دجاج",
+         "en": "Chicken"
+        },
+        {
+         "ar": "لحمة",
+         "en": "Meat",
+         "p": 1
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "رقبة محشية",
+     "en": "Stuffed Lamb Neck",
+     "p": "12.75"
+    },
+    {
+     "ar": "أفخاد الخروف",
+     "en": "Lamb Legs",
+     "p": "12.50",
+     "img": "img/madhashi.jpg"
+    }
+   ]
+  },
+  {
+   "id": "grill",
+   "e": "🔥",
+   "ar": "مشاوي سلمى",
+   "en": "Salma Grills",
+   "items": [
+    {
+     "ar": "مشاوي مشكلة",
+     "en": "Mixed Grill",
+     "p": "8.75",
+     "img": "img/mixgrill.jpg",
+     "tags": [
+      "best"
+     ]
+    },
+    {
+     "ar": "شقف لحمة مشوية",
+     "en": "Grilled Meat Cubes",
+     "p": "7.95",
+     "img": "img/shuqaf.jpg"
+    },
+    {
+     "ar": "شيش طاووق",
+     "en": "Shish Tawook",
+     "p": "7.15"
+    },
+    {
+     "ar": "كباب",
+     "en": "Kebab",
+     "p": "7.15",
+     "opts": [
+      {
+       "ar": "النوع",
+       "en": "Type",
+       "ch": [
+        {
+         "ar": "عادي",
+         "en": "Classic"
+        },
+        {
+         "ar": "بالجبنة",
+         "en": "With cheese",
+         "p": 0.5
+        },
+        {
+         "ar": "باللبن",
+         "en": "With yogurt",
+         "p": 0.5
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "دجاج مشوي بالزعتر",
+     "en": "Grilled Chicken with Zaatar",
+     "p": "7.95",
+     "img": "img/chicken.jpg"
+    },
+    {
+     "ar": "معجوقة",
+     "en": "Ma'jouqa",
+     "p": "8.25"
+    },
+    {
+     "ar": "جبل الشيخ",
+     "en": "Jabal Al Sheikh",
+     "p": "11.95"
+    },
+    {
+     "ar": "كاستاليتا",
+     "en": "Castaletta (Lamb Chops)",
+     "p": "9.95"
+    },
+    {
+     "ar": "شاورما",
+     "en": "Shawarma Plate",
+     "p": "7.95",
+     "opts": [
+      {
+       "ar": "النوع",
+       "en": "Type",
+       "ch": [
+        {
+         "ar": "دجاج",
+         "en": "Chicken"
+        },
+        {
+         "ar": "لحمة",
+         "en": "Meat",
+         "p": 2.6
+        },
+        {
+         "ar": "مكس",
+         "en": "Mix",
+         "p": 2.6
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "سالمون مشوي",
+     "en": "Grilled Salmon",
+     "p": "10.95",
+     "img": "img/salmon.jpg"
+    },
+    {
+     "ar": "سمك دينيس",
+     "en": "Denis Fish",
+     "p": "11.95"
+    }
+   ]
+  },
+  {
+   "id": "sw",
+   "e": "🍮",
+   "ar": "حلويات سلمى",
+   "en": "Salma Desserts",
+   "items": [
+    {
+     "ar": "كنافة ناعمة بالجبنة",
+     "en": "Kunafa with Cheese",
+     "p": "3.95",
+     "img": "img/knafeh.jpg",
+     "tags": [
+      "best"
+     ]
+    },
+    {
+     "ar": "عثملية بالبوظة",
+     "en": "Othmalliyeh with Ice Cream",
+     "p": "3.45"
+    },
+    {
+     "ar": "عش السرايا",
+     "en": "Aish El Saraya",
+     "p": "2.75"
+    },
+    {
+     "ar": "أم علي",
+     "en": "Om Ali",
+     "p": "2.95"
+    },
+    {
+     "ar": "مهلبية",
+     "en": "Muhallabia",
+     "p": "2.85",
+     "img": "img/muhallabia.jpg"
+    },
+    {
+     "ar": "بوظة عربية",
+     "en": "Arabic Ice Cream",
+     "p": "2.75"
+    }
+   ]
+  },
+  {
+   "id": "juice",
+   "e": "🍊",
+   "ar": "العصائر والمشروبات الباردة",
+   "en": "Juices & Cold Drinks",
+   "items": [
+    {
+     "ar": "عصير برتقال طازة",
+     "en": "Fresh Orange Juice",
+     "p": "3.25",
+     "img": "img/orange.jpg",
+     "opts": [
+      {
+       "ar": "الحجم",
+       "en": "Size",
+       "ch": [
+        {
+         "ar": "كاسة",
+         "en": "Glass"
+        },
+        {
+         "ar": "إبريق 1.8 لتر",
+         "en": "1.8 L jug",
+         "p": 8.7
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "عصير ليمون طازة",
+     "en": "Fresh Lemon Juice",
+     "p": "2.95",
+     "img": "img/lemon.jpg",
+     "opts": [
+      {
+       "ar": "الحجم",
+       "en": "Size",
+       "ch": [
+        {
+         "ar": "كاسة",
+         "en": "Glass"
+        },
+        {
+         "ar": "إبريق 1.8 لتر",
+         "en": "1.8 L jug",
+         "p": 7.0
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "عصير ليمون بالنعناع",
+     "en": "Lemon with Mint",
+     "p": "3.35",
+     "img": "img/mint.jpg"
+    },
+    {
+     "ar": "عصير ليمون بالريحان",
+     "en": "Lemon with Basil",
+     "p": "3.25"
+    },
+    {
+     "ar": "مانجا فرغلي",
+     "en": "Farghali Mango",
+     "p": "3.95",
+     "img": "img/mango.jpg"
+    },
+    {
+     "ar": "عصير كيوي",
+     "en": "Kiwi Juice",
+     "p": "3.35"
+    },
+    {
+     "ar": "عصير رمان أو موسمي",
+     "en": "Pomegranate or Seasonal Juice",
+     "p": "3.95",
+     "opts": [
+      {
+       "ar": "النوع",
+       "en": "Type",
+       "ch": [
+        {
+         "ar": "رمان",
+         "en": "Pomegranate"
+        },
+        {
+         "ar": "موسمي",
+         "en": "Seasonal"
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "لبن شنينة",
+     "en": "Laban Shaneeneh",
+     "p": "1.95",
+     "opts": [
+      {
+       "ar": "الحجم",
+       "en": "Size",
+       "ch": [
+        {
+         "ar": "كاسة",
+         "en": "Glass"
+        },
+        {
+         "ar": "إبريق 1.8 لتر",
+         "en": "1.8 L jug",
+         "p": 5.5
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "لبن بالنعناع أو بالريحان",
+     "en": "Laban with Mint or Basil",
+     "p": "2.45",
+     "opts": [
+      {
+       "ar": "النكهة",
+       "en": "Flavor",
+       "ch": [
+        {
+         "ar": "نعناع",
+         "en": "Mint"
+        },
+        {
+         "ar": "ريحان",
+         "en": "Basil"
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "كراميل فرابتشينو",
+     "en": "Caramel Frappuccino",
+     "p": "3.25"
+    },
+    {
+     "ar": "لاتيه مثلج",
+     "en": "Iced Latte",
+     "p": "2.85",
+     "img": "img/iced.jpg"
+    },
+    {
+     "ar": "سان بيليجرينو",
+     "en": "San Pellegrino",
+     "p": "2.75"
+    },
+    {
+     "ar": "بتر ليمون",
+     "en": "Bitter Lemon",
+     "p": "2.25"
+    },
+    {
+     "ar": "شراب شعير فيتا",
+     "en": "Vita Malt Drink",
+     "p": "3.35"
+    },
+    {
+     "ar": "مشروب غازي",
+     "en": "Soft Drink",
+     "p": "1.95",
+     "opts": [
+      {
+       "ar": "النوع",
+       "en": "Type",
+       "ch": [
+        {
+         "ar": "كولا",
+         "en": "Cola"
+        },
+        {
+         "ar": "سبرايت",
+         "en": "Sprite"
+        },
+        {
+         "ar": "فانتا",
+         "en": "Fanta"
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "مياه معدنية 1.5 لتر",
+     "en": "Mineral Water 1.5 L",
+     "p": "1.95"
+    }
+   ]
+  },
+  {
+   "id": "hotd",
+   "e": "☕",
+   "ar": "المشروبات الساخنة",
+   "en": "Hot Drinks",
+   "items": [
+    {
+     "ar": "قهوة تركية",
+     "en": "Turkish Coffee",
+     "p": "1.65",
+     "img": "img/turkish.jpg",
+     "opts": [
+      {
+       "ar": "الحجم",
+       "en": "Size",
+       "ch": [
+        {
+         "ar": "سنجل",
+         "en": "Single"
+        },
+        {
+         "ar": "دبل",
+         "en": "Double",
+         "p": 0.6
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "إسبريسو",
+     "en": "Espresso",
+     "p": "2.45",
+     "img": "img/espresso.jpg",
+     "opts": [
+      {
+       "ar": "الحجم",
+       "en": "Size",
+       "ch": [
+        {
+         "ar": "سنجل",
+         "en": "Single"
+        },
+        {
+         "ar": "دبل",
+         "en": "Double",
+         "p": 0.8
+        }
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "ar": "ماكياتو",
+     "en": "Macchiato",
+     "p": "2.75"
+    },
+    {
+     "ar": "كابتشينو",
+     "en": "Cappuccino",
+     "p": "2.85",
+     "img": "img/cappu.jpg"
+    },
+    {
+     "ar": "لاتيه",
+     "en": "Latte",
+     "p": "2.85",
+     "img": "img/latte.jpg"
+    },
+    {
+     "ar": "قهوة أمريكية",
+     "en": "Americano",
+     "p": "1.95"
+    },
+    {
+     "ar": "موكا",
+     "en": "Mocha",
+     "p": "2.75"
+    },
+    {
+     "ar": "نسكافيه",
+     "en": "Nescafé",
+     "p": "1.95"
+    },
+    {
+     "ar": "شاي",
+     "en": "Tea",
+     "p": "1.55",
+     "opts": [
+      {
+       "ar": "مع",
+       "en": "With",
+       "ch": [
+        {
+         "ar": "ميرمية",
+         "en": "Sage"
+        },
+        {
+         "ar": "نعناع",
+         "en": "Mint"
+        }
+       ],
+       "req": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

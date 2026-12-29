@@ -103,6 +103,7 @@ details.en{margin-top:8px}details.en summary{cursor:pointer;color:#a99d88;font-s
   <label class="ordl" style="margin-top:10px"><input type="checkbox" id="order"> <span>🛒 الزباين بيقدروا يطلبوا من المنيو ويوصل الطلب على هاد الواتساب</span></label>
   <p class="hint" id="ordn" style="margin-top:6px"></p>
   <div class="g2"><label>رابط الموقع عالخريطة<input id="map" dir="ltr" placeholder="https://maps.app.goo.gl/..."></label><label>انستغرام<input id="ig" dir="ltr" placeholder="@restaurant"></label></div>
+  <label>فيسبوك <small>(رابط الصفحة)</small><input id="fb" dir="ltr" placeholder="https://facebook.com/..."></label>
  </div>
 
  <div class="box"><h2>🛒 الطلبات والعروض</h2>
@@ -144,7 +145,7 @@ details.en{margin-top:8px}details.en summary{cursor:pointer;color:#a99d88;font-s
 <script>
 (()=>{const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LY=[['classic','فخم كلاسيكي',1],['grid','مربعات صور',2],['paper','ورق مطبوع',3],['bold','عصري ملوّن',4],['hero','صور عريضة',5],['slide','سلايدات',6],['elegant','فاخر هادي',7],['magazine','مجلة',8],['neon','سهرة نيون',9],['compact','قائمة مختصرة',10],['polaroid','بولارويد',11],['bento','بينتو',12]];
-const TH=[['gold','#0e0c0a','#e2ad3e'],['cream','#f7f1e7','#a8742a'],['paper','#f3ead7','#8a2e1c'],['orange','#fff7ef','#ff6a1a'],['olive','#10140f','#a9c46a'],['white','#f6f6f4','#1b1b1b'],['rose','#fbf4f2','#c0646a'],['emerald','#f3ecdc','#1f4a33'],['navy','#0f1a2e','#d4af6a'],['neon','#0a0a14','#ff3d8b'],['coffee','#f4ede4','#6b3e26'],['teal','#f6f3f1','#3e5c66'],['ruby','#faf5f3','#b5121b']];
+const TH=[['gold','#0e0c0a','#e2ad3e'],['cream','#f7f1e7','#a8742a'],['paper','#f3ead7','#8a2e1c'],['orange','#fff7ef','#ff6a1a'],['olive','#10140f','#a9c46a'],['white','#f6f6f4','#1b1b1b'],['rose','#fbf4f2','#c0646a'],['emerald','#f3ecdc','#1f4a33'],['navy','#0f1a2e','#d4af6a'],['neon','#0a0a14','#ff3d8b'],['coffee','#f4ede4','#6b3e26'],['teal','#f6f3f1','#3e5c66'],['ruby','#faf5f3','#b5121b'],['salma','#f7efdf','#7a1f22']];
 const TAGS=[['best','الأكثر طلباً'],['new','جديد'],['hot','حار'],['veg','نباتي']];
 const DRAFT='kart-menu-draft',SITE='https://kart-zm.com';
 const blank=()=>({name:{ar:'',en:''},tag:{ar:'',en:''},hours:{ar:'',en:''},phone:'',wa:'',map:'',ig:'',logo:'',cover:'',layout:'classic',theme:'gold',lang:'ar',cats:[{id:uid(),e:'🍽️',ar:'',en:'',items:[newItem()]}]});
@@ -161,7 +162,7 @@ function out(){const o=JSON.parse(JSON.stringify(M));const fx=v=>isLoc(v)?(LOC[v
 function push(){clearTimeout(pend);pend=setTimeout(()=>{if(ready)pv.contentWindow.postMessage({kmenu:out()},location.origin)},150)}
 function changed(){dirty=1;try{localStorage.setItem(DRAFT,JSON.stringify({M,E}))}catch(_){}push()}
 // ===== حقول المطعم =====
-const FLD=['name_ar','name_en','tag_ar','tag_en','hours_ar','hours_en','phone','wa','map','ig'];
+const FLD=['name_ar','name_en','tag_ar','tag_en','hours_ar','hours_en','phone','wa','map','ig','fb'];
 FLD.forEach(k=>$(k).oninput=()=>{const [a,b]=k.split('_');if(b)M[a][b]=$(k).value;else M[k]=$(k).value;if(k==='wa'){ordNote();swaH()}changed()});
 $('lang').onchange=()=>{M.lang=$('lang').value;changed()};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');

@@ -10,8 +10,8 @@ a{color:inherit;text-decoration:none}
 .li{display:grid;place-items:center;font:800 40px Tajawal;color:var(--acc)}
 h1{font:700 32px/1.25 "Aref Ruqaa",serif;margin:0;color:var(--acc2)}
 .tg{margin:4px 0 0;color:var(--soft)}.hr{margin:6px 0 0;font-size:14px;color:var(--soft)}
-.acts{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
-.acts a{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:66px;font-size:12px;color:var(--soft)}
+.acts{display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.acts a{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:60px;font-size:12px;color:var(--soft)}
 .acts svg{width:44px;height:44px;padding:11px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--acc)}
 .bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:10px 14px 8px;border-bottom:1px solid var(--line)}
 .bar input{display:block;width:100%;max-width:640px;margin:0 auto 8px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px}
