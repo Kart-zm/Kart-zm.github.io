@@ -8,12 +8,12 @@
 <meta name="theme-color" content="#0e0c0a">
 <link rel="icon" href="/brand/favicon-48.png">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/menu.css?v=10">
+<link rel="stylesheet" href="../../assets/menu.css?v=11">
 </head><body><div id="app"></div>
 <script>
 // مثال: مطعم وهمي، الأسماء والأسعار للعرض بس
 window.MENU={name:{ar:'مقهى الياسمين',en:'Yasmine Café'},tag:{ar:'قهوة، فطور، وحلويات شامية',en:'Coffee, breakfast & Levantine sweets'},
- theme:'gold',lang:'ar',phone:'0793300700',wa:'962793300700',map:'https://maps.google.com/?q=Amman',ig:'kart.zm',hours:{ar:'يومياً من 8 الصبح لـ 12 بالليل',en:'Daily 8 AM to 12 AM'},
+ theme:'gold',lang:'ar',order:true,otypes:['take','del','in'],codes:[{c:'KART',pct:10}],loy:{n:5,ar:'مشروب مجاني',en:'a free drink'},phone:'0793300700',wa:'962793300700',map:'https://maps.google.com/?q=Amman',ig:'kart.zm',hours:{ar:'يومياً من 8 الصبح لـ 12 بالليل',en:'Daily 8 AM to 12 AM'},
  cats:[
   {id:'bf',e:'🍳',ar:'فطور',en:'Breakfast',items:[
    {ar:'صحن فلافل',img:'img/falafel.jpg',en:'Falafel plate',dar:'فلافل مقرمشة مع خضار وخبز وطحينة',den:'Crispy falafel with vegetables, bread and tahini',p:'2.50',tags:['best','veg']},
@@ -22,12 +22,12 @@ window.MENU={name:{ar:'مقهى الياسمين',en:'Yasmine Café'},tag:{ar:'�
    {ar:'فطور الياسمين',img:'img/bfast.jpg',en:'Yasmine breakfast',dar:'تشكيلة لشخصين: فول، حمص، بيض، جبنة، زيتون، وشاي',den:'For two: foul, hummus, eggs, cheese, olives and tea',p:'9.00',tags:['new']}]},
   {id:'sw',e:'🥪',ar:'سندويشات',en:'Sandwiches',items:[
    {ar:'كرواسون جبنة',img:'img/croissant.jpg',en:'Cheese croissant',dar:'كرواسون بالزبدة مع جبنة',den:'Butter croissant with cheese',p:'1.75'},
-   {ar:'سندويشة حلومي',img:'img/halloumi.jpg',en:'Halloumi sandwich',dar:'حلومي مشوي مع بندورة ونعنع',den:'Grilled halloumi, tomato and mint',p:'3.25'},
-   {ar:'شاورما دجاج',img:'img/shawarma.jpg',en:'Chicken shawarma',dar:'مع ثومية ومخلل',den:'With garlic sauce and pickles',p:'2.75',tags:['best'],out:true}]},
+   {ar:'سندويشة حلومي',img:'img/halloumi.jpg',en:'Halloumi sandwich',dar:'حلومي مشوي مع بندورة ونعنع',den:'Grilled halloumi, tomato and mint',p:'3.25',opts:[{ar:'إضافات',en:'Extras',multi:true,ch:[{ar:'زيتون',en:'Olives',p:0.25},{ar:'جبنة زيادة',en:'Extra cheese',p:0.5}]},{ar:'بدون',en:'Without',multi:true,ch:[{ar:'بدون بندورة',en:'No tomato'},{ar:'بدون نعنع',en:'No mint'}]}]},
+   {ar:'شاورما دجاج',img:'img/shawarma.jpg',en:'Chicken shawarma',dar:'مع ثومية ومخلل',den:'With garlic sauce and pickles',p:'2.75',tags:['best'],out:true,opts:[{ar:'الحجم',en:'Size',ch:[{ar:'عادي',en:'Regular'},{ar:'دبل',en:'Double',p:1}]}]}]},
   {id:'hot',e:'☕',ar:'مشروبات ساخنة',en:'Hot drinks',items:[
-   {ar:'قهوة عربية',img:'img/qahwa.jpg',en:'Arabic coffee',dar:'بالهيل',den:'With cardamom',p:'1.50'},
+   {ar:'قهوة عربية',img:'img/qahwa.jpg',en:'Arabic coffee',dar:'بالهيل',den:'With cardamom',p:'1.50',opts:[{ar:'السكر',en:'Sugar',ch:[{ar:'سادة',en:'No sugar'},{ar:'وسط',en:'Medium'},{ar:'حلوة',en:'Sweet'}]}]},
    {ar:'إسبريسو',img:'img/espresso.jpg',en:'Espresso',p:'1.75'},
-   {ar:'كابتشينو',img:'img/cappu.jpg',en:'Cappuccino',p:'2.75'},
+   {ar:'كابتشينو',img:'img/cappu.jpg',en:'Cappuccino',p:'2.75',opts:[{ar:'الحجم',en:'Size',ch:[{ar:'وسط',en:'Medium'},{ar:'كبير',en:'Large',p:0.5}]},{ar:'نوع الحليب',en:'Milk',ch:[{ar:'عادي',en:'Regular'},{ar:'خالي الدسم',en:'Skimmed'},{ar:'شوفان',en:'Oat',p:0.5}]},{ar:'إضافات',en:'Extras',multi:true,ch:[{ar:'شوت إسبريسو',en:'Extra shot',p:0.75},{ar:'كراميل',en:'Caramel',p:0.25}]}]},
    {ar:'لاتيه بالياسمين',img:'img/latte.jpg',en:'Jasmine latte',dar:'لاتيه بنكهة الياسمين والفانيلا',den:'Latte with jasmine and vanilla',p:'3.25',tags:['new']},
    {ar:'شاي بالنعنع',img:'img/mint.jpg',en:'Mint tea',p:'1.25'}]},
   {id:'cold',e:'🧊',ar:'مشروبات باردة',en:'Cold drinks',items:[
@@ -39,5 +39,5 @@ window.MENU={name:{ar:'مقهى الياسمين',en:'Yasmine Café'},tag:{ar:'�
    {ar:'أم علي',img:'img/omali.jpg',en:'Om Ali',p:'3.00'},
    {ar:'تشيز كيك توت',img:'img/cheese.jpg',en:'Berry cheesecake',p:'3.75'}]}]};
 </script>
-<script src="../../assets/menu.js?v=12"></script>
+<script src="../../assets/menu.js?v=13"></script>
 </body></html>

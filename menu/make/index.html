@@ -74,7 +74,12 @@ details.en{margin-top:8px}details.en summary{cursor:pointer;color:#a99d88;font-s
   <div class="lnk"><span id="vw" style="flex:1;min-width:200px;color:#d8c9a8">…</span><a id="st" target="_blank" rel="noopener">📊 افتح الإحصائيات</a></div>
   <label style="margin-top:12px">🔗 رابط الإحصائيات لصاحب المطعم</label>
   <div class="lnk"><code id="surl">…</code><button id="stc" type="button">📋 انسخ</button><a class="q" id="swa" target="_blank" rel="noopener">💬 ابعته عالواتساب</a></div>
-  <p class="hint">هاد الرابط لصاحب المطعم بس (مش للزباين): بيفتح منه ويشوف كم حدا فتح المنيو وشو أكثر صنف انطلب.</p></div>
+  <p class="hint">هاد الرابط لصاحب المطعم بس (مش للزباين): بيفتح منه ويشوف كم حدا فتح المنيو وشو أكثر صنف انطلب.</p>
+  <label style="margin-top:12px">✏️ رابط التعديل لصاحب المطعم</label>
+  <div class="lnk"><code id="eurl">…</code><button class="cpl" data-u="eurl" type="button">📋 انسخ</button><a class="q" id="ewa" target="_blank" rel="noopener">💬 ابعته</a></div>
+  <p class="hint">منه بيغيّر الأسعار، بيعلّم "خلصان اليوم"، بيزيد أصناف وصور وأكواد خصم بنفسه. التصميم والاشتراك بيضلوا عندك.</p>
+  <label style="margin-top:12px">🧾 رابط شاشة الطلبات (للمطبخ)</label>
+  <div class="lnk"><code id="kurl">…</code><button class="cpl" data-u="kurl" type="button">📋 انسخ</button><a id="kop" target="_blank" rel="noopener">افتح</a></div></div>
 
  <div class="box"><h2>🏪 المطعم</h2>
   <div class="g2"><label>اسم المطعم<input id="name_ar" placeholder="مثلاً: مطعم السنديان"></label><label>بالإنجليزي<input id="name_en" dir="ltr" placeholder="Al Sindian"></label></div>
@@ -100,6 +105,18 @@ details.en{margin-top:8px}details.en summary{cursor:pointer;color:#a99d88;font-s
   <div class="g2"><label>رابط الموقع عالخريطة<input id="map" dir="ltr" placeholder="https://maps.app.goo.gl/..."></label><label>انستغرام<input id="ig" dir="ltr" placeholder="@restaurant"></label></div>
  </div>
 
+ <div class="box"><h2>🛒 الطلبات والعروض</h2>
+  <label class="ordl"><input type="checkbox" id="kitchen"> <span>🧾 الطلبات بتوصل على <b>شاشة الطلبات</b> (بتطبع بالمطبخ) بدل الواتساب</span></label>
+  <p class="hint">بيفتحوها على تابلت أو كمبيوتر بالمطعم موصول عليه طابعة: الطلب الجديد بيرن وبينطبع لحاله. لازم يكون "الزباين بيقدروا يطلبوا" شغّال.</p>
+  <label style="margin-top:12px">أنواع الطلب للي مش قاعد عالطاولة</label>
+  <div class="tg" id="otys"><button type="button" data-o="take">🛍️ سفري</button><button type="button" data-o="del">🛵 توصيل</button><button type="button" data-o="in">🍽️ صالة</button></div>
+  <p class="hint">اللي بيمسح QR الطاولة طلبه بيوصل "صالة + رقم الطاولة" لحاله.</p>
+  <label style="margin-top:12px">🏷️ أكواد الخصم <small>(كل كود بسطر: الكود والخصم، مثلاً WELCOME 10% أو EID 2، ورقم ثالث = أقل طلب)</small><textarea id="codes" dir="ltr" rows="2" placeholder="WELCOME 10%&#10;EID 2 10"></textarea></label>
+  <div class="g2"><label>⭐ بطاقة ولاء: كل كم طلب<input id="loyn" inputmode="numeric" placeholder="10"></label><label>الهدية<input id="loyg" placeholder="مشروب مجاني"></label></div>
+  <label style="margin-top:12px">📍 الفروع <small>(كل فرع بسطر: الاسم ورقم الواتساب، مثلاً: فرع خلدا 0791234567)</small><textarea id="brs" rows="2" placeholder="فرع خلدا 0791234567&#10;فرع الصويفية 0797654321"></textarea></label>
+  <p class="hint">إذا في أكثر من فرع، الزبون بيختار فرعه والطلب بيروح على واتساب الفرع.</p>
+ </div>
+
  <div class="box"><h2>🎨 التصميم</h2>
   <div class="lys" id="lys"></div>
   <label style="margin-top:12px">الألوان</label><div class="ths" id="ths"></div>
@@ -108,6 +125,10 @@ details.en{margin-top:8px}details.en summary{cursor:pointer;color:#a99d88;font-s
 
  <div class="box"><h2>📋 الأصناف</h2>
   <p class="hint">كل قسم (مقبلات، رئيسي، مشروبات…) وتحته أصنافه. الأسعار بالدينار، والإنجليزي اختياري.</p>
+  <details class="en" style="margin-bottom:6px"><summary>⚡ لصق منيو كامل كنص (أسرع طريقة)</summary>
+   <textarea id="bulk" rows="6" placeholder="مشروبات ساخنة:&#10;قهوة عربية 1.5&#10;كابتشينو 2.75&#10;حلويات:&#10;كنافة 3.5"></textarea>
+   <p class="hint">سطر اسم القسم (بيخلص بـ :) وتحته الأصناف، كل صنف بسطر: الاسم وبعده السعر. بتقدر تنسخها من صورة المنيو (Google Lens ← نسخ النص) أو من رسالة واتساب.</p>
+   <button class="add" id="bulkb" type="button">⚡ حوّلها لأقسام وأصناف</button></details>
   <div id="cats"></div>
   <button class="add" id="addc" type="button">➕ زيد قسم</button>
   <button class="add" id="addo" type="button">🎁 زيد قسم عروض</button>
@@ -119,6 +140,7 @@ details.en{margin-top:8px}details.en summary{cursor:pointer;color:#a99d88;font-s
 <div class="save"><button class="go" id="sv" type="button">💾 احفظ المنيو</button></div>
 <div style="position:fixed;bottom:76px;left:0;right:0;text-align:center;pointer-events:none;z-index:31"><span id="msg"></span></div>
 <script src="../../assets/api.js?v=0e91be07"></script>
+<script src="../../assets/menu-opts.js?v=1"></script>
 <script>
 (()=>{const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LY=[['classic','فخم كلاسيكي',1],['grid','مربعات صور',2],['paper','ورق مطبوع',3],['bold','عصري ملوّن',4],['hero','صور عريضة',5],['slide','سلايدات',6],['elegant','فاخر هادي',7],['magazine','مجلة',8],['neon','سهرة نيون',9],['compact','قائمة مختصرة',10],['polaroid','بولارويد',11],['bento','بينتو',12]];
@@ -165,15 +187,16 @@ function cats(){$('cats').innerHTML=M.cats.map((c,ci)=>`<div class="cat${c.kind=
   <div><div class="ir"><input data-k="ar" value="${esc(it.ar)}" placeholder="${c.kind==='offers'?'اسم العرض (مثلاً: عرض الغداء)':'اسم الصنف'}"><input class="p" data-k="p" value="${esc(it.p)}" inputmode="decimal" placeholder="السعر"></div>
    <textarea data-k="dar" placeholder="${c.kind==='offers'?'شو فيه (مثلاً: ساندويش + سلطة + مشروب)':'وصف قصير (اختياري)'}">${esc(it.dar)}</textarea>
    <details class="en"><summary>🌐 بالإنجليزي</summary><input data-k="en" dir="ltr" value="${esc(it.en)}" placeholder="Item name"><textarea data-k="den" dir="ltr" placeholder="Description">${esc(it.den)}</textarea></details>
-   <div class="tg"${c.kind==='offers'?' hidden':''}>${TAGS.map(([k,n])=>`<button type="button" data-tag="${k}" class="${(it.tags||[]).includes(k)?'on':''}">${n}</button>`).join('')}<button type="button" data-tag="out" class="out${it.out?' on':''}">⛔ خلصان اليوم</button></div></div>
+   ${c.kind==='offers'?'':`<details class="en"${(it.opts||[]).length?' open':''}><summary>➕ خيارات وإضافات${(it.opts||[]).length?' ('+it.opts.length+')':''}</summary><textarea data-ko="1" rows="2" placeholder="الحجم: صغير، وسط +0.5، كبير +1&#10;* إضافات: جبنة +0.5، شوت إسبريسو +0.75">${esc(KOPTS.text(it.opts))}</textarea><p class="hint">كل مجموعة بسطر. "+0.5" بيزيد عالسعر. * = بيختار أكثر من وحدة، ? = اختياري.</p></details>`}
+   <div class="tg"${c.kind==='offers'?' hidden':''}>${TAGS.map(([k,n])=>`<button type="button" data-tag="${k}" class="${(it.tags||[]).includes(k)?'on':''}">${n}</button>`).join('')}<button type="button" data-tag="out" class="out${it.out?' on':''}">⛔ خلصان اليوم</button><button type="button" data-tag="hide" class="out${it.hide?' on':''}">🙈 مخفي</button></div></div>
   <div class="itb">${it.img?'<button class="ib" data-a="ix" type="button" title="شيل الصورة">🖼✕</button>':''}<button class="ib" data-a="iu" type="button" title="لفوق">↑</button><button class="ib" data-a="id" type="button" title="لتحت">↓</button><button class="ib" data-a="ic" type="button" title="نسخة">⧉</button><button class="ib del" data-a="iX" type="button" title="احذف">🗑</button></div>
  </div>`).join('')}
  <button class="add" data-a="ai" type="button">➕ ${c.kind==='offers'?'زيد عرض':'زيد صنف'}</button></div>`).join('')}
 const where=el=>{const c=el.closest('.cat'),i=el.closest('.it');return [c?+c.dataset.c:-1,i?+i.dataset.i:-1]};
 const mv=(a,i,d)=>{const j=i+d;if(j<0||j>=a.length)return 0;[a[i],a[j]]=[a[j],a[i]];return 1};
-$('cats').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const [ci,ii]=where(e.target);const o=ii>=0?M.cats[ci].items[ii]:M.cats[ci];o[k]=e.target.value;changed()});
+$('cats').addEventListener('input',e=>{if(e.target.dataset.ko){const [ci,ii]=where(e.target),it=M.cats[ci].items[ii];it.opts=KOPTS.parse(e.target.value);if(!it.opts.length)delete it.opts;changed();return}const k=e.target.dataset.k;if(!k)return;const [ci,ii]=where(e.target);const o=ii>=0?M.cats[ci].items[ii]:M.cats[ci];o[k]=e.target.value;changed()});
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const [ci,ii]=where(b),C=M.cats[ci];let r=0;
- if(b.dataset.tag){const it=C.items[ii];if(b.dataset.tag==='out')it.out=!it.out;else{it.tags=it.tags||[];const k=b.dataset.tag,x=it.tags.indexOf(k);x<0?it.tags.push(k):it.tags.splice(x,1)}b.classList.toggle('on');changed();return}
+ if(b.dataset.tag){const it=C.items[ii];if(b.dataset.tag==='out'||b.dataset.tag==='hide')it[b.dataset.tag]=!it[b.dataset.tag];else{it.tags=it.tags||[];const k=b.dataset.tag,x=it.tags.indexOf(k);x<0?it.tags.push(k):it.tags.splice(x,1)}b.classList.toggle('on');changed();return}
  switch(b.dataset.a){
   case 'cu':r=mv(M.cats,ci,-1);break;case 'cd':r=mv(M.cats,ci,1);break;
   case 'cx':if(confirm('تحذف القسم "'+(C.ar||'بدون اسم')+'" وكل أصنافه؟')){M.cats.splice(ci,1);r=1}break;
@@ -186,11 +209,21 @@ $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('cats').addEventListener('change',async e=>{if(e.target.dataset.a!=='img')return;const f=e.target.files[0];if(!f)return;const [ci,ii]=where(e.target);M.cats[ci].items[ii].img=await pick(f,700);cats();changed()});
 $('addo').onclick=()=>{if(M.cats.some(c=>c.kind==='offers')){msg('في قسم عروض، زيد العروض جوّاه');return}M.cats.unshift({id:uid(),kind:'offers',e:'🎁',ar:'العروض',en:'Offers',items:[newItem()]});cats();changed();$('cats').querySelector('.cat').scrollIntoView({behavior:'smooth',block:'center'})};
 $('trend').onchange=()=>{M.trend=$('trend').checked;changed()};
-function ordNote(){const w=String(M.wa||'').replace(/\D/g,'');$('ordn').textContent=!M.order?'مطفي. حط ✔️ واكبس حفظ عشان يشتغل.':!w?'⚠️ اكتب رقم الواتساب تحت "المطعم" عشان توصل الطلبات.':'✅ شغّال بعد الحفظ: بيطلع للزبون زر "أضف للطلب" بكل صنف، والطلب بيوصل على واتساب '+M.wa+'.'}
+function ordNote(){const w=String(M.wa||'').replace(/\D/g,'');$('ordn').textContent=!M.order?'مطفي. حط ✔️ واكبس حفظ عشان يشتغل.':M.kitchen?'✅ شغّال بعد الحفظ: الطلبات بتوصل على شاشة الطلبات (الرابط بيطلع فوق بعد الحفظ)'+(w?'، والزبون بيقدر يبعتها عالواتساب كمان.':'.'):!w?'⚠️ اكتب رقم الواتساب تحت "المطعم" عشان توصل الطلبات.':'✅ شغّال بعد الحفظ: بيطلع للزبون زر "أضف للطلب" بكل صنف، والطلب بيوصل على واتساب '+M.wa+'.'}
 $('order').onchange=()=>{M.order=$('order').checked;if(M.order&&!String(M.wa||'').replace(/\D/g,'')){msg('اكتب رقم الواتساب تحت "المطعم" عشان توصل الطلبات');$('wa').focus()}ordNote();changed()};
+$('kitchen').onchange=()=>{M.kitchen=$('kitchen').checked;if(M.kitchen&&!M.order){M.order=true;$('order').checked=true}ordNote();changed()};
+$('otys').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=b.dataset.o;let a=(M.otypes&&M.otypes.length?M.otypes:['take','del']).slice();const x=a.indexOf(o);x<0?a.push(o):a.splice(x,1);if(!a.length)a=['take'];M.otypes=a;otySync();changed()};
+function otySync(){const a=M.otypes&&M.otypes.length?M.otypes:['take','del'];$('otys').querySelectorAll('button').forEach(b=>b.classList.toggle('on',a.includes(b.dataset.o)))}
+$('codes').oninput=()=>{M.codes=KOPTS.parseCodes($('codes').value);if(!M.codes.length)delete M.codes;changed()};
+$('loyn').oninput=$('loyg').oninput=()=>{const n=+$('loyn').value||0,g=$('loyg').value.trim();if(n>1&&g)M.loy={n,ar:g};else delete M.loy;changed()};
+const brP=t=>t.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(.*?)[\s:،,-]*((?:\+|00)?[\d\s]{8,})$/);return m?{ar:m[1].trim(),wa:m[2].replace(/\s/g,'')}:{ar:l}});
+$('brs').oninput=()=>{M.branches=brP($('brs').value);if(!M.branches.length)delete M.branches;changed()};
+$('bulkb').onclick=()=>{const c=KOPTS.parseBulk($('bulk').value);if(!c.length){msg('ما لقيت أصناف، اكتب كل صنف بسطر: الاسم والسعر');return}
+ const n=c.reduce((a,x)=>a+x.items.length,0);M.cats=M.cats.filter(x=>x.ar||x.items.some(i=>i.ar||i.en));
+ c.forEach(x=>M.cats.push({id:uid(),e:'🍽️',ar:x.ar||'أصناف',en:'',items:x.items.map(i=>Object.assign(newItem(),i))}));$('bulk').value='';cats();changed();msg('✅ انضاف '+c.length+' قسم و'+n+' صنف، راجعهم تحت')};
 $('addc').onclick=()=>{M.cats.push({id:uid(),e:'🍽️',ar:'',en:'',items:[newItem()]});cats();changed();const l=$('cats').querySelectorAll('.cat');l[l.length-1].querySelector('.nm').focus()};
 // ===== تعبئة الشاشة =====
-function sync(){FLD.forEach(k=>{const [a,b]=k.split('_');$(k).value=b?(M[a]||{})[b]||'':M[k]||''});$('lang').value=M.lang||'ar';$('trend').checked=M.trend!==false;$('order').checked=!!M.order;ordNote();$('exp').value=M.exp||'';expNote();
+function sync(){FLD.forEach(k=>{const [a,b]=k.split('_');$(k).value=b?(M[a]||{})[b]||'':M[k]||''});$('lang').value=M.lang||'ar';$('trend').checked=M.trend!==false;$('order').checked=!!M.order;$('kitchen').checked=!!M.kitchen;otySync();$('codes').value=KOPTS.codesText(M.codes);$('loyn').value=M.loy&&M.loy.n||'';$('loyg').value=M.loy&&M.loy.ar||'';$('brs').value=(M.branches||[]).map(b=>(b.ar||'')+(b.wa?' '+b.wa:'')).join('\n');ordNote();$('exp').value=M.exp||'';expNote();
  document.querySelectorAll('#lys button').forEach(b=>b.classList.toggle('on',b.dataset.l===M.layout));document.querySelectorAll('#ths button').forEach(b=>b.classList.toggle('on',b.dataset.t===M.theme));
  pkSet($('pk_logo'),M.logo);pkSet($('pk_cover'),M.cover);$('imx').innerHTML=(M.logo||M.cover)?'<a href="#" id="imr" style="color:#e0675a">شيل اللوجو والغلاف</a>':'';const r=$('imr');if(r)r.onclick=ev=>{ev.preventDefault();M.logo='';M.cover='';sync();changed()}}
 function load(m,e){M=Object.assign(blank(),m||{});['name','tag','hours'].forEach(k=>M[k]=Object.assign({ar:'',en:''},M[k]||{}));if(!M.cats||!M.cats.length)M.cats=blank().cats;
@@ -207,11 +240,15 @@ async function stats(){const e=E;$('st').href='../../m/stats/?e='+e;$('vw').text
  catch(err){$('vw').textContent=err.message==='unknown'?'⚠️ حدّث السيرفر (Apps Script) عشان تشتغل الإحصائيات':'لسا ما في زيارات'}}
 async function skey(){const e=E;$('surl').textContent='…';$('swa').removeAttribute('href');
  try{const k=SK[e]||(SK[e]=(await kartCall({a:'mkey',pass:pass_(),e})).k);if(e!==E)return;const u=slink(k);$('surl').textContent=u;
+  $('eurl').textContent=SITE+'/m/edit/?e='+E+'&k='+k;$('kurl').textContent=SITE+'/m/kitchen/?e='+E+'&k='+k;$('kop').href='../../m/kitchen/?e='+E+'&k='+k;
   swaH()}
- catch(err){$('surl').textContent=err.message==='unknown'?'⚠️ حدّث السيرفر (Apps Script) أول':'⚠️ '+err.message}}
+ catch(err){$('eurl').textContent=$('kurl').textContent='…';$('surl').textContent=err.message==='unknown'?'⚠️ حدّث السيرفر (Apps Script) أول':'⚠️ '+err.message}}
 function swaH(){const u=$('surl').textContent;if(!/^https/.test(u))return;const w=String(M.wa||'').replace(/\D/g,'').replace(/^0/,'962');
   $('swa').href='https://wa.me/'+w+'?text='+encodeURIComponent('أهلاً 👋 هاد رابط إحصائيات منيو '+(M.name.ar||'')+' من كرت 📊\nمنه بتشوف كم حدا فتح المنيو، أكثر الأصناف اللي انشافت، والطلبات اللي إجت عالواتساب:\n'+u)}
 $('swa').onmouseenter=$('swa').ontouchstart=swaH;
+$('ewa').onmouseenter=$('ewa').ontouchstart=()=>{const u=$('eurl').textContent;if(!/^https/.test(u))return;const w=String(M.wa||'').replace(/\D/g,'').replace(/^0/,'962');
+ $('ewa').href='https://wa.me/'+w+'?text='+encodeURIComponent('أهلاً 👋 هاد رابط تعديل منيو '+(M.name.ar||'')+' ✏️\nمنه بتغيّر الأسعار، بتعلّم الصنف "خلصان اليوم"، وبتزيد أصناف وصور وأكواد خصم، والتعديل بيبين عند الزباين خلال دقيقة.\nخلّي الرابط إلك وما تبعته لحدا:\n'+u)};
+document.querySelectorAll('.cpl').forEach(b=>b.onclick=async()=>{const u=$(b.dataset.u).textContent;if(!/^https/.test(u))return msg('استنى شوي لحد ما يطلع الرابط');try{await navigator.clipboard.writeText(u);msg('انسخ ✅')}catch(_){prompt('الرابط:',u)}});
 $('stc').onclick=async()=>{const u=$('surl').textContent;if(!/^https/.test(u))return msg('استنى شوي لحد ما يطلع الرابط');
  try{await navigator.clipboard.writeText(u);msg('انسخ رابط الإحصائيات ✅')}catch(_){prompt('رابط الإحصائيات للمطعم:',u)}};
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(link());msg('انسخ الرابط ✅')}catch(_){prompt('انسخ الرابط:',link())}};
@@ -228,7 +265,7 @@ $('sv').onclick=async()=>{if(busy)return;const pass=localStorage.getItem('kart-p
   for(let n=0;n<locs.length;n++){const [o,k]=locs[n],key=o[k].slice(4);if(!LOC[key]){o[k]='';continue}msg(`برفع الصور ${n+1} من ${locs.length}…`,1);
    const r=await kartCall({a:'upload',pass,e:E,kind:'img',name:'img.jpg',mime:'image/jpeg',data:LOC[key].split(',')[1]});UP[r.id]=LOC[key];o[k]=r.id;changed()}
   const clean=JSON.parse(JSON.stringify(M));clean.cats=clean.cats.filter(c=>c.ar||c.en||c.items.some(i=>i.ar||i.en)).map(c=>Object.assign(c,{items:c.items.filter(i=>i.ar||i.en)}));
-  clean.cats.forEach(c=>c.items.forEach(i=>{if(!i.tags||!i.tags.length)delete i.tags;if(!i.out)delete i.out;['en','dar','den','img','p'].forEach(k=>{if(!i[k])delete i[k]})}));
+  clean.cats.forEach(c=>c.items.forEach(i=>{if(!i.tags||!i.tags.length)delete i.tags;if(!i.out)delete i.out;if(!i.hide)delete i.hide;if(!i.opts||!i.opts.length)delete i.opts;['en','dar','den','img','p'].forEach(k=>{if(!i[k])delete i[k]})}));
   msg('بحفظ المنيو…',1);const js=JSON.stringify(clean);
   await kartCall({a:'upload',pass,e:E,kind:'menu',name:'menu.json',mime:'application/json',data:b64u(js)});
   localStorage.setItem('kart-menu-'+E,js);

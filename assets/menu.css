@@ -198,3 +198,24 @@ body.has-cart footer{padding-bottom:90px}
 #dlg .ctb{margin:8px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 10%,transparent);font:500 15px Tajawal,sans-serif}
 #dlg .ctx input,#dlg .ctx textarea{width:100%;margin-top:10px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:500 15px Tajawal,sans-serif;box-sizing:border-box;resize:vertical}
 #dlg .cnote{text-align:center;color:var(--soft);font-size:13px;margin-top:8px}
+/* الخيارات والإضافات، كود الخصم، الولاء، الفروع، نوع الطلب، تأكيد المطبخ */
+#dlg .dopts{margin-top:14px;display:grid;gap:14px}
+#dlg .dopt>b{display:block;font:800 15px Tajawal,sans-serif;color:var(--ink);margin-bottom:8px}#dlg .dopt>b small{color:var(--soft);font-weight:500}
+#dlg .dopt button{display:inline-flex;align-items:center;gap:6px;margin:0 0 6px 6px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 14px Tajawal,sans-serif;cursor:pointer}
+#dlg .dopt button small{color:var(--soft);font-weight:500;direction:ltr}
+#dlg .dopt button.on{background:var(--acc);border-color:var(--acc);color:var(--btn)}#dlg .dopt button.on small{color:inherit;opacity:.85}
+#dlg .dopt button.m::before{content:"";width:14px;height:14px;border-radius:4px;border:1.5px solid currentColor;opacity:.6}#dlg .dopt button.m.on::before{content:"✓";opacity:1;display:grid;place-items:center;font-size:11px;line-height:1}
+#dlg .dtot{font-weight:700;opacity:.85}
+#dlg .cl li em{display:block;font-style:normal;color:var(--soft);font-size:13px;line-height:1.4}
+#dlg .ctot s{color:var(--soft);font-size:15px;font-weight:500}
+#dlg .ccode{display:flex;gap:8px;margin-top:10px}#dlg .ccode input{margin:0!important;flex:1}
+#dlg .ccode button{flex:none;border:1.5px solid var(--acc);background:none;color:var(--acc);border-radius:12px;padding:0 16px;font:800 15px Tajawal,sans-serif;cursor:pointer}
+#dlg .cmsg{margin:6px 0 0;font:500 14px Tajawal,sans-serif;color:#c0392b}#dlg .cmsg.ok{color:#1e9e57}
+#dlg .cloy{margin-top:10px;padding:10px 12px;border-radius:12px;border:1.5px dashed color-mix(in srgb,var(--acc) 55%,transparent);font:500 14.5px Tajawal,sans-serif;color:var(--ink)}#dlg .cloy b{color:var(--acc)}
+#dlg .cbr{display:block;margin-top:10px;font:700 14px Tajawal,sans-serif;color:var(--ink)}
+#dlg .cbr select{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:500 15px Tajawal,sans-serif}
+#dlg .cty{display:flex;gap:8px;margin-top:12px}#dlg .cty button{flex:1;min-height:42px;border-radius:12px;border:1.5px solid var(--line);background:none;color:var(--ink);font:700 15px Tajawal,sans-serif;cursor:pointer}
+#dlg .cty button.on{background:var(--acc);border-color:var(--acc);color:var(--btn)}
+#dlg .csend.ckit{background:var(--acc);color:var(--btn)}#dlg .csend:disabled{opacity:.6}
+#dlg .cwa{display:block;margin:10px auto 0;border:0;background:none;color:#1e9e57;font:700 14.5px Tajawal,sans-serif;cursor:pointer}
+#dlg .cdone{text-align:center;padding:10px 0 20px}#dlg .cbig{font-size:54px}#dlg .cno{display:block;font:800 46px Tajawal,sans-serif;color:var(--acc);direction:ltr}

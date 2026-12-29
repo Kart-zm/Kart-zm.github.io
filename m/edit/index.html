@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عدّل منيوك · منيو كرت</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fffaf4">
+<link rel="icon" href="/brand/favicon-48.png">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#fffaf4;color:#2a1a0c;font:500 15px/1.55 Tajawal,sans-serif;padding-bottom:110px}
+button,input,textarea,select{font:inherit}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;padding:12px max(3vw,14px);background:#fffaf4ee;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #f1e2d2}
+header h1{margin:0;flex:1;font-size:19px;font-weight:800}header h1 small{display:block;color:#8a6d55;font-size:13px;font-weight:500}
+header a{border:1.5px solid #f1d5bd;background:#fff;color:#d1562a;border-radius:12px;padding:7px 12px;font-weight:800;text-decoration:none;font-size:14px;white-space:nowrap}
+.wrap{max-width:760px;margin:auto;padding:14px max(3vw,14px)}
+.tip{background:#fff1e6;border:1px solid #f7d4bb;border-radius:14px;padding:10px 14px;font-size:14px;color:#7a4a28}
+.box{background:#fff;border:1px solid #f1e2d2;border-radius:18px;padding:14px;margin-top:14px}
+.box>h2{margin:0 0 8px;font-size:17px;display:flex;gap:8px;align-items:center}
+.cat>h2 input{flex:1;font-weight:800;font-size:17px}
+label{display:block;margin-top:8px;font-weight:700;font-size:14px}label small{color:#8a6d55;font-weight:500}
+input,textarea,select{display:block;width:100%;margin-top:4px;padding:9px 11px;border-radius:11px;border:1.5px solid #f1e2d2;background:#fffdfb;color:#2a1a0c;font-size:16px}
+textarea{min-height:46px;resize:vertical}input[hidden]{display:none}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;border-top:1px solid #f4e8db;padding:12px 0}
+.it.off{opacity:.55}
+.pk{width:64px;height:64px;border-radius:14px;border:1.5px dashed #e8c9ad;background:#fff7ef center/cover no-repeat;display:grid;place-items:center;color:#c9a383;font-size:20px;cursor:pointer;position:relative}
+.pk.has{border-style:solid;color:transparent}
+.r{display:flex;gap:8px}.r input.p{width:90px;flex:none;direction:ltr;text-align:center;font-weight:800}
+.tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tg button{border:1.5px solid #f1e2d2;background:#fff;color:#8a6d55;border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700;cursor:pointer}
+.tg button.on{background:#d1562a;border-color:#d1562a;color:#fff}.tg .so.on{background:#c0392b;border-color:#c0392b}.tg .hd.on{background:#555;border-color:#555}
+.tg .x{margin-inline-start:auto;color:#c0392b;border-color:#f3c9c3}
+details{margin-top:6px}details summary{cursor:pointer;color:#8a6d55;font-size:13.5px}
+.add{display:block;width:100%;margin-top:10px;padding:10px;border-radius:12px;border:1.5px dashed #f0b48f;background:none;color:#d1562a;font-weight:800;cursor:pointer}
+.hint{color:#8a6d55;font-size:13px;margin:4px 0 0}
+.save{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;justify-content:center;padding:10px max(3vw,14px) calc(10px + env(safe-area-inset-bottom));background:#fffaf4ee;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid #f1e2d2}
+.save button{flex:1;max-width:520px;min-height:52px;border:0;border-radius:14px;background:linear-gradient(135deg,#f08a4b,#d1562a);color:#fff;font-weight:800;font-size:17px;cursor:pointer}
+.save button:disabled{opacity:.6}
+#msg{position:fixed;bottom:82px;left:0;right:0;text-align:center;pointer-events:none;z-index:21}#msg span{display:inline-block;background:#2a1a0c;color:#fff;border-radius:12px;padding:8px 14px;font-size:14px}
+#msg span:empty{display:none}
+.ld{text-align:center;color:#8a6d55;padding:60px 10px}
+</style></head><body>
+<header><h1>✏️ عدّل منيوك<small id="nm">…</small></h1><a id="vw" target="_blank" rel="noopener">👁 المنيو</a><a id="kt" target="_blank" rel="noopener" hidden>🧾 الطلبات</a></header>
+<div class="wrap" id="app"><div class="ld">بحمّل المنيو…</div></div>
+<div class="save"><button id="sv" type="button" disabled>💾 احفظ التعديلات</button></div>
+<div id="msg"><span></span></div>
+<script src="../../assets/api.js?v=0e91be07"></script>
+<script src="../../assets/menu-opts.js?v=1"></script>
+<script>
+// صاحب المطعم بيعدّل منيوه بنفسه: kart-zm.com/m/edit/?e=<رمز المنيو>&k=<مفتاح المطعم>
+// أسعار، خلصان اليوم، إخفاء، أصناف جديدة، صور، خيارات وإضافات، أكواد خصم. التصميم والاشتراك من كرت.
+(()=>{const U=new URLSearchParams(location.search),e=(U.get('e')||'').replace(/[^a-z0-9]/gi,''),k=(U.get('k')||'').replace(/[^a-z0-9]/gi,'');
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const msg=(t,stay)=>{const s=$('msg').firstChild;s.textContent=t;clearTimeout(msg.t);if(!stay)msg.t=setTimeout(()=>s.textContent='',3500)};
+if(!e||!k){$('app').innerHTML='<div class="ld">الرابط ناقص، اطلب رابط التعديل من كرت</div>';return}
+$('vw').href='../?e='+e;$('kt').href='../kitchen/?e='+e+'&k='+k;
+let M=null,dirty=0,busy=0;const IMG={};// صور جديدة لسا ما انرفعت: {مفتاح:dataURL}
+const isD=v=>v&&!/[/:.]/.test(v)&&v.length>=20,src=v=>!v?'':v.startsWith('loc:')?IMG[v.slice(4)]:isD(v)?'https://lh3.googleusercontent.com/d/'+v+'=w200':v;
+const ch=()=>{dirty=1;$('sv').disabled=false};
+addEventListener('beforeunload',ev=>{if(dirty){ev.preventDefault();ev.returnValue=''}});
+function itemH(it,ci,ii){return `<div class="it${it.hide?' off':''}" data-c="${ci}" data-i="${ii}"><label class="pk${it.img?' has':''}" style="${it.img?`background-image:url('${esc(src(it.img))}')`:''}">📷<input type="file" accept="image/*" hidden data-f="img"></label>
+ <div><div class="r"><input data-f="ar" value="${esc(it.ar)}" placeholder="اسم الصنف"><input class="p" data-f="p" value="${esc(it.p)}" inputmode="decimal" placeholder="السعر"></div>
+ <details${it.dar||it.en||(it.opts||[]).length?' open':''}><summary>الوصف، الإنجليزي، والخيارات والإضافات</summary>
+  <label>الوصف <small>(اختياري)</small><textarea data-f="dar" rows="1">${esc(it.dar)}</textarea></label>
+  <label>الاسم بالإنجليزي <small>(اختياري)</small><input data-f="en" dir="ltr" value="${esc(it.en)}"></label>
+  <label>الخيارات والإضافات <small>(كل مجموعة بسطر)</small><textarea data-f="opts" rows="2" placeholder="الحجم: صغير، وسط +0.5، كبير +1&#10;* إضافات: جبنة +0.5، شوت إسبريسو +0.75">${esc(KOPTS.text(it.opts))}</textarea></label>
+  <p class="hint">"+0.5" يعني بيزيد نص دينار عالسعر. السطر اللي بيبلّش بـ * الزبون بيختار منه أكثر من وحدة، واللي بيبلّش بـ ? اختياري.</p></details>
+ <div class="tg"><button type="button" class="so${it.out?' on':''}" data-t="out">⛔ خلصان اليوم</button><button type="button" class="hd${it.hide?' on':''}" data-t="hide">🙈 مخفي</button><button type="button" class="${(it.tags||[]).includes('best')?'on':''}" data-t="best">⭐ الأكثر طلباً</button><button type="button" class="${(it.tags||[]).includes('new')?'on':''}" data-t="new">جديد</button><button type="button" class="x" data-t="del">🗑</button></div></div></div>`}
+function draw(){const a=$('app');a.innerHTML=`<p class="tip">💡 غيّر الأسعار، علّم الصنف "خلصان اليوم"، أو زيد أصناف، وبعدين اكبس <b>احفظ</b>: بيبين عند الزباين خلال دقيقة.</p>
+ ${M.cats.map((c,ci)=>`<div class="box cat" data-c="${ci}"><h2>${c.e||'📋'} <input data-cf="ar" value="${esc(c.ar)}" placeholder="اسم القسم"></h2>
+  ${c.items.map((it,ii)=>itemH(it,ci,ii)).join('')}<button class="add" type="button" data-add="${ci}">➕ زيد صنف هون</button></div>`).join('')}
+ <button class="add" type="button" id="addc">➕ زيد قسم جديد</button>
+ <div class="box"><h2>🏷️ أكواد الخصم</h2><textarea id="codes" rows="2" dir="ltr" placeholder="WELCOME 10%&#10;EID 2">${esc(KOPTS.codesText(M.codes))}</textarea>
+  <p class="hint">كل كود بسطر: الكود وبعده الخصم. <b>10%</b> = نسبة، <b>2</b> = دينارين. رقم ثالث (اختياري) = أقل قيمة للطلب. مثال: <span dir="ltr">BIG 15% 20</span></p></div>
+ <div class="box"><h2>⭐ بطاقة الولاء</h2><div class="r"><label style="flex:none;width:120px">كل كم طلب<input id="ln" inputmode="numeric" value="${esc(M.loy&&M.loy.n||'')}" placeholder="10"></label><label style="flex:1">الهدية<input id="lg" value="${esc(M.loy&&M.loy.ar||'')}" placeholder="مشروب مجاني"></label></div>
+  <p class="hint">فاضي = بدون بطاقة ولاء. الزبون بيشوف كم طلب ضايله، والطلب اللي إله هدية بيوصلك معلّم.</p></div>
+ <div class="box"><h2>🕒 أوقات الدوام</h2><input id="hr" value="${esc(M.hours&&M.hours.ar||'')}" placeholder="يومياً من 12 الظهر لـ 12 بالليل"></div>`}
+function bind(){const a=$('app');
+ a.oninput=ev=>{const t=ev.target,w=t.closest('.it');if(t.dataset.cf){M.cats[+t.closest('.cat').dataset.c].ar=t.value;ch();return}
+  if(w&&t.dataset.f&&t.dataset.f!=='img'){const it=M.cats[+w.dataset.c].items[+w.dataset.i];if(t.dataset.f==='opts'){it.opts=KOPTS.parse(t.value);if(!it.opts.length)delete it.opts}else it[t.dataset.f]=t.value;ch();return}
+  if(t.id==='codes'){M.codes=KOPTS.parseCodes(t.value);ch()}if(t.id==='ln'||t.id==='lg'){const n=+$('ln').value||0,g=$('lg').value.trim();if(n>1&&g)M.loy={n,ar:g};else delete M.loy;ch()}
+  if(t.id==='hr'){M.hours=Object.assign({},M.hours,{ar:t.value});ch()}};
+ a.onchange=async ev=>{const t=ev.target;if(t.dataset.f!=='img'||!t.files[0])return;const w=t.closest('.it'),it=M.cats[+w.dataset.c].items[+w.dataset.i];
+  try{const b=await kartShrink(t.files[0],1000,.82),key=Math.random().toString(36).slice(2,9);IMG[key]='data:image/jpeg;base64,'+b;it.img='loc:'+key;const pk=w.querySelector('.pk');pk.classList.add('has');pk.style.backgroundImage=`url('${IMG[key]}')`;ch()}catch(err){alert(err.message)}};
+ a.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.add){const c=M.cats[+b.dataset.add];c.items.push({ar:'',p:''});draw();const L=document.querySelectorAll(`.it[data-c="${b.dataset.add}"]`);const x=L[L.length-1];x.scrollIntoView({block:'center'});x.querySelector('input[data-f=ar]').focus();ch();return}
+  if(b.id==='addc'){M.cats.push({id:Math.random().toString(36).slice(2,8),e:'🍽️',ar:'',items:[{ar:'',p:''}]});draw();ch();return}
+  const w=b.closest('.it');if(!w||!b.dataset.t)return;const c=M.cats[+w.dataset.c],it=c.items[+w.dataset.i],t=b.dataset.t;
+  if(t==='del'){if(!confirm('أكيد بدك تمسح "'+(it.ar||'الصنف')+'"؟'))return;c.items.splice(+w.dataset.i,1);draw();ch();return}
+  if(t==='out'||t==='hide'){it[t]=!it[t];if(!it[t])delete it[t];b.classList.toggle('on');if(t==='hide')w.classList.toggle('off');ch();return}
+  it.tags=it.tags||[];const x=it.tags.indexOf(t);x<0?it.tags.push(t):it.tags.splice(x,1);if(!it.tags.length)delete it.tags;b.classList.toggle('on');ch()}}
+$('sv').onclick=async()=>{if(busy)return;busy=1;$('sv').disabled=true;
+ try{const all=M.cats.flatMap(c=>c.items);let n=0;const loc=all.filter(i=>String(i.img||'').startsWith('loc:'));
+  for(const it of loc){msg('برفع الصور '+(++n)+'/'+loc.length+'…',1);const r=await kartCall({a:'mimg',e,k,data:IMG[it.img.slice(4)].split(',')[1]});it.img=r.id}
+  msg('بحفظ…',1);const o=JSON.parse(JSON.stringify(M));o.cats.forEach(c=>c.items=c.items.filter(i=>i.ar||i.en));o.cats=o.cats.filter(c=>c.ar||c.items.length);
+  await kartCall({a:'msave',e,k,m:JSON.stringify(o)});dirty=0;try{localStorage.removeItem('kart-menu-'+e)}catch(_){}msg('✅ انحفظ، وبيبين عند الزباين خلال دقيقة')}
+ catch(err){msg('ما انحفظ: '+err.message);$('sv').disabled=false}busy=0};
+kartCall({a:'menu',e}).then(r=>{M=JSON.parse(r.m);M.cats=M.cats||[];$('nm').textContent=M.name&&(M.name.ar||M.name.en)||'';$('kt').hidden=!M.kitchen;draw();bind()})
+ .catch(err=>{$('app').innerHTML='<div class="ld">ما قدرت أفتح المنيو، جرّب كمان شوي 🙏</div>'})})();
+</script>
+</body></html>
