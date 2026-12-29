@@ -29,29 +29,12 @@ p.n{color:#a99d88;margin:6px 0 0;font-size:13.5px}
  <label>اسم المطعم بالإنجليزي<input id="ne" dir="ltr" value="Yasmine Café"></label>
  <label>الستايل<select id="th"><option value="gold">أسود وذهبي</option><option value="cream">كريمي</option><option value="olive">زيتي</option><option value="rose">وردي</option><option value="emerald">كريمي زيتي</option><option value="paper">ورق مطبوع</option><option value="white">أبيض</option><option value="orange">برتقالي</option><option value="navy">كحلي وذهبي</option><option value="neon">نيون</option><option value="coffee">بني قهوة</option><option value="teal">تيل وبيج</option><option value="ruby">أحمر</option></select></label>
  <label>اللوجو <small>(اختياري)</small><input id="lg" type="file" accept="image/*"></label>
- <label style="display:flex;align-items:center;gap:8px;margin-top:10px"><input id="nfc" type="checkbox" style="width:auto;margin:0"> 📲 الكرت عليه ستيكر NFC <small>(بيكتب "أو قرّب جوالك")</small></label>
  <button class="b" id="dl" type="button">⬇️ نزّل صورة الـ QR</button>
  <p class="n">نصيحة: جرّب تمسح الـ QR من الشاشة بتلفونك قبل ما تبعته.</p>
  <h2 style="margin:18px 0 0;font-size:17px;color:#e8c46a">🪑 QR لكل طاولة <small style="color:#a99d88;font-weight:400">(بيطلع فوق المنيو رقم الطاولة)</small></h2>
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>من طاولة<input id="t1" type="number" min="1" value="1" inputmode="numeric"></label><label>لحد طاولة<input id="t2" type="number" min="1" value="10" inputmode="numeric"></label></div>
  <button class="b" id="tp" type="button">🖨️ جهّز QR الطاولات للطباعة</button>
  <p class="n">بتفتح صفحة فيها كل الطاولات، كل ورقة A4 فيها 4، وبتطبعها أو بتحفظها PDF.</p>
- <h2 style="margin:18px 0 0;font-size:17px;color:#e8c46a">📲 روابط NFC للطاولات <small style="color:#a99d88;font-weight:400">(لنفس الطاولات اللي فوق)</small></h2>
- <button class="b" id="nl" type="button">📲 طلّع روابط NFC</button>
- <div id="nfo" hidden>
-  <div style="display:flex;gap:8px;margin-top:10px"><button class="b" id="nca" type="button" style="margin:0">📋 انسخ الكل</button><button class="b" id="ndl" type="button" style="margin:0">⬇️ نزّلهم ملف</button></div>
-  <ol id="nls" style="margin:10px 0 0;padding:0 18px 0 0;display:grid;gap:6px"></ol>
-  <details style="margin-top:12px"><summary style="cursor:pointer;color:#e8c46a;font-weight:700">كيف بكتب الستيكر؟</summary>
-   <ol class="n" style="padding-inline-start:20px;line-height:1.9">
-    <li>نزّل برنامج <b>NFC Tools</b> (مجاني على iPhone و Android).</li>
-    <li>افتحه ← <b>Write</b> ← <b>Add a record</b> ← <b>URL / URI</b>، والصق رابط الطاولة.</li>
-    <li>اكبس <b>Write</b> وقرّب الجوال من الستيكر لحد ما يطلع ✅.</li>
-    <li>جرّبه: قرّب جوال ثاني من الستيكر، لازم يفتح المنيو ومكتوب فوق "طاولة 5".</li>
-    <li>إذا بدك ما حدا يغيّره: من <b>Other</b> ← <b>Lock tag</b> (ما بيرجع ينكتب عليه أبداً، فاعملها بعد ما تتأكد).</li>
-   </ol>
-   <p class="n">الستيكر المناسب: <b>NTAG213</b> أو <b>NTAG215</b>، ولو الطاولة معدن خذ نوع <b>Anti-metal</b>. الصقه تحت كرت الـ QR أو جنبه، واكتب عليه "قرّب جوالك 📲".</p>
-  </details>
- </div>
 </div>
 <div class="box"><canvas id="cv" width="1200" height="1600"></canvas></div>
 </main>
@@ -78,8 +61,8 @@ async function draw(tb){await document.fonts.ready;tb=tb||'';const [bg,bg2,ac,ac
  for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(Q.isDark(r,c))x.fillRect(qx+(c+4)*cell,qy+(r+4)*cell,cell+.5,cell+.5);
  // زوايا ذهبية حوالين الـ QR
  x.strokeStyle=ac;x.lineWidth=8;x.lineCap='round';const m=26,L=70;[[qx-m,qy-m,1,1],[qx+qs+m,qy-m,-1,1],[qx-m,qy+qs+m,1,-1],[qx+qs+m,qy+qs+m,-1,-1]].forEach(([a,b,dx,dy])=>{x.beginPath();x.moveTo(a,b+dy*L);x.lineTo(a,b);x.lineTo(a+dx*L,b);x.stroke()});
- y=qy+qs+110;x.fillStyle=ink;x.font='800 64px Tajawal';const nf=$('nfc').checked;x.fillText(nf?'امسح الكود أو قرّب جوالك 📲':'امسح الكود وشوف المنيو 📱',W/2,y);
- x.fillStyle=soft;x.font='500 44px Tajawal';x.fillText(nf?'Scan or tap your phone for the menu':'Scan for the menu',W/2,y+76);
+ y=qy+qs+110;x.fillStyle=ink;x.font='800 64px Tajawal';x.fillText('امسح الكود وشوف المنيو 📱',W/2,y);
+ x.fillStyle=soft;x.font='500 44px Tajawal';x.fillText('Scan for the menu',W/2,y+76);
  x.fillStyle=soft+'cc';x.font='500 28px Tajawal';x.fillText('Kart · kart-zm.com',W/2,H-100);
  if(tb){x.save();x.direction='rtl';x.font='800 44px Tajawal';const t='طاولة '+tb,w=x.measureText(t).width+80;x.fillStyle=ac;rr(W/2-w/2,70,w,68,34);x.fill();x.fillStyle=bg;x.fillText(t,W/2,106);x.restore()}}
 {const Q=new URLSearchParams(location.search);['u','na','ne'].forEach(k=>{if(Q.get(k))$(k).value=Q.get(k)});if(TH[Q.get('th')])$('th').value=Q.get('th')}
@@ -92,15 +75,6 @@ async function draw(tb){await document.fonts.ready;tb=tb||'';const [bg,bg2,ac,ac
  pk.onchange=()=>{const m=M[pk.value];if(!m)return;$('u').value=m.L||('https://kart-zm.com/m/?e='+m.o.e);$('na').value=m.n||'';$('ne').value=(m.o||{}).ne||'';draw()};
 }catch(e){st.textContent='(ما قدرنا نجيب المناوي، الصق الرابط تحت)'}})();$('th').onchange=draw;
 $('lg').onchange=()=>{const f=$('lg').files[0];if(!f)return;const i=new Image();i.onload=()=>{logo=i;draw()};i.src=URL.createObjectURL(f)};
-const tbl=()=>{const a=Math.max(1,+$('t1').value||1),b=Math.min(a+199,Math.max(a,+$('t2').value||a)),base=$('u').value.trim()||'https://kart-zm.com/';
- return Array.from({length:b-a+1},(_,i)=>[a+i,base+(base.includes('?')?'&':'?')+'tb='+(a+i)])};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-$('nl').onclick=()=>{const L=tbl();$('nfo').hidden=false;$('nls').innerHTML=L.map(([n,u])=>`<li style="display:flex;gap:8px;align-items:center"><b style="min-width:62px">طاولة ${n}</b><code style="flex:1;direction:ltr;text-align:left;font-size:12.5px;word-break:break-all;background:#0e0c0a;border:1px solid #3a3124;border-radius:8px;padding:6px 8px">${esc(u)}</code><button type="button" data-u="${esc(u)}" style="flex:none;border:0;border-radius:8px;padding:6px 10px;background:#ffffff14;color:#f3ead8;cursor:pointer">📋</button></li>`).join('')};
-const cp=async(t,m)=>{try{await navigator.clipboard.writeText(t);alert(m)}catch(_){prompt('انسخ:',t)}};
-$('nls').onclick=e=>{const b=e.target.closest('button[data-u]');if(b)cp(b.dataset.u,'انسخ الرابط ✅')};
-$('nca').onclick=()=>cp(tbl().map(([n,u])=>'طاولة '+n+': '+u).join('\n'),'انسخ كل الروابط ✅');
-$('ndl').onclick=()=>{const t=tbl().map(([n,u])=>'طاولة '+n+'\t'+u).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/plain'}));a.download='NFC-'+(($('ne').value||$('na').value||'menu').replace(/[^\w\u0600-\u06FF]+/g,'-'))+'.txt';a.click()};
-$('nfc').onchange=()=>draw();
 $('tp').onclick=async()=>{const a=Math.max(1,+$('t1').value||1),b=Math.min(a+199,Math.max(a,+$('t2').value||a));const w=window.open('','_blank');if(!w){alert('اسمح بفتح النوافذ وجرّب كمان مرة');return}
  w.document.write('<p style="font:16px sans-serif;text-align:center;margin-top:40vh">بجهّز QR الطاولات…</p>');const L=[];
  for(let n=a;n<=b;n++){await draw(String(n));L.push(cv.toDataURL('image/jpeg',.9))}await draw();
