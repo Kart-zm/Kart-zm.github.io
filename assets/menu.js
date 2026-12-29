@@ -16,6 +16,7 @@ const TH={gold:{bg:'#0e0c0a',card:'#17130e',line:'#2b241b',ink:'#f3ead8',soft:'#
  navy:{bg:'#0f1a2e',card:'#14223b',line:'#26385a',ink:'#eef1f7',soft:'#9aa6bd',acc:'#d4af6a',acc2:'#f1d9a6',btn:'#0f1a2e'},
  neon:{bg:'#0a0a14',card:'#12122a',line:'#2a2a55',ink:'#f2f2ff',soft:'#9a9ac8',acc:'#ff3d8b',acc2:'#3ef2ff',btn:'#0a0a14'},
  coffee:{bg:'#f4ede4',card:'#ffffff',line:'#e6d9c8',ink:'#2b1d14',soft:'#8a7462',acc:'#6b3e26',acc2:'#8f5a3a',btn:'#fff'},
+ salma:{bg:'#f7efdf',card:'#fffaf0',line:'#e3d3b4',ink:'#3a261c',soft:'#7a6650',acc:'#7a1f22',acc2:'#2f5a35',btn:'#fff'},
  ruby:{bg:'#faf5f3',card:'#ffffff',line:'#efdcd7',ink:'#2a1c1b',soft:'#87706b',acc:'#b5121b',acc2:'#3b3b3b',btn:'#fff'},
  teal:{bg:'#f6f3f1',card:'#ffffff',line:'#e4dcd2',ink:'#24363d',soft:'#857a70',acc:'#3e5c66',acc2:'#a68d69',btn:'#fff'},
  rose:{bg:'#fbf4f2',card:'#ffffff',line:'#f0dcd6',ink:'#3a2522',soft:'#9a7d78',acc:'#c0646a',acc2:'#e3989c',btn:'#fff'}};
@@ -28,7 +29,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const tx=(o,k='')=>o?(o[L+k]??o[(L==='ar'?'en':'ar')+k]??''):'';
 const T=(a,e)=>L==='ar'?a:e;
 const price=p=>p==null||p===''?'':`<span class="pr">${esc(p)} <small>${T(M.cur||'د.أ','JD')}</small></span>`;
-const ic={call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',wa:'<path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6L3 21"/>',map:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/>'};
+const ic={call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',wa:'<path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6L3 21"/>',map:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',fb:'<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>',ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>`;
 // الأقسام: العروض أول، بعدين "الأكثر طلباً" (بيتعبّى لحاله)، بعدين الباقي
 const OFF=M.cats.filter(c=>c.kind==='offers'&&c.items.length),REG=M.cats.filter(c=>c.kind!=='offers');
@@ -127,7 +128,7 @@ function openCart(){if(!CART.length){const d=document.getElementById('dlg');if(d
 // الخيارات والإضافات للصنف: it.opts=[{ar,en,multi,req,ch:[{ar,en,p}]}]
 const OPS=it=>(it.opts||[]).filter(g=>g&&(g.ch||[]).length);
 function draw(){R.lang=L;R.dir=L==='ar'?'rtl':'ltr';document.title=tx(M.name)+' · '+T('المنيو','Menu');
- const acts=[M.phone&&['call','tel:'+M.phone,T('اتصال','Call')],M.wa&&['wa','https://wa.me/'+(d=>d.startsWith('00')?d.slice(2):d.startsWith('0')?'962'+d.slice(1):d)(String(M.wa).replace(/\D/g,'')),T('واتساب','WhatsApp')],M.map&&['map',/^https?:/.test(M.map)?M.map:'https://maps.google.com/?q='+encodeURIComponent(M.map),T('الموقع','Location')],M.ig&&['ig','https://instagram.com/'+M.ig.trim().replace(/^.*instagram\.com\//,'').replace(/^@/,'').replace(/[/?].*$/,''),'Instagram']].filter(Boolean);
+ const acts=[M.phone&&['call','tel:'+M.phone,T('اتصال','Call')],M.wa&&['wa','https://wa.me/'+(d=>d.startsWith('00')?d.slice(2):d.startsWith('0')?'962'+d.slice(1):d)(String(M.wa).replace(/\D/g,'')),T('واتساب','WhatsApp')],M.map&&['map',/^https?:/.test(M.map)?M.map:'https://maps.google.com/?q='+encodeURIComponent(M.map),T('الموقع','Location')],M.fb&&['fb',/^https?:\/\//.test(M.fb.trim())?M.fb.trim():'https://facebook.com/'+M.fb.trim().replace(/^@/,''),'Facebook'],M.ig&&['ig','https://instagram.com/'+M.ig.trim().replace(/^.*instagram\.com\//,'').replace(/^@/,'').replace(/[/?].*$/,''),'Instagram']].filter(Boolean);
  document.getElementById('app').innerHTML=`
  <header class="hd"${M.cover?` style="--cv:url('${esc(DI(M.cover))}')"`:''}><div class="hdi">
   <button class="lg" id="lng" type="button">${T('English','عربي')}</button>${TB?`<span class="tbl">${T('طاولة','Table')} <b>${esc(TB)}</b></span>`:''}
