@@ -163,7 +163,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 </div>
 </div>
 <script src="../assets/api.js?v=0e91be07"></script>
-<script src="../assets/link.js?v=6f977fd6"></script>
+<script src="../assets/link.js?v=0c670c96"></script>
 <script>
 const {DESIGNS,GROUPS,OCC,pack,unpack,phone,invite,sendPage,who,copy}=KART;
 const $=id=>document.getElementById(id);
@@ -182,7 +182,7 @@ const layout=()=>{const s=single(),B=birth();document.querySelector('.enbox').cl
  $('h3').textContent=B?'الولادة':'الموعد والمكان';$('dL').textContent=B?'تاريخ الولادة':'التاريخ';$('tL').textContent=B?'ساعة الولادة':'الساعة';$('nL').textContent=B?'اسم المولود':'اسم صاحب المناسبة';$('fL').textContent=B?'(مثلاً: ابن أحمد وسارة)':'(اختياري: أسماء الأهل، التخصص، الجامعة…)';
  document.querySelector('.couple').classList.toggle('hide',s);document.querySelector('.single').classList.toggle('hide',!s);document.querySelector('.agebox').classList.toggle('hide',!['birthday-gold','lab/candles','lab/gift'].includes($('s').value));document.querySelector('.storybox').classList.toggle('hide',$('s').value!=='lab/story')};
 const isLab=()=>$('s').value.startsWith('lab/');
-$('s').onchange=()=>{const D=DESIGNS.find(d=>d[0]===$('s').value);setOcc(D[2]);if(D[3])$('p').value=D[3];if($('s').value==='baby-brother')$('c').value='عمرها هلّق';if(isLab()){$('pl').value='4';planUI()}if($('s').value.startsWith('birthday')&&!ST.mu){ST.mu='bday';$('mu').value='bday';showMu()}if($('s').value==='lab/baby'&&!ST.mu){ST.mu='box';$('mu').value='box';showMu()}upd()};
+$('s').onchange=()=>{const D=DESIGNS.find(d=>d[0]===$('s').value);setOcc(D[2]);if(D[3])$('p').value=D[3];if($('s').value==='baby-brother')$('c').value='عمرها هلّق';if(isLab()){$('pl').value='4';planUI()}if($('s').value.startsWith('birthday')&&!ST.mu){ST.mu='bday';$('mu').value='bday';showMu()}if(['lab/baby','lab/lantern'].includes($('s').value)&&!ST.mu){ST.mu='box';$('mu').value='box';showMu()}upd()};
 $('occ').onchange=()=>{setOcc($('occ').value);upd()};
 $('shv').onchange=()=>{layout();upd()};$('shr').onchange=()=>upd();$('shq').onchange=()=>upd();
 $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=+b.dataset.g;if(g===CAT)return;drawSel(g);$('s').onchange();

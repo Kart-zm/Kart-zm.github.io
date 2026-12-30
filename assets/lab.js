@@ -47,7 +47,7 @@
  };
  /* أعراس: خانة "شو حابب تسمع بالحفلة؟" بفورم التأكيد، بنفس شكل خانة الاسم */
  const songField=()=>{const f=document.getElementById('f'),nm=document.getElementById('nm');if(!f||!nm||document.getElementById('song'))return;
-  const o=LAB.C;if(o?!(o.g&&o.b):!/\/lab\/(door|scratch|ticket|story)\//.test(location.pathname))return;
+  const o=LAB.C;if(o?!(o.g&&o.b):!/\/lab\/(lantern|door|scratch|ticket|story)\//.test(location.pathname))return;
   const lb=f.querySelector('label[for="nm"]'),w=document.createElement('div');w.id='songW';w.style.marginTop='10px';
   if(lb){const l=lb.cloneNode(false);l.htmlFor='song';l.textContent='🎵 شو حابب تسمع بالحفلة؟ (اختياري)';w.append(l)}
   const i=nm.cloneNode(false);i.id='song';i.required=false;i.value='';i.maxLength=120;i.placeholder='اسم الأغنية أو المغنّي';i.removeAttribute('name');if(!lb){i.setAttribute('aria-label','شو حابب تسمع بالحفلة؟');i.placeholder='🎵 شو حابب تسمع بالحفلة؟ (اختياري)'}w.append(i);
