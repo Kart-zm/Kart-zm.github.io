@@ -205,21 +205,23 @@ nav{background:#f8f3ecd9;border-bottom:1px solid var(--line)}
 <div class="flw f1" aria-hidden="true"></div><div class="flw f2" aria-hidden="true"></div>
 <style>
 /* خلفية ورد حقيقي على الزوايا */
-html{background:#fbf7f1}body{background:transparent!important}
+:root{--bg:#fcf1ef;--card:#fffafa;--ink:#3b2628;--soft:#9a7a7a;--line:#f1d9d6;--pink:#f7c9cf;--vio:#f3d3dc;--g1:#d9b170;--g2:#9a6a32;--foil:linear-gradient(135deg,#d9b170 0%,#9a6a32 50%,#d9b170 100%)}
+/* الألوان: خلفية وردي بودرة + ذهبي شمبانيا */
+html{background:#fcf1ef}body{background:transparent!important}nav{background:#fcf1efe6!important}.blob{opacity:.55!important}
 .flw{position:fixed;z-index:-1;pointer-events:none;width:min(62vw,560px);aspect-ratio:900/715;background:center/contain no-repeat;opacity:.95}
 .flw.f1{top:40px;right:-14%;background-image:url(brand/bg-flowers.webp)}.flw.f2{bottom:-40px;left:-16%;background-image:url(brand/bg-flowers2.webp);transform:rotate(180deg)}
 /* الأقسام عاليمين تحت بعض (3D) والتصاميم جنبها */
 .gwrap{display:grid;grid-template-columns:210px 1fr;gap:20px;align-items:start}
 .gside{position:sticky;top:76px;display:flex;flex-direction:column;gap:16px;z-index:5}
 .gside .chips{position:static;display:flex;flex-direction:column;gap:10px;overflow:visible;margin:0;padding:0;background:none}
-.gside .chips button{justify-content:space-between;width:100%;padding:13px 14px;border-radius:16px;border:1px solid #eadcc6;background:linear-gradient(180deg,#fff,#f4ece1);color:#3a2e26;
- box-shadow:0 5px 0 #dcc8a8,0 10px 22px #8c64201f;transition:transform .12s,box-shadow .12s}
+.gside .chips button{justify-content:space-between;width:100%;padding:13px 14px;border-radius:16px;border:1px solid #f1d9d6;background:linear-gradient(180deg,#fffafa,#fcf1ef);color:#3b2628;
+ box-shadow:0 5px 0 #ecccc6,0 10px 22px #9a6a321f;transition:transform .12s,box-shadow .12s}
 .gside .chips button:active{transform:translateY(3px);box-shadow:0 2px 0 #dcc8a8,0 4px 10px #8c64201f}
-.gside .chips button.on{background:linear-gradient(135deg,#e7c77d,#b8893a 55%,#d9b264);color:#1a1206;border-color:#b0832f;box-shadow:0 5px 0 #7a561c,0 12px 24px #8c642040}
+.gside .chips button.on{background:linear-gradient(135deg,#d9b170,#9a6a32 55%,#d9b170);color:#fff;border-color:#9a6a32;box-shadow:0 5px 0 #7a5224,0 12px 24px #9a6a3240}
 .gside .chips button i{background:#fff8;color:inherit}
 .gside .kst{display:grid;grid-template-columns:1fr;gap:10px;margin:0;padding:0;max-width:none}
-.gside .kst div{background:linear-gradient(180deg,#fffdf9,#f6eee3);border:1px solid #eadcc6;border-radius:16px;box-shadow:0 5px 0 #e2d2b8,0 10px 20px #8c642014;padding:10px 6px}
-.gside .kst b{font-size:22px}
+.gside .kst div{background:linear-gradient(180deg,#fffafa,#fcf1ef);border:1px solid #f1d9d6;border-radius:16px;box-shadow:0 5px 0 #ecccc6,0 10px 20px #9a6a3214;padding:10px 6px}
+.gside .kst b{font-size:22px;color:#9a6a32}
 @media(min-width:700px){.gwrap .grid{grid-template-columns:repeat(3,1fr)}}@media(min-width:1000px){.gwrap .grid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:620px){.gwrap{grid-template-columns:100px 1fr;gap:10px}.gside{top:70px;gap:12px}
  .gside .chips button{flex-direction:column;gap:2px;padding:10px 4px;font-size:12.5px;text-align:center;border-radius:14px}.gside .chips button i{font-size:10.5px}
