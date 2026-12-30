@@ -94,4 +94,7 @@ function start(){const nav=document.querySelector('body > nav, body > header, na
  let q=0;new MutationObserver(()=>{if(busy||q)return;q=setTimeout(()=>{q=0;scan(document.body)},30)}).observe(document.body,{childList:true,subtree:true,characterData:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(start,0));else setTimeout(start,0);
 window.KCUR={get:()=>cur,list:C};
+// عدّاد زيارات الموقع (كل الصفحات العامة): مرة وحدة بكل جلسة
+try{const A=localStorage.getItem('kart-api')||'https://script.google.com/macros/s/AKfycbzrRzqBkYVlzG5VuhTdCD1019H7z1tkOYnTe3VVK-y-ZuraCFyC8dmQH8nzeQKhzD_0dA/exec',post=o=>fetch(A,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>r.json());
+ window.KHIT=sessionStorage.getItem('kart-hit')?post({a:'hits'}):(sessionStorage.setItem('kart-hit','1'),post({a:'hit',k:'s'}));window.KHIT.catch(()=>{})}catch(_){}
 })();
