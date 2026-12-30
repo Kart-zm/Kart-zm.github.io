@@ -276,7 +276,7 @@ html{background:#fcf1ef}body{background:transparent!important}nav{background:#fc
 // عرض موسمي: عدّله أو خلّيه on:0 عشان يختفي. end بتوقيت عمّان
 window.KOFFER={on:0,t:'🎉 عرض بداية 2027',s:'خصم 10% على كل الدعوات',end:'2027-01-15T23:59:00+03:00'};
 // أرقام حقيقية بس (الصفر ما بينعرض)
-window.KSTATS={inv:150,rsvp:0};
+window.KSTATS={inv:150,rsvp:0,siteBase:386}; // siteBase: زيارات Cloudflare قبل ما يبلّش عدّادنا (390 لحد 31/12/2026)
 </script>
 <script src="assets/api.js?v=0e91be07"></script>
 <script src="assets/home-data.js?v=7232b0b8"></script>
@@ -325,7 +325,7 @@ window.KSTATS={inv:150,rsvp:0};
  $('wa').href=$('fwa').href=K.wa();
 }
 </script>
-<script src="/assets/cur.js?v=3"></script>
+<script src="/assets/cur.js?v=4"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3378d0f63f22458c93b6e294b2dc0340"}'></script><!-- End Cloudflare Web Analytics -->
 <script>
 (()=>{const K=window.KD,O=window.KOFFER,S=window.KSTATS||{},nav=document.querySelector('nav');
@@ -339,8 +339,7 @@ window.KSTATS={inv:150,rsvp:0};
  const paint=h=>{const L=[[n,'تصميم'],[S.inv?S.inv+'+':0,'دعوة انعملت'],[h&&h.inv,'مرة انفتحت الدعوات'],[h&&h.site,'زيارة للموقع'],['بنفس اليوم','بتجهز الدعوة'],['16','دولة بأسعارها']].filter(([v])=>v&&v!=='0').slice(0,4);
   box.innerHTML=L.map(([v,l])=>`<div><b>${fmt(v)}</b><span>${l}</span></div>`).join('')};paint();
  // عدّاد الزيارات والدعوات (من السيرفر): كل زائر بينعد مرة بالجلسة
- try{if(window.kartCall&&window.KART_API){const f=sessionStorage.getItem('kart-hit')?{a:'hits'}:{a:'hit',k:'s'};sessionStorage.setItem('kart-hit','1');
-  kartCall(f).then(h=>{if(h&&(h.site||h.inv))paint(h)}).catch(()=>{})}}catch(_){}})();
+ try{const P=window.KHIT||(window.kartCall?kartCall({a:'hits'}):null);if(P)P.then(h=>{if(h&&h.ok!==false){h.site=(h.site||0)+(S.siteBase||0);paint(h)}}).catch(()=>{})}catch(_){}})();
 </script>
 </body>
 </html>
