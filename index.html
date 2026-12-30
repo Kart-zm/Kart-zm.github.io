@@ -201,7 +201,8 @@ nav{background:#f8f3ecd9;border-bottom:1px solid var(--line)}
 .kmsg{display:flex;align-items:center;gap:12px;max-width:900px;margin:12px auto 0;padding:12px 16px;border-radius:18px;background:linear-gradient(120deg,#3a0f22,#6a1f3a);color:#fff;text-decoration:none;width:calc(100% - 2*max(4vw,12px))}
 .kmsg i{font-style:normal;font-size:34px}.kmsg span{flex:1}.kmsg b{display:block;font-size:16px}.kmsg small{color:#f3cad6;font-size:12.5px}.kmsg em{font-style:normal;font-weight:800;background:#ffd36b;color:#3a0f22;border-radius:12px;padding:6px 14px}
 .koff{position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:8px 12px;background:linear-gradient(90deg,#8c6420,#d9b264,#8c6420);color:#1a1206;font:700 14px Tajawal;text-decoration:none;text-align:center}
-.koff .kc{display:inline-flex;gap:4px;direction:ltr}.koff .kc b{background:#1a1206;color:#ffe3a3;border-radius:7px;padding:0 7px;min-width:30px}</style>
+.koff .kc{display:inline-flex;gap:4px;direction:ltr}.koff .kc b{background:#1a1206;color:#ffe3a3;border-radius:7px;padding:0 7px;min-width:30px}
+.kfree .kph em{visibility:hidden}.kfree{position:relative}.kfree:before{content:'🎁 مجاني';position:absolute;z-index:3;top:6px;right:6px;background:#137a3a;color:#fff;font:800 12px Tajawal;padding:2px 10px;border-radius:99px}.kord.kfr2{background:#137a3a!important;color:#fff!important}</style>
 <section class="gal" id="gal">
  <div class="hd"><h2>التصاميم</h2><span id="cnt"></span></div>
  <div class="chips" id="chips"></div>
@@ -277,16 +278,16 @@ window.KSTATS={inv:150,rsvp:0};
    if(moved||Math.abs(o)>.4){e.preventDefault();if(!moved){last=Date.now();go(pos+o)}}});
   addEventListener('resize',draw);draw();
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(sx===null&&Date.now()-last>3500&&!document.hidden&&fan.getBoundingClientRect().bottom>0)go(Math.round(tgt)+1)},3500);}
- const F=[{id:'all',t:'الكل',e:''},...K.cats.map(c=>({id:c.id,t:c.t,e:c.e}))];
- const count=id=>id==='all'?all.length:id==='vip'?all.filter(x=>x.v).length:all.filter(x=>x.c===id).length;
+ const FREE=['ivory','andalus'];const F=[{id:'all',t:'الكل',e:''},{id:'free',t:'مجاني',e:'🎁'},...K.cats.map(c=>({id:c.id,t:c.t,e:c.e}))];
+ const count=id=>id==='all'?all.length:id==='free'?all.filter(x=>FREE.includes(x.d)).length:id==='vip'?all.filter(x=>x.v).length:all.filter(x=>x.c===id).length;
  $('chips').innerHTML=F.map(f=>`<button data-f="${f.id}"${f.id==='vip'?' class="vipc"':''}>${f.e} ${f.t} <i>${count(f.id)}</i></button>`).join('');
- const show=id=>{const L=id==='all'?all:id==='vip'?all.filter(x=>x.v):all.filter(x=>x.c===id);
+ const show=id=>{const L=id==='all'?all:id==='free'?all.filter(x=>FREE.includes(x.d)):id==='vip'?all.filter(x=>x.v):all.filter(x=>x.c===id);
   $('chips').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f===id));
   // اطلب التصميم: رسالة واتساب فيها اسم التصميم وقسمه بس (بدون رابط). بتلاقيه بالبحث بصفحة studio/
   const did=x=>x.d==='story'?'story:'+new URLSearchParams(x.href.split('?')[1]).get('d'):x.d,cn=x=>(K.cats.find(c=>c.id===x.c)||{}).t||'';
   // الرابط بآخر الرسالة بيخلي الواتساب يعرض صورة التصميم فوقها (صفحات o/ من tools/order_pages.py)
   const ord=x=>K.wa('مرحبا، بدي أطلب هاد التصميم: '+x.n+(cn(x)?' ('+cn(x)+')':'')+'\nhttps://kart-zm.com/o/'+did(x).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'/');
-  $('grid').innerHTML=L.map(x=>`<div class="kcell">${K.phone(x)}<a class="kord" href="${ord(x)}" target="_blank" rel="noopener">اطلب التصميم</a>${x.d&&x.d!=='reveal'?`<a class="ktry" href="try/?d=${did(x)}">✨ Try For Free</a>`:''}</div>`).join('');K.mount($('grid'));$('cnt').textContent=L.length+' تصميم'};
+  $('grid').innerHTML=L.map(x=>`<div class="kcell${FREE.includes(x.d)?' kfree':''}">${K.phone(x)}${FREE.includes(x.d)?`<a class="kord kfr2" href="try/?c=free&d=${x.d}">🎁 صمّمها ببلاش</a>`:`<a class="kord" href="${ord(x)}" target="_blank" rel="noopener">اطلب التصميم</a>`}${x.d&&x.d!=='reveal'?`<a class="ktry" href="try/?d=${did(x)}">✨ Try For Free</a>`:''}</div>`).join('');K.mount($('grid'));$('cnt').textContent=L.length+' تصميم'};
  $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;show(b.dataset.f);const g=$('gal').getBoundingClientRect().top;if(g<0)scrollBy({top:g-60,behavior:'smooth'})};
  show('all');
  $('st').innerHTML=K.steps.map(([n,t,p],i)=>`<div><b>${i+1}</b><h3>${t}</h3><p>${p}</p></div>`).join('');
