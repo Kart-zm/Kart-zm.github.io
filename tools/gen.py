@@ -666,15 +666,21 @@ _WV5=[
  ('wv-raindrops','Golden Raindrops','قطرات مطر على شبّاك قصر مضوّي، والأضواء بتصير لمعات ذهبية',(1280,720),300,(640,360,600,470),3.3,'#3e2f1c','#8a5a20','background:#fffaf2c4;border-radius:22px;padding:.6em .5em;box-sizing:border-box;box-shadow:0 0 30px 18px #fffaf299','نادر','ريتاج'),
  ('wv-moongate','Moon Gate','قاعة رخام بتنفتح بوابتها على حديقة بضو القمر ونجوم بتلمع',(1280,720),336,(640,250,760,330),3.6,'#f6ecd0','#f0c878',_DK,'عمّار','دانة'),
  ('wv-whitecandles','White Candles','شموع بيضا على طاولة رخام وظل ورق شجر بيتحرك على الحيط',(1280,720),300,(640,360,760,440),4.0,'#4a3a22','#8a6424',_LG,'شادي','سجى'),
- ('wv-aquarelle','Aquarelle Roses','ورد مائي وردي وورق ذهب بيرسم برواز على ورق أبيض',(1280,720),220,(640,368,560,380),3.6,'#4a3a22','#9a5a5a',_LG,'وائل','جنان')]
+ ('wv-aquarelle','Aquarelle Roses','ورد مائي وردي وورق ذهب بيرسم برواز على ورق أبيض',(1280,720),220,(640,368,560,380),3.6,'#4a3a22','#9a5a5a',_LG,'وائل','جنان'),
+ ('wv-pearls','Pearl Lagoon','لؤلؤ وأصداف على مي هادية وبتلات ورد بتنزل، وبعدين برواز ورد وردي',(720,1280),288,(360,640,440,620),5.0,'#4a3a22','#9a5a5a',_LG,'مؤمن','رغد'),
+ ('wv-teacup','Rose Tea','فنجان شاي مذهّب بين الورد ببخار ناعم، وبعدين برواز ورد وردي',(720,1280),312,(360,640,440,620),5.0,'#4a3a22','#9a5a5a',_LG,'يامن','سما'),
+ ('wv-irongate','Rose Gates','بوابة حديد مزخرفة بالورد بتنفتح على قصر وحديقة، وبعدين برواز ورد',(720,1280),300,(360,640,440,620),5.0,'#4a3a22','#9a5a5a',_LG,'أوس','تولين'),
+ ('wv-butterflies','Golden Butterflies','فراشات ذهبية بتطير بسما غامقة وبترسم برواز ذهبي',(720,1280),288,(360,640,460,680),5.2,'#4a3a22','#8a6424',_LG,'حسام','ملاك'),
+ ('wv-staircase','Grand Staircase','درج قصر بإضاءة دافية والكاميرا بتطلع لبرواز ذهبي منقوش',(1280,720),340,(640,365,500,320),3.0,'#4a3a22','#8a6424',_LG,'نبيل','لجين')]
+_NOSND={'wv-pearls','wv-teacup','wv-irongate','wv-butterflies','wv-staircase'}  # فيديوهات بدون صوت
 for key,name,desc,(vw,vh),f0,(cx,cy,bw,bh),fs,ink,acc,st,gr,br in _WV5:
     kf=_wk.get(key) or [[f0,cx,cy,.96,.96,0,8],[f0+20,cx,cy,1,1,1,0],[9999,cx,cy,1,1,1,0]]
     _P[key]=dict(occ='w',title='دعوة زفاف',name=name,scheme='light',video=1,vw=vw,vh=vh,
       pal=dict(bg='#f6f0e8',ink='#3a2e26',soft='#857560',accent=acc if acc!='#f0c878' and acc!='#fff0c4' else '#8a6424',line='#e8dfd2',env='#e9dcc6',env2='#f1e6d3',env3='#e2d3b9',seal='radial-gradient(circle at 40% 35%,#f3d996,#b8893a)'),
       fonts='family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&family=Readex+Pro:wght@300;400;500;600',ft='"Aref Ruqaa",serif',
-      search=f'دعوة زفاف إلكترونية فيديو 20 ثانية بصوت: {desc}، وبآخر الفيديو بتطلع أسماء العروسين والتاريخ والساعة والمكان.',
+      search=f'دعوة زفاف إلكترونية فيديو 20 ثانية{"" if key in _NOSND else " بصوت"}: {desc}، وبآخر الفيديو بتطلع أسماء العروسين والتاريخ والساعة والمكان.',
       cfg=dict(type='دعوة زفاف',groom=gr,bride=br,pre='يتشرّفون بدعوتكم لحضور حفل زفاف',date='2027-06-25T20:00',venue='فندق الرويال',address='عمّان',mapQuery='فندق الرويال عمان'),
-      poster=dict(hide=['pre','h1'],fps=24,slots=[dict(f='card',x=round(kf[-1][1]/vw*100,2),y=round(kf[-1][2]/vh*100,2),w=round(bw/vw*100,2),h=round(bh/vw*100,2),s=fs,c=ink,nc=acc,st=st,font='"Readex Pro",sans-serif',nf='"Aref Ruqaa",serif',kf=kf)]))
+      poster=dict(hide=['pre','h1'],fps=24,**({'nosnd':1} if key in _NOSND else {}),slots=[dict(f='card',x=round(kf[-1][1]/vw*100,2),y=round(kf[-1][2]/vh*100,2),w=round(bw/vw*100,2),h=round(bh/vw*100,2),s=fs,c=ink,nc=acc,st=st,font='"Readex Pro",sans-serif',nf='"Aref Ruqaa",serif',kf=kf)]))
 
 # ===== عقد قران (15 فيديو بطابع أردني، 15 ثانية): الكرت بآخر الفيديو بتتقلّب عليه صفحات: الأسماء، الآية والكلام، والموعد والمكان =====
 _AQMSG="""بسم الله الرحمن الرحيم
