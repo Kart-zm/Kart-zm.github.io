@@ -4,13 +4,13 @@
 // التشغيل: python3 -m http.server 8765 (من مجلد المشروع) وبعدين node tools/og-lab.js [اسم التصميم]
 // وبعدين python3 tools/lab_pages.py && python3 tools/gen.py (لرقم نسخة الصورة)
 const {chromium}=require('playwright');const {execFileSync}=require('child_process');const fs=require('fs');
-const D={door:'ادخل وشوف',scratch:'اكشط واكتشف',ticket:'تذكرتك جاهزة',story:'شوف القصة',candles:'طفّي الشموع',gift:'افتح الهدية',cap:'ارمِ الطاقية',scroll:'افتح الشهادة',baby:'فكّ الشريطة'};
+const D={lantern:'افتح الشبابيك',door:'ادخل وشوف',scratch:'اكشط واكتشف',ticket:'تذكرتك جاهزة',story:'شوف القصة',candles:'طفّي الشموع',gift:'افتح الهدية',cap:'ارمِ الطاقية',scroll:'افتح الشهادة',baby:'فكّ الشريطة'};
 const TMP=process.env.TMPDIR||'/tmp';
 (async()=>{const b=await chromium.launch();
  const shot=await b.newPage({viewport:{width:400,height:840},deviceScaleFactor:2});
  const card=await b.newPage({viewport:{width:1200,height:630}});
  for(const d of (process.argv[2]?[process.argv[2]]:Object.keys(D))){
-  await shot.goto(`http://localhost:8765/lab/${d}/`);await shot.waitForLoadState('networkidle');await shot.evaluate(()=>document.fonts.ready);await shot.waitForTimeout(1200);
+  await shot.goto(`http://localhost:8765/lab/${d}/?og`);await shot.waitForLoadState('networkidle');await shot.evaluate(()=>document.fonts.ready);await shot.waitForTimeout(1200);
   // الأسماء التجريبية بتنشال، عشان ما حدا يفكر إنها دعوة لغيره
   await shot.evaluate(()=>{for(const k of ['n','who','g','b','f'])document.querySelectorAll(`[data-f="${k}"]`).forEach(e=>e.textContent='');
    document.querySelectorAll('h1 i,h1 .w,.gate .gt').forEach(e=>{if(!e.textContent.replace(/[و\s🎁]|عندك هدية من|مبروك يا/g,''))e.style.visibility='hidden'});
