@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /o/
+Disallow: /make/
+Disallow: /studio/
+Disallow: /m/edit/
+Disallow: /m/kitchen/
+Disallow: /m/drafts/
+Disallow: /menu/make/
+Disallow: /menu/qr/
+
+Sitemap: https://kart-zm.com/sitemap.xml
