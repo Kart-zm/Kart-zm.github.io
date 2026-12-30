@@ -624,3 +624,8 @@
 - `?og` = شاشة البداية بدون أسماء (لصورة الواتساب، `node tools/og-lab.js lantern`).
 - مثبّت أول قسم الأعراس: قائمة `TOP` بـ `assets/home-data.js` (انشال منها = بيرجع ينخلط مع الباقي).
 - السعر 22 دينار زي الفيديو (استثناء بـ `assets/home-data.js` بعد `PR`، ومذكور بباقة "دعوة فيديو").
+
+## 5 فيديوهات أعراس 20 ثانية بدون صوت (كمان بـ `_WV5`)
+- wv-pearls "Pearl Lagoon"، wv-teacup "Rose Tea"، wv-irongate "Rose Gates"، wv-butterflies "Golden Butterflies" (طوليين 720×1280)، wv-staircase "Grand Staircase" (بالعرض).
+- انبطّأوا ×1.6 بـ minterpolate، وآخر ثانيتين ذهاب وإياب لـ 20 ثانية (irongate: آخر فريم ثابت، لأنه بالأصل كان عليه كتابة غلط "YOUR TEXT HERE" فانقصّ قبلها).
+- بدون صوت بطلب صاحب كرت: `_NOSND` بـ gen.py بيحط `poster.nosnd` وinvite.js ما بيحط زر 🔊.
