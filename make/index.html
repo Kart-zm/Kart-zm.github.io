@@ -244,9 +244,14 @@ const upd=()=>{clearTimeout(t);t=setTimeout(async()=>{const s=$('s').value,o=dat
  const msg=`أهلاً 🌸\nدعوتك جاهزة، هاي شكلها:\n${L}\n\nومن هاي الصفحة بتبعث الدعوة لمعازيمك:\n${S}`+(GL?`\n\nوهون بتشوف مين أكّد حضوره ومين اعتذر${o.l>=3?'، وصور ألبوم الحفلة':''} (احتفظ فيه لإلك بس):\n${GL}`:'');
  $('toc').href='https://wa.me/'+(o.w||'')+'?text='+encodeURIComponent(msg);
  if(L!==last){last=L;$('pv').src=L+'#open'}
+ shortAll(L,S,GL,msg,o);
  localStorage.setItem('kart-make',JSON.stringify({s,o,id:ST.id}));ogQueue(s,o);
  if(!ready())$('svS').innerHTML='⚠️ الدعوة مش محفوظة على حسابك: <a href="#set" onclick="document.getElementById(\'set\').open=true">اكتب كلمة سر كرت بـ ⚙️ إعدادات كرت</a>';
  else{if($('svS').textContent.includes('مش محفوظة'))$('svS').textContent='';if(dirty)saveMine({s,n:o.n||[o.g,o.b].filter(Boolean).join(' و '),d:o.d,L,S,G:GL,o},saveNow?0:1500);saveNow=false}},350)};
+// روابط قصيرة: بعد ما تتحدّث الروابط، بنجيب رابط قصير لكل وحدة ونحطه مكان الطويل (والطويل بيضل شغّال)
+let shT,shK='';const shortAll=(L,S,GL,msg,o)=>{clearTimeout(shT);const k=L+S+GL;shT=setTimeout(async()=>{shK=k;const [l,s,g]=await Promise.all([KART.short(L),KART.short(S),GL?KART.short(GL):'']);if(shK!==k)return;
+ $('link').textContent=l;$('op').href=l;$('slink').textContent=s;if(GL){$('glink').textContent=g;$('opg').href=g}
+ const m=msg.replace(L,l).replace(S,s).replace(GL||'\u0000',g||'');$('toc').href='https://wa.me/'+(o.w||'')+'?text='+encodeURIComponent(m)},900)};
 // الحفظ على الحساب (جدول Kart)
 let svT,MINE=[],saveNow=false;
 // صورة معاينة الواتساب بأسماء الزبون: بتنرسم هون (صورة التصميم + الأسماء والتاريخ) وبتنرفع على Drive،
