@@ -7,12 +7,17 @@
  document.head.append(st);
  /* أغنية من يوتيوب: مشغّل صغير عالزاوية. بيشتغل لحاله بعد ما الضيف يفتح الدعوة، وإذا الجوال منع، الضيف بيكبس ▶ عالمشغّل */
  function ytMusic(v){const [id,t]=v.split('@'),s=document.createElement('style');
-  s.textContent='.ytm{position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:61;width:168px;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 10px 30px #0006;border:1px solid #d8b56a;transition:transform .3s,opacity .3s}.ytm iframe{display:block;width:168px;height:95px;border:0}.ytm b{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 8px;font:600 11.5px Tajawal,sans-serif;color:#f3e2b8;background:#15110c}.ytm b i{font-style:normal;cursor:pointer;opacity:.8}.ytm.min{transform:translateY(calc(100% - 26px))}';document.head.append(s);
+  // المشغّل مخفي (بس الصوت)، وزر 🎵 مدوّر بيوقّف ويشغّل زي باقي الدعوات
+  s.textContent='.ytm{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;overflow:hidden;z-index:-1}.ytm iframe{width:200px;height:113px;border:0}';document.head.append(s);
+  const btn=document.createElement('button');btn.className='mus';btn.type='button';btn.setAttribute('aria-label','الموسيقى');
+  btn.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>';
   let box,fr,on=false;const cmd=f=>{try{fr.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:[]}),'*')}catch(_){}};
   const go=()=>{if(!box){box=document.createElement('div');box.className='ytm';
-    const q='autoplay=1&playsinline=1&loop=1&playlist='+encodeURIComponent(id)+'&enablejsapi=1&rel=0&modestbranding=1'+(t?'&start='+(+t||0):'');
-    box.innerHTML='<b><span>🎵 أغنية الدعوة</span><i title="صغّر">▾</i></b><iframe allow="autoplay; encrypted-media" title="أغنية الدعوة" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?'+q+'"></iframe>';
-    document.body.append(box);fr=box.querySelector('iframe');fr.onload=()=>{try{fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*')}catch(_){}[300,1200].forEach(d=>setTimeout(()=>cmd('playVideo'),d))};box.querySelector('i').onclick=()=>box.classList.toggle('min')}else{cmd('playVideo');box.classList.remove('min')}on=true};
+    const q='autoplay=1&playsinline=1&loop=1&playlist='+encodeURIComponent(id)+'&enablejsapi=1&rel=0&controls=0'+(t?'&start='+(+t||0):'');
+    box.innerHTML='<iframe allow="autoplay; encrypted-media" title="أغنية الدعوة" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?'+q+'"></iframe>';
+    document.body.append(box);fr=box.querySelector('iframe');fr.onload=()=>{try{fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*')}catch(_){}[300,1200].forEach(d=>setTimeout(()=>cmd('playVideo'),d))};
+    if(!btn.isConnected)document.body.append(btn)}else cmd('playVideo');on=true;btn.classList.add('on')};
+  btn.onclick=()=>{if(on){cmd('pauseVideo');on=false;btn.classList.remove('on')}else go()};
   return{start:go,btn:null}}
  /* الموسيقى: 'box' = لحن علبة موسيقى من كرت، غير هيك = ملف من Drive */
  window.KART_MUSIC=function(m){
