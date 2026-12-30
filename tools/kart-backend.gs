@@ -34,6 +34,8 @@ function handle_(p) {
       case 'upload': admin_(p); event_(p.e); return upload_(p);
       case 'menu': return menuGet_(p);
       case 'mv': return mview_(p);
+      case 'hit': return hit_(p);
+      case 'hits': return hits_();
       case 'mstats': return mstats_(p);
       case 'mkey': admin_(p); return { ok: true, k: event_(p.e).key };
       case 'mall': admin_(p); return mall_();
@@ -502,4 +504,13 @@ function qqual_(p) {
     return qstate_(A); }
   qsh_('قطرة الجودة', QQ_HEAD).appendRow([new Date(), A.shop.s, k, qclip_(p.m, 120)]);
   return qstate_(A);
+}
+
+// عدّاد عام للصفحة الرئيسية: زيارات الموقع (k=s) ومرات فتح الدعوات الحقيقية (k=i)
+function hits_() { const P = PropertiesService.getScriptProperties(); return { ok: true, site: Number(P.getProperty('hit_site') || 0), inv: Number(P.getProperty('hit_inv') || 0) }; }
+function hit_(p) {
+  const k = { s: 'site', i: 'inv' }[p.k]; if (!k) throw new Error('bad key');
+  const L = LockService.getScriptLock(); L.waitLock(5000);
+  try { const P = PropertiesService.getScriptProperties(); P.setProperty('hit_' + k, String(Number(P.getProperty('hit_' + k) || 0) + 1)); } finally { L.releaseLock(); }
+  return hits_();
 }

@@ -21,6 +21,7 @@
  const album=!!(C.event&&C.plan>=3&&window.kartCall&&KART_API),party=new Date()>=new Date(when-12*3600e3);
  const B=C.mode==='birth',DW=B?'البطاقة':'الدعوة',SCR=C.opening==='scratch',RIB=C.opening==='ribbon',PV=!!C.preview;
  const wish=!!(!B&&C.event&&!PV&&window.kartCall&&KART_API);
+ try{if(C.event&&!PV&&window.kartCall&&KART_API&&!sessionStorage.getItem('kh-'+C.event)){sessionStorage.setItem('kh-'+C.event,'1');kartCall({a:'hit',k:'i'}).catch(()=>{})}}catch(_){}
  const CARD=!!(C.poster&&!SCR&&!RIB);
  const NV=!!C.hideVenue,NR=!!C.hideRsvp&&!B;
  const map=C.map||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.mapQuery||C.address||''));

@@ -192,6 +192,16 @@ nav{background:#f8f3ecd9;border-bottom:1px solid var(--line)}
 .bcb b{font-size:13.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bcb i{font-style:normal;color:#e8c46a;font-weight:700;font-size:12px}
 .bcb.qb{grid-column:1/-1}</style>
 
+<!-- أرقام كرت: الأرقام الحقيقية بس (KSTATS بـ home-data أو هون). الصفر ما بينعرض -->
+<section class="kst" id="kst"></section>
+
+<style>.kst{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:900px;margin:18px auto 0;padding:0 max(4vw,12px)}
+.kst div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}.kst b{display:block;font:800 24px/1.2 Tajawal;color:#8c6420}.kst span{font-size:12.5px;color:var(--soft)}
+@media(max-width:520px){.kst{grid-template-columns:repeat(2,1fr)}}
+.kmsg{display:flex;align-items:center;gap:12px;max-width:900px;margin:12px auto 0;padding:12px 16px;border-radius:18px;background:linear-gradient(120deg,#3a0f22,#6a1f3a);color:#fff;text-decoration:none;width:calc(100% - 2*max(4vw,12px))}
+.kmsg i{font-style:normal;font-size:34px}.kmsg span{flex:1}.kmsg b{display:block;font-size:16px}.kmsg small{color:#f3cad6;font-size:12.5px}.kmsg em{font-style:normal;font-weight:800;background:#ffd36b;color:#3a0f22;border-radius:12px;padding:6px 14px}
+.koff{position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:8px 12px;background:linear-gradient(90deg,#8c6420,#d9b264,#8c6420);color:#1a1206;font:700 14px Tajawal;text-decoration:none;text-align:center}
+.koff .kc{display:inline-flex;gap:4px;direction:ltr}.koff .kc b{background:#1a1206;color:#ffe3a3;border-radius:7px;padding:0 7px;min-width:30px}</style>
 <section class="gal" id="gal">
  <div class="hd"><h2>التصاميم</h2><span id="cnt"></span></div>
  <div class="chips" id="chips"></div>
@@ -233,6 +243,13 @@ nav{background:#f8f3ecd9;border-bottom:1px solid var(--line)}
 
 <div class="bar"><a class="btn" href="#gal">اختار تصميمك</a><a class="btn wa" id="fwa" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a></div>
 
+<script>
+// عرض موسمي: عدّله أو خلّيه on:0 عشان يختفي. end بتوقيت عمّان
+window.KOFFER={on:0,t:'🎉 عرض بداية 2027',s:'خصم 10% على كل الدعوات',end:'2027-01-15T23:59:00+03:00'};
+// أرقام حقيقية بس (الصفر ما بينعرض)
+window.KSTATS={inv:150,rsvp:0};
+</script>
+<script src="assets/api.js?v=0e91be07"></script>
 <script src="assets/home-data.js?v=7232b0b8"></script>
 <script>
 {
@@ -281,5 +298,20 @@ nav{background:#f8f3ecd9;border-bottom:1px solid var(--line)}
 </script>
 <script src="/assets/cur.js?v=1"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3378d0f63f22458c93b6e294b2dc0340"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+(()=>{const K=window.KD,O=window.KOFFER,S=window.KSTATS||{},nav=document.querySelector('nav');
+ if(O&&O.on&&new Date(O.end)>new Date()){const a=document.createElement('a');a.className='koff';a.target='_blank';a.rel='noopener';
+  a.href='https://wa.me/962793300700?text='+encodeURIComponent('مرحبا، بدي أستفيد من '+O.t.replace(/^\W+\s*/,'')+': '+O.s);
+  a.innerHTML=`<span>${O.t} · ${O.s}</span><span class="kc" id="kc"></span>`;nav.before(a);
+  const kc=a.querySelector('#kc'),tk=()=>{const d=new Date(O.end)-new Date();if(d<0){a.remove();return}const D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,M=Math.floor(d/6e4)%60,Se=Math.floor(d/1e3)%60;
+   kc.innerHTML=[[D,'يوم'],[H,'س'],[M,'د'],[Se,'ث']].map(([v,l])=>`<b>${String(v).padStart(2,'0')}</b>`).join(':')};tk();setInterval(tk,1000)}
+ const n=K?K.cats.reduce((a,c)=>a+c.items.length,0):0;
+ const box=document.getElementById('kst'),fmt=v=>typeof v==='number'?v.toLocaleString('en'):v;
+ const paint=h=>{const L=[[n,'تصميم'],[S.inv?S.inv+'+':0,'دعوة انعملت'],[h&&h.inv,'مرة انفتحت الدعوات'],[h&&h.site,'زيارة للموقع'],['بنفس اليوم','بتجهز الدعوة'],['16','دولة بأسعارها']].filter(([v])=>v&&v!=='0').slice(0,4);
+  box.innerHTML=L.map(([v,l])=>`<div><b>${fmt(v)}</b><span>${l}</span></div>`).join('')};paint();
+ // عدّاد الزيارات والدعوات (من السيرفر): كل زائر بينعد مرة بالجلسة
+ try{if(window.kartCall&&window.KART_API){const f=sessionStorage.getItem('kart-hit')?{a:'hits'}:{a:'hit',k:'s'};sessionStorage.setItem('kart-hit','1');
+  kartCall(f).then(h=>{if(h&&(h.site||h.inv))paint(h)}).catch(()=>{})}}catch(_){}})();
+</script>
 </body>
 </html>
