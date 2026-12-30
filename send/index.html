@@ -60,6 +60,7 @@ details[open] summary h2{margin-bottom:8px!important}details[open] summary h2:af
 <link rel="icon" href="/brand/favicon-48.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"></head>
 <body>
 <div class="wrap" id="app"><p class="err">…</p></div>
+<script src="../assets/api.js?v=0e91be07"></script>
 <script src="../assets/link.js?v=7c7f7a9e"></script>
 <script>
 const {DESIGNS,unpack,phone,invite,who,esc,copy}=KART;
@@ -108,7 +109,10 @@ const parse=t=>t.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l
  <p class="foot">صُنعت بـ <a href="../">كرت</a> · دعوات إلكترونية فخمة</p>`;
  $('names').value=store.names||'';$('msg').value=store.msg||DEF_MSG;
  const sent=store.sent||(store.sent={});
- const msgFor=g=>$('msg').value.replaceAll('{الاسم}',g.n).replaceAll('{الرابط}',invite(S,I,g.n));
+ // رابط قصير للدعوة، ولكل اسم بنزيد ?to=الاسم
+ let SB='';KART.short(invite(S,I)).then(u=>{if(u&&u.includes('/s/')){SB=u;try{draw()}catch(_){}}});
+ const lnk=n=>SB?SB+(n?'?to='+encodeURIComponent(n):''):invite(S,I,n);
+ const msgFor=g=>$('msg').value.replaceAll('{الاسم}',g.n).replaceAll('{الرابط}',lnk(g.n));
  const draw=()=>{const all=parse($('names').value),G=all.slice(0,CAP);const done=G.filter(g=>sent[g.n]).length;
   $('cnt').textContent=G.length?`انبعت ${done} من ${G.length}`:'';$('bar').style.width=G.length?(100*done/G.length)+'%':0;
   $('list').innerHTML=G.length?G.map((g,ix)=>`<div class="gu${sent[g.n]?' done':''}" data-ix="${ix}">
@@ -121,7 +125,7 @@ const parse=t=>t.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l
  let t;const later=()=>{clearTimeout(t);t=setTimeout(()=>{store.names=$('names').value;store.msg=$('msg').value;save();draw()},250)};
  $('names').oninput=later;$('msg').oninput=later;
  $('reset').onclick=()=>{$('msg').value=DEF_MSG;later()};
- const general=()=>$('msg').value.replace(/\s*\{الاسم\}/g,'').replaceAll('{الرابط}',invite(S,I));
+ const general=()=>$('msg').value.replace(/\s*\{الاسم\}/g,'').replaceAll('{الرابط}',lnk(''));
  $('gen').onclick=e=>copy(general(),e.target);
  $('share').onclick=async()=>{const t=general();if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
  if(store.names)$('pers').open=true;
