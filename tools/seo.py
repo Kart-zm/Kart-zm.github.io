@@ -54,7 +54,7 @@ P=[
   groups=[('تصاميم التخرّج',lambda x:True)],
   faq=[('بتنفع للتوجيهي والجامعة؟','آه، التصاميم بتنفع لحفلات التوجيهي والجامعة والدبلوم.'),('كيف بتوصل للضيوف؟','برابط واحد عالواتساب، وبتنفتح على أي جوال.')]),
 ]
-OTHER=[('/wedding-invitations/','دعوات زفاف'),('/birthday-invitations/','أعياد ميلاد'),('/baby-announcement/','بطاقات مواليد'),('/graduation-invitations/','دعوات تخرّج'),('/menu/','منيو QR للمطاعم'),('/business/','Business Card'),('/qatra/','Qatra لمحلات المي')]
+OTHER=[('/wedding-invitations/','دعوات زفاف'),('/birthday-invitations/','أعياد ميلاد'),('/baby-announcement/','بطاقات مواليد'),('/graduation-invitations/','دعوات تخرّج'),('/menu/','منيو QR للمطاعم'),('/business/','Business Card'),('/qatra/','Qatra لمحلات المي'),('/msg/','رسالة تفاعلية ببلاش')]
 CSS="""*{box-sizing:border-box}html,body{margin:0;overflow-x:clip}body{background:#f8f3ec;color:#231d2b;font:400 16.5px/1.85 Tajawal,sans-serif}
 a{color:inherit}nav{display:flex;justify-content:space-between;align-items:center;padding:12px max(5vw,16px);background:#0c0a14;color:#fff}
 .lg{font:700 30px/1 "Aref Ruqaa",serif;text-decoration:none;display:inline-flex;gap:8px;align-items:center;color:#e8c46a}.lg img{width:38px;height:38px;border-radius:50%}
@@ -104,7 +104,7 @@ def page(p):
 for p in P:page(p)
 # sitemap: الصفحات العامة بس (صفحات التصاميم نفسها بتنبعت للضيوف وعنوانها واحد، فما بتنحط)
 today=datetime.date.today().isoformat()
-U=[('/',1.0),('/wedding-invitations/',.9),('/birthday-invitations/',.8),('/baby-announcement/',.8),('/graduation-invitations/',.7),('/menu/',.9),('/business/',.8),('/qatra/',.8),('/try/',.6)]
+U=[('/',1.0),('/wedding-invitations/',.9),('/birthday-invitations/',.8),('/baby-announcement/',.8),('/graduation-invitations/',.7),('/menu/',.9),('/business/',.8),('/qatra/',.8),('/try/',.6),('/msg/',.7)]
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>\n' for u,pr in U)+'</urlset>\n')
 open('robots.txt','w').write(f"""User-agent: *
 Allow: /
