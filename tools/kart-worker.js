@@ -13,6 +13,7 @@
  *  امسح اللي فيه والصق هاد الملف كله ← Deploy. وابعث الرابط (…workers.dev) لـ Claude.
  */
 const ORIGIN = 'https://kart-zm.com';
+const GAS = 'https://script.google.com/macros/s/AKfycbzrRzqBkYVlzG5VuhTdCD1019H7z1tkOYnTe3VVK-y-ZuraCFyC8dmQH8nzeQKhzD_0dA/exec'; // سيرفر كرت (Apps Script): للروابط القصيرة
 
 const unpack = async s => {
   const b = Uint8Array.from(atob(s.slice(1).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -41,6 +42,20 @@ export default {
       } catch (_) {}
       const f = await fetch(`${origin}/${m[1]}/og.jpg`);
       return new Response(f.body, { status: f.status, headers: hdr });
+    }
+
+    // رابط قصير /s/<رمز>: بنجيب الرابط الكامل من السيرفر وبنحوّل عليه (الواتساب بيلحق التحويل وبيقرأ المعاينة)
+    const sm = u.pathname.match(/^\/s\/([A-Za-z0-9]{4,12})\/?$/);
+    if (sm) {
+      try {
+        const r = await fetch(GAS, { method: 'POST', headers: { 'content-type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: 'sget', c: sm[1] }), redirect: 'follow', cf: { cacheTtl: 3600, cacheEverything: false } });
+        const j = await r.json();
+        if (j && j.ok && j.u && !/^https?:/i.test(j.u)) {
+          const to = u.searchParams.get('to');
+          return Response.redirect(`${u.origin}/${j.u}${to ? '&to=' + encodeURIComponent(to) : ''}`, 302);
+        }
+      } catch (_) {}
+      return Response.redirect(`${u.origin}/`, 302);
     }
 
     // كل الباقي: من موقع كرت

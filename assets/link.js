@@ -41,5 +41,7 @@ window.KART=(()=>{
  const who=o=>o.n?o.n:[o.g,o.b].filter(Boolean).join(' و ');
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const copy=async(t,btn)=>{try{await navigator.clipboard.writeText(t);if(btn){const o=btn.textContent;btn.textContent='انتسخ ✓';setTimeout(()=>btn.textContent=o,1500)}return true}catch(e){return false}};
- return{DESIGNS,GROUPS,OCC,pack,unpack,phone,root,SHARE,invite,sendPage,who,esc,copy};
+ // رابط قصير من السيرفر (إذا ما زبط، بيرجع الرابط الطويل)
+ const short=async L=>{try{if(!SHARE||!window.kartCall||!L.startsWith(root))return L;const r=await kartCall({a:'sput',u:L.slice(root.length)});return r&&r.c?root+'s/'+r.c:L}catch(_){return L}};
+ return{DESIGNS,GROUPS,OCC,pack,unpack,phone,root,SHARE,invite,sendPage,who,esc,copy,short};
 })();
