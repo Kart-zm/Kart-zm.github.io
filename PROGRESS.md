@@ -618,3 +618,4 @@
 - المصدر بـ `tools/lantern/` (art.js, page.js, scene.js). بعد أي تعديل: `bash tools/lantern/build.sh`. الـ HTML بينتعدّل ديريكت.
 - `?og` = شاشة البداية بدون أسماء (لصورة الواتساب، `node tools/og-lab.js lantern`).
 - مثبّت أول قسم الأعراس: قائمة `TOP` بـ `assets/home-data.js` (انشال منها = بيرجع ينخلط مع الباقي).
+- السعر 22 دينار زي الفيديو (استثناء بـ `assets/home-data.js` بعد `PR`، ومذكور بباقة "دعوة فيديو").

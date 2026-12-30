@@ -56,7 +56,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:26px;border-to
   ['cap','ارمِ الطاقية','الضيف بيسحب طاقية التخرّج لفوق، وبتطير وهي تلف مع طواقي كثير وقصاصات ذهبية.','لحفلات التخرّج والتوجيهي'],
   ['scroll','افتح الشهادة','لفافة مختومة بالشمع: الضيف بيكسر الختم وبتنفرد شهادة فخر عليها اسم الخرّيج.','لحفلات التخرّج بطابع رسمي']];
  const g=document.getElementById('grid');
- g.innerHTML=L.map(([d,t,p,u])=>`<article class="it"><a href="${d}/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><div class="fr"><div><iframe src="${d}/" title="${t}" loading="lazy" tabindex="-1"></iframe></div></div></a><h2 class="gold">${t}</h2><p>${p}</p><a class="go" href="${d}/" target="_blank" rel="noopener">جرّبها</a><span class="use">${u} · 35 دينار</span></article>`).join('');
+ g.innerHTML=L.map(([d,t,p,u])=>`<article class="it"><a href="${d}/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><div class="fr"><div><iframe src="${d}/" title="${t}" loading="lazy" tabindex="-1"></iframe></div></div></a><h2 class="gold">${t}</h2><p>${p}</p><a class="go" href="${d}/" target="_blank" rel="noopener">جرّبها</a><span class="use">${u} · ${d==='lantern'?22:35} دينار</span></article>`).join('');
  const boxes=document.querySelectorAll('.fr div');
  const fit=()=>boxes.forEach(b=>{b.firstChild.style.transform=`scale(${b.clientWidth/400})`});
  const ro=new ResizeObserver(fit);boxes.forEach(b=>ro.observe(b));
