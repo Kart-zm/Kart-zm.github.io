@@ -84,7 +84,7 @@ html[dir=rtl] .kcur .tr{animation-name:kcurr}
 @media (prefers-reduced-motion:reduce){.kcur .tr{animation:none}.kcur .vw{overflow-x:auto}}`;document.head.appendChild(st);
 const bar=document.createElement('div');bar.className='kcur';bar.setAttribute('data-nocur','');
 const btns=()=>C.map(c=>`<button data-c="${c[0]}" title="${EN?c[3]:c[1]}">${F[c[0]]}<span>${EN?c[3]:c[1]}</span></button>`).join('');
-bar.innerHTML=`<b>🌍 ${EN?'We serve every country · pick yours':'بنخدمكم من أي دولة · اختار دولتك'}</b><div class="vw"><div class="tr">${btns()}${btns()}</div></div><select class="ksel" aria-label="${EN?'Country':'الدولة'}">${C.map(c=>`<option value="${c[0]}">${EN?c[3]:c[1]} · ${c[2]}</option>`).join('')}</select>`;
+bar.innerHTML=`<b>🌍 ${EN?'We serve every country · pick yours':'بنخدمكم من أي دولة · اختار دولتك'}</b><div class="vw"><div class="tr">${btns()}${btns()}</div></div><select class="ksel" aria-label="${EN?'Country':'الدولة'}">${C.map(c=>`<option value="${c[0]}">${EN?c[0]+' · '+c[3]:c[1]+' · '+c[2]}</option>`).join('')}</select>`;
 function mark(){bar.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===cur[0]));const s=bar.querySelector('.ksel');if(s)s.value=cur[0]}
 bar.addEventListener('change',e=>{if(!e.target.classList.contains('ksel'))return;cur=BY[e.target.value];localStorage.setItem('kart-cur',cur[0]);redo()});
 bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=BY[b.dataset.c];localStorage.setItem('kart-cur',cur[0]);redo()});
