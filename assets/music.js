@@ -12,7 +12,7 @@
   const go=()=>{if(!box){box=document.createElement('div');box.className='ytm';
     const q='autoplay=1&playsinline=1&loop=1&playlist='+encodeURIComponent(id)+'&enablejsapi=1&rel=0&modestbranding=1'+(t?'&start='+(+t||0):'');
     box.innerHTML='<b><span>🎵 أغنية الدعوة</span><i title="صغّر">▾</i></b><iframe allow="autoplay; encrypted-media" title="أغنية الدعوة" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?'+q+'"></iframe>';
-    document.body.append(box);fr=box.querySelector('iframe');box.querySelector('i').onclick=()=>box.classList.toggle('min')}else{cmd('playVideo');box.classList.remove('min')}on=true};
+    document.body.append(box);fr=box.querySelector('iframe');fr.onload=()=>{try{fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*')}catch(_){}[300,1200].forEach(d=>setTimeout(()=>cmd('playVideo'),d))};box.querySelector('i').onclick=()=>box.classList.toggle('min')}else{cmd('playVideo');box.classList.remove('min')}on=true};
   return{start:go,btn:null}}
  /* الموسيقى: 'box' = لحن علبة موسيقى من كرت، غير هيك = ملف من Drive */
  window.KART_MUSIC=function(m){
