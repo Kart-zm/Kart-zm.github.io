@@ -194,7 +194,7 @@ nav{background:#f8f3ecd9;border-bottom:1px solid var(--line)}
 
 <!-- أرقام كرت: الأرقام الحقيقية بس (KSTATS بـ home-data أو هون). الصفر ما بينعرض -->
 <section class="kst" id="kst"></section>
-<a class="kmsg" href="msg/"><i>💌</i><span><b>رسالة تفاعلية ببلاش</b><small>اخدش القلب، علبة هدية، شمعة… وابعتها لحبيبك أو لصاحبك</small></span><em>جرّب</em></a>
+<a class="kmsg" href="msg/"><i>💌</i><span><b>رسالة تفاعلية ببلاش</b><small>امسح القلب، علبة هدية، شمعة… وابعتها لحبيبك أو لصاحبك</small></span><em>جرّب</em></a>
 <style>.kst{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:900px;margin:18px auto 0;padding:0 max(4vw,12px)}
 .kst div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}.kst b{display:block;font:800 24px/1.2 Tajawal;color:#8c6420}.kst span{font-size:12.5px;color:var(--soft)}
 @media(max-width:520px){.kst{grid-template-columns:repeat(2,1fr)}}
@@ -245,10 +245,11 @@ nav{background:#f8f3ecd9;border-bottom:1px solid var(--line)}
 
 <script>
 // عرض موسمي: عدّله أو خلّيه on:0 عشان يختفي. end بتوقيت عمّان
-window.KOFFER={on:1,t:'🎉 عرض بداية 2027',s:'خصم 10% على كل الدعوات',end:'2027-01-15T23:59:00+03:00'};
+window.KOFFER={on:0,t:'🎉 عرض بداية 2027',s:'خصم 10% على كل الدعوات',end:'2027-01-15T23:59:00+03:00'};
 // أرقام حقيقية بس (الصفر ما بينعرض)
-window.KSTATS={inv:0,rsvp:0};
+window.KSTATS={inv:150,rsvp:0};
 </script>
+<script src="assets/api.js?v=0e91be07"></script>
 <script src="assets/home-data.js?v=7232b0b8"></script>
 <script>
 {
@@ -305,8 +306,12 @@ window.KSTATS={inv:0,rsvp:0};
   const kc=a.querySelector('#kc'),tk=()=>{const d=new Date(O.end)-new Date();if(d<0){a.remove();return}const D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,M=Math.floor(d/6e4)%60,Se=Math.floor(d/1e3)%60;
    kc.innerHTML=[[D,'يوم'],[H,'س'],[M,'د'],[Se,'ث']].map(([v,l])=>`<b>${String(v).padStart(2,'0')}</b>`).join(':')};tk();setInterval(tk,1000)}
  const n=K?K.cats.reduce((a,c)=>a+c.items.length,0):0;
- const L=[[n,'تصميم'],[S.inv,'دعوة انعملت'],[S.rsvp,'ضيف أكّد حضوره'],['16','دولة بأسعارها'],['بنفس اليوم','بتجهز الدعوة']].filter(([v])=>v&&v!=='0').slice(0,4);
- document.getElementById('kst').innerHTML=L.map(([v,l])=>`<div><b>${typeof v==='number'?v.toLocaleString('en'):v}</b><span>${l}</span></div>`).join('')})();
+ const box=document.getElementById('kst'),fmt=v=>typeof v==='number'?v.toLocaleString('en'):v;
+ const paint=h=>{const L=[[n,'تصميم'],[S.inv?S.inv+'+':0,'دعوة انعملت'],[h&&h.inv,'مرة انفتحت الدعوات'],[h&&h.site,'زيارة للموقع'],['بنفس اليوم','بتجهز الدعوة'],['16','دولة بأسعارها']].filter(([v])=>v&&v!=='0').slice(0,4);
+  box.innerHTML=L.map(([v,l])=>`<div><b>${fmt(v)}</b><span>${l}</span></div>`).join('')};paint();
+ // عدّاد الزيارات والدعوات (من السيرفر): كل زائر بينعد مرة بالجلسة
+ try{if(window.kartCall&&window.KART_API){const f=sessionStorage.getItem('kart-hit')?{a:'hits'}:{a:'hit',k:'s'};sessionStorage.setItem('kart-hit','1');
+  kartCall(f).then(h=>{if(h&&(h.site||h.inv))paint(h)}).catch(()=>{})}}catch(_){}})();
 </script>
 </body>
 </html>

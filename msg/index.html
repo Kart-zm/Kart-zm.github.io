@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>رسالة مجانية تفاعلية · كرت</title>
-<meta name="description" content="صمّم رسالة تفاعلية ببلاش وابعتها عالواتساب: اخدش القلب، علبة هدية، ظرف مختوم، رمز سري أو شمعة. لحبيبك، لعيد ميلاد، اعتذار أو مبروك. من كرت.">
+<meta name="description" content="صمّم رسالة تفاعلية ببلاش وابعتها عالواتساب: امسح القلب، علبة هدية، ظرف مختوم، رمز سري أو شمعة. لحبيبك، لعيد ميلاد، اعتذار أو مبروك. من كرت.">
 <link rel="canonical" href="https://kart-zm.com/msg/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="كرت"><meta property="og:title" content="عندك رسالة 💌"><meta property="og:description" content="افتحها وشوف شو مكتوبلك">
 <meta property="og:image" content="https://kart-zm.com/brand/og.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -81,7 +81,7 @@ body.view #mk{display:none}body.view #vw{display:flex;flex-direction:column;alig
 <main>
  <span class="free">ببلاش 100%</span>
  <h1>رسالة تفاعلية</h1>
- <p class="sub">اكتب رسالتك، اختار كيف تنفتح، وابعتها عالواتساب. اللي بتوصله بيخدش أو بيفتح الهدية أو بيطفي الشمعة عشان يقرأها.</p>
+ <p class="sub">اكتب رسالتك، اختار كيف تنفتح، وابعتها عالواتساب. اللي بتوصله بيمسح القلب أو بيفتح الهدية أو بيطفي الشمعة عشان يقرأها.</p>
  <h2>المناسبة</h2><div class="chips" id="occ"></div>
  <h2>كيف تنفتح الرسالة؟</h2><div class="sty" id="sty"></div>
  <div class="g2"><div><label>لمين؟</label><input id="to" maxlength="30" placeholder="مثلاً: ليلى"></div><div><label>منك (اسمك)</label><input id="fr" maxlength="30" placeholder="مثلاً: أحمد"></div></div>
@@ -102,7 +102,7 @@ const OCC={love:['❤️ حب','بحبك أكثر من ما الكلام بيق�
  thanks:['🌷 شكر','شكراً لأنك موجود، ولكل إشي حلو عملته عشاني. ما بنسالك إياه.','#1e3d2c','#08150f','#b8f0c8','#2f6a48'],
  congrats:['🎉 مبروك','ألف مبروك! تستاهل كل خير، وعقبال فرحات أكبر.','#4a3510','#160f04','#ffd36b','#8c6420'],
  miss:['🌙 اشتقتلك','اشتقتلك كثير، والأيام بدونك طويلة. بستنى نلتقي.','#141a3e','#060818','#c9d2ff','#3a4a9a']};
-const STY={scratch:['🫶','اخدش القلب'],gift:['🎁','علبة هدية'],env:['💌','ظرف مختوم'],secret:['🔐','رمز سري'],candle:['🕯️','الشمعة']};
+const STY={scratch:['🫶','امسح القلب'],gift:['🎁','علبة هدية'],env:['💌','ظرف مختوم'],secret:['🔐','رمز سري'],candle:['🕯️','الشمعة']};
 const pack=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const unpack=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');const r=atob(s);return JSON.parse(new TextDecoder().decode(Uint8Array.from(r,c=>c.charCodeAt(0))))};
 const hm=new URLSearchParams(location.hash.slice(1)).get('m');
@@ -129,10 +129,10 @@ function view(o){document.body.classList.add('view');const c=OCC[o.o]||OCC.love,
  const st=$('stg'),hint=$('hint'),done=()=>{hint.textContent='';setTimeout(()=>$('foot').classList.add('on'),1600)};
  const conf=()=>{const cl=['#ffd36b','#ff8fa8','#fff','#a8d4ff','#b8f0c8'];for(let i=0;i<70;i++){const e=document.createElement('i');e.className='cf';e.style.left=Math.random()*100+'vw';e.style.background=cl[i%5];e.style.animationDuration=(2+Math.random()*2.5)+'s';e.style.animationDelay=Math.random()*.6+'s';document.body.append(e);setTimeout(()=>e.remove(),5500)}};
  const s=o.s;
- if(s==='scratch'){st.innerHTML=card+'<canvas id="scr"></canvas>';hint.textContent='اخدش القلب بإصبعك 👆';
+ if(s==='scratch'){st.innerHTML=card+'<canvas id="scr"></canvas>';hint.textContent='امسح القلب بإصبعك وشوف شو مكتوبلك 👆';
   const cv=$('scr'),x=cv.getContext('2d'),r=st.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cv.style.width=r.width+'px';cv.style.height=r.height+'px';x.scale(d,d);
   const g=x.createLinearGradient(0,0,r.width,r.height);g.addColorStop(0,'#e8c46a');g.addColorStop(.5,'#fff1c2');g.addColorStop(1,'#b0832f');x.fillStyle=g;x.beginPath();x.roundRect(0,0,r.width,r.height,24);x.fill();
-  x.fillStyle='#8c1f3a';x.font=`${r.width*.55}px serif`;x.textAlign='center';x.textBaseline='middle';x.fillText('❤',r.width/2,r.height/2);x.fillStyle='#5a3a10';x.font='800 17px Tajawal';x.fillText('اخدشني',r.width/2,r.height*.88);
+  x.fillStyle='#8c1f3a';x.font=`${r.width*.55}px serif`;x.textAlign='center';x.textBaseline='middle';x.fillText('❤',r.width/2,r.height/2);x.fillStyle='#5a3a10';x.font='800 17px Tajawal';x.fillText('مرّر إصبعك هون ✨',r.width/2,r.height*.88);
   x.globalCompositeOperation='destination-out';let dn=false,ok=false;const pt=e=>{const q=cv.getBoundingClientRect();return [e.clientX-q.left,e.clientY-q.top]};
   const draw=e=>{if(!dn||ok)return;const [a,b]=pt(e);x.beginPath();x.arc(a,b,26,0,7);x.fill();chk()};
   let n=0;const chk=()=>{if(++n%8)return;const D=x.getImageData(0,0,cv.width,cv.height).data;let c0=0;for(let i=3;i<D.length;i+=64)if(D[i]<10)c0++;if(c0/(D.length/64)>.5){ok=true;cv.style.transition='opacity .8s';cv.style.opacity=0;setTimeout(()=>cv.remove(),900);conf();done()}};
