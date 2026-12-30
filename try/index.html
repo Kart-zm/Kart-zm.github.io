@@ -87,7 +87,8 @@ input,select,textarea{display:block;width:100%;margin-top:4px;border:1px solid v
   </div>
  </div>
 </div>
-<script src="../assets/link.js?v=1f6ff626"></script>
+<script src="../assets/api.js?v=0e91be07"></script>
+<script src="../assets/link.js?v=7c7f7a9e"></script>
 <script src="../assets/home-data.js?v=7232b0b8"></script>
 <script>
 const {pack,invite,OCC,root}=KART,$=id=>document.getElementById(id);
@@ -154,10 +155,12 @@ const upd=(fromStart)=>{clearTimeout(t);t=setTimeout(async()=>{const oc=OCC[$('o
  L=isSt(S)?`${root}story/?view=1&d=${S.slice(6)}&i=${await pack(o)}`:invite(S,await pack(o));$('open').href=L;
  $('wa').href='https://wa.me/962793300700?text='+encodeURIComponent(`مرحبا 🌸 جرّبت ${birth()?'بطاقة تهنئة':'دعوة'} على موقع كرت وعجبتني، بدي أفعّلها:\n${L}`+(mu==='mine'&&$('song').value.trim()?`\n🎵 الأغنية اللي بدي ياها: ${$('song').value.trim()}`:''));
  $('pv').src=L+(fromStart===true||OP||isSt(S)?'':'#open')},400)};
-const shareTxt=()=>`${birth()?'شوفوا بطاقة '+($('n').value.trim()||C.def[0])+' 🤍':single()?'شوفوا دعوة '+($('n').value.trim()||C.def[0])+' 💌':'شوفوا دعوتنا 💌'}\n${L}`;
-$('sh').onclick=async()=>{if(!L)return;if(navigator.share&&/Android|iPhone|iPad/i.test(navigator.userAgent)){try{await navigator.share({text:shareTxt()});return}catch(_){}}
- open('https://wa.me/?text='+encodeURIComponent(shareTxt()),'_blank','noopener')};
-$('cp').onclick=async()=>{if(!L)return;try{await navigator.clipboard.writeText(L)}catch(_){const t=document.createElement('textarea');t.value=L;document.body.append(t);t.select();document.execCommand('copy');t.remove()}
+let SL={};const shortL=async()=>SL[L]||(SL[L]=await KART.short(L));
+const shareTxt=S=>`${birth()?'شوفوا بطاقة '+($('n').value.trim()||C.def[0])+' 🤍':single()?'شوفوا دعوة '+($('n').value.trim()||C.def[0])+' 💌':'شوفوا دعوتنا 💌'}\n${S||L}`;
+$('sh').onclick=async()=>{if(!L)return;const w=!(navigator.share&&/Android|iPhone|iPad/i.test(navigator.userAgent))?open('about:blank','_blank'):null;const S=await shortL();
+ if(!w){try{await navigator.share({text:shareTxt(S)});return}catch(_){}}
+ const u='https://wa.me/?text='+encodeURIComponent(shareTxt(S));if(w)w.location.href=u;else open(u,'_blank','noopener')};
+$('cp').onclick=async()=>{if(!L)return;$('cp').textContent='…';const S=await shortL();try{await navigator.clipboard.writeText(S)}catch(_){const t=document.createElement('textarea');t.value=S;document.body.append(t);t.select();document.execCommand('copy');t.remove()}
  $('cp').textContent='✓ انسخ الرابط';setTimeout(()=>$('cp').textContent='🔗 انسخ الرابط',1800)};
 $('re').onclick=()=>{$('pv').src=L+'&_='+Date.now()};
 $('f').addEventListener('input',upd);setCat(C);setS(S);mark();upd();

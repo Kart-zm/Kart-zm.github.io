@@ -35,6 +35,8 @@ function handle_(p) {
       case 'menu': return menuGet_(p);
       case 'mv': return mview_(p);
       case 'hit': return hit_(p);
+      case 'sput': return sput_(p);
+      case 'sget': return sget_(p);
       case 'hits': return hits_();
       case 'mstats': return mstats_(p);
       case 'mkey': admin_(p); return { ok: true, k: event_(p.e).key };
@@ -513,4 +515,33 @@ function hit_(p) {
   const L = LockService.getScriptLock(); L.waitLock(5000);
   try { const P = PropertiesService.getScriptProperties(); P.setProperty('hit_' + k, String(Number(P.getProperty('hit_' + k) || 0) + 1)); } finally { L.releaseLock(); }
   return hits_();
+}
+
+// روابط قصيرة للدعوات: الرابط الطويل (التصميم + ?i=…) بينحفظ بورقة، وبياخذ رمز قصير. نفس الرابط دايماً نفس الرمز
+const SL_HEAD = ['الرمز', 'الرابط', 'الوقت'];
+function sput_(p) {
+  const u = String(p.u || '');
+  if (u.length < 8 || u.length > 9000 || !/^[a-z0-9][\w\-\/]*\/\?[\w\-=&%.~]+$/i.test(u)) throw new Error('bad link');
+  const d = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, u, Utilities.Charset.UTF_8);
+  const c = Utilities.base64EncodeWebSafe(d).replace(/[-_=]/g, '').slice(0, 7);
+  const C = CacheService.getScriptCache();
+  if (C.get('sl:' + c) === u) return { ok: true, c: c };
+  const L = LockService.getScriptLock(); L.waitLock(8000);
+  try {
+    const sh = sheet_('روابط قصيرة', SL_HEAD);
+    const f = sh.getRange('A:A').createTextFinder(c).matchEntireCell(true).findNext();
+    if (!f) sh.appendRow([c, u, new Date()]);
+  } finally { L.releaseLock(); }
+  if (u.length < 90000) C.put('sl:' + c, u, 21600);
+  return { ok: true, c: c };
+}
+function sget_(p) {
+  const c = String(p.c || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 12); if (!c) throw new Error('no code');
+  const C = CacheService.getScriptCache(); let u = C.get('sl:' + c);
+  if (!u) {
+    const sh = sheet_('روابط قصيرة', SL_HEAD), f = sh.getRange('A:A').createTextFinder(c).matchEntireCell(true).findNext();
+    if (!f) throw new Error('not found');
+    u = String(sh.getRange(f.getRow(), 2).getValue()); C.put('sl:' + c, u, 21600);
+  }
+  return { ok: true, u: u };
 }
