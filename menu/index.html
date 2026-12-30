@@ -159,7 +159,7 @@ let PER='y';const setH=()=>document.querySelectorAll('.pc [data-p]').forEach(b=>
 $('per').onclick=e=>{const b=e.target.closest('button');if(!b)return;PER=b.dataset.p;$('per').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
  document.querySelectorAll('.pc [data-y]').forEach(x=>x.textContent=x.dataset[PER]);setH()}})();
 </script>
-<script src="/assets/cur.js?v=1"></script>
+<script src="/assets/cur.js?v=2"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3378d0f63f22458c93b6e294b2dc0340"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

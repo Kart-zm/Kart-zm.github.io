@@ -79,11 +79,14 @@ html[dir=rtl] .kcur .tr{animation-name:kcurr}
 .kcur button{flex:none;display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);background:none;color:inherit;font:inherit;cursor:pointer;white-space:nowrap}
 .kcur button svg{border-radius:3px;box-shadow:0 0 0 1px #0002;flex:none}
 .kcur button.on{background:#d4a64a;border-color:#d4a64a;color:#1a1206}
+@media(max-width:620px){.kcur>b{font-size:0;padding-inline-start:10px}.kcur>b:before{content:'🌍';font-size:16px}}
+.kcur .ksel{flex:none;margin-inline-end:10px;max-width:42vw;padding:5px 8px;border-radius:10px;border:1px solid color-mix(in srgb,currentColor 25%,transparent);background:#fff;color:#231d2b;font:700 13px Tajawal,sans-serif}
 @media (prefers-reduced-motion:reduce){.kcur .tr{animation:none}.kcur .vw{overflow-x:auto}}`;document.head.appendChild(st);
 const bar=document.createElement('div');bar.className='kcur';bar.setAttribute('data-nocur','');
 const btns=()=>C.map(c=>`<button data-c="${c[0]}" title="${EN?c[3]:c[1]}">${F[c[0]]}<span>${EN?c[3]:c[1]}</span></button>`).join('');
-bar.innerHTML=`<b>🌍 ${EN?'We serve every country · pick yours':'بنخدمكم من أي دولة · اختار دولتك'}</b><div class="vw"><div class="tr">${btns()}${btns()}</div></div>`;
-function mark(){bar.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===cur[0]))}
+bar.innerHTML=`<b>🌍 ${EN?'We serve every country · pick yours':'بنخدمكم من أي دولة · اختار دولتك'}</b><div class="vw"><div class="tr">${btns()}${btns()}</div></div><select class="ksel" aria-label="${EN?'Country':'الدولة'}">${C.map(c=>`<option value="${c[0]}">${EN?c[3]:c[1]} · ${c[2]}</option>`).join('')}</select>`;
+function mark(){bar.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===cur[0]));const s=bar.querySelector('.ksel');if(s)s.value=cur[0]}
+bar.addEventListener('change',e=>{if(!e.target.classList.contains('ksel'))return;cur=BY[e.target.value];localStorage.setItem('kart-cur',cur[0]);redo()});
 bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=BY[b.dataset.c];localStorage.setItem('kart-cur',cur[0]);redo()});
 bar.addEventListener('touchstart',()=>{bar.classList.add('hold');clearTimeout(bar._t);bar._t=setTimeout(()=>bar.classList.remove('hold'),4000)},{passive:true});
 function start(){const nav=document.querySelector('body > nav, body > header, nav');if(nav&&nav.parentNode)nav.parentNode.insertBefore(bar,nav.nextSibling);else document.body.prepend(bar);
