@@ -608,3 +608,9 @@
 - wv-raindrops "Golden Raindrops"، wv-moongate "Moon Gate"، wv-whitecandles "White Candles"، wv-aquarelle "Aquarelle Roses" (فيديوهات صاحب كرت 10 ثواني بالعرض 1280×720).
 - انبطّأوا ×2 بـ minterpolate لـ 20 ثانية بالزبط. الصوت الأصلي انشال، وانحطت موسيقى الأعراس الأصلية (mus_a/b/c من wv5/wedmus.py).
 - الكتابة بتطلع بآخر الفيديو؛ raindrops عليها خلفية فاتحة شفافة عشان اللمعات. انضافوا لـ home-data.js و try/ و link.js، وصفحات o/ بـ order_pages.py.
+
+## جوجل (SEO) · ديسمبر 2026
+- الرئيسية: عنوان ووصف جديد، canonical، ومعلومات النشاط (LocalBusiness JSON-LD)، وفقرة روابط لصفحات الأنواع فوق "يلا نجهّز كرتك".
+- `python3 tools/seo.py` بيعمل صفحات: wedding-invitations/ (فيديو زفاف، عقد قران، حنّاء، زفاف وخطوبة)، birthday-invitations/، baby-announcement/، graduation-invitations/ من home-data.js (صور thumb.jpg، اطلب عالواتساب، أسئلة FAQPage)، وكمان sitemap.xml و robots.txt. شغّله بعد أي تصميم جديد.
+- صفحات التصاميم نفسها (بتنبعت للضيوف، عنوانها "دعوتك وصلت") مش بالـ sitemap. o/ و make/ و studio/ وأدوات المنيو ممنوعين بـ robots.txt.
+- canonical لـ menu/ و business/ و qatra/.
