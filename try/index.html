@@ -70,7 +70,8 @@ input,select,textarea{display:block;width:100%;margin-top:4px;border:1px solid v
    </div>
    <div class="card" id="opc"><h2><i>4</i>شاشة البداية</h2><div class="op" id="op"><button type="button" class="on" data-o="" id="op0">💌 ظرف بينفتح</button><button type="button" data-o="scratch">✨ اكشط الذهب</button><button type="button" data-o="ribbon">🎀 شريطة حرير</button></div></div>
    <div class="card" id="muc"><h2><i>5</i>الموسيقى</h2>
-    <label>شو بدكم تسمعوا لما تنفتح الدعوة؟<select id="mu"><option value="">بدون موسيقى</option><option value="bday">لحن عيد ميلاد شرقي فرحان 🥁</option><option value="hb">Happy Birthday بالبيانو 🎂</option><option value="box">لحن هادئ (علبة موسيقى) 🎵</option><option value="mine">أغنية بختارها أنا 🎤</option></select></label>
+    <label>شو بدكم تسمعوا لما تنفتح الدعوة؟<select id="mu"><option value="">بدون موسيقى</option><option value="bday">لحن عيد ميلاد شرقي فرحان 🥁</option><option value="hb">Happy Birthday بالبيانو 🎂</option><option value="box">لحن هادئ (علبة موسيقى) 🎵</option><option value="mine" id="mumine">أغنية بختارها أنا 🎤</option></select>
+    <p class="note frx hide" style="text-align:start;margin-top:4px">🎤 الأغنية الخاصة (من يوتيوب أو غيره) بالدعوات المدفوعة بس، لأنه منركّبها إلكم على الدعوة. بالدعوة المجانية اختاروا لحن من الموجودين.</p></label>
     <label class="mine hide">اسم الأغنية أو رابطها من يوتيوب<input id="song" maxlength="200" placeholder="مثلاً: يا مسهرني · أو رابط يوتيوب"></label>
     <p class="note mine hide" style="text-align:start;margin-top:0">منركّبلكم الأغنية على الدعوة لما تتفعّل. بالمعاينة رح تسمعوا لحن كرت الهادئ.</p>
    </div>
@@ -137,7 +138,7 @@ $('mu').onchange=()=>{muE=true;document.querySelectorAll('.mine').forEach(e=>e.c
 $('shv').onchange=()=>{layout();upd()};
 let L='',t;
 const upd=(fromStart)=>{clearTimeout(t);t=setTimeout(async()=>{const oc=OCC[$('occ').value],FR=FREE.includes(S),o={k:oc[1],p:$('pp').value.trim()||oc[2],d:($('dt').value||'2027-06-25')+'T'+($('tm').value||'20:00'),c:oc[3],l:1};if(!FR)o.pv=PV;else{const w=$('fw').value.replace(/\D/g,'');if(w)o.w=w.startsWith('00')?w.slice(2):w.startsWith('0')?'962'+w.slice(1):w}
- document.querySelectorAll('.frx').forEach(e=>e.classList.toggle('hide',!FR));document.querySelectorAll('.pdx').forEach(e=>e.classList.toggle('hide',FR));
+ document.querySelectorAll('.frx').forEach(e=>e.classList.toggle('hide',!FR));{const mm=$('mumine');mm.disabled=FR;mm.textContent=FR?'أغنية بختارها أنا 🎤 (بالمدفوع بس)':'أغنية بختارها أنا 🎤';if(FR&&$('mu').value==='mine'){$('mu').value='box';document.querySelectorAll('.mine').forEach(e=>e.classList.add('hide'))}}document.querySelectorAll('.pdx').forEach(e=>e.classList.toggle('hide',FR));
  if(single())o.n=$('n').value.trim()||C.def[0];else{o.g=$('g').value.trim()||C.def[0];o.b=$('b').value.trim()||C.def[1]}
  if(birth())o.md='birth';else{if($('shv').checked){o.v=$('v').value.trim()||(C.id==='weddings'?'قاعة الأفراح':'قاعة الاحتفالات');o.a=$('a').value.trim()||'عمّان'}else o.hv=1;if(!$('shr').checked)o.hr=1}
  o.f=$('fm').value.trim();
