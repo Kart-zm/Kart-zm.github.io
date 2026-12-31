@@ -51,6 +51,7 @@ function draw(){const s=R.shop,c=R.c;$('#tT').textContent=s.n;document.title=s.n
  $('#app').innerHTML=`<div class="wallet"><div class="top"><span class="sn">${esc(s.n)}</span><span class="br">${I('drop','width:14px;height:14px')}QATRA</span></div>
   <div class="bal"><span>رصيدك</span><b>${c.bal}<small>${c.bal<0?'كوبون عليك':'من '+c.tot+' كوبون'}</small></b></div>
   <div class="prog"><i style="width:${pct(c)}%"></i></div><div class="nm"><span>${esc(c.n)}</span><span>${esc(c.a)}</span></div></div>
+ ${cliqCard()}
  ${dayCard(c)}
  ${qual()}
  ${s.bt&&c.bot>0?`<div class="card pad" style="display:flex;align-items:center;gap:12px;margin-top:12px"><span style="font-size:24px">🫙</span><div class="mm"><b>عندك ${c.bot} ${c.bot===1?'قارورة':c.bot<=10?'قوارير':'قارورة'} للمحل</b><small style="white-space:normal">رجّعهم للموزّع وهو جايبلك المي</small></div></div>`:''}
@@ -61,8 +62,32 @@ function draw(){const s=R.shop,c=R.c;$('#tT').textContent=s.n;document.title=s.n
  <div class="sec"><h2>آخر التسليمات</h2></div><div class="card list tl">${R.L.map(l=>`<div class="d"><span class="ti">${I('drop',"width:18px;height:18px")}</span><div class="mm"><b>استلمت ${l.q} غالون</b><small>${when(l.t)}</small></div></div>`).join('')||'<div class="empty">لسا ما في تسليمات</div>'}</div>
  <div class="note inf" style="margin-top:14px">${I('link','width:18px;height:18px')}<span>احفظ هالرابط عندك، أو ضيفه عالشاشة الرئيسية، عشان تشوف رصيدك أي وقت.</span></div>
  <a class="foot" href="/qatra/">${I('drop','width:14px;height:14px')}Qatra · من كرت</a>`;
- const w=$('#want');if(w)w.onclick=order;
+ const w=$('#want');if(w)w.onclick=order;const bq=$('#bq');if(bq)bq.onclick=buy;
  $('#myqr').onclick=()=>sheet('الكود تبعك',`<div class="bigqr">${qrSvg(SELF)}<b>${esc(c.n)}</b><div style="color:var(--mut);font-size:13px">خلي الموزّع يعمل سكان لهاد الكود</div></div>`)}
+/* ── الدفع بكليك ── */
+function toast(m,bad){const t=$('#toast');t.textContent=m;t.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99;background:'+(bad?'#c0392b':'#1b2b3c')+';color:#fff;padding:10px 16px;border-radius:12px;font:600 14px Tajawal,sans-serif;max-width:90vw;text-align:center';clearTimeout(t._);t._=setTimeout(()=>t.style.cssText='display:none',3200)}
+function cliqCard(){const s=R.shop,q=R.req;if(!s.cliq)return '';
+ const rec=q&&Date.now()-q.t<3*864e5;
+ if(q&&q.st==='p')return `<div class="note inf" style="margin-top:12px">⏳ <span>طلب <b>${q.q} كوبون</b> (${q.amt} د.أ) بكليك بيستنى موافقة المحل. أول ما يوافق بتنزل الكوبونات برصيدك.</span></div>`;
+ return (rec&&q.st==='ok'?`<div class="note" style="margin-top:12px;background:var(--ok-s);color:var(--ok)">✅ <span>انضافوا <b>${q.q} كوبون</b> لرصيدك، شكراً!</span></div>`:'')
+  +(rec&&q.st==='no'?`<div class="note warn" style="margin-top:12px">${I('alert','width:18px;height:18px')}<span>المحل ما وافق على آخر دفعة. احكي معه إذا في غلط.</span></div>`:'')
+  +`<button class="btn" id="bq" style="margin-top:12px;background:#0b6bcb">💳 اشتري كوبونات بكليك</button>`}
+function buy(){const s=R.shop;let b=1,file=null,data='';
+ const dr=()=>{sheet('اشتري كوبونات بكليك',`<div class="card pad"><div class="field" style="margin:0"><span>كم دفتر؟</span><div class="opts">${[1,2,3].map(n=>`<button class="opt ${n===b?'on':''}" data-b="${n}">${n} <small>${n*s.book} كوبون</small></button>`).join('')}</div></div>
+  <div class="kv" style="margin-top:10px"><span>المبلغ</span><b style="font-size:20px">${b*s.price} د.أ</b></div></div>
+  <div class="sec"><h2>1️⃣ حوّل المبلغ بكليك</h2></div><div class="card pad"><div class="kv"><span>الاسم المستعار / الرقم</span><b dir="ltr" style="user-select:all">${esc(s.cliq.a)}</b></div>${s.cliq.n?`<div class="kv"><span>اسم صاحب الحساب</span><b>${esc(s.cliq.n)}</b></div>`:''}
+  <button class="btn-s ghost" id="cpa" style="margin-top:8px">${I('copy','width:16px;height:16px')} انسخ</button></div>
+  <div class="sec"><h2>2️⃣ ارفع صورة وصل الدفع</h2></div><div class="card pad"><label class="btn sec2" style="margin:0">📷 ${file?'غيّر الصورة':'اختار صورة الوصل'}<input type="file" id="rf2" accept="image/*" hidden></label>${data?`<img src="${data}" style="display:block;max-width:100%;max-height:220px;margin:10px auto 0;border-radius:12px">`:''}</div>
+  <button class="btn" id="snd2" style="margin-top:14px" ${data?'':'disabled'}>أرسل الوصل للمحل</button>
+  <small style="display:block;text-align:center;color:var(--mut);margin-top:8px">المحل بيشوف الوصل وبيوافق، وبتنزل الكوبونات برصيدك.</small>`);
+  $$('[data-b]').forEach(x=>x.onclick=()=>{b=+x.dataset.b;dr()});
+  $('#cpa').onclick=async()=>{try{await navigator.clipboard.writeText(s.cliq.a);toast('انسخ ✓')}catch(_){}};
+  $('#rf2').onchange=async e=>{const f=e.target.files[0];if(!f)return;file=f;data=await shrink(f);dr()};
+  $('#snd2').onclick=async e=>{const B=e.currentTarget;B.disabled=true;B.textContent='لحظة…';
+   try{R=await kartCall({a:'qreq',s:SID,c:CID,b,data:data.split(',')[1],mime:'image/jpeg'});try{localStorage.setItem('qme-'+SID+'-'+CID,JSON.stringify(R))}catch(_){}close_();draw();toast('وصل الوصل للمحل ✓')}
+   catch(err){B.disabled=false;B.textContent='أرسل الوصل للمحل';toast(err.message==='unknown'?'المحل لسا ما فعّل هالخدمة':err.message,1)}}};dr()}
+// تصغير الصورة قبل الرفع (أسرع وأخف)
+function shrink(f){return new Promise(ok=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};im.src=u})}
 function order(){const s=R.shop,c=R.c;let q=c.lastQ||2,tm='أي وقت';const ND=nextDays(c.dy,3);let dd=ND.length?ND[0].full:'';
  const dr=()=>{const nt=($('#nt')||{}).value||'';sheet('طلب مي',`<div class="stepper"><button id="mn">${I('minus')}</button><div><b>${q}</b><small>غالون</small></div><button id="pl">${I('plus')}</button></div>
  <div class="card pad" style="margin-top:12px">${ND.length?`<div class="field"><span>يوم التوصيل <small style="color:var(--mut);font-weight:400">· التوزيع بمنطقتك ${daysTxt(c.dy)}</small></span><div class="opts">${ND.map(x=>`<button class="opt ${x.full===dd?'on':''}" data-dd="${esc(x.full)}">${x.lbl}<small style="display:block;font-weight:400;font-size:11.5px;opacity:.8">${x.dt}</small></button>`).join('')}</div></div>`:''}<div class="field"><span>الوقت المناسب</span><div class="opts">${['الصبح','الظهر','المسا','أي وقت'].map(t=>`<button class="opt ${t===tm?'on':''}" data-tm="${t}">${t}</button>`).join('')}</div></div>
