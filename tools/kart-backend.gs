@@ -495,7 +495,8 @@ function qdeliver_(p) {
 function qundo_(p) {
   return qlock_(() => {
     const A = qauth_(p), sh = qsh_('قطرة الحركات', QL_HEAD), rows = sh.getDataRange().getValues(), t = Number(p.t);
-    if (Date.now() - t > 15 * 60000) throw new Error('فات وقت التراجع');
+    // الموزّع: خلال 15 دقيقة. صاحب المحل: أي تسليم من آخر 7 أيام
+    if (Date.now() - t > (A.role === 'o' ? 7 * 864e5 : 15 * 60000)) throw new Error(A.role === 'o' ? 'بنقدر نلغي تسليمات آخر 7 أيام بس' : 'فات وقت التراجع');
     for (let i = rows.length - 1; i >= 1; i--) { const r = rows[i];
       if (r[1] === A.shop.s && r[2] === p.c && r[3] === 'd' && Math.abs(new Date(r[0]).getTime() - t) < 1000) {
         if (A.role !== 'o' && String(r[7]) !== A.me) throw new Error('ما بتقدر تلغي تسليم غيرك');
