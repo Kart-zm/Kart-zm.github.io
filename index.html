@@ -201,6 +201,8 @@ nav{background:#f8f3ecd9;border-bottom:1px solid var(--line)}
 .kmsg i{font-style:normal;font-size:34px}.kmsg span{flex:1}.kmsg b{display:block;font-size:16px}.kmsg small{color:#f3cad6;font-size:12.5px}.kmsg em{font-style:normal;font-weight:800;background:#ffd36b;color:#3a0f22;border-radius:12px;padding:6px 14px}
 .koff{position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:8px 12px;background:linear-gradient(90deg,#8c6420,#d9b264,#8c6420);color:#1a1206;font:700 14px Tajawal;text-decoration:none;text-align:center}
 .koff .kc{display:inline-flex;gap:4px;direction:ltr}.koff .kc b{background:#1a1206;color:#ffe3a3;border-radius:7px;padding:0 7px;min-width:30px}
+.kpy1{display:block;width:100%;border:1px solid #e6d3ad;background:#fffaf2e6;color:#8c6420;font:700 12px/1.2 Tajawal;padding:6px 4px;border-radius:999px;cursor:pointer;white-space:nowrap}.kpy1:hover{background:#fff}
+@media(max-width:600px){.kph em{white-space:nowrap;font-size:11.5px!important;padding:2px 8px!important}.kord{white-space:nowrap;font-size:12.5px;padding:9px 4px}.kord:before{display:none}}
 .kfree .kph em{visibility:hidden}.kfree{position:relative}.kfree:before{content:'🎁 مجاني';position:absolute;z-index:3;top:6px;right:6px;background:#137a3a;color:#fff;font:800 12px Tajawal;padding:2px 10px;border-radius:99px}.kord.kfr2{background:#137a3a!important;color:#fff!important}</style>
 <div class="flw f1" aria-hidden="true"></div><div class="flw f2" aria-hidden="true"></div>
 <style>
@@ -318,7 +320,7 @@ window.KSTATS={inv:150,rsvp:0,siteBase:386}; // siteBase: زيارات Cloudflar
   const did=x=>x.d==='story'?'story:'+new URLSearchParams(x.href.split('?')[1]).get('d'):x.d,cn=x=>(K.cats.find(c=>c.id===x.c)||{}).t||'';
   // الرابط بآخر الرسالة بيخلي الواتساب يعرض صورة التصميم فوقها (صفحات o/ من tools/order_pages.py)
   const ord=x=>K.wa('مرحبا، بدي أطلب هاد التصميم: '+x.n+(cn(x)?' ('+cn(x)+')':'')+'\nhttps://kart-zm.com/o/'+did(x).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'/');
-  $('grid').innerHTML=L.map(x=>`<div class="kcell${FREE.includes(x.d)?' kfree':''}">${K.phone(x)}${FREE.includes(x.d)?`<a class="kord kfr2" href="try/?c=free&d=${x.d}">🎁 صمّمها ببلاش</a>`:`<a class="kord" href="${ord(x)}" target="_blank" rel="noopener">اطلب التصميم</a>`}${x.d&&x.d!=='reveal'?`<a class="ktry" href="try/?d=${did(x)}">✨ Try For Free</a>`:''}</div>`).join('');K.mount($('grid'));$('cnt').textContent=L.length+' تصميم'};
+  $('grid').innerHTML=L.map(x=>`<div class="kcell${FREE.includes(x.d)?' kfree':''}">${K.phone(x)}${FREE.includes(x.d)?`<a class="kord kfr2" href="try/?c=free&d=${x.d}">🎁 صمّمها ببلاش</a>`:`<a class="kord" href="${ord(x)}" target="_blank" rel="noopener">اطلب التصميم</a>`}${x.d&&x.d!=='reveal'?`<a class="ktry" href="try/?d=${did(x)}">✨ Try For Free</a>`:''}${FREE.includes(x.d)?'':`<button type="button" class="kpy1" data-kpay data-sec="دعوات" data-w="دعوة ${String(x.n).replace(/"/g,'')}" data-amt="${x.p||''}">💳 ادفع بكليك</button>`}</div>`).join('');K.mount($('grid'));$('cnt').textContent=L.length+' تصميم'};
  $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;show(b.dataset.f);const g=$('gal').getBoundingClientRect().top;if(g<0)scrollBy({top:g-60,behavior:'smooth'})};
  show('all');
  $('st').innerHTML=K.steps.map(([n,t,p],i)=>`<div><b>${i+1}</b><h3>${t}</h3><p>${p}</p></div>`).join('');

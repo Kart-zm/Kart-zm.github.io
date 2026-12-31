@@ -70,6 +70,8 @@ section{padding:56px 0 10px}
 .plan .pp{margin:14px 0 16px;display:flex;align-items:baseline;gap:8px}.plan .pp span{font-size:44px;font-weight:700;line-height:1}.plan .pp small{color:var(--mut);font-size:15px}
 .plan ul{list-style:none;padding:0;margin:0 0 20px;flex:1}.plan li{display:flex;gap:8px;padding:5px 0;color:var(--ink2);font-size:15px}.plan li:before{content:"✓";color:var(--pri);font-weight:700}
 .plan .btn{width:100%}
+.kpb{display:block;width:100%;margin-top:8px;border:1px dashed #b9d3ef;background:#f5f9fe;color:var(--pri);border-radius:12px;min-height:40px;font:700 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.swipe-hint{display:none;text-align:center;color:var(--mut);font-size:13px;margin:-6px 0 10px}
 .setup{display:flex;gap:14px;align-items:flex-start;margin-top:16px;border-radius:20px;padding:20px;background:var(--pri-s);border:1px solid #cfe1f6}
 .setup .ic{width:44px;height:44px;border-radius:13px;background:#fff;color:var(--pri);display:grid;place-items:center;flex:none}.setup b{font-size:17px}.setup p{margin:4px 0 0;color:var(--ink2);font-size:15px}
 .faq details{border-bottom:1px solid var(--line);padding:16px 2px}.faq summary{cursor:pointer;font-weight:600;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:10px}
@@ -80,8 +82,14 @@ footer a{color:var(--pri);font-weight:600}
 .float{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:40;display:none;box-shadow:0 10px 30px #1fa85566;white-space:nowrap}
 @media(max-width:860px){.hero{grid-template-columns:1fr;gap:10px;padding-top:30px;text-align:center}.hero p{margin-left:auto;margin-right:auto}.cta,.trust{justify-content:center}
  .phones{height:440px;max-width:380px;width:100%;margin:16px auto 0}.ph{width:190px;border-radius:28px;padding:6px}.ph img{border-radius:23px}.ph.a{right:4%}.ph.b{left:4%;top:40px}
- .vs,.steps,.feats,.plans{grid-template-columns:1fr}.plans{gap:22px}.step .im{height:260px}.float{display:inline-flex}}
-@media(max-width:860px) and (min-width:560px){.feats{grid-template-columns:1fr 1fr}}
+ section{padding:40px 0 6px}.lead{font-size:15.5px;margin-bottom:18px}
+ .vs{grid-template-columns:1fr 1fr;gap:10px}.vs>div{padding:14px 12px;border-radius:16px}.vs h3{font-size:15.5px;margin-bottom:6px}.vs li{font-size:13px;line-height:1.5;padding:5px 0;gap:6px}
+ .feats{grid-template-columns:1fr 1fr;gap:10px}.f{padding:14px 12px;border-radius:16px}.f .ic{width:36px;height:36px;border-radius:11px;margin-bottom:8px}.f b{font-size:15px}.f p{font-size:13px;line-height:1.55}
+ .steps,.plans{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:16px 18px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.steps::-webkit-scrollbar,.plans::-webkit-scrollbar{display:none}
+ .step{flex:0 0 74%;scroll-snap-align:center}.step .im{height:230px;padding-top:16px}.step .im img{width:160px}.step .tx{padding:14px 16px 16px}.step p{font-size:14px}
+ .plan{flex:0 0 80%;scroll-snap-align:center;padding:22px 18px}.plan .pp span{font-size:38px}.swipe-hint{display:block}
+ .setup{padding:16px}.float{display:inline-flex}}
+@media(max-width:860px) and (min-width:560px){.feats{grid-template-columns:1fr 1fr 1fr}.step{flex-basis:44%}.plan{flex-basis:46%}}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -150,18 +158,18 @@ footer a{color:var(--pri);font-weight:600}
  <div class="center"><h2 class="h2">الأسعار</h2><p class="lead">الشهر الأول مجاني بكل الباقات. بعدها بتختار شهري أو سنوي، وبتقدر تغيّر الباقة أي وقت.</p></div>
  <p id="pchoose" style="display:none;text-align:center;font-weight:700;color:#0b6bcb;margin:0 0 10px">👇 اختار الباقة اللي بتناسب محلك، واكبس "ابدأ شهر مجاني" تحتها</p>
  <div class="bill"><button class="on" data-b="m">شهري</button><button data-b="y">سنوي <em>وفّر أكثر</em></button></div>
+ <p class="swipe-hint">اسحب ← لتشوف باقي الباقات</p>
  <div class="plans">
   <div class="plan"><b class="pn">أساسي</b><span class="pl">لحد 150 زبون</span><div class="pp"><span data-m="3" data-y="25">3</span><small data-m="د.أ بالشهر" data-y="د.أ بالسنة">د.أ بالشهر</small></div>
-   <ul><li>موزّعين بدون حد</li><li>رابط وكود QR لكل زبون</li><li>ستيكرات QR للطباعة</li><li>الديون والدفعات والتقارير</li></ul><a class="btn gh js-wa" data-plan="أساسي" href="#">ابدأ شهر مجاني</a></div>
+   <ul><li>موزّعين بدون حد</li><li>رابط وكود QR لكل زبون</li><li>ستيكرات QR للطباعة</li><li>الديون والدفعات والتقارير</li></ul><a class="btn gh js-wa" data-plan="أساسي" href="#">ابدأ شهر مجاني</a><button type="button" class="kpb" data-kpay data-sec="Qatra" data-plan2="أساسي" data-w="Qatra باقة أساسي · شهري" data-amt="3">💳 ادفع بكليك</button></div>
   <div class="plan hot"><span class="badge">الأكثر طلباً</span><b class="pn">محل</b><span class="pl">لحد 500 زبون</span><div class="pp"><span data-m="5" data-y="45">5</span><small data-m="د.أ بالشهر" data-y="د.أ بالسنة">د.أ بالشهر</small></div>
-   <ul><li>كل اللي بالأساسي</li><li>موزّعين بدون حد</li><li>تقارير لكل موزّع ومنطقة</li><li>دعم مباشر عالواتساب</li></ul><a class="btn js-wa" data-plan="محل" href="#">ابدأ شهر مجاني</a></div>
+   <ul><li>كل اللي بالأساسي</li><li>موزّعين بدون حد</li><li>تقارير لكل موزّع ومنطقة</li><li>دعم مباشر عالواتساب</li></ul><a class="btn js-wa" data-plan="محل" href="#">ابدأ شهر مجاني</a><button type="button" class="kpb" data-kpay data-sec="Qatra" data-plan2="محل" data-w="Qatra باقة محل · شهري" data-amt="5">💳 ادفع بكليك</button></div>
   <div class="plan"><b class="pn">مفتوح</b><span class="pl">زباين بدون حد</span><div class="pp"><span data-m="8" data-y="70">8</span><small data-m="د.أ بالشهر" data-y="د.أ بالسنة">د.أ بالشهر</small></div>
-   <ul><li>كل اللي بمحل</li><li>زباين وموزّعين بدون حد</li><li>للمحطات والفروع الكبيرة</li><li>أولوية بالدعم</li></ul><a class="btn gh js-wa" data-plan="مفتوح" href="#">ابدأ شهر مجاني</a></div>
+   <ul><li>كل اللي بمحل</li><li>زباين وموزّعين بدون حد</li><li>للمحطات والفروع الكبيرة</li><li>أولوية بالدعم</li></ul><a class="btn gh js-wa" data-plan="مفتوح" href="#">ابدأ شهر مجاني</a><button type="button" class="kpb" data-kpay data-sec="Qatra" data-plan2="مفتوح" data-w="Qatra باقة مفتوح · شهري" data-amt="8">💳 ادفع بكليك</button></div>
  </div>
  <div class="setup"><div class="ic"><svg class="i"><use href="#users"/></svg></div><div><b>إحنا منجهّزلك كلشي</b><p>بتبعتلنا صور دفاترك، ومنضيف زباينك ورصيدهم، ومنصمّملك ستيكرات QR جاهزة للطباعة. <strong>مجاناً مع الاشتراك السنوي</strong>، أو 10 د.أ مرة وحدة مع الشهري.</p></div></div>
 </section>
 
-<div class="kpay-strip" style="max-width:560px;margin:22px auto;padding:16px 18px;border-radius:20px;background:#fff;border:1px solid #e9e0d4;text-align:center;box-shadow:0 8px 24px #0000000f;color:#0f2a44;font-family:inherit"><b style="font-size:17px">💳 الدفع بكليك</b><p style="margin:6px 0 12px;color:#6b6475;font-size:14.5px;line-height:1.7">حوّل على <b dir="ltr" style="color:#0f2a44">KARTZM</b> (زين كاش) وارفع صورة الوصل هون، وبيوصلنا فوراً.</p><button type="button" data-kpay data-sec="Qatra" style="border:0;border-radius:14px;padding:12px 24px;font:800 16px inherit;font-family:inherit;background:linear-gradient(135deg,#1d4ed8,#0b6bcb);color:#fff;cursor:pointer">💳 ادفع بكليك</button></div>
 <section class="faq">
  <h2 class="h2 center">أسئلة بتتكرر</h2>
  <details><summary>لازم أنا أو الزبون ننزّل تطبيق؟</summary><p>لا. كلشي بيفتح من رابط على المتصفح. صاحب المحل إله رابط، كل موزّع إله رابط، وكل زبون إله رابط وكود QR.</p></details>
@@ -178,8 +186,9 @@ footer a{color:var(--pri);font-weight:600}
 document.querySelectorAll('.js-wa').forEach(a=>{const pl=a.dataset.plan;
  if(!pl&&/شهر مجاني/.test(a.textContent)){a.href='#prices';a.addEventListener('click',()=>setTimeout(()=>{const t=document.getElementById('pchoose');if(t){t.style.display='block'}},400));return}
  const upd=()=>{a.href='https://wa.me/962793300700?text='+encodeURIComponent('مرحبا كرت 👋\nبدي أجرّب Qatra لمحل المي تبعي شهر مجاني 💧'+(pl?'\nالباقة: '+pl+' · '+billNow():''))};upd();a.addEventListener('pointerdown',upd);a.target='_blank';a.rel='noopener'});
-document.querySelectorAll('.bill button').forEach(b=>b.onclick=()=>{const y=b.dataset.b==='y';document.querySelectorAll('.bill button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pp [data-m]').forEach(e=>e.textContent=y?e.dataset.y:e.dataset.m)})</script>
+document.querySelectorAll('.bill button').forEach(b=>b.onclick=()=>{const y=b.dataset.b==='y';document.querySelectorAll('.bill button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pp [data-m]').forEach(e=>e.textContent=y?e.dataset.y:e.dataset.m);document.querySelectorAll('.kpb').forEach(k=>{const pp=k.closest('.plan').querySelector('.pp [data-m]');k.dataset.amt=y?pp.dataset.y:pp.dataset.m;k.dataset.w='Qatra باقة '+k.dataset.plan2+' · '+(y?'سنوي':'شهري')})})</script>
 <script src="/assets/cur.js?v=4"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3378d0f63f22458c93b6e294b2dc0340"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/assets/pay.js?v=1" defer></script>
+<script>(()=>{const P=document.querySelector('.plans'),h=P&&P.querySelector('.plan.hot');if(!P||!h||innerWidth>860)return;const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){P.scrollLeft=h.offsetLeft-(P.clientWidth-h.clientWidth)/2;io.disconnect()}});io.observe(P)})()</script>
 </body></html>
