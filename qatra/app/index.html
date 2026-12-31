@@ -81,17 +81,37 @@ async function api(a,o={},btn){if(BUSY)return null;BUSY=true;if(btn){btn.disable
  catch(e){toast(e.message==='unknown'?'لازم يتحدّث الخادم':e.message,1);return null}
  finally{BUSY=false;if(btn&&btn.isConnected){btn.disabled=false;btn.innerHTML=btn._h}}}
 async function load(manual){if(!SID||!KEY){fail('الرابط ناقص','افتح الرابط اللي وصلك من كرت مثل ما هو.');return}
- try{S=await kartCall({a:'qget',s:SID,k:KEY,pin:PIN()});saveC();if(manual)toast('تحدّثت البيانات');render()}
- catch(e){if(e.message==='PIN')return askPin();if(S&&!manual)return;fail(/الرابط|المحل/.test(e.message)?'الرابط مش صحيح':'ما قدرنا نوصل',e.message==='unknown'?'الخادم لسا مش محدّث.':e.message)}}
+ try{S=await kartCall({a:'qget',s:SID,k:KEY,pin:PIN()});saveC();applyQ();if(manual)toast('تحدّثت البيانات');render();watchNew();if(QQ.length)flush()}
+ catch(e){if(e.message==='PIN'||e.message==='PINLOCK')return askPin(e.message==='PINLOCK');if(S&&!manual)return;fail(/الرابط|المحل/.test(e.message)?'الرابط مش صحيح':'ما قدرنا نوصل',e.message==='unknown'?'الخادم لسا مش محدّث.':e.message)}}
 // الرقم السري: بينطلب مرة على كل جهاز، وبينحفظ عليه
 const PIN=()=>{try{return localStorage.getItem('qpin-'+SID)||''}catch(_){return ''}};
-function askPin(){const bad=!!PIN();$('#tabs').style.display='none';topbar('Qatra','');
+function askPin(lock){const bad=!!PIN()&&!lock;$('#tabs').style.display='none';topbar('Qatra','');
  $('#app').innerHTML=`<div class="load"><div class="av" style="width:56px;height:56px"><span style="font-size:26px">🔒</span></div><b style="color:var(--ink);font-size:17px">اكتب الرقم السري للمحل</b>
-  ${bad?'<small style="color:var(--bad)">الرقم السري غلط، جرّب كمان مرة</small>':'<small style="color:var(--mut)">بينطلب مرة وحدة على هالجهاز</small>'}
+  ${lock?'<small style="color:var(--bad)">انقفلت اللوحة 15 دقيقة بعد 5 محاولات غلط. جرّب بعد شوي، أو احكي مع كرت.</small>':bad?'<small style="color:var(--bad)">الرقم السري غلط، جرّب كمان مرة</small>':'<small style="color:var(--mut)">بينطلب مرة وحدة على هالجهاز</small>'}
   <input class="inp" id="pinI" type="password" inputmode="numeric" maxlength="8" autocomplete="off" style="max-width:220px;text-align:center;font-size:22px;letter-spacing:6px">
   <button class="btn" id="pinB" style="max-width:220px">دخول</button></div>`;
  const go=()=>{const v=$('#pinI').value.replace(/\D/g,'');if(!v)return;try{localStorage.setItem('qpin-'+SID,v)}catch(_){}load()};
  $('#pinB').onclick=go;$('#pinI').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('#pinI').focus(),50)}
+// ── التسليمات اللي لسا ما وصلت السيرفر (بدون نت): بتنحفظ هون وبتنبعت أول ما يرجع النت ──
+const QQK=()=>'qq-'+SID+'-'+KEY;let QQ=[];try{QQ=JSON.parse(localStorage.getItem(QQK())||'[]')}catch(_){}
+const saveQ=()=>{try{localStorage.setItem(QQK(),JSON.stringify(QQ))}catch(_){}};
+function applyQ(){if(!S||!S.C)return;for(const x of QQ){const c=cust(x.c);if(!c||S.L.some(l=>l.u===x.u))continue;c.bal-=x.q;c.lastQ=x.q;if(x.r!=null)c.bot=Math.max(0,(c.bot||0)+x.q-x.r);S.L.push({t:x.at,c:x.c,k:'d',q:x.q,drv:S.me,r:x.r,u:x.u,pend:1})}}
+let FL=false;async function flush(){if(FL||!QQ.length)return;FL=true;let n=0;
+ try{while(QQ.length){const x=QQ[0];let r;
+  try{r=await kartCall({a:'qd',s:SID,k:KEY,pin:PIN(),c:x.c,q:x.q,r:x.r,u:x.u,at:x.at})}
+  catch(e){if(/Failed to fetch|NetworkError|Load failed|network/i.test(e.message)||!navigator.onLine)break;toast('تسليم لـ '+((cust(x.c)||{}).n||'زبون')+' ما انسجّل: '+e.message,1);QQ.shift();saveQ();continue}
+  QQ.shift();saveQ();S=r;n++}
+  if(n){saveC();applyQ();if(!$('#sheet').classList.contains('on'))render();toast(n===1?'انبعت التسليم المحفوظ ✓':'انبعتت '+n+' تسليمات محفوظة ✓')}}
+ finally{FL=false;pendNote()}}
+function pendNote(){let e=$('#pendn');if(!QQ.length){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='pendn';e.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:70;background:#e39a1b;color:#fff;font:700 13px Tajawal,sans-serif;padding:7px 14px;border-radius:999px;box-shadow:0 6px 18px #0003;white-space:nowrap';document.body.append(e)}
+ e.textContent='📶 '+QQ.length+(QQ.length===1?' تسليم محفوظ':' تسليمات محفوظة')+' · بينبعتوا أول ما يرجع النت'}
+addEventListener('online',()=>flush());setInterval(()=>{if(QQ.length&&navigator.onLine)flush()},20000);
+// ── تنبيه بالجديد (دفعات كليك): بيحدّث كل دقيقة والصفحة مفتوحة ──
+let SEENP=null;function watchNew(){if(!S||S.role!=='o')return;const ids=(S.P||[]).map(x=>x.id),n=ids.length;
+ try{navigator.setAppBadge&&(n?navigator.setAppBadge(n):navigator.clearAppBadge())}catch(_){}document.title=(n?'('+n+') ':'')+(S.shop.n||'Qatra')+' · Qatra';
+ if(SEENP&&ids.some(i=>!SEENP.includes(i))){toast('💳 وصلتك دفعة كليك جديدة');try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.25)}catch(_){}}
+ SEENP=ids}
+setInterval(()=>{if(!document.hidden&&S&&S.role==='o'&&!$('#sheet').classList.contains('on')&&!BUSY)load()},60000);
 // كاش: آخر بيانات على هالجهاز، بتطلع فوراً لحد ما توصل الجديدة
 const CK=()=>'qst-'+SID+'-'+KEY;
 function saveC(){try{localStorage.setItem(CK(),JSON.stringify(S))}catch(_){}}
@@ -124,12 +144,16 @@ function home(){const td=S.L.filter(l=>l.k==='d'&&isToday(l.t)),low=S.C.filter(c
   <div class="row3"><div><b>${S.C.length}</b><span>زبون</span></div><div><b>${sum(S.C,c=>Math.max(c.bal,0))}</b><span>كوبون عند الزباين</span></div>${S.shop.bt?`<div><b>${sum(S.C,c=>c.bot||0)}</b><span>قارورة عندهم</span></div>`:`<div><b>${debt}</b><span>د.أ ديون</span></div>`}</div></div>
  ${payHome()}
  ${qualHome()}
- <div class="sec"><h2>بحاجة لمتابعة</h2><small>${low.length+dc.length?'':'كلشي تمام'}</small></div>
+ <div class="sec"><h2>بحاجة لمتابعة</h2><small>${low.length+dc.length?'':'كلشي تمام'}</small>${low.filter(c=>c.p).length?'<button class="btn-s" id="remind" style="margin-inline-start:auto">📲 ذكّرهم</button>':''}</div>
  <div class="card list">${low.map(c=>`<div class="clk" data-c="${c.id}"><span class="dot" style="background:${c.bal<=0?'var(--bad)':'#e39a1b'}"></span><div class="mm"><b>${esc(c.n)}</b><small>${c.bal<0?'عليه '+(-c.bal)+' كوبون':c.bal===0?'خلص رصيده':'ضايله '+c.bal+' كوبون'}${c.a?' · '+esc(c.a):''}</small></div>${c.p?`<a class="btn-s ghost" target="_blank" onclick="event.stopPropagation()" href="${wa(c.p,`مرحبا ${c.n} 👋\nمعك ${S.shop.n} 💧\nرصيد كوبونات المي عندك ${c.bal<=0?'خلص':'ضايل '+c.bal+' بس'}.\nبدك نجددلك الدفتر؟`)}">${I('wa','width:16px;height:16px')}ذكّره</a>`:''}</div>`).join('')}
   ${dc.map(c=>`<div class="clk" data-c="${c.id}"><span class="dot" style="background:var(--bad)"></span><div class="mm"><b>${esc(c.n)}</b><small>عليه ${jd(c.debt)}</small></div><span class="pill bad">دين</span></div>`).join('')}
   ${low.length+dc.length?'':'<div class="empty">ما في إشي بحاجة متابعة</div>'}</div>
  <div class="note inf" style="margin-top:12px;cursor:pointer" onclick="OT='c';render()">${I('users','width:18px;height:18px')}<span>حركات كل زبون (التسليمات والدفاتر والدفعات) بتلاقيها لما تكبس على اسمه من <b>الزباين</b>.</span></div>`;
- $$('#app [data-c]').forEach(r=>r.onclick=()=>r.dataset.c&&openCust(r.dataset.c));bindPay()}
+ $$('#app [data-c]').forEach(r=>r.onclick=()=>r.dataset.c&&openCust(r.dataset.c));bindPay();const rm=$('#remind');if(rm)rm.onclick=remind}
+function remind(){const L=S.C.filter(c=>c.bal<=3&&c.p).sort((a,b)=>a.bal-b.bal);let sent={};try{sent=JSON.parse(localStorage.getItem('qrem-'+SID)||'{}')}catch(_){}const td=new Date().toDateString();
+ const msg=c=>`💧 ${S.shop.n}\nمرحبا ${c.n} 👋\n${c.bal<=0?'رصيد كوبونات المي عندك خلص':'رصيد كوبونات المي عندك قرّب يخلص: ضايل '+c.bal+' كوبون'}.\nبدك نجددلك الدفتر؟${S.shop.cliq&&S.shop.cliq.on?'\nبتقدر كمان تشتري وتدفع بكليك من رابطك:':'\nتفاصيل حسابك:'}\n${linkOf(c)}`;
+ sheet('ذكّر الزباين',`<p style="color:var(--mut);margin:0 0 10px">اكبس على كل زبون، بتنفتح رسالة واتساب جاهزة إله.</p><div class="card list">${L.map(c=>`<a class="clk" target="_blank" data-rm="${c.id}" href="${wa(c.p,msg(c))}"><span class="dot" style="background:${c.bal<=0?'var(--bad)':'#e39a1b'}"></span><div class="mm"><b>${esc(c.n)}</b><small>${c.bal<=0?'خلص رصيده':'ضايل '+c.bal+' كوبون'}</small></div><span class="pill">${sent[c.id]===td?'✓ انبعت':'ابعت'}</span></a>`).join('')}</div>`);
+ $$('[data-rm]').forEach(a=>a.addEventListener('click',()=>{sent[a.dataset.rm]=td;try{localStorage.setItem('qrem-'+SID,JSON.stringify(sent))}catch(_){}a.querySelector('.pill').textContent='✓ انبعت'}))}
 /* ── دفعات كليك بتستنى موافقة ── */
 function payHome(){const P=S.P||[];if(!P.length)return '';
  return `<div class="sec"><h2>💳 دفعات كليك بتستنى موافقتك</h2><small>${P.length}</small></div><div class="card list">${P.map(x=>{const c=cust(x.c)||{n:'زبون'};return `<div class="clk" data-pay="${esc(x.id)}"><span class="dot" style="background:#0b6bcb"></span><div class="mm"><b>${esc(c.n)}</b><small>${x.q} كوبون · ${x.amt} د.أ · ${when(x.t)}</small></div><span class="pill" style="background:#e6f0fb;color:#0b6bcb">شوف الوصل</span></div>`}).join('')}</div>`}
@@ -227,7 +251,23 @@ function reports(){const now=Date.now(),ds=[...Array(7)].map((_,i)=>{const d=new
  <div class="card stat"><span>مصاري انقبضت</span><b>${cash}<small>د.أ</small></b></div><div class="card stat"><span>ديون عند الزباين</span><b style="color:var(--bad)">${sum(S.C,c=>+c.debt||0)}<small>د.أ</small></b></div></div>
  <div class="sec"><h2>التوصيل هالشهر</h2></div><div class="card pad bars">${byD.map(([n,v])=>`<div class="r"><span>${esc(n)}</span><div><i style="width:${v/mxd*100}%"></i></div><b>${v}</b></div>`).join('')||'<div class="empty" style="padding:8px">لسا ما في تسليمات</div>'}</div>
  <div class="sec"><h2>الزباين حسب المنطقة</h2></div><div class="card pad bars">${ae.map(([a,n])=>`<div class="r"><span>${esc(a)}</span><div><i style="width:${n/mxa*100}%"></i></div><b>${n}</b></div>`).join('')||'<div class="empty" style="padding:8px">ما في زباين</div>'}</div>
+ <div class="links" style="margin-top:14px"><button class="btn" onclick="monthReport(0)">📊 تقرير هالشهر (صورة)</button><button class="btn sec2" onclick="monthReport(1)">الشهر الماضي</button></div>
  <div class="sec"><h2>تصدير Excel</h2></div><div class="links" style="margin:0"><button class="btn sec2" onclick="exportCust()">${I('download','width:18px;height:18px')}الزباين</button><button class="btn sec2" onclick="exportLog()">${I('download','width:18px;height:18px')}الحركات</button></div>`}
+function monthReport(prev){const now=new Date(),m0=new Date(now.getFullYear(),now.getMonth()-(prev?1:0),1),m1=new Date(m0.getFullYear(),m0.getMonth()+1,1);
+ const L=S.L.filter(l=>l.t>=m0&&l.t<m1),dl=L.filter(l=>l.k==='d'),bk=L.filter(l=>l.k==='b'),gal=sum(dl,l=>l.q),cash=sum(bk.filter(l=>l.paid),l=>+l.amt||0)+sum(L.filter(l=>l.k==='p'),l=>+l.amt||0);
+ const byD={};dl.forEach(l=>{const n=l.drv||'—';byD[n]=(byD[n]||0)+l.q});const top=Object.entries(byD).sort((a,b)=>b[1]-a[1]);
+ const days=new Set(dl.map(l=>new Date(l.t).toDateString())).size,cust=new Set(dl.map(l=>l.c)).size,debt=sum(S.C,c=>+c.debt||0);
+ const mn=m0.toLocaleDateString('ar-JO-u-nu-latn',{month:'long',year:'numeric'}),W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b6bcb');g.addColorStop(1,'#083f7a');x.fillStyle=g;x.fillRect(0,0,W,H);x.direction='rtl';x.textAlign='right';x.fillStyle='#fff';
+ x.font='800 64px Tajawal,sans-serif';x.fillText(S.shop.n,W-70,130);x.font='500 36px Tajawal,sans-serif';x.globalAlpha=.85;x.fillText('تقرير شهر '+mn+' · Qatra 💧',W-70,190);x.globalAlpha=1;
+ const box=(i,lab,val,sub)=>{const bx=70+(i%2)*480,by=250+Math.floor(i/2)*230;x.fillStyle='#ffffff1f';x.beginPath();x.roundRect(bx,by,460,200,28);x.fill();x.fillStyle='#fff';x.textAlign='right';x.font='600 32px Tajawal,sans-serif';x.globalAlpha=.85;x.fillText(lab,bx+430,by+60);x.globalAlpha=1;x.font='800 76px Tajawal,sans-serif';x.fillText(String(val),bx+430,by+150);if(sub){x.font='500 28px Tajawal,sans-serif';x.globalAlpha=.8;x.textAlign='left';x.fillText(sub,bx+30,by+150);x.globalAlpha=1}};
+ box(0,'غالونات انسلّمت',gal,'غالون');box(1,'دفاتر انباعت',bk.length,sum(bk,l=>l.q)+' كوبون');box(2,'مصاري انقبضت',cash,'د.أ');box(3,'ديون عند الزباين',debt,'د.أ');box(4,'زباين استلموا',cust,'زبون');box(5,'أيام توزيع',days,'يوم');
+ let y=1000;x.textAlign='right';x.font='800 40px Tajawal,sans-serif';x.fillText('الموزّعين',W-70,y);x.font='600 34px Tajawal,sans-serif';
+ top.slice(0,4).forEach(([n,v],i)=>{y+=62;x.fillText((i===0?'🏆 ':'')+n+'  ·  '+v+' غالون',W-70,y)});if(!top.length){y+=62;x.fillText('ما في تسليمات هالشهر',W-70,y)}
+ x.textAlign='left';x.font='600 26px Tajawal,sans-serif';x.globalAlpha=.7;x.fillText('Qatra · من كرت',70,H-50);
+ c.toBlob(async b=>{const f=new File([b],'qatra-'+m0.getFullYear()+'-'+(m0.getMonth()+1)+'.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'تقرير '+mn});return}catch(_){}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('نزل التقرير')},'image/png')}
 function settings(){const e=S.shop.exp;return `<div class="sec"><h2>المحل</h2></div><div class="card pad">
  <label class="field"><span>اسم المحل</span><input class="inp" id="sn" value="${esc(S.shop.n)}"></label>
  <label class="field"><span>واتساب المحل</span><input class="inp" id="sw" dir="ltr" inputmode="tel" value="${esc(S.shop.wa)}" style="text-align:right"><small style="color:var(--mut);font-size:12px;display:block;margin-top:5px">عليه بتوصل طلبات الزباين</small></label>
@@ -242,6 +282,7 @@ function settings(){const e=S.shop.exp;return `<div class="sec"><h2>المحل</
   <label class="field"><span>اسم صاحب الحساب (اختياري)</span><input class="inp" id="cqn" value="${esc((S.shop.cliq||{}).n||'')}" placeholder="مثلاً: محمد أحمد"></label>
   <small style="color:var(--mut);font-size:12px;display:block;margin-bottom:10px">سعر الدفتر وعدد كوبوناته من إعدادات المحل فوق (${S.shop.book} كوبون · ${S.shop.price} د.أ)</small>
   <button class="btn" id="cqsv">احفظ</button></div>
+ <div class="sec"><h2>📋 سجل العمليات</h2><small>مين لغى تسليم، حذف زبون، أو عدّل إشي</small></div><div class="card list">${(S.G||[]).slice(0,30).map(x=>`<div><div class="mm"><b>${esc(x.a)}</b><small>${esc(x.d)}${x.d?' · ':''}${esc(x.w)} · ${when(x.t)}</small></div></div>`).join('')||'<div class="empty">لسا ما في عمليات</div>'}</div>
  <div class="sec"><h2>🔒 الرقم السري</h2><small>${S.shop.pin?'مفعّل: اللوحة ما بتفتح إلا بالرقم السري':'حط رقم سري عشان ما حدا يفتح لوحة المحل إذا وصله الرابط'}</small></div><div class="card pad">
   <label class="field"><span>${S.shop.pin?'رقم سري جديد':'الرقم السري (4 لـ 8 أرقام)'}</span><input class="inp" id="npin" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" style="letter-spacing:4px"></label>
   <div style="display:flex;gap:8px"><button class="btn" id="spin" style="flex:1">${S.shop.pin?'غيّر الرقم':'فعّل الرقم السري'}</button>${S.shop.pin?'<button class="btn-s ghost" id="xpin" style="color:var(--bad);background:var(--bad-s)">شيله</button>':''}</div>
@@ -250,7 +291,7 @@ function settings(){const e=S.shop.exp;return `<div class="sec"><h2>المحل</
   <a class="btn-s ghost" target="_blank" href="${wa('',`مرحبا ${d.n} 👋\nهاد رابط التوصيل تبعك بـ ${S.shop.n} 💧\nافتحه من جوالك، ومنه بتعمل سكان لكود الزبون وبتخصم الغالونات:\n${drvLink(d)}\n\nالرابط إلك بس، لا تبعته لحدا.`)}">${I('wa','width:16px;height:16px')}ابعتله</a>
   <button class="btn-s ghost" data-cp="${esc(d.k)}" title="انسخ">${I('copy','width:16px;height:16px')}</button><button class="btn-s ghost" style="color:var(--bad);background:var(--bad-s)" data-x="${esc(d.k)}" title="شيل">${I('trash','width:16px;height:16px')}</button></div>`).join('')}
  <div><input class="inp" id="nd" placeholder="اسم موزّع جديد"><button class="btn-s" id="addd">${I('plus','width:16px;height:16px')}أضف</button></div></div>
- <div class="sec"><h2>الاشتراك</h2></div><div class="card pad" style="display:flex;align-items:center;gap:12px"><div class="av" style="background:var(--ok-s);color:var(--ok)">${I('check')}</div><div class="mm"><b>${e?(e>Date.now()?'شغّال لحد '+new Date(e).toLocaleDateString('ar-JO-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}):'الاشتراك خلص'):'شغّال'}</b><small>للتجديد احكي مع كرت</small></div><a class="btn-s ghost" target="_blank" href="${wa('0793300700','مرحبا كرت، بخصوص اشتراك Qatra لمحل '+S.shop.n)}">${I('wa','width:16px;height:16px')}كرت</a></div>
+ <div class="sec"><h2>الاشتراك</h2></div><div class="card pad" style="display:flex;align-items:center;gap:12px"><div class="av" style="background:var(--ok-s);color:var(--ok)">${I('check')}</div><div class="mm"><b>${e?(e>Date.now()?'شغّال لحد '+new Date(e).toLocaleDateString('ar-JO-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}):'الاشتراك خلص'):S.shop.trial?'🎁 '+(S.shop.trial>=28?'الشهر المجاني':S.shop.trial+' يوم مجاناً')+' بيبلّش مع أول زبون بتضيفه':'شغّال'}</b><small>للتجديد احكي مع كرت</small></div><a class="btn-s ghost" target="_blank" href="${wa('0793300700','مرحبا كرت، بخصوص اشتراك Qatra لمحل '+S.shop.n)}">${I('wa','width:16px;height:16px')}كرت</a></div>
  <div class="sec"><h2>تصدير Excel</h2></div><div class="links" style="margin:0"><button class="btn sec2" onclick="exportCust()">${I('download','width:18px;height:18px')}الزباين</button><button class="btn sec2" onclick="exportLog()">${I('download','width:18px;height:18px')}الحركات</button></div>
  ${installCard()}
  <div class="note inf" style="margin-top:14px">${I('alert','width:18px;height:18px')}<span>رابط هاي الصفحة إلك بس، لأنه منه بتتحكم بكل الزباين. لا تبعته لحدا.</span></div>`}
@@ -297,7 +338,7 @@ function sticker(c){
 function todayRoute(){if(!hasDays())return '';const due=S.C.filter(dueToday),dn=new Set(S.L.filter(l=>l.k==='d'&&isToday(l.t)).map(l=>l.c));
  const g={};due.forEach(c=>{const a=c.a||'بدون منطقة';(g[a]=g[a]||[]).push(c)});const left=due.filter(c=>!dn.has(c.id)).length;
  return `<div class="sec"><h2>توزيع اليوم · ${DN[new Date().getDay()]}</h2><small>${due.length?(left?'ضايل '+left+' من '+due.length:'خلصوا كلهم 👏'):''}</small></div>
- ${due.length?Object.keys(g).sort((a,b)=>a.localeCompare(b,'ar')).map(a=>`<div class="ah">${esc(a)} <small>· ${g[a].length}</small></div><div class="card list route">${g[a].sort((x,y)=>dn.has(x.id)-dn.has(y.id)).map(c=>`<div class="clk ${dn.has(c.id)?'dn':''}" data-r="${c.id}"><div class="av">${dn.has(c.id)?I('check'):ini(c.n)}</div><div class="mm"><b>${esc(c.n)}</b><small>${esc(c.ad||c.p||'')}</small></div><span class="rb">${c.bal} كوبون</span></div>`).join('')}</div>`).join(''):`<div class="card"><div class="empty">ما في توزيع اليوم حسب الأيام المحددة</div></div>`}`}
+ ${due.length?Object.keys(g).sort((a,b)=>a.localeCompare(b,'ar')).map(a=>`<div class="ah">${esc(a)} <small>· ${g[a].length}</small></div><div class="card list route">${g[a].sort((x,y)=>dn.has(x.id)-dn.has(y.id)).map(c=>`<div class="clk ${dn.has(c.id)?'dn':''}" data-r="${c.id}"><div class="av">${dn.has(c.id)?I('check'):ini(c.n)}</div><div class="mm"><b>${esc(c.n)}</b><small>${esc(c.ad||c.p||'')}</small></div>${c.ad||c.a?`<a class="ib" style="width:38px;height:38px;flex:none" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="افتح على الخريطة" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([c.ad,c.a].filter(Boolean).join('، '))}">${I('pin','width:18px;height:18px')}</a>`:''}<span class="rb">${c.bal} كوبون</span></div>`).join('')}</div>`).join(''):`<div class="card"><div class="empty">ما في توزيع اليوم حسب الأيام المحددة</div></div>`}`}
 function driver(){const mine=S.L.filter(l=>l.k==='d'&&l.drv===S.me&&isToday(l.t)).reverse();
  topbar(S.role==='o'?'التوصيل':'مرحبا '+S.me,S.shop.n);
  $('#app').innerHTML=expNote()+`<button class="scanbtn" id="sc"><span class="ic">${I('scan')}</span><span><b>امسح كود الزبون</b><small>من الستيكر عالباب أو من جوال الزبون</small></span></button>
@@ -322,13 +363,17 @@ function deliver(id){const c=cust(id);if(!c)return toast('الزبون مش مو
   <button class="btn" id="ok" style="margin-top:14px">${I('check')}سلّمت ${q} غالون</button>`)
   $('#mn').onclick=()=>{if(q>1){q--;draw()}};$('#pl').onclick=()=>{if(q<20){q++;draw()}};
   if(bt){$('#rm').onclick=()=>{rt=Math.max(0,R()-1);draw()};$('#rp').onclick=()=>{rt=Math.min(50,R()+1);draw()}}
-  $('#ok').onclick=async e=>{if(td.length&&!confirm(c.n+' استلم اليوم '+tq+' غالون. متأكد إنه هاد تسليم جديد؟'))return;const r=await api('qd',bt?{c:c.id,q,r:R()}:{c:c.id,q},e.currentTarget);if(r){render();done(r.done)}}};
+  $('#ok').onclick=async e=>{if(td.length&&!confirm(c.n+' استلم اليوم '+tq+' غالون. متأكد إنه هاد تسليم جديد؟'))return;
+   const x={u:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),c:c.id,q,r:bt?R():null,at:Date.now()};QQ.push(x);saveQ();applyQ();saveC();render();
+   done({t:x.at,c:c.id,q,bal:c.bal,r:x.r,bot:c.bot||0,u:x.u});flush()}};
  const R=()=>rt==null?q:rt;draw()}
 function done(dn){const c=cust(dn.c)||{n:'',p:''};
  sheet('',`<div class="done"><div class="ok">${I('check')}</div><h2>انخصم ${dn.q} غالون</h2><p>${esc(c.n)} · ${dn.bal<0?'عليه '+(-dn.bal)+' كوبون':'ضايله '+dn.bal+' كوبون'}${dn.r!=null?' · رجّع '+dn.r+' فاضي':''}</p></div>
  ${c.p?`<a class="btn wa" target="_blank" href="${wa(c.p,`💧 ${S.shop.n}\nمرحبا ${c.n}، استلمت ${dn.q} غالون مي ✅\n${dn.bal<0?'عليك '+(-dn.bal)+' كوبون':'رصيدك الحالي: '+dn.bal+' كوبون'}${dn.r!=null?'\n🫙 رجّعت '+dn.r+' فاضي · عندك '+dn.bot+(dn.bot>2&&dn.bot<11?' قوارير':' قارورة')+' للمحل':''}${dn.bal<=3?'\nرصيدك قرّب يخلص، بدك نجددلك الدفتر؟':''}\n\nتفاصيل حسابك:\n${linkOf(c)}`)}">${I('wa')}ابعت إيصال للزبون</a>`:''}
  <div class="links"><button class="btn sec2" id="und">${I('undo','width:18px;height:18px')}تراجع</button><button class="btn sec2" id="nx">التالي ${I('chev','width:18px;height:18px')}</button></div>`);
- $('#und').onclick=async e=>{if(await api('qundo',{c:dn.c,t:dn.t},e.currentTarget)){close_();render();toast('انلغى الخصم')}};
+ $('#und').onclick=async e=>{const k=QQ.findIndex(x=>x.u===dn.u);
+  if(k>=0){const x=QQ[k];QQ.splice(k,1);saveQ();const c=cust(x.c);if(c){c.bal+=x.q;if(x.r!=null)c.bot=Math.max(0,(c.bot||0)-x.q+x.r)}S.L=S.L.filter(l=>l.u!==x.u);saveC();close_();render();pendNote();toast('انلغى الخصم');return}
+  if(await api('qundo',{c:dn.c,t:dn.t},e.currentTarget)){close_();render();toast('انلغى الخصم')}};
  $('#nx').onclick=()=>{close_();DQ='';render()}}
 let ST=null;
 async function scan(){if(!navigator.mediaDevices?.getUserMedia||!window.jsQR)return toast('الكاميرا مش متاحة هون، دوّر بالاسم',1);
@@ -340,6 +385,6 @@ async function scan(){if(!navigator.mediaDevices?.getUserMedia||!window.jsQR)ret
   if(m){stopScan();if(sm&&sm[1]!==SID)toast('هاد الكود لمحل ثاني',1);else if(cust(m[1]))deliver(m[1]);else toast('هاد الكود مش لزبون عندك',1);return}}setTimeout(tick,180)};tick()}
 function stopScan(){if(ST)ST.getTracks().forEach(t=>t.stop());ST=null;$('#scanv').classList.remove('on')}
 $('#scx').onclick=stopScan;
-if(SID&&KEY)fromC();load();
+if(SID&&KEY){fromC();applyQ();pendNote()}load();
 </script>
 </body></html>
