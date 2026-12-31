@@ -128,7 +128,7 @@ function home(){const td=S.L.filter(l=>l.k==='d'&&isToday(l.t)),low=S.C.filter(c
  <div class="card list">${low.map(c=>`<div class="clk" data-c="${c.id}"><span class="dot" style="background:${c.bal<=0?'var(--bad)':'#e39a1b'}"></span><div class="mm"><b>${esc(c.n)}</b><small>${c.bal<0?'عليه '+(-c.bal)+' كوبون':c.bal===0?'خلص رصيده':'ضايله '+c.bal+' كوبون'}${c.a?' · '+esc(c.a):''}</small></div>${c.p?`<a class="btn-s ghost" target="_blank" onclick="event.stopPropagation()" href="${wa(c.p,`مرحبا ${c.n} 👋\nمعك ${S.shop.n} 💧\nرصيد كوبونات المي عندك ${c.bal<=0?'خلص':'ضايل '+c.bal+' بس'}.\nبدك نجددلك الدفتر؟`)}">${I('wa','width:16px;height:16px')}ذكّره</a>`:''}</div>`).join('')}
   ${dc.map(c=>`<div class="clk" data-c="${c.id}"><span class="dot" style="background:var(--bad)"></span><div class="mm"><b>${esc(c.n)}</b><small>عليه ${jd(c.debt)}</small></div><span class="pill bad">دين</span></div>`).join('')}
   ${low.length+dc.length?'':'<div class="empty">ما في إشي بحاجة متابعة</div>'}</div>
- <div class="sec"><h2>آخر الحركات</h2></div><div class="card list tl">${S.L.slice(-8).reverse().map(l=>tlRow(l,true)).join('')||'<div class="empty">لسا ما في حركات</div>'}</div>`;
+ <div class="note inf" style="margin-top:12px;cursor:pointer" onclick="OT='c';render()">${I('users','width:18px;height:18px')}<span>حركات كل زبون (التسليمات والدفاتر والدفعات) بتلاقيها لما تكبس على اسمه من <b>الزباين</b>.</span></div>`;
  $$('#app [data-c]').forEach(r=>r.onclick=()=>r.dataset.c&&openCust(r.dataset.c));bindPay()}
 /* ── دفعات كليك بتستنى موافقة ── */
 function payHome(){const P=S.P||[];if(!P.length)return '';
