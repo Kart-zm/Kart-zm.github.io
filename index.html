@@ -212,7 +212,8 @@ html{background:#fcf1ef}body{background:transparent!important}nav{background:#fc
 .flw.f1{top:40px;right:-14%;background-image:url(brand/bg-flowers.webp?v=2)}.flw.f2{bottom:-40px;left:-16%;background-image:url(brand/bg-flowers2.webp?v=2);transform:rotate(180deg)}
 /* الأقسام عاليمين تحت بعض (3D) والتصاميم جنبها */
 .gwrap{display:grid;grid-template-columns:210px 1fr;gap:20px;align-items:start}
-.gside{position:sticky;top:76px;display:flex;flex-direction:column;gap:16px;z-index:5}
+.gside{position:sticky;top:76px;display:flex;flex-direction:column;gap:16px;z-index:5;max-height:calc(100vh - 90px);overflow-y:auto;scrollbar-width:none;padding:2px 2px 8px}.gside::-webkit-scrollbar{display:none}
+@media(min-width:621px){.gside .kst{grid-template-columns:1fr 1fr!important}.gside .kst b{font-size:19px!important}.gside .kst span{font-size:11.5px}.gside .chips button{padding:10px 12px!important}}
 .gside .chips{position:static;display:flex;flex-direction:column;gap:10px;overflow:visible;margin:0;padding:0;background:none}
 .gside .chips button{justify-content:space-between;width:100%;padding:13px 14px;border-radius:16px;border:1px solid #f1d9d6;background:linear-gradient(180deg,#fffafa,#fcf1ef);color:#3b2628;
  box-shadow:0 5px 0 #ecccc6,0 10px 22px #9a6a321f;transition:transform .12s,box-shadow .12s}
