@@ -160,6 +160,9 @@
   const bar=document.createElement('div');bar.className='pbar';
   bar.innerHTML=`<p class="pinfo"><b>${fmt({weekday:'long'})} <bdi>${DMY}</bdi></b> · ${time}</p><p class="pcd" id="pcd"></p>${CAL?'<p class="pcal"><button type="button" class="calb">📅 أضفها على التقويم عشان ما تنساها</button></p>':''}<div class="pbtn">${R?`<button type="button" data-go="r" class="on">${B?'💌 باركولنا':'✅ تأكيد الحضور'}</button>`:''}${V?`<a href="${esc(map)}" target="_blank" rel="noopener">📍 الموقع</a>`:''}${WS?'<button type="button" data-go="w" hidden>💌 التهاني</button>':''}${AL?'<button type="button" data-go="a">📷 الألبوم</button>':''}<button type="button" data-go="d">التفاصيل</button></div>`;
   hd.after(bar);
+  // فيديو طولي على الجوال: الفيديو بطول الشاشة، والتاريخ والأزرار شفافين فوق آخره
+  const OVL=!!(PST.video&&PST.h>PST.w&&innerWidth<=600);
+  if(OVL){document.body.classList.add('povl');ps.style.position='relative';ps.appendChild(bar)}
   const open=k=>{sh.classList.add('on');const t={r:R,w:WS,a:AL}[k];requestAnimationFrame(()=>{const c=sh.querySelector('.psh-in');c.scrollTop=t?t.offsetTop-12:0})};
   bar.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)open(b.dataset.go)});
   sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('.psh-x'))sh.classList.remove('on')});
@@ -167,8 +170,8 @@
   if(WS)new MutationObserver(()=>{const b=bar.querySelector('[data-go=w]');if(b)b.hidden=WS.hidden;pbn()}).observe(WS,{attributes:true,attributeFilter:['hidden']});
   const cd=$('pcd'),tick=()=>{let d=when-new Date();if(B)d=-d;if(d<0){cd.textContent=B?'':'اليوم الموعود 🤍';return}const D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,Mi=Math.floor(d/6e4)%60;
    cd.textContent=(B?(C.cdLabel||'عمره').replace(/\s*هلّق$/,'')+' ':((C.cdLabel||'باقي')+' '))+(D?`${D} يوم و ${H} ساعة`:`${H} ساعة و ${Mi} دقيقة`)};tick();setInterval(tick,30000);
-  const fitP=()=>{const r=PST.w/PST.h;ps.style.width='40px';const other=hd.offsetHeight-ps.offsetHeight,vh=Math.min(innerHeight,window.visualViewport?visualViewport.height:innerHeight),avH=vh-bar.offsetHeight-other-(matchMedia('(pointer:coarse)').matches?90:34),avW=hd.clientWidth;
-   ps.style.width=Math.max(160,Math.min(avW,avH*r,520))+'px'};
+  const fitP=()=>{const r=PST.w/PST.h;ps.style.width='40px';const other=hd.offsetHeight-ps.offsetHeight,vh=Math.min(innerHeight,window.visualViewport?visualViewport.height:innerHeight),avH=vh-(OVL?0:bar.offsetHeight)-other-(OVL?(matchMedia('(pointer:coarse)').matches?70:24):(matchMedia('(pointer:coarse)').matches?90:34)),avW=hd.clientWidth;
+   ps.style.width=Math.max(160,Math.min(avW,avH*r,OVL?600:520))+'px'};
   fitP();addEventListener('resize',fitP);(document.fonts?document.fonts.ready:Promise.resolve()).then(fitP);if(window.ResizeObserver){let lh=0;new ResizeObserver(()=>{if(bar.offsetHeight!==lh){lh=bar.offsetHeight;fitP()}}).observe(bar)}}
  const music=MUSIC(C.music);window.__KMUS=!!(C.music&&C.music!=='0');
  document.querySelectorAll('.rv').forEach((e,i)=>e.style.transitionDelay=Math.min(i,6)*0.12+'s');
@@ -290,7 +293,7 @@
   if(loop){play(false);v.loop=true;return}
   /* بالكبسة: بيعيد من الأول مع الصوت */
   let started=false;el.__vplay=()=>{started=true;play(true)};
-  el.style.cursor='pointer';el.addEventListener('click',()=>{started=true;play(true)});
+  el.style.cursor='pointer';el.addEventListener('click',e=>{if(e.target.closest('.pbar'))return;started=true;play(true)});
   const auto=()=>{if(!started){started=true;play(false);if(window.top!==window)v.loop=true}};
   if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&document.body.classList.contains('shown')){io.disconnect();setTimeout(auto,350)}},{threshold:.3});io.observe(el);
    new MutationObserver((_,mo)=>{if(document.body.classList.contains('shown')){mo.disconnect();io.unobserve(el);io.observe(el)}}).observe(document.body,{attributes:true,attributeFilter:['class']})}else auto()}
