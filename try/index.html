@@ -118,7 +118,7 @@ const layout=()=>{const s1=single(),B=birth();document.querySelector('.couple').
   $('ol').textContent=C.id==='newborn'?'بطاقة تهنئة ولا دعوة لحفلة؟':'نوع المناسبة';
  $('nl').textContent=C.id==='newborn'?'اسم المولود':C.id==='grad'?'اسم الخرّيج/ة':'اسم صاحب/ة الحفلة';$('fl').textContent=C.ph;$('fm').placeholder=C.fp||'نجل السيد … · كريمة السيد …';
  $('op0').textContent=POSTER.includes(S)?'🖼️ البطاقة نفسها':'💌 ظرف بينفتح';
- $('opc').classList.toggle('hide',isSt(S)||isLab(S));$('muc').classList.toggle('hide',isSt(S)||VID.includes(S));
+ $('opc').classList.toggle('hide',isSt(S)||isLab(S));$('muc').classList.toggle('hide',isSt(S));
  let i=0;document.querySelectorAll('#f>.card:not(.fwc)').forEach(c=>{if(!c.classList.contains('hide'))c.querySelector('h2 i').textContent=++i})};
 const setCat=c=>{C=c;$('occ').innerHTML=c.occ.map(o=>`<option value="${o}">${OCC[o][0]}</option>`).join('');
  const ks=list(c);$('ds').innerHTML=ks.map(k=>`<button type="button" data-k="${k}"><img src="${thumb(k)}" alt="" loading="lazy" onerror="this.remove()">${isSt(k)?'<b>🎬</b>':isLab(k)?'<b>VIP</b>':''}<span>${tname(k)}</span>${FREE.includes(k)?'<b style="background:#137a3a;color:#fff">مجاني</b>':''}</button>`).join('');
@@ -151,7 +151,7 @@ const upd=(fromStart)=>{clearTimeout(t);t=setTimeout(async()=>{const oc=OCC[$('o
  if(LNS.includes(S)){const ln=$('ln').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6).join('\n');if(ln)o.ln=ln}
  const mu=$('mu').value;o.mu=!mu?'0':mu==='mine'?(ytId($('song').value)||'box'):mu;
  if(AGE.includes(S))o.y=$('y').value.replace(/\D/g,'').slice(0,3)||'5';
- if(!isSt(S)&&!isLab(S)&&OP)o.op=OP;if(isSt(S)){o.sk=SK[$('occ').value];delete o.mu}if(VID.includes(S))o.mu='0';
+ if(!isSt(S)&&!isLab(S)&&OP)o.op=OP;if(isSt(S)){o.sk=SK[$('occ').value];delete o.mu}if(VID.includes(S)&&!/^yt:/.test(o.mu))o.mu='0';
  L=isSt(S)?`${root}story/?view=1&d=${S.slice(6)}&i=${await pack(o)}`:invite(S,await pack(o));$('open').href=L;
  $('wa').href='https://wa.me/962793300700?text='+encodeURIComponent(`مرحبا 🌸 جرّبت ${birth()?'بطاقة تهنئة':'دعوة'} على موقع كرت وعجبتني، بدي أفعّلها:\n${L}`+(mu==='mine'&&$('song').value.trim()?`\n🎵 الأغنية اللي بدي ياها: ${$('song').value.trim()}`:''));
  $('pv').src=L+(fromStart===true||OP||isSt(S)?'':'#open')},400)};
