@@ -111,6 +111,7 @@ Allow: /
 Disallow: /o/
 Disallow: /make/
 Disallow: /studio/
+Disallow: /pay/
 Disallow: /m/edit/
 Disallow: /m/kitchen/
 Disallow: /m/drafts/
