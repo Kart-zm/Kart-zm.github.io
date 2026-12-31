@@ -140,8 +140,8 @@ function bindPay(){$$('#app [data-pay]').forEach(r=>r.onclick=()=>{const x=(S.P|
   <div class="g2" style="margin-top:14px"><button class="btn" id="pok" style="background:var(--ok)">${I('check')}وافق</button><button class="btn sec2" id="pno" style="color:var(--bad)">رفض</button></div>`);
  $('#pok').onclick=async e=>{if(await api('qreqok',{id:x.id},e.currentTarget)){close_();render();toast('انضافوا '+x.q+' كوبون لـ '+c.n)}};
  $('#pno').onclick=async e=>{if(!confirm('ترفض هالدفعة؟'))return;if(await api('qreqno',{id:x.id},e.currentTarget)){close_();render();toast('انرفضت الدفعة')}}})}
-function tlRow(l,who){const c=cust(l.c)||{n:'زبون محذوف'};
- return l.k==='d'?`<div class="d" data-c="${who&&cust(l.c)?l.c:''}"><span class="ti">${I('drop',"width:18px;height:18px")}</span><div class="mm"><b>${who?esc(c.n):'استلم مي'}</b><small>${when(l.t)}${l.drv?' · مع '+esc(l.drv):''}${l.r!=null&&S.shop.bt?' · رجّع '+l.r+' فاضي':''}</small></div><span class="amt"><bdi dir="ltr">−${l.q}</bdi> <small style="color:var(--mut);font-weight:400">غالون</small></span></div>`
+function tlRow(l,who,can){const c=cust(l.c)||{n:'زبون محذوف'};const ux=can&&S.role==='o'&&l.k==='d'&&Date.now()-l.t<7*864e5?`<button class="btn-s ghost" data-undo="${l.t}" style="color:var(--bad);background:var(--bad-s);padding:5px 9px;font-size:12px;margin-inline-start:6px">إلغاء</button>`:'';
+ return l.k==='d'?`<div class="d" data-c="${who&&cust(l.c)?l.c:''}"><span class="ti">${I('drop',"width:18px;height:18px")}</span><div class="mm"><b>${who?esc(c.n):'استلم مي'}</b><small>${when(l.t)}${l.drv?' · مع '+esc(l.drv):''}${l.r!=null&&S.shop.bt?' · رجّع '+l.r+' فاضي':''}</small></div><span class="amt"><bdi dir="ltr">−${l.q}</bdi> <small style="color:var(--mut);font-weight:400">غالون</small></span>${ux}</div>`
  :l.k==='b'?`<div class="b" data-c="${who&&cust(l.c)?l.c:''}"><span class="ti">${I('ticket',"width:18px;height:18px")}</span><div class="mm"><b>${who?esc(c.n):'دفتر جديد'}</b><small>${who?'دفتر جديد · ':''}${when(l.t)}${l.amt?' · '+jd(l.amt)+(l.paid?'':' دين'):''}</small></div><span class="amt"><bdi dir="ltr">+${l.q}</bdi> <small style="color:var(--mut);font-weight:400">كوبون</small></span></div>`
  :`<div class="p" data-c="${who&&cust(l.c)?l.c:''}"><span class="ti">${I('cash',"width:18px;height:18px")}</span><div class="mm"><b>${who?esc(c.n):'دفعة'}</b><small>${who?'دفعة · ':''}${when(l.t)}</small></div><span class="amt">${jd(l.amt)}</span></div>`}
 function customers(){
@@ -165,12 +165,15 @@ function openCust(id){const c=cust(id);if(!c)return;
  <div class="acts"><button id="book" class="g"><span class="ic">${I('ticket')}</span>دفتر جديد</button><button id="pay2"><span class="ic">${I('cash')}</span>دفعة</button><button id="stkr"><span class="ic">${I('qr')}</span>ستيكر QR</button>
   ${c.p?`<a target="_blank" href="${wa(c.p,custMsg(c))}"><span class="ic">${I('link')}</span>ابعتله رابطه</a>`:`<button id="cpl"><span class="ic">${I('link')}</span>انسخ رابطه</button>`}</div>
  <button class="btn sec2" id="dlv" style="margin-top:10px">${I('drop','width:18px;height:18px')}سجّل تسليم مي</button>
- <div class="sec"><h2>الحركات</h2></div><div class="card list tl">${S.L.filter(l=>l.c===c.id).slice(-30).reverse().map(l=>tlRow(l,false)).join('')||'<div class="empty">ما في حركات بآخر شهرين</div>'}</div>
+ <div class="sec"><h2>الحركات</h2></div><div class="card list tl">${S.L.filter(l=>l.c===c.id).slice(-30).reverse().map(l=>tlRow(l,false,true)).join('')||'<div class="empty">ما في حركات بآخر شهرين</div>'}</div>
  <div class="links"><button class="btn sec2" id="edit">${I('edit','width:18px;height:18px')}تعديل</button><button class="btn dng" id="del">${I('trash','width:18px;height:18px')}حذف</button></div>`);
  $('#book').onclick=()=>bookForm(c);[$('#pay'),$('#pay2')].forEach(b=>b&&(b.onclick=()=>payForm(c)));
  $('#stkr').onclick=()=>sticker(c);$('#edit').onclick=()=>addCust(c);$('#dlv').onclick=()=>deliver(c.id);
  const cp=$('#cpl');if(cp)cp.onclick=()=>copy(linkOf(c));
- $('#del').onclick=async e=>{if(confirm('تحذف '+c.n+'؟'))if(await api('qdel',{c:c.id},e.currentTarget)){close_();render();toast('انحذف')}}}
+ $('#del').onclick=async e=>{if(confirm('تحذف '+c.n+'؟'))if(await api('qdel',{c:c.id},e.currentTarget)){close_();render();toast('انحذف')}};
+ $$('#sb [data-undo]').forEach(b=>b.onclick=async e=>{e.stopPropagation();const t=+b.dataset.undo,l=S.L.find(x=>x.t===t&&x.c===c.id);if(!l)return;
+  if(!confirm('تلغي تسليم '+l.q+' غالون ('+when(t)+')؟ الكوبونات بترجع لرصيد '+c.n+'.'))return;
+  if(await api('qundo',{c:c.id,t},b)){toast('انلغى التسليم ورجعت '+l.q+' كوبون');render();openCust(c.id)}})}
 function sizeOpts(v){return `<div class="opts" id="sz">${[20,30,50].map(n=>`<button type="button" class="opt ${v==n?'on':''}" data-n="${n}">${n}</button>`).join('')}<input class="inp" id="szc" type="number" inputmode="numeric" placeholder="عدد ثاني" style="width:110px;padding:8px 11px" value="${[20,30,50].includes(+v)?'':v}"></div>`}
 function bindSize(){$$('#sz [data-n]').forEach(b=>b.onclick=()=>{$$('#sz [data-n]').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#szc').value=''});
  $('#szc').oninput=()=>$$('#sz [data-n]').forEach(x=>x.classList.remove('on'));
