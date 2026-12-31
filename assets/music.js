@@ -22,7 +22,7 @@
     document.body.append(box);fr=box.querySelector('iframe');
     fr.onload=()=>{try{fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*')}catch(_){}[300,1200].forEach(d=>setTimeout(()=>cmd('playVideo'),d))};
     if(!btn.isConnected)document.body.append(btn)}else cmd('playVideo');
-   on=true;btn.classList.add('on');clearTimeout(chk);chk=setTimeout(()=>{if(!playing)box.classList.add('ask')},3500)};
+   on=true;btn.classList.add('on');};
   btn.onclick=()=>{if(on&&playing){cmd('pauseVideo');on=false;btn.classList.remove('on')}else go()};
   return{start:go,btn:null}}
  /* الموسيقى: 'box' = لحن علبة موسيقى من كرت، غير هيك = ملف من Drive */
