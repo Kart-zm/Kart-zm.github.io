@@ -31,8 +31,10 @@ function qrSvg(u){const q=qrcode(0,'M');q.addData(u);q.make();return q.createSvg
 $('#rf').innerHTML=I('refresh');$('#rf').onclick=()=>load();
 let R=null;try{R=JSON.parse(localStorage.getItem('qme-'+SID+'-'+CID)||'null')}catch(_){}
 async function load(){if(!SID||!CID)return fail('الرابط ناقص');
- try{R=await kartCall({a:'qme',s:SID,c:CID});try{localStorage.setItem('qme-'+SID+'-'+CID,JSON.stringify(R))}catch(_){}draw()}catch(e){if(!R)fail(/موجود/.test(e.message)?'الرابط مش صحيح':'ما قدرنا نوصل، جرّب كمان شوي')}}
-function fail(m){$('#app').innerHTML=`<div class="load"><div class="av" style="width:56px;height:56px;background:var(--bad-s);color:var(--bad)">${I('alert')}</div><b style="color:var(--ink);font-size:17px">${esc(m)}</b><span>إذا المشكلة ضلّت احكي مع المحل.</span></div>`}
+ try{R=await kartCall({a:'qme',s:SID,c:CID});try{localStorage.setItem('qme-'+SID+'-'+CID,JSON.stringify(R))}catch(_){}draw()}
+ catch(e){if(e.message==='NOCUST'){const w=R&&R.shop&&R.shop.wa,n=R&&R.shop&&R.shop.n;try{localStorage.removeItem('qme-'+SID+'-'+CID)}catch(_){}R=null;return fail('الحساب مش فعّال',w?`<a class="btn wa" style="margin-top:14px" target="_blank" href="${wa(w,'مرحبا '+(n||'')+' 👋 رابط كوبونات المي تبعي ما عاد يفتح')}">${I('wa')}احكي مع المحل</a>`:'')}
+  if(!R)fail(/موجود/.test(e.message)?'الرابط مش صحيح':'ما قدرنا نوصل، جرّب كمان شوي')}}
+function fail(m,x){$('#app').innerHTML=`<div class="load"><div class="av" style="width:56px;height:56px;background:var(--bad-s);color:var(--bad)">${I('alert')}</div><b style="color:var(--ink);font-size:17px">${esc(m)}</b><span>${x?'المحل وقّف هالحساب أو غيّره. احكي معه وبيعطيك رابط جديد.':'إذا المشكلة ضلّت احكي مع المحل.'}</span>${x||''}</div>`}
 const QK={w:['آخر فحص للمي','💧'],f:['آخر تغيير فلتر','🔄'],s:['آخر تعقيم للخزانات','🧴']};
 const ago=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<=0?'اليوم':d===1?'مبارح':'قبل '+d+' يوم'};
 function qual(){const q=R.qa||{},ks=Object.keys(QK).filter(k=>q[k]);if(!ks.length)return '';
@@ -68,7 +70,7 @@ function draw(){const s=R.shop,c=R.c;$('#tT').textContent=s.n;document.title=s.n
 function toast(m,bad){const t=$('#toast');t.textContent=m;t.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99;background:'+(bad?'#c0392b':'#1b2b3c')+';color:#fff;padding:10px 16px;border-radius:12px;font:600 14px Tajawal,sans-serif;max-width:90vw;text-align:center';clearTimeout(t._);t._=setTimeout(()=>t.style.cssText='display:none',3200)}
 function cliqCard(){const s=R.shop,q=R.req;if(!s.cliq)return '';
  const rec=q&&Date.now()-q.t<3*864e5;
- if(q&&q.st==='p')return `<div class="note inf" style="margin-top:12px">⏳ <span>طلب <b>${q.q} كوبون</b> (${q.amt} د.أ) بكليك بيستنى موافقة المحل. أول ما يوافق بتنزل الكوبونات برصيدك.</span></div>`;
+ if(q&&q.st==='p'){const old=Date.now()-q.t>864e5;return `<div class="note ${old?'warn':'inf'}" style="margin-top:12px;flex-wrap:wrap">⏳ <span>طلب <b>${q.q} كوبون</b> (${q.amt} د.أ) بكليك بيستنى موافقة المحل.${old?' صارله أكثر من يوم، احكي مع المحل.':' أول ما يوافق بتنزل الكوبونات برصيدك.'}</span>${s.wa?`<a class="btn-s" style="margin-top:8px" target="_blank" href="${wa(s.wa,`مرحبا ${s.n} 👋\nأنا ${R.c.n}\nحوّلت ${q.amt} د.أ بكليك ورفعت الوصل على رابطي، بستنى موافقتكم على ${q.q} كوبون 🙏`)}">📲 خبّر المحل عالواتساب</a>`:''}</div>`}
  return (rec&&q.st==='ok'?`<div class="note" style="margin-top:12px;background:var(--ok-s);color:var(--ok)">✅ <span>انضافوا <b>${q.q} كوبون</b> لرصيدك، شكراً!</span></div>`:'')
   +(rec&&q.st==='no'?`<div class="note warn" style="margin-top:12px">${I('alert','width:18px;height:18px')}<span>المحل ما وافق على آخر دفعة. احكي معه إذا في غلط.</span></div>`:'')
   +`<button class="btn" id="bq" style="margin-top:12px;background:#0b6bcb">💳 اشتري كوبونات بكليك</button>`}

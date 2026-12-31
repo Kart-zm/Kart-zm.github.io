@@ -29,7 +29,7 @@ async function copy(t){try{await navigator.clipboard.writeText(t);toast('انس�
 let SH=[];
 async function load(){try{SH=(await kartCall({a:'qshops',pass:pass()})).shops;draw()}
  catch(e){$('#app').innerHTML=`<div class="load"><b style="color:var(--ink)">${e.message==='unknown'?'لازم تحدّث سكربت الخادم (Apps Script) أول':esc(e.message)}</b><button class="btn-s" onclick="location.reload()">جرّب كمان مرة</button></div>`}}
-function left(x){if(!x.exp)return'<span class="pill ok">مفتوح</span>';const d=Math.ceil((x.exp-Date.now())/D);
+function left(x){if(x.trial)return'<span class="pill warn">'+(x.trial>=28?'الشهر':x.trial+' يوم')+' المجاني ما بلّش</span>';if(!x.exp)return'<span class="pill ok">مفتوح</span>';const d=Math.ceil((x.exp-Date.now())/D);
  return d<=0?'<span class="pill bad">خلص</span>':d<=5?`<span class="pill warn">${d} أيام</span>`:`<span class="pill ok">لحد ${dt(x.exp)}</span>`}
 function draw(){$('#sub').textContent=SH.length+' محل';
  $('#app').innerHTML=`<div class="stats2"><div class="card stat"><span>محلات</span><b>${SH.length}</b></div><div class="card stat"><span>زباين عندهم</span><b>${SH.reduce((a,x)=>a+x.cust,0)}</b></div></div>
@@ -52,7 +52,7 @@ function openShop(x){
  $$('[data-d]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{const r=await kartCall({a:'qexp',pass:pass(),s:x.s,days:+b.dataset.d});x.exp=r.exp;toast('صار لحد '+dt(r.exp));draw();openShop(x)}catch(e){toast(e.message,1)}b.disabled=false})}
 function newShop(){sheet('محل مي جديد',`<div class="card pad"><label class="field"><span>اسم المحل</span><input class="inp" id="n" placeholder="مثلاً: مياه الينبوع"></label>
  <label class="field"><span>واتساب المحل</span><input class="inp" id="w" dir="ltr" inputmode="tel" placeholder="079xxxxxxx" style="text-align:right"></label>
- <div class="field" style="margin:0"><span>الفترة المجانية</span><div class="opts" id="dd"><button class="opt" data-v="7">أسبوع</button><button class="opt on" data-v="30">شهر</button></div></div></div>
+ <div class="field" style="margin:0"><span>الفترة المجانية <small style="color:var(--mut);font-weight:400">· بتبلّش لما المحل يضيف أول زبون</small></span><div class="opts" id="dd"><button class="opt" data-v="7">أسبوع</button><button class="opt on" data-v="30">شهر</button></div></div></div>
  <button class="btn" id="ok" style="margin-top:14px">جهّز المحل</button>`);
  let days=30;$$('#dd [data-v]').forEach(b=>b.onclick=()=>{$$('#dd .opt').forEach(o=>o.classList.remove('on'));b.classList.add('on');days=+b.dataset.v});
  $('#ok').onclick=async e=>{const n=$('#n').value.trim();if(!n)return toast('اكتب اسم المحل',1);const b=e.currentTarget;b.disabled=true;
