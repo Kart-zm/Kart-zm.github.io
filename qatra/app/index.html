@@ -307,17 +307,19 @@ function driver(){const mine=S.L.filter(l=>l.k==='d'&&l.drv===S.me&&isToday(l.t)
  const res=()=>{const q=DQ.trim();$('#dres').innerHTML=q?`<div class="card list" style="margin-bottom:4px">${S.C.filter(c=>match(c,q)).slice(0,8).map(rowH).join('')||'<div class="empty">ما لقينا حدا</div>'}</div>`:'';$$('#dres [data-c]').forEach(r=>r.onclick=()=>deliver(r.dataset.c))};
  $('#dq').oninput=e=>{DQ=e.target.value;res()};res();$('#sc').onclick=scan;
  $$('[data-r]').forEach(r=>r.onclick=()=>deliver(r.dataset.r));
- $$('#app .tl [data-c]').forEach(r=>r.onclick=()=>r.dataset.c&&deliver(r.dataset.c))}
+ $$('#app .tl [data-c]').forEach(r=>r.onclick=()=>{const c=cust(r.dataset.c);if(c)toast('هاي تسليمة انسجّلت. لتسليم جديد دوّر على '+c.n+' أو امسح كوده')})}
 function deliver(id){const c=cust(id);if(!c)return toast('الزبون مش موجود',1);let q=c.lastQ||2,rt=null;const bt=S.shop.bt;
+ const td=S.L.filter(l=>l.k==='d'&&l.c===c.id&&isToday(l.t)),tq=td.reduce((a,l)=>a+(l.q||0),0),tl=td.length?new Date(td[td.length-1].t).toLocaleTimeString('ar-JO-u-nu-latn',{hour:'numeric',minute:'2-digit'}):'';
  const draw=()=>{sheet('تسليم مي',`<div class="card pad"><div class="who"><div class="av">${ini(c.n)}</div><div class="mm"><b style="font-size:17px">${esc(c.n)}</b><small>${esc([c.a,c.ad].filter(Boolean).join(' · '))}</small></div>${c.p?`<a class="ib" href="tel:${esc(c.p)}">${I('phone')}</a>`:''}</div>
   <div style="margin-top:14px"><div class="kv"><span>الرصيد الحالي</span><b>${c.bal} كوبون</b></div><div class="kv"><span>بعد التسليم</span><b style="${c.bal-q<0?'color:var(--bad)':''}">${c.bal-q} كوبون</b></div></div></div>
+  ${td.length?`<div class="note warn" style="margin-top:12px">${I('alert','width:18px;height:18px')}<span><b>${esc(c.n)} استلم اليوم ${tq} غالون</b> (آخر تسليم ${tl}). إذا هاي نفس التسليمة لا تسجّلها مرة ثانية.</span></div>`:''}
   <div class="stepper" style="margin-top:12px"><button id="mn">${I('minus')}</button><div><b>${q}</b><small>غالون سلّمت</small></div><button id="pl">${I('plus')}</button></div>
   ${bt?`<div class="stepper sm" style="margin-top:8px"><button id="rm">${I('minus')}</button><div><b>${R()}</b><small>🫙 فاضي رجّع</small></div><button id="rp">${I('plus')}</button></div><div style="text-align:center;color:var(--mut);font-size:13px;margin-top:6px">القوارير عنده: ${c.bot||0} ← <b style="color:var(--ink)">${Math.max(0,(c.bot||0)+q-R())}</b></div>`:''}
   ${c.bal-q<0?`<div class="note warn" style="margin-top:10px">${I('alert','width:18px;height:18px')}الرصيد ما بكفي. الزيادة (${q-Math.max(c.bal,0)}) بتنخصم من دفتره الجاي.</div>`:''}
   <button class="btn" id="ok" style="margin-top:14px">${I('check')}سلّمت ${q} غالون</button>`)
   $('#mn').onclick=()=>{if(q>1){q--;draw()}};$('#pl').onclick=()=>{if(q<20){q++;draw()}};
   if(bt){$('#rm').onclick=()=>{rt=Math.max(0,R()-1);draw()};$('#rp').onclick=()=>{rt=Math.min(50,R()+1);draw()}}
-  $('#ok').onclick=async e=>{const r=await api('qd',bt?{c:c.id,q,r:R()}:{c:c.id,q},e.currentTarget);if(r){render();done(r.done)}}};
+  $('#ok').onclick=async e=>{if(td.length&&!confirm(c.n+' استلم اليوم '+tq+' غالون. متأكد إنه هاد تسليم جديد؟'))return;const r=await api('qd',bt?{c:c.id,q,r:R()}:{c:c.id,q},e.currentTarget);if(r){render();done(r.done)}}};
  const R=()=>rt==null?q:rt;draw()}
 function done(dn){const c=cust(dn.c)||{n:'',p:''};
  sheet('',`<div class="done"><div class="ok">${I('check')}</div><h2>انخصم ${dn.q} غالون</h2><p>${esc(c.n)} · ${dn.bal<0?'عليه '+(-dn.bal)+' كوبون':'ضايله '+dn.bal+' كوبون'}${dn.r!=null?' · رجّع '+dn.r+' فاضي':''}</p></div>
