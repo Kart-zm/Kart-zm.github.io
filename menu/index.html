@@ -61,6 +61,12 @@ h2{font:800 32px/1.3 Tajawal;text-align:center;margin:64px 0 6px;color:var(--h)}
 .cmp b{display:block;font-size:18px;margin-bottom:8px;color:var(--h)}.cmp ul{margin:0;padding:0 18px 0 0;color:var(--mut)}.cmp li{margin:4px 0}
 @media(max-width:640px){.cmp{grid-template-columns:1fr}}
 .note{text-align:center;color:var(--acc);margin:16px 0 0;font-weight:700}
+.kpb{display:block;width:100%;margin-top:8px;border:1px dashed #e8b79c;background:#fff7f0;color:var(--acc);border-radius:999px;min-height:42px;font:800 14px Tajawal,sans-serif;cursor:pointer}
+@media(max-width:700px){.feat{grid-template-columns:1fr 1fr;gap:10px}.f{padding:14px 12px;border-radius:16px}.f i{width:38px;height:38px;font-size:20px;border-radius:12px}.f b{font-size:15px;margin:8px 0 2px}.f p{font-size:13px;line-height:1.55}
+ .cmp{grid-template-columns:1fr 1fr!important;gap:10px}.cmp div{padding:13px 11px}.cmp b{font-size:15px}.cmp ul{padding-inline-start:14px;padding-right:14px;font-size:13px}
+ .steps{grid-template-columns:1fr 1fr;gap:18px 10px}.st{padding:20px 12px 14px}.st b{font-size:15px}.st p{font-size:13px}
+ .pcs{grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}.pc{padding:20px 10px 14px;border-radius:18px;display:flex;flex-direction:column}.pc h3{font-size:16px}.pc .n{font-size:40px}.pc .n small{display:block;font-size:13px;margin-top:4px}
+ .pc ul{font-size:12.5px;margin:10px 0;flex:1}.pc li{padding:5px 0}.pc .btn{font-size:13.5px;padding-inline:6px;min-height:44px}.pc .tg{font-size:11px;padding:2px 10px;white-space:nowrap}.kpb{font-size:13px}}
 .dz{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:700px){.dz{grid-template-columns:1fr 1fr;gap:10px}}
 .dz a{display:block;background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:8px;text-align:center;box-shadow:0 8px 24px -18px #7a3a1a55}
 .dz img{width:100%;height:auto;aspect-ratio:390/600;object-fit:cover;object-position:top;border-radius:14px;display:block}
@@ -125,6 +131,7 @@ h2{font:800 32px/1.3 Tajawal;text-align:center;margin:64px 0 6px;color:var(--h)}
  <div class="n"><span data-y="35" data-m="4">35</span> <small data-y="دينار بالسنة" data-m="دنانير بالشهر">دينار بالسنة</small></div>
  <ul><li>منيو بعدد أصناف مفتوح، بالصور والأسعار</li><li>عربي وإنجليزي</li><li>بتعدّل الأسعار والأصناف بنفسك</li><li>"خلصان اليوم" وإخفاء الأصناف</li><li>QR جاهز للطباعة</li><li>أي تصميم، بلوجو المطعم وألوانه</li><li>إحصائيات الزيارات</li></ul>
  <a class="btn gl" data-p="باقة منيو" target="_blank" rel="noopener" style="width:100%">اطلب باقة منيو</a>
+ <button type="button" class="kpb" data-kpay data-sec="منيو QR" data-pk="باقة منيو" data-w="منيو QR · باقة منيو · سنوي" data-amt="35">💳 ادفع بكليك</button>
 </div>
 <div class="pc top">
  <span class="tg">الأكثر طلباً</span>
@@ -132,6 +139,7 @@ h2{font:800 32px/1.3 Tajawal;text-align:center;margin:64px 0 6px;color:var(--h)}
  <div class="n"><span data-y="79" data-m="9">79</span> <small data-y="دينار بالسنة" data-m="دنانير بالشهر">دينار بالسنة</small></div>
  <ul><li>كل ميزات باقة منيو</li><li>طلبات من الطاولة، سفري، وتوصيل</li><li>شاشة طلبات بترن وبتطبع بالمطبخ</li><li>أو الطلبات على الواتساب</li><li>QR لكل طاولة</li><li>خيارات وإضافات لكل صنف</li><li>أكواد خصم وبطاقة ولاء</li><li>إحصائيات الطلبات وأوقات الزحمة</li><li>أكثر من فرع</li></ul>
  <a class="btn wa" data-p="باقة منيو + طلبات" target="_blank" rel="noopener" style="width:100%">اطلب منيو + طلبات</a>
+ <button type="button" class="kpb" data-kpay data-sec="منيو QR" data-pk="باقة منيو + طلبات" data-w="منيو QR · باقة منيو + طلبات · سنوي" data-amt="79">💳 ادفع بكليك</button>
 </div>
 </div>
 <p class="note">🎁 أول شهر ببلاش: ابعتلنا صورة المنيو، بنجهّزه وبتجرّبه مع زباينك قبل ما تدفع</p>
@@ -151,14 +159,13 @@ h2{font:800 32px/1.3 Tajawal;text-align:center;margin:64px 0 6px;color:var(--h)}
 </div>
 <p class="kby"><a href="../"><img src="../brand/logo.png" alt="">منيو QR خدمة من كرت · kart-zm.com</a></p>
 </main>
-<div class="kpay-strip" style="max-width:560px;margin:22px auto;padding:16px 18px;border-radius:20px;background:#fff;border:1px solid #e9e0d4;text-align:center;box-shadow:0 8px 24px #0000000f;color:#231d2b;font-family:inherit"><b style="font-size:17px">💳 الدفع بكليك</b><p style="margin:6px 0 12px;color:#6b6475;font-size:14.5px;line-height:1.7">حوّل على <b dir="ltr" style="color:#231d2b">KARTZM</b> (زين كاش) وارفع صورة الوصل هون، وبيوصلنا فوراً.</p><button type="button" data-kpay data-sec="منيو QR" style="border:0;border-radius:14px;padding:12px 24px;font:800 16px inherit;font-family:inherit;background:linear-gradient(135deg,#1d4ed8,#0b6bcb);color:#fff;cursor:pointer">💳 ادفع بكليك</button></div>
 <div class="bar"><a class="btn gl" href="../m/demo/" target="_blank" rel="noopener">شوف المثال</a><a class="btn wa" id="order2" target="_blank" rel="noopener">اطلب الآن</a></div>
 <script>
 (()=>{const wa=t=>'https://wa.me/962793300700?text='+encodeURIComponent(t),$=id=>document.getElementById(id);
 $('nwa').href=$('order2').href=wa('مرحبا، بدي منيو إلكتروني بـ QR لمطعمي');
 let PER='y';const setH=()=>document.querySelectorAll('.pc [data-p]').forEach(b=>b.href=wa('مرحبا، بدي منيو إلكتروني بـ QR · '+b.dataset.p+' ('+(PER==='y'?'سنوي':'شهري')+')'));setH();
 $('per').onclick=e=>{const b=e.target.closest('button');if(!b)return;PER=b.dataset.p;$('per').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
- document.querySelectorAll('.pc [data-y]').forEach(x=>x.textContent=x.dataset[PER]);setH()}})();
+ document.querySelectorAll('.pc [data-y]').forEach(x=>x.textContent=x.dataset[PER]);document.querySelectorAll('.kpb').forEach(k=>{k.dataset.amt=k.closest('.pc').querySelector('.n [data-y]').dataset[PER];k.dataset.w='منيو QR · '+k.dataset.pk+' · '+(PER==='y'?'سنوي':'شهري')});setH()}})();
 </script>
 <script src="/assets/cur.js?v=4"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3378d0f63f22458c93b6e294b2dc0340"}'></script><!-- End Cloudflare Web Analytics -->

@@ -17,7 +17,8 @@ def card(x,kind):
     if not t:return ''
     msg=f"مرحبا، بدي أطلب هاد التصميم: {x['n']} ({kind})"
     return (f'<div class="c"><a href="/{E(x["href"])}"><img src="{E(t)}" alt="{E(kind)} إلكترونية: {E(x["n"])}" loading="lazy" width="300" height="400"></a>'
-            f'<b>{E(x["n"])}</b><a class="o" href="https://wa.me/{WA}?text={urllib.parse.quote(msg)}" target="_blank" rel="noopener">اطلب التصميم</a></div>')
+            f'<b>{E(x["n"])}</b><a class="o" href="https://wa.me/{WA}?text={urllib.parse.quote(msg)}" target="_blank" rel="noopener">اطلب التصميم</a>'
+            f'<button type="button" class="kp" data-kpay data-sec="دعوات" data-w="{E(kind)}: {E(x["n"])}">💳 ادفع بكليك</button></div>')
 P=[
  dict(slug='wedding-invitations',cat='weddings',kind='دعوة زفاف',
   title='دعوة زفاف إلكترونية بالأردن · دعوات عرس وخطوبة وعقد قران · كرت',
@@ -62,7 +63,7 @@ a{color:inherit}nav{display:flex;justify-content:space-between;align-items:cente
 main{max-width:1080px;margin:auto;padding:28px max(5vw,16px) 60px}h1{font:700 42px/1.3 "Aref Ruqaa",serif;margin:8px 0 10px;color:#8c6420}h2{font:800 24px/1.4 Tajawal;margin:34px 0 14px}
 .in p{margin:0 0 10px;color:#4a4257}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 .c{background:#fff;border:1px solid #e9e0d4;border-radius:16px;overflow:hidden;text-align:center;padding-bottom:10px}.c img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;display:block}
-.c b{display:block;font-size:14px;margin:8px 6px 6px}.c .o{display:inline-block;font:700 13px Tajawal;color:#8c6420;text-decoration:none;border:1px solid #e3cfa0;border-radius:10px;padding:3px 12px}
+.c b{display:block;font-size:14px;margin:8px 6px 6px}.c .kp{display:block;margin:6px auto 0;border:0;background:none;color:#8c6420;font:700 12px Tajawal;cursor:pointer;text-decoration:underline dotted #c9a76a;text-underline-offset:3px}.c .o{display:inline-block;font:700 13px Tajawal;color:#8c6420;text-decoration:none;border:1px solid #e3cfa0;border-radius:10px;padding:3px 12px}
 details{background:#fff;border:1px solid #e9e0d4;border-radius:14px;margin-bottom:8px;padding:12px 16px}summary{font-weight:700;cursor:pointer}
 .st{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.st div{background:#fff;border:1px solid #e9e0d4;border-radius:16px;padding:16px}.st b{color:#b0832f;font-size:22px}
 .lk{display:flex;flex-wrap:wrap;gap:8px}.lk a{background:#fff;border:1px solid #e9e0d4;border-radius:12px;padding:6px 14px;text-decoration:none;font-weight:700;font-size:14px}
@@ -99,6 +100,7 @@ def page(p):
 <h2>كمان من كرت</h2><div class="lk"><a href="/">كل التصاميم</a>{lk}</div></main>
 <footer>كرت · دعوات إلكترونية من عمّان، الأردن · <a href="https://instagram.com/kart.zm">@kart.zm</a></footer>
 {CF}
+<script src="/assets/pay.js?v=1" defer></script>
 </body></html>"""
     os.makedirs(p['slug'],exist_ok=True);open(f"{p['slug']}/index.html",'w').write(h)
 for p in P:page(p)
