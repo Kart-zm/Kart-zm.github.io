@@ -52,6 +52,7 @@ function handle_(p) {
       case 'kpay': return kpay_(p);
       case 'kpays': admin_(p); return kpays_(p);
       case 'kpayDo': admin_(p); return kpayDo_(p);
+      case 'kpayDel': admin_(p); return kpayDel_(p);
       case 'kpayst': return kpayst_(p);
       case 'qplan': admin_(p); return qplan_(p);
       case 'qget': return qget_(p);
@@ -427,7 +428,7 @@ function qstate_(A) {
   for (let i = 0; i < lr.length; i++) { const r = lr[i]; if (r[1] !== sh.s) continue; const t = new Date(r[0]).getTime(); if (t < from) continue;
     L.push({ t: t, c: String(r[2]), k: String(r[3]), q: Number(r[4]) || 0, amt: Number(r[5]) || 0, paid: r[6] !== 'لا', drv: String(r[7] || ''), r: r[8] === '' || r[8] == null ? null : Number(r[8]), u: String(r[9] || '') }); }
   const J = A.role === 'o' ? qjoins_(sh.s).filter(x => x.st === 'p') : [];
-  const shop = { dsell: !!(sh.opt || {}).dsell, join: !!(sh.opt || {}).join, n: sh.n, wa: sh.wa, book: sh.book, price: sh.price, exp: sh.exp, trial: (sh.opt || {}).trial || 0, bt: qbt_(sh), days: (sh.opt || {}).days || {}, pin: !!(sh.opt || {}).pin, cliq: (sh.opt || {}).cliq || { on: false, a: '', n: '' } };
+  const shop = { plan: (sh.opt || {}).plan || null, lim: qlim_(sh), dsell: !!(sh.opt || {}).dsell, join: !!(sh.opt || {}).join, n: sh.n, wa: sh.wa, book: sh.book, price: sh.price, exp: sh.exp, trial: (sh.opt || {}).trial || 0, bt: qbt_(sh), days: (sh.opt || {}).days || {}, pin: !!(sh.opt || {}).pin, cliq: (sh.opt || {}).cliq || { on: false, a: '', n: '' } };
   const P = A.role === 'o' ? qreqs_(sh.s).filter(x => x.st === 'p') : [];
   const qr = qsh_('قطرة الجودة', QQ_HEAD).getDataRange().getValues(), Qa = [];
   for (let i = qr.length - 1; i >= 1 && Qa.length < 30; i--) if (qr[i][1] === sh.s) Qa.push({ t: new Date(qr[i][0]).getTime(), k: String(qr[i][2]), m: String(qr[i][3] || '') });
@@ -490,6 +491,7 @@ function qcust_(p) {
     const d = [n, qclip_(p.p, 20), qclip_(p.ar, 40), qclip_(p.ad, 120)]; // المنطقة بـ ar عشان a هي نوع الطلب
     if (p.c) { const f = qfind_(A.shop.s, p.c); f.sh.getRange(f.row, 3, 1, 4).setValues([d]); if (p.bot != null && qnum_(p.bot, 0, 999) !== (Number(f.r[12]) || 0)) qaudit_(A.shop.s, A.me, 'تعديل قوارير', n + ': ' + (Number(f.r[12]) || 0) + ' ← ' + qnum_(p.bot, 0, 999)); if (p.bot != null) f.sh.getRange(f.row, 13).setValue(qnum_(p.bot, 0, 999)); if (p.dy != null) f.sh.getRange(f.row, 14).setValue(qdaysTxt_(p.dy)); return qstate_(A); }
     if (A.shop.opt && A.shop.opt.trial) { A.shop.exp = Date.now() + A.shop.opt.trial * 864e5; delete A.shop.opt.trial; qsaveShop_(A.shop); qsaveOpt_(A.shop); qaudit_(A.shop.s, A.me, 'بلّشت الفترة المجانية', 'لحد ' + Utilities.formatDate(new Date(A.shop.exp), 'Asia/Amman', 'dd/MM/yyyy')); }
+    qroom_(A.shop, 1, X);
     const c = 'c' + rnd_(9), q = qnum_(p.q, 0, 500), amt = qnum_(p.amt, 0, 1000), paid = p.paid !== false;
     X.sh.appendRow([A.shop.s, c].concat(d, [q, q, paid ? 0 : amt, 0, new Date(), '', qnum_(p.bot, 0, 999), qdaysTxt_(p.dy)]));
     if (q) qlog_(A.shop.s, c, 'b', q, amt, paid, A.me);
@@ -706,6 +708,7 @@ function qimport_(p) {
     const X = qcustRows_(), have = new Set(); for (let i = 1; i < X.rows.length; i++) if (X.rows[i][0] === A.shop.s && !X.rows[i][11]) have.add(String(X.rows[i][2]));
     if (A.shop.opt && A.shop.opt.trial) { A.shop.exp = Date.now() + A.shop.opt.trial * 864e5; delete A.shop.opt.trial; qsaveShop_(A.shop); qsaveOpt_(A.shop); }
     const now = new Date(), C = [], M = []; let skip = 0;
+    { const nn = new Set(); L.forEach(r => { const n = qclip_(r.n, 60); if (n && !have.has(n)) nn.add(n); }); qroom_(A.shop, nn.size, X); }
     L.forEach(r => { const n = qclip_(r.n, 60); if (!n || have.has(n)) { skip++; return; } have.add(n);
       const c = 'c' + rnd_(9), q = qnum_(r.q, -500, 500);
       C.push([A.shop.s, c, n, qclip_(r.p, 20), qclip_(r.ar, 40), qclip_(r.ad, 120), q, Math.max(q, 1), 0, 0, now, '', 0, '']);
@@ -746,7 +749,7 @@ function qjoinDo_(p) {
       if (r[i][6] !== 'p') throw new Error('الطلب انعالج قبل');
       sh.getRange(i + 1, 7).setValue(p.ok ? 'ok' : 'no');
       let c = '';
-      if (p.ok) { const X = qcustRows_(); let n = String(r[i][2]); const names = new Set(); for (let j = 1; j < X.rows.length; j++) if (X.rows[j][0] === A.shop.s && !X.rows[j][11]) names.add(String(X.rows[j][2]));
+      if (p.ok) { const X = qcustRows_(); qroom_(A.shop, 1, X); let n = String(r[i][2]); const names = new Set(); for (let j = 1; j < X.rows.length; j++) if (X.rows[j][0] === A.shop.s && !X.rows[j][11]) names.add(String(X.rows[j][2]));
         if (names.has(n)) n = n + ' (' + String(r[i][3]).slice(-4) + ')';
         c = 'c' + rnd_(9); X.sh.appendRow([A.shop.s, c, n, String(r[i][3]), String(r[i][4]), String(r[i][5]), 0, 1, 0, 0, new Date(), '', 0, '']);
         qaudit_(A.shop.s, A.me, 'وافق على تسجيل زبون', n); }
@@ -797,4 +800,19 @@ function kpayst_(p) {
   const r = qtail_('كرت المدفوعات', KP_HEAD, 3000).rows;
   for (let i = r.length - 1; i >= 0; i--) if (String(r[i][1]) === String(p.id || '').toUpperCase()) return { ok: true, st: String(r[i][8] || 'p'), amt: Number(r[i][4]) || 0, w: String(r[i][5]) };
   throw new Error('الرقم مش موجود');
+}
+
+// حد الباقة (أساسي 150، محل 500، مفتوح بدون حد). محل بدون باقة = بدون حد
+function qlim_(sh) { const p = (sh.opt || {}).plan; return p && QPLANS[p.n] ? QPLANS[p.n] : 0; }
+function qcount_(s, X) { X = X || qcustRows_(); let n = 0; for (let i = 1; i < X.rows.length; i++) if (X.rows[i][0] === s && !X.rows[i][11]) n++; return n; }
+function qroom_(sh, add, X) { const L = qlim_(sh); if (!L) return; const n = qcount_(sh.s, X);
+  if (n + add > L) throw new Error(n >= L ? 'وصلت حد باقة ' + sh.opt.plan.n + ' (' + L + ' زبون). احكي مع كرت عشان ترقّي الباقة' : 'باقة ' + sh.opt.plan.n + ' بتساع ' + L + ' زبون، وعندك ' + n + '. بتقدر تضيف ' + (L - n) + ' بس. احكي مع كرت عشان ترقّي الباقة'); }
+
+// شطب دفعة نهائياً (مثلاً تجربة): بتنحذف من الشيت، وصورة الوصل بتروح عالسلة
+function kpayDel_(p) {
+  return qlock_(() => {
+    const sh = qsh_('كرت المدفوعات', KP_HEAD), r = sh.getDataRange().getValues();
+    for (let i = r.length - 1; i >= 1; i--) if (String(r[i][1]) === String(p.id)) { try { DriveApp.getFileById(String(r[i][7])).setTrashed(true); } catch (_) {} sh.deleteRow(i + 1); return kpays_(p); }
+    throw new Error('الدفعة مش موجودة');
+  });
 }
