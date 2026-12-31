@@ -15,6 +15,7 @@
 <div id="stk"></div>
 <div id="toast"></div>
 <script src="/assets/api.js?v=3"></script>
+<script>if(/[?&]demo=1/.test(location.search))document.write('<script src="/assets/qatra-demo.js?v=1"><\/script>')</script>
 <script src="/assets/qatra-icons.js?v=2"></script>
 <script src="/assets/qr.js"></script>
 <script src="/assets/jsqr.js" defer></script>
@@ -27,14 +28,14 @@ const SID=new URLSearchParams(location.search).get('s')||localStorage.getItem('q
 const H=new URLSearchParams(location.hash.slice(1)),LK='qatra:'+SID;
 let KEY=H.get('k')||H.get('d')||localStorage.getItem(LK)||'';
 // المفتاح بيضل بالرابط عشان "أضف للشاشة الرئيسية" عالآيفون يحفظه
-if(SID&&KEY){localStorage.setItem(LK,KEY);localStorage.setItem('qatra-last',SID);history.replaceState(null,'',location.pathname+'?s='+SID+'#k='+KEY)}
+if(SID&&KEY){localStorage.setItem(LK,KEY);localStorage.setItem('qatra-last',SID);history.replaceState(null,'',location.pathname+'?s='+SID+(window.QDEMO?'&demo=1':'')+'#k='+KEY)}
 let S=null,OT='h',FIL='all',Q='',DQ='',MODE='';
 const cust=id=>S.C.find(c=>c.id===id);
 const waN=p=>'962'+String(p||'').replace(/\D/g,'').replace(/^(962|0)/,'');
 const wa=(p,t)=>'https://wa.me/'+(p?waN(p):'')+'?text='+encodeURIComponent(t);
 const jd=n=>(+n||0).toLocaleString('en',{maximumFractionDigits:2})+' د.أ';
-const linkOf=c=>'https://kart.kart-zm.workers.dev/qatra/c/?s='+SID+'&c='+c.id;
-const drvLink=d=>'https://kart.kart-zm.workers.dev'+'/qatra/app/?s='+SID+'#d='+d.k;
+const linkOf=c=>(window.QDEMO?location.origin+'/qatra/c/?demo=1&s=':'https://kart.kart-zm.workers.dev/qatra/c/?s=')+SID+'&c='+c.id;
+const drvLink=d=>(window.QDEMO?location.origin+'/qatra/app/?demo=1&s=':'https://kart.kart-zm.workers.dev/qatra/app/?s=')+SID+'#d='+d.k;
 const ini=n=>esc(String(n).replace(/^(أبو|أم)\s+/,'').charAt(0));
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 function when(t){const d=new Date(t),n=new Date(),hm=d.toLocaleTimeString('ar-JO-u-nu-latn',{hour:'numeric',minute:'2-digit'});
@@ -290,7 +291,7 @@ function reports(){const now=Date.now(),ds=[...Array(7)].map((_,i)=>{const d=new
  <div class="sec"><h2>الزباين حسب المنطقة</h2></div><div class="card pad bars">${ae.map(([a,n])=>`<div class="r"><span>${esc(a)}</span><div><i style="width:${n/mxa*100}%"></i></div><b>${n}</b></div>`).join('')||'<div class="empty" style="padding:8px">ما في زباين</div>'}</div>
  <div class="links" style="margin-top:14px"><button class="btn" onclick="monthReport(0)">📊 تقرير هالشهر (صورة)</button><button class="btn sec2" onclick="monthReport(1)">الشهر الماضي</button></div>
  <div class="sec"><h2>تصدير Excel</h2></div><div class="links" style="margin:0"><button class="btn sec2" onclick="exportCust()">${I('download','width:18px;height:18px')}الزباين</button><button class="btn sec2" onclick="exportLog()">${I('download','width:18px;height:18px')}الحركات</button></div>`}
-const joinLink=()=>'https://kart.kart-zm.workers.dev/qatra/join/?s='+SID;
+const joinLink=()=>(window.QDEMO?location.origin+'/qatra/join/?demo=1&s=':'https://kart.kart-zm.workers.dev/qatra/join/?s=')+SID;
 function joinPoster(){$('#stk').innerHTML=`<div class="sticker" style="width:340px;border-style:solid;border-color:#0b6bcb"><div class="sn" style="font-size:22px">${esc(S.shop.n)}</div><small>زبون جديد؟ اعمل سكان وسجّل حالك 💧</small>${qrSvg(joinLink())}<div class="cn">كوبونات المي عالجوال</div><small>بدون دفتر ورق · بتشوف رصيدك وبتطلب مي بكبسة</small><div class="q">${I('drop','width:14px;height:14px')}QATRA</div></div>
  <div class="stkb"><button class="btn" onclick="print()">${I('print','width:18px;height:18px')}اطبع</button><button class="btn sec2" onclick="this.closest('#stk').classList.remove('on')">رجوع</button></div>`;$('#stk').classList.add('on')}
 function monthReport(prev){const now=new Date(),m0=new Date(now.getFullYear(),now.getMonth()-(prev?1:0),1),m1=new Date(m0.getFullYear(),m0.getMonth()+1,1);

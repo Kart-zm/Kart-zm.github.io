@@ -148,6 +148,7 @@ footer a{color:var(--pri);font-weight:600}
 
 <section id="prices">
  <div class="center"><h2 class="h2">الأسعار</h2><p class="lead">الشهر الأول مجاني بكل الباقات. بعدها بتختار شهري أو سنوي، وبتقدر تغيّر الباقة أي وقت.</p></div>
+ <p id="pchoose" style="display:none;text-align:center;font-weight:700;color:#0b6bcb;margin:0 0 10px">👇 اختار الباقة اللي بتناسب محلك، واكبس "ابدأ شهر مجاني" تحتها</p>
  <div class="bill"><button class="on" data-b="m">شهري</button><button data-b="y">سنوي <em>وفّر أكثر</em></button></div>
  <div class="plans">
   <div class="plan"><b class="pn">أساسي</b><span class="pl">لحد 150 زبون</span><div class="pp"><span data-m="3" data-y="25">3</span><small data-m="د.أ بالشهر" data-y="د.أ بالسنة">د.أ بالشهر</small></div>
@@ -172,7 +173,10 @@ footer a{color:var(--pri);font-weight:600}
 </main>
 <footer>Qatra خدمة من <a href="/">كرت</a> · <a class="js-wa" href="#">واتساب 0793300700</a> · <a href="/qatra/privacy/">الخصوصية</a></footer>
 <a class="btn wa float js-wa" href="#"><svg class="i"><use href="#wa"/></svg>اطلب شهر مجاني</a>
-<script>document.querySelectorAll('.js-wa').forEach(a=>{const pl=a.dataset.plan;a.href='https://wa.me/962793300700?text='+encodeURIComponent('مرحبا كرت 👋\nبدي أجرّب Qatra لمحل المي تبعي شهر مجاني 💧'+(pl?'\nالباقة: '+pl:''));a.target='_blank';a.rel='noopener'});
+<script>const billNow=()=>{const b=document.querySelector('.bill .on');return b&&b.dataset.b==='y'?'سنوي':'شهري'};
+document.querySelectorAll('.js-wa').forEach(a=>{const pl=a.dataset.plan;
+ if(!pl&&/شهر مجاني/.test(a.textContent)){a.href='#prices';a.addEventListener('click',()=>setTimeout(()=>{const t=document.getElementById('pchoose');if(t){t.style.display='block'}},400));return}
+ const upd=()=>{a.href='https://wa.me/962793300700?text='+encodeURIComponent('مرحبا كرت 👋\nبدي أجرّب Qatra لمحل المي تبعي شهر مجاني 💧'+(pl?'\nالباقة: '+pl+' · '+billNow():''))};upd();a.addEventListener('pointerdown',upd);a.target='_blank';a.rel='noopener'});
 document.querySelectorAll('.bill button').forEach(b=>b.onclick=()=>{const y=b.dataset.b==='y';document.querySelectorAll('.bill button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pp [data-m]').forEach(e=>e.textContent=y?e.dataset.y:e.dataset.m)})</script>
 <script src="/assets/cur.js?v=4"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3378d0f63f22458c93b6e294b2dc0340"}'></script><!-- End Cloudflare Web Analytics -->

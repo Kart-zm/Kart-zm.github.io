@@ -49,6 +49,7 @@ function handle_(p) {
       case 'qnew': admin_(p); return qnew_(p);
       case 'qshops': admin_(p); return qshops_();
       case 'qexp': admin_(p); return qexp_(p);
+      case 'qplan': admin_(p); return qplan_(p);
       case 'qget': return qget_(p);
       case 'qset': return qset_(p);
       case 'qcust': return qcust_(p);
@@ -433,7 +434,7 @@ function qnew_(p) {
   const n = qclip_(p.n, 60); if (!n) throw new Error('اكتب اسم المحل');
   const s = 'q' + rnd_(7), k = 'k' + rnd_(15), days = qnum_(p.days || 30, 1, 400);
   const later = p.first !== false; // افتراضياً: بتبلّش مع أول زبون
-  qsh_('قطرة المحلات', QS_HEAD).appendRow([s, n, k, qclip_(p.wa, 20), 20, 0, JSON.stringify([]), later ? '' : new Date(Date.now() + days * 864e5), new Date(), JSON.stringify(later ? { trial: days } : {})]);
+  qsh_('قطرة المحلات', QS_HEAD).appendRow([s, n, k, qclip_(p.wa, 20), 20, 0, JSON.stringify([]), later ? '' : new Date(Date.now() + days * 864e5), new Date(), JSON.stringify(Object.assign(later ? { trial: days } : {}, qplanObj_(p)))]);
   return { ok: true, s: s, k: k };
 }
 function qshops_() {
@@ -442,7 +443,7 @@ function qshops_() {
   const lr = qsh_('قطرة الحركات', QL_HEAD).getDataRange().getValues(), dm = {}, m0 = Date.now() - 30 * 864e5;
   for (let i = 1; i < lr.length; i++) if (lr[i][3] === 'd' && new Date(lr[i][0]).getTime() > m0) dm[lr[i][1]] = (dm[lr[i][1]] || 0) + (Number(lr[i][4]) || 0);
   for (let i = 1; i < rows.length; i++) { const r = rows[i]; let d = []; try { d = JSON.parse(r[6] || '[]'); } catch (_) {}
-    out.push({ s: r[0], n: String(r[1]), k: String(r[2]), wa: String(r[3]), drivers: d, seen: qseenGet_(r[0]), trial: (() => { try { return JSON.parse(r[9] || '{}').trial || 0; } catch (_) { return 0; } })(), exp: r[7] ? new Date(r[7]).getTime() : 0, t: r[8] ? new Date(r[8]).getTime() : 0, cust: cnt[r[0]] || 0, month: dm[r[0]] || 0 }); }
+    out.push({ s: r[0], n: String(r[1]), k: String(r[2]), wa: String(r[3]), drivers: d, seen: qseenGet_(r[0]), plan: (() => { try { return JSON.parse(r[9] || '{}').plan || null; } catch (_) { return null; } })(), trial: (() => { try { return JSON.parse(r[9] || '{}').trial || 0; } catch (_) { return 0; } })(), exp: r[7] ? new Date(r[7]).getTime() : 0, t: r[8] ? new Date(r[8]).getTime() : 0, cust: cnt[r[0]] || 0, month: dm[r[0]] || 0 }); }
   return { ok: true, shops: out.reverse() };
 }
 function qexp_(p) { return qlock_(() => { const sh = qshopRow_(p.s); if (sh.opt && sh.opt.trial) { sh.exp = Date.now() + sh.opt.trial * 864e5; delete sh.opt.trial; qsaveOpt_(sh); } const base = Math.max(Date.now(), sh.exp || 0); sh.exp = base + qnum_(p.days, -400, 800) * 864e5; qsaveShop_(sh); return { ok: true, exp: sh.exp }; }); }
@@ -749,3 +750,8 @@ function qjoinDo_(p) {
     throw new Error('الطلب مش موجود');
   });
 }
+
+// باقة المحل (أساسي 150 زبون، محل 500، مفتوح) ودفع شهري أو سنوي: لإلك بالإدارة بس
+const QPLANS = { 'أساسي': 150, 'محل': 500, 'مفتوح': 0 };
+function qplanObj_(p) { return p.plan && QPLANS.hasOwnProperty(p.plan) ? { plan: { n: p.plan, b: p.bill === 'y' ? 'y' : 'm' } } : {}; }
+function qplan_(p) { return qlock_(() => { const sh = qshopRow_(p.s), o = qplanObj_(p); if (!o.plan) throw new Error('اختار الباقة'); sh.opt = sh.opt || {}; sh.opt.plan = o.plan; qsaveOpt_(sh); return { ok: true, plan: o.plan }; }); }

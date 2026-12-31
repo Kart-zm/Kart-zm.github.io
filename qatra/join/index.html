@@ -11,6 +11,7 @@
 <main id="app" style="padding-bottom:40px"><div class="load"><div class="spin"></div>لحظة…</div></main>
 <div id="toast"></div>
 <script src="/assets/api.js?v=3"></script>
+<script>if(/[?&]demo=1/.test(location.search))document.write('<script src="/assets/qatra-demo.js?v=1"><\/script>')</script>
 <script>
 // صفحة تسجيل زبون جديد بمحل مي (من QR المحل). المحل بيوافق وبيبعتله رابط رصيده
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');

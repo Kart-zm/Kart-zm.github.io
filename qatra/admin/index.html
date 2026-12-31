@@ -29,6 +29,8 @@ async function copy(t){try{await navigator.clipboard.writeText(t);toast('انس�
 let SH=[];
 async function load(){try{SH=(await kartCall({a:'qshops',pass:pass()})).shops;draw()}
  catch(e){$('#app').innerHTML=`<div class="load"><b style="color:var(--ink)">${e.message==='unknown'?'لازم تحدّث سكربت الخادم (Apps Script) أول':esc(e.message)}</b><button class="btn-s" onclick="location.reload()">جرّب كمان مرة</button></div>`}}
+const PLN=[['أساسي','150 زبون'],['محل','500 زبون'],['مفتوح','بدون حد']],LIM={'أساسي':150,'محل':500};
+function planTxt(x){const p=x.plan;if(!p)return '<span class="pill" style="background:#f1f3f6;color:#6b7a8c">باقة؟</span>';const l=LIM[p.n],over=l&&x.cust>l;return `<span class="pill" style="background:${over?'var(--bad-s)':'#e8f1fb'};color:${over?'var(--bad)':'#0b6bcb'}">${p.n} · ${p.b==='y'?'سنوي':'شهري'}${l?' · '+x.cust+'/'+l:''}</span>`}
 function left(x){if(x.trial)return'<span class="pill warn">'+(x.trial>=28?'الشهر':x.trial+' يوم')+' المجاني ما بلّش</span>';if(!x.exp)return'<span class="pill ok">مفتوح</span>';const d=Math.ceil((x.exp-Date.now())/D);
  return d<=0?'<span class="pill bad">خلص</span>':d<=5?`<span class="pill warn">${d} أيام</span>`:`<span class="pill ok">لحد ${dt(x.exp)}</span>`}
 function draw(){$('#sub').textContent=SH.length+' محل';
@@ -40,7 +42,7 @@ function draw(){$('#sub').textContent=SH.length+' محل';
  ${soon.length?`<div class="sec"><h2>⏰ بيخلص اشتراكهم</h2><small>خلال أسبوع أو خلص</small></div><div class="card list">${soon.map(x=>`<div><div class="av">${I('store')}</div><div class="mm"><b>${esc(x.n)}</b><small>${x.exp<now?'خلص من '+dt(x.exp):'بيخلص '+dt(x.exp)}</small></div><a class="btn-s wa" target="_blank" style="background:#25d366;color:#fff" href="${wa(x.wa,renewMsg(x))}">ذكّره</a><button class="btn-s ghost" data-i2="${SH.indexOf(x)}">مدّد</button></div>`).join('')}</div>`:''}
  ${cold.length?`<div class="sec"><h2>😴 ما فتحوا اللوحة من أسبوع</h2><small>ممكن بحاجة مساعدة</small></div><div class="card list">${cold.map(x=>`<div><div class="av">${I('store')}</div><div class="mm"><b>${esc(x.n)}</b><small>${seenTxt((x.seen||{}).o)} · ${x.cust} زبون</small></div><a class="btn-s ghost" target="_blank" href="${wa(x.wa,'مرحبا 👋 كيف ماشي معك Qatra بمحل '+x.n+'؟ إذا بدك أي مساعدة بالبداية أو نضيفلك الزباين، احكيلي 💧\nفيديو الشرح: https://kart-zm.com/qatra/#videos')}">اسأله</a></div>`).join('')}</div>`:''}
  <div class="sec"><h2>المحلات</h2><a href="/qatra/" target="_blank">صفحة Qatra ←</a></div>
- <div class="card list">${SH.map((x,i)=>`<div class="clk" data-i="${i}"><div class="av">${I('store')}</div><div class="mm"><b>${esc(x.n)}</b><small>${x.cust} زبون · ${x.month} غالون آخر 30 يوم · ${x.drivers.length} موزّع</small></div>${left(x)}</div>`).join('')||`<div class="empty">لسا ما في محلات.<br><button class="btn-s" style="margin-top:10px" onclick="newShop()">${I('plus','width:16px;height:16px')}أضف أول محل</button></div>`}</div>`;
+ <div class="card list">${SH.map((x,i)=>`<div class="clk" data-i="${i}"><div class="av">${I('store')}</div><div class="mm"><b>${esc(x.n)}</b><small>${x.cust} زبون · ${x.month} غالون آخر 30 يوم · ${x.drivers.length} موزّع</small><div style="margin-top:4px">${planTxt(x)}</div></div>${left(x)}</div>`).join('')||`<div class="empty">لسا ما في محلات.<br><button class="btn-s" style="margin-top:10px" onclick="newShop()">${I('plus','width:16px;height:16px')}أضف أول محل</button></div>`}</div>`;
  $$('[data-i]').forEach(r=>r.onclick=()=>openShop(SH[+r.dataset.i]));$$('[data-i2]').forEach(r=>r.onclick=()=>openShop(SH[+r.dataset.i2]))}
 function renewMsg(x){return `مرحبا 👋\nاشتراك Qatra لمحل ${x.n} ${x.exp<Date.now()?'خلص':'بيخلص '+dt(x.exp)} 💧\nبتحب نجدّده؟ 🙏`}
 function ownerMsgX(){}
@@ -54,17 +56,23 @@ function openShop(x){
  <div class="sec"><h2>رابط صاحب المحل</h2></div><div class="card pad"><div class="lnkbox" style="margin:0"><code>${esc(own(x))}</code><button class="btn-s ghost" id="cp">${I('copy','width:16px;height:16px')}</button></div>
  <div class="links"><a class="btn wa" target="_blank" href="${wa(x.wa,ownerMsg(x))}">${I('wa','width:18px;height:18px')}ابعته للمحل</a><a class="btn sec2" target="_blank" href="${esc(own(x))}">${I('ext','width:18px;height:18px')}افتح اللوحة</a></div></div>
  <div class="links" style="margin-top:8px"><button class="btn sec2" id="rpin">🔓 شيل الرقم السري (إذا المحل نساه)</button></div>
+ <div class="sec"><h2>الباقة</h2><small>${x.plan?x.plan.n+' · '+(x.plan.b==='y'?'سنوي':'شهري'):'ما تحددت'}</small></div><div class="opts" id="cp2">${PLN.map(([n,l])=>`<button class="opt ${x.plan&&x.plan.n===n?'on':''}" data-p2="${n}">${n} <small>${l}</small></button>`).join('')}</div><div class="opts" style="margin-top:6px"><button class="opt ${!x.plan||x.plan.b!=='y'?'on':''}" data-b2="m">شهري</button><button class="opt ${x.plan&&x.plan.b==='y'?'on':''}" data-b2="y">سنوي</button></div>
+ ${x.plan&&LIM[x.plan.n]&&x.cust>LIM[x.plan.n]?`<div class="note warn" style="margin-top:8px">${I('alert','width:18px;height:18px')}<span>عنده ${x.cust} زبون، أكثر من حد باقة ${x.plan.n} (${LIM[x.plan.n]}). احكي معه عن الترقية.</span></div>`:''}
  <div class="sec"><h2>تمديد الاشتراك</h2></div><div class="opts">${[[30,'+ شهر'],[365,'+ سنة'],[7,'+ أسبوع'],[-30,'− شهر']].map(([d,t])=>`<button class="opt" data-d="${d}">${t}</button>`).join('')}</div>`);
  $('#cp').onclick=()=>copy(own(x));
+ const setPlan=async(n,b)=>{try{const r=await kartCall({a:'qplan',pass:pass(),s:x.s,plan:n,bill:b});x.plan=r.plan;draw();openShop(x);toast('انحفظت الباقة')}catch(err){toast(err.message==='unknown'?'لازم يتحدّث الخادم':err.message,1)}};
+ $$('[data-p2]').forEach(b=>b.onclick=()=>setPlan(b.dataset.p2,(x.plan&&x.plan.b)||'m'));$$('[data-b2]').forEach(b=>b.onclick=()=>setPlan((x.plan&&x.plan.n)||'محل',b.dataset.b2));
  $('#rpin').onclick=async e=>{const B=e.currentTarget;if(!confirm('تشيل الرقم السري عن '+x.n+'؟'))return;B.disabled=true;try{await kartCall({a:'qpin',pass:pass(),s:x.s,np:''});toast('انشال الرقم السري')}catch(err){toast(err.message==='unknown'?'لازم يتحدّث الخادم':err.message,1)}B.disabled=false};
  $$('[data-d]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{const r=await kartCall({a:'qexp',pass:pass(),s:x.s,days:+b.dataset.d});x.exp=r.exp;toast('صار لحد '+dt(r.exp));draw();openShop(x)}catch(e){toast(e.message,1)}b.disabled=false})}
 function newShop(){sheet('محل مي جديد',`<div class="card pad"><label class="field"><span>اسم المحل</span><input class="inp" id="n" placeholder="مثلاً: مياه الينبوع"></label>
  <label class="field"><span>واتساب المحل</span><input class="inp" id="w" dir="ltr" inputmode="tel" placeholder="079xxxxxxx" style="text-align:right"></label>
+ <div class="field"><span>الباقة <small style="color:var(--mut);font-weight:400">· اللي اختارها الزبون</small></span><div class="opts" id="pp">${PLN.map(([n,l])=>`<button class="opt ${n==='محل'?'on':''}" data-p="${n}">${n} <small>${l}</small></button>`).join('')}</div><div class="opts" id="bb" style="margin-top:6px"><button class="opt on" data-b="m">شهري</button><button class="opt" data-b="y">سنوي</button></div></div>
  <div class="field" style="margin:0"><span>الفترة المجانية <small style="color:var(--mut);font-weight:400">· بتبلّش لما المحل يضيف أول زبون</small></span><div class="opts" id="dd"><button class="opt" data-v="7">أسبوع</button><button class="opt on" data-v="30">شهر</button></div></div></div>
  <button class="btn" id="ok" style="margin-top:14px">جهّز المحل</button>`);
+ $$('#pp [data-p]').forEach(b=>b.onclick=()=>{$$('#pp .opt').forEach(o=>o.classList.remove('on'));b.classList.add('on')});$$('#bb [data-b]').forEach(b=>b.onclick=()=>{$$('#bb .opt').forEach(o=>o.classList.remove('on'));b.classList.add('on')});
  let days=30;$$('#dd [data-v]').forEach(b=>b.onclick=()=>{$$('#dd .opt').forEach(o=>o.classList.remove('on'));b.classList.add('on');days=+b.dataset.v});
  $('#ok').onclick=async e=>{const n=$('#n').value.trim();if(!n)return toast('اكتب اسم المحل',1);const b=e.currentTarget;b.disabled=true;
-  try{const r=await kartCall({a:'qnew',pass:pass(),n,wa:$('#w').value.trim(),days});await load();const x=SH.find(s=>s.s===r.s);if(x)openShop(x);toast('انعمل المحل')}catch(er){toast(er.message,1)}b.disabled=false}}
+  const plan=($('#pp .on')||{}).dataset?.p,bill=($('#bb .on')||{}).dataset?.b;try{const r=await kartCall({a:'qnew',pass:pass(),n,wa:$('#w').value.trim(),days,plan,bill});await load();const x=SH.find(s=>s.s===r.s);if(x)openShop(x);toast('انعمل المحل')}catch(er){toast(er.message,1)}b.disabled=false}}
 addEventListener('kart-unlock',load);load();
 </script>
 </body></html>
