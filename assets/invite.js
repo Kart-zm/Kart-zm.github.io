@@ -52,12 +52,13 @@
  const posterHTML=(id='pst',cl='rv')=>`<div class="pst ${cl}${PST.video?' pvid':''}" id="${id}" style="aspect-ratio:${PST.w}/${PST.h}${PST.video&&PST.img?`;background:#f3ede6 url(${PST.img}) center/cover`:''}">${PST.video?`<video src="${PST.video}" poster="${PST.img||''}" muted playsinline webkit-playsinline preload="auto" aria-hidden="true"></video>${PST.nosnd?'':'<i class="psnd" aria-hidden="true">🔊</i>'}`:`<canvas width="${PST.w}" height="${PST.h}" aria-hidden="true"></canvas>`}${(PST.slots||[]).map((o,i)=>{const LN=o.seq?String(C.lines||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6):[];if(LN.length)return LN.map((t,q)=>slotHTML({...o,t},i,` data-q="${q}" data-n="${LN.length}"`)).join('');return slotHTML(o,i,'')}).join('')}</div>`;
  /* f:'card' = كل كلام الدعوة على الكرت اللي بآخر الفيديو: الجملة، الأسماء، التاريخ، الساعة، المكان */
  /* كرت بصفحات: الأسماء، وبعدها كلام الدعوة (C.msg: الصفحات مفصولة بسطر فاضي)، وآخر صفحة الموعد والمكان. بتتقلّب لحالها بعد ما يثبت الكرت */
+ const INCARD=!!(PST&&(PST.slots||[]).some(o=>o.f==='card'));
  const pagesHTML=()=>{const L=a=>a.filter(x=>x[0]).map(([v,c])=>`<div class="pc-${c}">${esc(v)}</div>`).join('');
   const lc=t=>t.startsWith('﴿')?'q':t.startsWith('[')?'r':t.startsWith('بسم الله')?'b':'t';
-  const pg=[L([[C.pre,'pre'],[posterVal('names'),'nm']]),...String(C.msg||'').split(/\n\s*\n/).map(b=>L(b.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>[x,lc(x)]))).filter(Boolean),
+  const pg=[L([[C.pre,'pre'],[posterVal('names'),'nm'],[C.families,'fm']]),...String(C.msg||'').split(/\n\s*\n/).map(b=>L(b.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>[x,lc(x)]))).filter(Boolean),
    L([[posterVal('wdmy'),'dt'],[posterVal('time'),'tm'],[NV?'':posterVal('place'),'vn']])];
   return pg.map((h,j)=>`<div class="pcp${j?'':' on'}">${h}</div>`).join('')};
- const cardHTML=()=>[[C.pre,'pre'],[posterVal('names'),'nm'],[posterVal('wdmy'),'dt'],[posterVal('time'),'tm'],[NV?'':posterVal('place'),'vn']].filter(x=>x[0]).map(([v,c])=>`<div class="pc-${c}">${esc(v)}</div>`).join('');
+ const cardHTML=()=>[[C.pre,'pre'],[posterVal('names'),'nm'],[C.families,'fm'],[posterVal('wdmy'),'dt'],[posterVal('time'),'tm'],[NV?'':posterVal('place'),'vn']].filter(x=>x[0]).map(([v,c])=>`<div class="pc-${c}">${esc(v)}</div>`).join('');
  const slotHTML=(o,i,ex)=>{if(o.f==='card')return `<div class="pst-s kf pcd-b${o.pg?' pgd':''}" data-i="${i}" dir="rtl" data-s="${o.s}" style="left:${o.x}%;top:${o.y}%;width:${o.w}%;height:${o.h}cqw;font:${o.wt||500} ${o.s}cqw/1.35 ${(o.font||'var(--f-body)').replace(/"/g,"'")};color:${o.c||'var(--ink)'};--nc:${o.nc||'var(--accent)'};--nf:${(o.nf||'var(--f-title)').replace(/"/g,"'")};${o.st||''}">${o.pg?pagesHTML():cardHTML()}</div>`;
   const v=o.t!=null?o.t:posterVal(o.f);if(!v)return'';
   return `<div class="pst-s${o.late?' late':''}${o.kf?' kf':''}" data-i="${i}"${ex} dir="${o.ltr?'ltr':'auto'}" data-s="${o.s}" style="left:${o.x}%;top:${o.y}%;width:${o.w||80}%;font:${o.wt||700} ${o.s}cqw/1.25 ${(o.font||'var(--f-title)').replace(/"/g,"'")};${o.g?`background:${o.g};-webkit-background-clip:text;background-clip:text;color:transparent`:`color:${o.c||'var(--ink)'}`};${o.st||''}">${esc(v)}</div>`};
@@ -83,7 +84,7 @@
    ${C.poster?posterHTML():C.photo&&window.kartImg?`<div class="photo rv"><img src="${esc(kartImg(C.photo))}" alt="" referrerpolicy="no-referrer"></div>`:C.ornament?`<div class="rv">${C.ornament}</div>`:''}
    ${PH.includes('pre')?'':`<p class="pre rv">${esc(C.pre||'يتشرّفون بدعوتكم لحضور حفل الزفاف')}</p>`}
    <h1 class="rv${PH.includes('h1')?' vh':''}">${single?`<span class="foil">${esc(C.name)}</span>`:`<span class="foil">${esc(C.groom)}</span><span class="and">و</span><span class="foil">${esc(C.bride)}</span>`}</h1>
-   ${C.families?`<p class="fam rv">${esc(C.families)}</p>`:''}
+   ${C.families&&!INCARD?`<p class="fam rv">${esc(C.families)}</p>`:''}
   </header>
   ${B?`<p class="cd-t rv born">${esc(C.bornLabel||'تاريخ الولادة')}</p>`:''}
   <div class="date rv">
