@@ -367,7 +367,8 @@ const QA_HEAD = ['الوقت', 'المحل', 'مين', 'العملية', 'الت
 const QQ_HEAD = ['الوقت', 'المحل', 'النوع', 'ملاحظة'];
 // أوراق Qatra: لو الورقة قديمة وناقصها أعمدة جديدة، بنكمّل العناوين
 function qsh_(name, head) { const sh = sheet_(name, head); if (sh.getLastColumn() < head.length) sh.getRange(1, 1, 1, head.length).setValues([head]); return sh; }
-const qclip_ = (x, n) => String(x == null ? '' : x).trim().slice(0, n);
+// النص اللي بيبلّش بـ = + - @ بيصير معادلة بالشيت (ممكن حدا يستغلها)، فبنحطله ' قدّامه عشان ينحفظ كنص
+const qclip_ = (x, n) => { const v = String(x == null ? '' : x).trim().slice(0, n); return /^[=+\-@]/.test(v) ? "'" + v : v; };
 const qnum_ = (x, lo, hi) => Math.max(lo, Math.min(hi, Math.round((Number(x) || 0) * 100) / 100));
 const qlock_ = f => { const l = LockService.getScriptLock(); l.waitLock(15000); try { return f(); } finally { l.releaseLock(); } };
 function qshopRow_(s) {
@@ -772,6 +773,7 @@ function kpay_(p) {
     const n = qclip_(p.n, 60), ph = qclip_(p.p, 20).replace(/[^0-9+]/g, ''), amt = qnum_(p.amt, 0, 100000), w = qclip_(p.w, 120);
     if (!n || ph.length < 9) throw new Error('اكتب اسمك ورقم جوالك'); if (!(amt > 0)) throw new Error('اكتب المبلغ'); if (!p.data) throw new Error('ارفع صورة الوصل');
     const C = CacheService.getScriptCache(), rk = 'kp:' + ph; if (Number(C.get(rk) || 0) >= 6) throw new Error('بعتت كثير، جرّب بعد ساعة'); C.put(rk, String(Number(C.get(rk) || 0) + 1), 3600);
+    const gk = 'kp:all:' + Utilities.formatDate(new Date(), 'Asia/Amman', 'yyyyMMddHH'); if (Number(C.get(gk) || 0) >= 80) throw new Error('في ضغط هلأ، ابعت الوصل عالواتساب 0793300700'); C.put(gk, String(Number(C.get(gk) || 0) + 1), 3700);
     const bytes = Utilities.base64Decode(p.data); if (bytes.length > 6 * 1024 * 1024) throw new Error('الصورة كبيرة');
     const id = 'P' + rnd_(6).toUpperCase(), f = kfolder_().createFile(Utilities.newBlob(bytes, p.mime || 'image/jpeg', id + '-' + n));
     f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
