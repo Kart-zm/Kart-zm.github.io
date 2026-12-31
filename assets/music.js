@@ -6,6 +6,11 @@
  st.textContent=":where(.mus){position:fixed;top:14px;left:14px;z-index:60;width:42px;height:42px;padding:0;border-radius:50%;border:1px solid #d8b56a;background:#000a;color:#d8b56a;display:grid;place-items:center;cursor:pointer}:where(.mus) svg{display:block}:where(.mus:not(.on)){opacity:.75}";
  document.head.append(st);
  /* أغنية من يوتيوب: مشغّل صغير عالزاوية. بيشتغل لحاله بعد ما الضيف يفتح الدعوة، وإذا الجوال منع، الضيف بيكبس ▶ عالمشغّل */
+ /* كلمة صغيرة تحت زر 🎵: بتضل ظاهرة لحد ما تشتغل الأغنية (بعض الجوالات ما بتشغّل الصوت إلا بكبسة) */
+ function musHint(btn,isOn){const st=document.createElement('style');st.textContent='.mush{position:fixed;z-index:61;pointer-events:none;font:700 11.5px/1.2 Tajawal,"Readex Pro",sans-serif;color:#fff;background:#000b;padding:4px 9px;border-radius:999px;white-space:nowrap;animation:mushp 1.6s ease-in-out infinite;transition:opacity .3s}.mush:before{content:"";position:absolute;top:-5px;left:14px;border:5px solid transparent;border-top:0;border-bottom-color:#000b}@keyframes mushp{50%{transform:translateY(2px)}}';document.head.append(st);
+  const h=document.createElement('div');h.className='mush';h.textContent='اكبس 🎵 لتسمع الأغنية';document.body.append(h);
+  const put=()=>{if(!btn.isConnected||btn.hidden||!btn.offsetWidth){h.style.opacity=0;return}const r=btn.getBoundingClientRect();h.style.top=(r.bottom+7)+'px';h.style.left=Math.max(6,r.left)+'px';h.style.opacity=isOn()?0:1};
+  put();setInterval(put,700);addEventListener('resize',put);addEventListener('scroll',put,{passive:true})}
  function ytMusic(v){const [id,t]=v.split('@'),s=document.createElement('style');
   // المشغّل مخفي (بس الصوت). إذا الجوال منع التشغيل لحاله (الآيفون غالباً)، بيطلع المشغّل صغير عالزاوية والضيف بيكبس ▶ مرة وحدة
   s.textContent='.ytm{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;overflow:hidden;z-index:61;transition:opacity .3s}.ytm iframe{width:200px;height:113px;border:0;display:block}'
@@ -21,7 +26,7 @@
     box.innerHTML='<b>🎵 اكبس ▶ لتشغيل أغنية الدعوة</b><iframe allow="autoplay; encrypted-media" title="أغنية الدعوة" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?'+q+'"></iframe>';
     document.body.append(box);fr=box.querySelector('iframe');
     fr.onload=()=>{try{fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*')}catch(_){}[300,1200].forEach(d=>setTimeout(()=>cmd('playVideo'),d))};
-    if(!btn.isConnected)document.body.append(btn)}else cmd('playVideo');
+    if(!btn.isConnected){document.body.append(btn);musHint(btn,()=>playing)}}else cmd('playVideo');
    on=true;btn.classList.add('on');};
   btn.onclick=()=>{if(on&&playing){cmd('pauseVideo');on=false;btn.classList.remove('on')}else go()};
   return{start:go,btn:null}}
@@ -30,7 +35,7 @@
   if(!m||m==='0')return{start(){}};
   if(/^yt:/.test(m))return ytMusic(m.slice(3));
   let on=false,audio;
-  const btn=document.createElement('button');btn.className='mus';btn.type='button';btn.setAttribute('aria-label','الموسيقى');btn.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>';document.body.append(btn);
+  const btn=document.createElement('button');btn.className='mus';btn.type='button';btn.setAttribute('aria-label','الموسيقى');btn.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>';document.body.append(btn);musHint(btn,()=>!!(audio&&!audio.paused));
   /* اللحن بيتحوّل لملف صوت (WAV) ويشتغل كملف: الآيفون بيسكّت Web Audio على الصامت، بس الملف بيشتغل */
   const bday2=()=>{const SR=22050,B=.32,hz=n=>440*Math.pow(2,(n-69)/12);
  const M=[[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],[67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],[67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,2],[77,.75],[77,.25],[76,1],[72,1],[74,1],[72,3]];

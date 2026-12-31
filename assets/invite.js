@@ -167,9 +167,9 @@
   if(WS)new MutationObserver(()=>{const b=bar.querySelector('[data-go=w]');if(b)b.hidden=WS.hidden;pbn()}).observe(WS,{attributes:true,attributeFilter:['hidden']});
   const cd=$('pcd'),tick=()=>{let d=when-new Date();if(B)d=-d;if(d<0){cd.textContent=B?'':'اليوم الموعود 🤍';return}const D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,Mi=Math.floor(d/6e4)%60;
    cd.textContent=(B?(C.cdLabel||'عمره').replace(/\s*هلّق$/,'')+' ':((C.cdLabel||'باقي')+' '))+(D?`${D} يوم و ${H} ساعة`:`${H} ساعة و ${Mi} دقيقة`)};tick();setInterval(tick,30000);
-  const fitP=()=>{const r=PST.w/PST.h;ps.style.width='40px';const other=hd.offsetHeight-ps.offsetHeight,avH=innerHeight-bar.offsetHeight-other-34,avW=hd.clientWidth;
+  const fitP=()=>{const r=PST.w/PST.h;ps.style.width='40px';const other=hd.offsetHeight-ps.offsetHeight,vh=Math.min(innerHeight,window.visualViewport?visualViewport.height:innerHeight),avH=vh-bar.offsetHeight-other-(matchMedia('(pointer:coarse)').matches?90:34),avW=hd.clientWidth;
    ps.style.width=Math.max(160,Math.min(avW,avH*r,520))+'px'};
-  fitP();addEventListener('resize',fitP);(document.fonts?document.fonts.ready:Promise.resolve()).then(fitP)}
+  fitP();addEventListener('resize',fitP);(document.fonts?document.fonts.ready:Promise.resolve()).then(fitP);if(window.ResizeObserver){let lh=0;new ResizeObserver(()=>{if(bar.offsetHeight!==lh){lh=bar.offsetHeight;fitP()}}).observe(bar)}}
  const music=MUSIC(C.music);window.__KMUS=!!(C.music&&C.music!=='0');
  document.querySelectorAll('.rv').forEach((e,i)=>e.style.transitionDelay=Math.min(i,6)*0.12+'s');
  const reveal=()=>requestAnimationFrame(()=>document.body.classList.add('shown'));
