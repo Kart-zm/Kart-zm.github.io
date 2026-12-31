@@ -49,6 +49,10 @@ function handle_(p) {
       case 'qnew': admin_(p); return qnew_(p);
       case 'qshops': admin_(p); return qshops_();
       case 'qexp': admin_(p); return qexp_(p);
+      case 'kpay': return kpay_(p);
+      case 'kpays': admin_(p); return kpays_(p);
+      case 'kpayDo': admin_(p); return kpayDo_(p);
+      case 'kpayst': return kpayst_(p);
       case 'qplan': admin_(p); return qplan_(p);
       case 'qget': return qget_(p);
       case 'qset': return qset_(p);
@@ -755,3 +759,40 @@ function qjoinDo_(p) {
 const QPLANS = { 'أساسي': 150, 'محل': 500, 'مفتوح': 0 };
 function qplanObj_(p) { return p.plan && QPLANS.hasOwnProperty(p.plan) ? { plan: { n: p.plan, b: p.bill === 'y' ? 'y' : 'm' } } : {}; }
 function qplan_(p) { return qlock_(() => { const sh = qshopRow_(p.s), o = qplanObj_(p); if (!o.plan) throw new Error('اختار الباقة'); sh.opt = sh.opt || {}; sh.opt.plan = o.plan; qsaveOpt_(sh); return { ok: true, plan: o.plan }; }); }
+
+// ── الدفع بكليك لخدمات كرت: الزبون بيرفع الوصل، وصاحب كرت بيشوفه بصفحة "المدفوعات" وبيأكد ──
+const KP_HEAD = ['الوقت', 'الرقم', 'الاسم', 'الجوال', 'المبلغ', 'عن شو', 'القسم', 'الوصل', 'الحالة', 'ملاحظة'];
+function kfolder_() {
+  const P = PropertiesService.getScriptProperties(), id = P.getProperty('kpay_folder');
+  if (id) { try { return DriveApp.getFolderById(id); } catch (_) {} }
+  const f = DriveApp.createFolder('كرت - وصولات كليك'); P.setProperty('kpay_folder', f.getId()); return f;
+}
+function kpay_(p) {
+  return qlock_(() => {
+    const n = qclip_(p.n, 60), ph = qclip_(p.p, 20).replace(/[^0-9+]/g, ''), amt = qnum_(p.amt, 0, 100000), w = qclip_(p.w, 120);
+    if (!n || ph.length < 9) throw new Error('اكتب اسمك ورقم جوالك'); if (!(amt > 0)) throw new Error('اكتب المبلغ'); if (!p.data) throw new Error('ارفع صورة الوصل');
+    const C = CacheService.getScriptCache(), rk = 'kp:' + ph; if (Number(C.get(rk) || 0) >= 6) throw new Error('بعتت كثير، جرّب بعد ساعة'); C.put(rk, String(Number(C.get(rk) || 0) + 1), 3600);
+    const bytes = Utilities.base64Decode(p.data); if (bytes.length > 6 * 1024 * 1024) throw new Error('الصورة كبيرة');
+    const id = 'P' + rnd_(6).toUpperCase(), f = kfolder_().createFile(Utilities.newBlob(bytes, p.mime || 'image/jpeg', id + '-' + n));
+    f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    qsh_('كرت المدفوعات', KP_HEAD).appendRow([new Date(), id, n, ph, amt, w, qclip_(p.sec, 30), f.getId(), 'p', '']);
+    return { ok: true, id: id };
+  });
+}
+function kpays_(p) {
+  const r = qsh_('كرت المدفوعات', KP_HEAD).getDataRange().getValues(), L = [];
+  for (let i = r.length - 1; i >= 1 && L.length < 300; i--) L.push({ t: new Date(r[i][0]).getTime(), id: String(r[i][1]), n: String(r[i][2]), p: String(r[i][3]), amt: Number(r[i][4]) || 0, w: String(r[i][5]), sec: String(r[i][6]), f: String(r[i][7]), st: String(r[i][8] || 'p'), note: String(r[i][9] || '') });
+  return { ok: true, L: L };
+}
+function kpayDo_(p) {
+  return qlock_(() => {
+    const sh = qsh_('كرت المدفوعات', KP_HEAD), r = sh.getDataRange().getValues();
+    for (let i = 1; i < r.length; i++) if (String(r[i][1]) === String(p.id)) { sh.getRange(i + 1, 9, 1, 2).setValues([[p.ok ? 'ok' : 'no', qclip_(p.note, 200)]]); return kpays_(p); }
+    throw new Error('الدفعة مش موجودة');
+  });
+}
+function kpayst_(p) {
+  const r = qtail_('كرت المدفوعات', KP_HEAD, 3000).rows;
+  for (let i = r.length - 1; i >= 0; i--) if (String(r[i][1]) === String(p.id || '').toUpperCase()) return { ok: true, st: String(r[i][8] || 'p'), amt: Number(r[i][4]) || 0, w: String(r[i][5]) };
+  throw new Error('الرقم مش موجود');
+}
