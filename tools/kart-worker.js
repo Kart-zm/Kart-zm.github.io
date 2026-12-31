@@ -60,7 +60,9 @@ export default {
 
     // Qatra: معاينة الواتساب باسم المحل (لوحة المحل /qatra/app/ ودفتر الزبون /qatra/c/)
     const qm = u.pathname.match(/^\/qatra\/(app|c)\/?$/), qs = u.searchParams.get('s');
-    if (qm && qs && /^[a-z0-9]{4,20}$/i.test(qs)) {
+    // للناس: الصفحة ديريكت بدون ما نسأل السيرفر (أسرع). اسم المحل بس لبرامج المعاينة (واتساب، فيسبوك…)
+    const bot = /whatsapp|facebookexternalhit|facebot|twitterbot|telegrambot|slackbot|discordbot|linkedinbot|skypeuripreview|googlebot|bingbot|embedly|pinterest|vkshare|viber|snapchat|applebot/i.test(req.headers.get('user-agent') || '');
+    if (qm && qs && /^[a-z0-9]{4,20}$/i.test(qs) && bot) {
       const r = await fetch(origin + u.pathname + u.search, { headers: { 'user-agent': req.headers.get('user-agent') || '' } });
       let html = await r.text();
       try {
