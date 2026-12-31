@@ -727,7 +727,7 @@ _AQ=[# key, اسم, وصف, مركز x,y وعرض وطول منطقة الكتا
 for key,name,desc,cx,cy,bw,bh,ink,acc,st,*_o in _AQ:
     f0=_o[0] if _o else 300;ov=dict(_o[1]) if len(_o)>1 else {};dur=ov.pop('dur',15)
     _P[key]=dict(occ='w',title='دعوة عقد قران',name=name,scheme='light',video=1,
-      pal=dict(bg='#f6f0e8',ink='#3a2e26',soft='#857560',accent=acc,line='#e8dfd2',env='#e9dcc6',env2='#f1e6d3',env3='#e2d3b9',seal='radial-gradient(circle at 40% 35%,#f3d996,#b8893a)'),
+      pal=dict(bg='#f6f0e8',ink='#3a2e26',soft='#857560',accent=(acc if sum(int(acc[k:k+2],16)*w for k,w in ((1,.299),(3,.587),(5,.114)))<150 else '#9a5a2a'),line='#e8dfd2',env='#e9dcc6',env2='#f1e6d3',env3='#e2d3b9',seal='radial-gradient(circle at 40% 35%,#f3d996,#b8893a)'),
       fonts='family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&family=Readex+Pro:wght@300;400;500;600',ft='"Aref Ruqaa",serif',
       search=f'دعوة عقد قران إلكترونية فيديو {dur} ثانية بصوت: {desc}، وعلى الكرت بتطلع أسماء العروسين وآية ﴿ومن آياته﴾ وكلام العقد والموعد والمكان.',
       cfg={**dict(type='عقد قران',groom='أحمد',bride='سارة',pre='عقد قران',msg=_AQMSG,date='2027-06-25T20:00',venue='فندق الرويال',address='عمّان',mapQuery='فندق الرويال عمان'),**ov},
