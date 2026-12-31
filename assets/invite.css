@@ -298,12 +298,12 @@ body.pmode{overflow:hidden;height:100dvh}
 .pc-fm{font-size:.62em;opacity:.85;text-wrap:balance;margin-top:.15em}
 
 /* فيديو طولي عالجوال: الأزرار والتاريخ فوق آخر الفيديو (زجاجي) */
-.povl .pbar{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:40px 10px 10px;background:linear-gradient(transparent,#0008 35%,#000c);text-align:center}
+.povl .pbar{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:26px 10px 9px;background:linear-gradient(transparent,#0008 35%,#000c);text-align:center}
 .povl .pinfo,.povl .pinfo b{color:#fff;font-size:13px;margin:0}
 .povl .pcd{color:#fff;opacity:.85;font-size:11.5px;margin:0 0 4px}
-.povl .pcal{margin:0 0 7px}.povl .pcal .calb{color:#fff;font-size:11.5px;opacity:.9}
+.povl .pcal{margin:0 0 6px}.povl .pcal .calb{color:#fff;font-size:11.5px;opacity:.9}
 .povl .pbtn,.povl .pbtn[data-n="4"],.povl .pbtn[data-n="5"]{display:flex;flex-wrap:wrap;gap:6px}
 .povl .pbtn>*{flex:1 1 0;min-width:0;padding:7px 4px;font-size:12px;min-height:0;white-space:nowrap;background:#ffffff26;border-color:#ffffff66;color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .povl .pbtn>.on{background:var(--btn,var(--accent));border-color:transparent;color:var(--btn-ink,#fff)}
 .povl .pbtn[data-n="4"]>.on,.povl .pbtn[data-n="5"]>.on{flex-basis:100%}
-.povl .psnd{bottom:auto;top:8px}
+.povl .psnd{bottom:auto;top:8px;left:auto;right:8px}

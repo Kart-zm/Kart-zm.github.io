@@ -172,7 +172,14 @@
    cd.textContent=(B?(C.cdLabel||'عمره').replace(/\s*هلّق$/,'')+' ':((C.cdLabel||'باقي')+' '))+(D?`${D} يوم و ${H} ساعة`:`${H} ساعة و ${Mi} دقيقة`)};tick();setInterval(tick,30000);
   const fitP=()=>{const r=PST.w/PST.h;ps.style.width='40px';const other=hd.offsetHeight-ps.offsetHeight,vh=Math.min(innerHeight,window.visualViewport?visualViewport.height:innerHeight),avH=vh-(OVL?0:bar.offsetHeight)-other-(OVL?(matchMedia('(pointer:coarse)').matches?70:24):(matchMedia('(pointer:coarse)').matches?90:34)),avW=hd.clientWidth;
    ps.style.width=Math.max(160,Math.min(avW,avH*r,OVL?600:520))+'px'};
-  fitP();addEventListener('resize',fitP);(document.fonts?document.fonts.ready:Promise.resolve()).then(fitP);if(window.ResizeObserver){let lh=0;new ResizeObserver(()=>{if(bar.offsetHeight!==lh){lh=bar.offsetHeight;fitP()}}).observe(bar)}}
+  fitP();addEventListener('resize',fitP);(document.fonts?document.fonts.ready:Promise.resolve()).then(fitP);if(window.ResizeObserver){let lh=0;new ResizeObserver(()=>{if(bar.offsetHeight!==lh){lh=bar.offsetHeight;fitP();ovFit()}}).observe(bar)}
+  // بالشكل الطولي: إذا كرت الكتابة نازل لتحت الأزرار، بنقصّر الكرت من تحت (والكتابة بتصغر لحالها لتساع)
+  function ovFit(){if(!OVL)return;const W=ps.clientWidth;if(!W)return;const top=bar.offsetTop-8;
+   ps.querySelectorAll('.pcd-b').forEach(t=>{if(!t.dataset.h0)t.dataset.h0=parseFloat(t.style.height);t.style.height=t.dataset.h0+'cqw';
+    const pr=ps.getBoundingClientRect(),r=t.getBoundingClientRect(),over=(r.bottom-pr.top)-top;
+    if(over>0){const h=Math.max(r.height*.35,r.height-2*over);t.style.height=(h/W*100)+'cqw'}});
+   try{pfit(ps)}catch(_){}}
+  if(OVL){addEventListener('resize',()=>setTimeout(ovFit,50));(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(ovFit,60));setTimeout(ovFit,400)}}
  const music=MUSIC(C.music);window.__KMUS=!!(C.music&&C.music!=='0');
  document.querySelectorAll('.rv').forEach((e,i)=>e.style.transitionDelay=Math.min(i,6)*0.12+'s');
  const reveal=()=>requestAnimationFrame(()=>document.body.classList.add('shown'));
