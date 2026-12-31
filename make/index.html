@@ -129,7 +129,8 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
   <div class="phbox"><label>صورة العرسان أو صاحب المناسبة <small>(اختياري)</small><input type="file" id="phF" accept="image/*"></label>
   <div class="upl"><span id="phS"></span><button class="b o s hide" type="button" id="phX">شيل الصورة</button></div></div>
   <label class="capbox">عدد الأسماء بالدعوة باسم الشخص <small>(80 افتراضياً)</small><input id="x" type="number" min="1" inputmode="numeric" value="80"></label>
-  <label>الموسيقى<select id="mu"><option value="">بدون موسيقى</option><option value="bday">لحن عيد ميلاد شرقي فرحان 🥁</option><option value="hb">Happy Birthday بالبيانو 🎂</option><option value="box">لحن كرت الهادئ (علبة موسيقى)</option><option value="file">أغنية من الزبون (ملف MP3)</option></select></label>
+  <label>الموسيقى<select id="mu"><option value="">بدون موسيقى</option><option value="bday">لحن عيد ميلاد شرقي فرحان 🥁</option><option value="hb">Happy Birthday بالبيانو 🎂</option><option value="box">لحن كرت الهادئ (علبة موسيقى)</option><option value="file">أغنية من الزبون (ملف MP3)</option><option value="yt">أغنية من يوتيوب (رابط) ▶️</option></select></label>
+  <label class="muy hide">رابط الأغنية من يوتيوب <small>(إذا فيه ?t=42 بتبلّش من هالثانية)</small><input id="muY" dir="ltr" placeholder="https://youtu.be/…"></label>
   <label class="muf hide">ملف الأغنية <small>(MP3، أقل من 10 ميغا)</small><input type="file" id="muF" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg"></label>
   <div class="upl"><span id="muS"></span></div>
  </div>
@@ -204,16 +205,19 @@ addEventListener('kart-unlock',()=>{$('pass').value=localStorage.getItem('kart-p
 const ready=()=>!!(KART_API&&$('pass').value);
 const checkSrv=()=>{document.querySelector('.srv').classList.toggle('hide',ready());$('srvS').textContent=KART_API?'الخادم مركّب ✓':'الخادم مش مركّب لسا'};
 const ensureEvent=async()=>{if(ST.e)return ST.e;const r=await kartCall({a:'new',pass:$('pass').value});ST.e=r.e;EV[r.e]=r.k;localStorage.setItem('kart-events',JSON.stringify(EV));return ST.e};
-const planUI=()=>{const p=plan();document.querySelector('.prem').classList.toggle('hide',p<2&&!isLab());document.querySelector('.phbox').classList.toggle('hide',isLab()&&$('s').value!=='lab/baby');document.querySelector('.capbox').classList.toggle('hide',p!==2);document.querySelector('.muf').classList.toggle('hide',$('mu').value!=='file');
+const planUI=()=>{const p=plan();document.querySelector('.prem').classList.toggle('hide',p<2&&!isLab());document.querySelector('.phbox').classList.toggle('hide',isLab()&&$('s').value!=='lab/baby');document.querySelector('.capbox').classList.toggle('hide',p!==2);document.querySelector('.muf').classList.toggle('hide',$('mu').value!=='file');document.querySelector('.muy').classList.toggle('hide',$('mu').value!=='yt');
  if(!birth()&&!ST.e&&ready())ensureEvent().then(upd).catch(e=>alert('ما زبط تجهيز قائمة الردود: '+e.message))};
 $('pl').onchange=()=>{planUI();upd()};
 const showPh=()=>{$('phS').innerHTML=ST.ph?`<img src="${kartImg(ST.ph,200)}" referrerpolicy="no-referrer" alt=""> الصورة مرفوعة ✓`:'';$('phX').classList.toggle('hide',!ST.ph)};
-const showMu=()=>{$('muS').textContent=ST.mu&&!['box','bday','hb'].includes(ST.mu)?'الأغنية مرفوعة ✓':''};
+const showMu=()=>{$('muS').textContent=/^yt:/.test(ST.mu||'')?'رابط يوتيوب ✓':ST.mu&&!['box','bday','hb'].includes(ST.mu)?'الأغنية مرفوعة ✓':''};
 const upload=async(file,kind,stEl,b64)=>{if(!ready()){alert('لازم تكتب كلمة سر كرت بالإعدادات تحت، والخادم يكون مركّب');$('set').open=true;return null}
  stEl.textContent='عم نرفع…';try{const e=await ensureEvent();const data=await b64(file);const r=await kartCall({a:'upload',pass:$('pass').value,e,kind,name:file.name,mime:kind==='photo'?'image/jpeg':(file.type||'audio/mpeg'),data});return r.id}catch(err){stEl.textContent='ما زبط: '+err.message;return null}};
 $('phF').onchange=async e=>{const f=e.target.files[0];if(!f)return;const id=await upload(f,'photo',$('phS'),x=>kartShrink(x,1400,.86));e.target.value='';if(id){ST.ph=id;dirty=true;showPh();upd()}};
 $('phX').onclick=()=>{ST.ph='';dirty=true;showPh();upd()};
-$('mu').onchange=()=>{planUI();if(['box','bday','hb'].includes($('mu').value))ST.mu=$('mu').value;else if($('mu').value==='')ST.mu='';showMu();upd()};
+$('mu').onchange=()=>{planUI();if(['box','bday','hb'].includes($('mu').value))ST.mu=$('mu').value;else if($('mu').value==='')ST.mu='';else if($('mu').value==='yt')ST.mu=ytId($('muY').value);showMu();upd()};
+// أغنية يوتيوب: الرابط ← yt:ID (و@الثانية)
+const ytId=u=>{u=String(u||'').trim();const m=u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);if(!m)return '';const t=(u.match(/[?&](?:t|start)=(\d+)/)||[])[1];return 'yt:'+m[1]+(t?'@'+t:'')};
+$('muY').oninput=()=>{ST.mu=ytId($('muY').value);dirty=true;$('muS').textContent=$('muY').value.trim()?(ST.mu?'رابط يوتيوب ✓':'⚠️ هاد مش رابط يوتيوب'):'';upd()};
 $('muF').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>10*1024*1024){$('muS').textContent='الملف أكبر من 10 ميغا';return}const id=await upload(f,'music',$('muS'),kartB64);e.target.value='';if(id){ST.mu=id;dirty=true;showMu();upd()}};
 
 const data=()=>{const s=single(),o={k:$('k').value.trim(),p:$('p').value.trim(),f:$('f2').value.trim(),d:($('dt').value||'2027-06-25')+'T'+($('tm').value||'20:00'),v:$('v').value.trim(),a:$('a').value.trim(),m:$('m').value.trim(),q:$('q').value.trim(),r:$('r').value.trim(),w:phone($('w').value),c:$('c').value.trim()};
@@ -234,7 +238,7 @@ const fill=(s,o)=>{drawSel(gOf(s),s);const occ=Object.keys(OCC).find(k=>OCC[k][1
  const [d,t]=(o.d||'').split('T');$('dt').value=d||'';$('tm').value=t||'';
  for(const[id,k]of[['sa','sa'],['sb','sb'],['sc','sc'],['sd','sd'],['k','k'],['p','p'],['g','g'],['b','b'],['n','n'],['f2','f'],['v','v'],['a','a'],['m','m'],['q','q'],['r','r'],['c','c'],['y','y']])$(id).value=o[k]||'';
  $('w').value=o.w?('0'+o.w.replace(/^962/,'')):'';
- $('pl').value=o.l>=4?'4':'3';$('x').value=o.x||80;ST.e=o.e||'';ST.og=o.og||'';ogSig=o.og?sigOf(s,o):'';ST.ph=o.ph||'';ST.mu=o.mu||'';$('opn').value=o.op||'';$('en').value=o.en||'';$('ln').value=o.ln||'';$('shv').checked=!o.hv;$('shr').checked=!o.hr;$('shq').checked=!o.nq;ST.pv=o.pv||0;$('pvc').value=o.pv?'1':'';$('mu').value=!ST.mu||ST.mu==='0'?'':['box','bday','hb'].includes(ST.mu)?ST.mu:'file';if(ST.mu==='0')ST.mu='';showPh();showMu();planUI();layout()};
+ $('pl').value=o.l>=4?'4':'3';$('x').value=o.x||80;ST.e=o.e||'';ST.og=o.og||'';ogSig=o.og?sigOf(s,o):'';ST.ph=o.ph||'';ST.mu=o.mu||'';$('opn').value=o.op||'';$('en').value=o.en||'';$('ln').value=o.ln||'';$('shv').checked=!o.hv;$('shr').checked=!o.hr;$('shq').checked=!o.nq;ST.pv=o.pv||0;$('pvc').value=o.pv?'1':'';$('mu').value=!ST.mu||ST.mu==='0'?'':['box','bday','hb'].includes(ST.mu)?ST.mu:/^yt:/.test(ST.mu)?'yt':'file';if(/^yt:/.test(ST.mu)){const[a,b]=ST.mu.slice(3).split('@');$('muY').value='https://youtu.be/'+a+(b?'?t='+b:'')}if(ST.mu==='0')ST.mu='';showPh();showMu();planUI();layout()};
 
 let t,last='';
 const upd=()=>{clearTimeout(t);t=setTimeout(async()=>{const s=$('s').value,o=data(),i=await pack(o),L=invite(s,i),S=sendPage(s,i);
