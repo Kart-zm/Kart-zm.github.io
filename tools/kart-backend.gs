@@ -375,9 +375,9 @@ function qauth_(p, ownerOnly) {
     // رقم سري للوحة المحل (إذا صاحب المحل حطه): بدونه الرابط لحاله ما بيفتح
     const pin = (sh.opt || {}).pin;
     if (pin && qpinH_(sh.s, p.pin) !== pin) throw new Error('PIN');
-    return { shop: sh, role: 'o', me: 'صاحب المحل' };
+    qseen_(sh.s, 'o'); return { shop: sh, role: 'o', me: 'صاحب المحل' };
   }
-  if (!ownerOnly && p.k) { const d = sh.drivers.find(x => x.k === p.k); if (d) return { shop: sh, role: 'd', me: d.n }; }
+  if (!ownerOnly && p.k) { const d = sh.drivers.find(x => x.k === p.k); if (d) { qseen_(sh.s, d.k); return { shop: sh, role: 'd', me: d.n }; } }
   if (p.pass && p.pass === PASS) return { shop: sh, role: 'o', me: 'كرت' };
   if (ownerOnly && p.k && sh.drivers.some(x => x.k === p.k)) throw new Error('هاي لصاحب المحل بس');
   throw new Error('الرابط مش صحيح');
@@ -419,7 +419,7 @@ function qshops_() {
   const lr = qsh_('قطرة الحركات', QL_HEAD).getDataRange().getValues(), dm = {}, m0 = Date.now() - 30 * 864e5;
   for (let i = 1; i < lr.length; i++) if (lr[i][3] === 'd' && new Date(lr[i][0]).getTime() > m0) dm[lr[i][1]] = (dm[lr[i][1]] || 0) + (Number(lr[i][4]) || 0);
   for (let i = 1; i < rows.length; i++) { const r = rows[i]; let d = []; try { d = JSON.parse(r[6] || '[]'); } catch (_) {}
-    out.push({ s: r[0], n: String(r[1]), k: String(r[2]), wa: String(r[3]), drivers: d, exp: r[7] ? new Date(r[7]).getTime() : 0, t: r[8] ? new Date(r[8]).getTime() : 0, cust: cnt[r[0]] || 0, month: dm[r[0]] || 0 }); }
+    out.push({ s: r[0], n: String(r[1]), k: String(r[2]), wa: String(r[3]), drivers: d, seen: qseenGet_(r[0]), exp: r[7] ? new Date(r[7]).getTime() : 0, t: r[8] ? new Date(r[8]).getTime() : 0, cust: cnt[r[0]] || 0, month: dm[r[0]] || 0 }); }
   return { ok: true, shops: out.reverse() };
 }
 function qexp_(p) { return qlock_(() => { const sh = qshopRow_(p.s); const base = Math.max(Date.now(), sh.exp || 0); sh.exp = base + qnum_(p.days, -400, 800) * 864e5; qsaveShop_(sh); return { ok: true, exp: sh.exp }; }); }
@@ -620,4 +620,13 @@ function qreqDo_(p, ok) {
     }
     throw new Error('الطلب مش موجود');
   });
+}
+
+// آخر دخول لصاحب المحل (o) ولكل موزّع (مفتاحه): بينكتب مرة كل 10 دقايق بالكثير
+function qseenGet_(s) { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('qseen_' + s) || '{}'); } catch (_) { return {}; } }
+function qseen_(s, who) {
+  try {
+    const C = CacheService.getScriptCache(), ck = 'qs:' + s + ':' + who; if (C.get(ck)) return; C.put(ck, '1', 600);
+    const m = qseenGet_(s); m[who] = Date.now(); PropertiesService.getScriptProperties().setProperty('qseen_' + s, JSON.stringify(m));
+  } catch (_) {}
 }
