@@ -52,9 +52,11 @@ function draw(){const P=L.filter(x=>x.st==='p'),m0=new Date();m0.setDate(1);m0.s
   <small>${when(x.t)} · رقم ${esc(x.id)}</small> <span class="pill ${x.st==='ok'?'y':x.st==='no'?'n':'p'}">${x.st==='ok'?'وصلت':x.st==='no'?'ما وصلت':'بتستنى'}</span>
   <div class="bt">${x.st==='p'?`<button class="ok" data-ok="${esc(x.id)}">✅ وصلت</button><button class="no" data-no="${esc(x.id)}">❌ ما وصلت</button>`:''}
   <a class="wa" target="_blank" href="https://wa.me/${waN(x.p)}?text=${encodeURIComponent(x.st==='ok'?`مرحبا ${x.n} 👋\nوصلتنا دفعتك ${x.amt} د.أ بكليك ✅ شكراً إلك 🤍\nرقم الدفعة: ${x.id}`:`مرحبا ${x.n} 👋\nبخصوص دفعتك بكليك (${x.amt} د.أ · رقم ${x.id}):\n`)}">واتساب</a>
-  <a style="background:#2b241b" target="_blank" href="https://drive.google.com/file/d/${encodeURIComponent(x.f)}/view">فتح الوصل</a></div></div></div>`).join('')||'<div class="empty">ما في دفعات هون</div>';
+  <a style="background:#2b241b" target="_blank" href="https://drive.google.com/file/d/${encodeURIComponent(x.f)}/view">فتح الوصل</a><button style="background:#3a1616;color:#f29b9b" data-del="${esc(x.id)}">🗑️ شطب</button></div></div></div>`).join('')||'<div class="empty">ما في دفعات هون</div>';
  document.querySelectorAll('[data-ok],[data-no]').forEach(b=>b.onclick=async()=>{const ok=!!b.dataset.ok,id=b.dataset.ok||b.dataset.no;if(!ok&&!confirm('متأكد إنه المبلغ ما وصل؟'))return;b.disabled=true;
   try{L=(await kartCall({a:'kpayDo',pass:pass(),id,ok})).L;draw()}catch(e){alert(e.message);b.disabled=false}});
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const x=L.find(y=>y.id===b.dataset.del);if(!confirm('تشطب دفعة '+(x?x.n+' ('+x.amt+' د.أ)':'')+' نهائياً؟ ما بترجع.'))return;b.disabled=true;
+  try{L=(await kartCall({a:'kpayDel',pass:pass(),id:b.dataset.del})).L;draw()}catch(e){alert(e.message==='unknown'?'لازم تحدّث سكربت الخادم':e.message);b.disabled=false}});
  document.querySelectorAll('[data-big]').forEach(i=>i.onclick=()=>{$('#lb img').src=i.dataset.big;$('#lb').classList.add('on')})}
 $('#lb').onclick=()=>$('#lb').classList.remove('on');
 $('#ch').onclick=e=>{const b=e.target.closest('button');if(b){F=b.dataset.f;draw()}};
