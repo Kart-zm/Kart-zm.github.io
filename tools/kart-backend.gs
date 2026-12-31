@@ -54,6 +54,11 @@ function handle_(p) {
       case 'qcust': return qcust_(p);
       case 'qdel': return qdel_(p);
       case 'qbook': return qbook_(p);
+      case 'qimport': return qimport_(p);
+      case 'qsettle': return qsettle_(p);
+      case 'qjoin': return qjoin_(p);
+      case 'qjoinDo': return qjoinDo_(p);
+      case 'qjinfo': return qjinfo_(p);
       case 'qpay': return qpay_(p);
       case 'qd': return qdeliver_(p);
       case 'qundo': return qundo_(p);
@@ -415,13 +420,14 @@ function qstate_(A) {
   const lr = qtail_('قطرة الحركات', QL_HEAD, 8000).rows, L = [], from = Date.now() - 62 * 864e5;
   for (let i = 0; i < lr.length; i++) { const r = lr[i]; if (r[1] !== sh.s) continue; const t = new Date(r[0]).getTime(); if (t < from) continue;
     L.push({ t: t, c: String(r[2]), k: String(r[3]), q: Number(r[4]) || 0, amt: Number(r[5]) || 0, paid: r[6] !== 'لا', drv: String(r[7] || ''), r: r[8] === '' || r[8] == null ? null : Number(r[8]), u: String(r[9] || '') }); }
-  const shop = { n: sh.n, wa: sh.wa, book: sh.book, price: sh.price, exp: sh.exp, trial: (sh.opt || {}).trial || 0, bt: qbt_(sh), days: (sh.opt || {}).days || {}, pin: !!(sh.opt || {}).pin, cliq: (sh.opt || {}).cliq || { on: false, a: '', n: '' } };
+  const J = A.role === 'o' ? qjoins_(sh.s).filter(x => x.st === 'p') : [];
+  const shop = { dsell: !!(sh.opt || {}).dsell, join: !!(sh.opt || {}).join, n: sh.n, wa: sh.wa, book: sh.book, price: sh.price, exp: sh.exp, trial: (sh.opt || {}).trial || 0, bt: qbt_(sh), days: (sh.opt || {}).days || {}, pin: !!(sh.opt || {}).pin, cliq: (sh.opt || {}).cliq || { on: false, a: '', n: '' } };
   const P = A.role === 'o' ? qreqs_(sh.s).filter(x => x.st === 'p') : [];
   const qr = qsh_('قطرة الجودة', QQ_HEAD).getDataRange().getValues(), Qa = [];
   for (let i = qr.length - 1; i >= 1 && Qa.length < 30; i--) if (qr[i][1] === sh.s) Qa.push({ t: new Date(qr[i][0]).getTime(), k: String(qr[i][2]), m: String(qr[i][3] || '') });
   let G = [];
   if (A.role === 'o') { const ar = qtail_('قطرة السجل', QA_HEAD, 1500).rows; for (let i = ar.length - 1; i >= 0 && G.length < 60; i--) if (ar[i][1] === sh.s) G.push({ t: new Date(ar[i][0]).getTime(), w: String(ar[i][2]), a: String(ar[i][3]), d: String(ar[i][4]) }); }
-  return { ok: true, role: A.role, me: A.me, shop: shop, drivers: A.role === 'o' ? sh.drivers : sh.drivers.map(d => ({ n: d.n })), C: C, L: L, Qa: Qa, P: P, G: G };
+  return { ok: true, role: A.role, me: A.me, shop: shop, drivers: A.role === 'o' ? sh.drivers : sh.drivers.map(d => ({ n: d.n })), C: C, L: L, Qa: Qa, P: P, G: G, J: J };
 }
 function qnew_(p) {
   const n = qclip_(p.n, 60); if (!n) throw new Error('اكتب اسم المحل');
@@ -454,6 +460,8 @@ function qset_(p) {
     if (p.addDriver) { const n = qclip_(p.addDriver, 40); if (sh.drivers.some(d => d.n === n)) throw new Error('الاسم موجود'); if (sh.drivers.length >= 20) throw new Error('كثير موزّعين'); sh.drivers.push({ n: n, k: 'd' + rnd_(11) }); }
     if (p.delDriver) sh.drivers = sh.drivers.filter(d => d.k !== p.delDriver);
     if (p.bt != null) { sh.opt = sh.opt || {}; sh.opt.bt = !!p.bt; qsaveOpt_(sh); }
+    if (p.dsell != null) { sh.opt = sh.opt || {}; sh.opt.dsell = !!p.dsell; qsaveOpt_(sh); qaudit_(sh.s, A.me, p.dsell ? 'الموزّعين بيبيعوا وبيقبضوا' : 'وقف بيع الموزّعين', ''); }
+    if (p.join != null) { sh.opt = sh.opt || {}; sh.opt.join = !!p.join; qsaveOpt_(sh); }
     if (p.cliq != null) { // الدفع بكليك: {on, a: الاسم المستعار أو الرقم, n: اسم صاحب الحساب}
       let c = {}; try { c = typeof p.cliq === 'string' ? JSON.parse(p.cliq) : p.cliq; } catch (_) {}
       sh.opt = sh.opt || {}; sh.opt.cliq = { on: !!c.on, a: qclip_(c.a, 40), n: qclip_(c.n, 60) };
@@ -485,7 +493,7 @@ function qcust_(p) {
 function qdel_(p) { return qlock_(() => { const A = qauth_(p, true); const f = qfind_(A.shop.s, p.c); f.sh.getRange(f.row, 12).setValue(new Date()); qaudit_(A.shop.s, A.me, 'حذف زبون', String(f.r[2]) + ' · رصيده ' + (Number(f.r[6]) || 0)); return qstate_(A); }); }
 function qbook_(p) {
   return qlock_(() => {
-    const A = qauth_(p, true); qlive_(A.shop);
+    const A = qauth_(p); qlive_(A.shop); if (A.role !== 'o' && !(A.shop.opt || {}).dsell) throw new Error('هاي لصاحب المحل بس');
     const f = qfind_(A.shop.s, p.c), q = qnum_(p.q, 1, 500), amt = qnum_(p.amt, 0, 1000), paid = p.paid !== false;
     const bal = (Number(f.r[6]) || 0) + q, debt = (Number(f.r[8]) || 0) + (paid ? 0 : amt);
     f.sh.getRange(f.row, 7, 1, 3).setValues([[bal, Math.max(bal, 1), debt]]);
@@ -494,7 +502,7 @@ function qbook_(p) {
 }
 function qpay_(p) {
   return qlock_(() => {
-    const A = qauth_(p, true), f = qfind_(A.shop.s, p.c), amt = qnum_(p.amt, 0.01, 10000);
+    const A = qauth_(p); if (A.role !== 'o' && !(A.shop.opt || {}).dsell) throw new Error('هاي لصاحب المحل بس'); const f = qfind_(A.shop.s, p.c), amt = qnum_(p.amt, 0.01, 10000);
     f.sh.getRange(f.row, 9).setValue(Math.max(0, (Number(f.r[8]) || 0) - amt));
     qlog_(A.shop.s, p.c, 'p', 0, amt, true, A.me); return qstate_(A);
   });
@@ -680,4 +688,64 @@ function setupQatra() {
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'qbackup').forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('qbackup').timeBased().onWeekDay(ScriptApp.WeekDay.FRIDAY).atHour(3).create();
   qbackup(); qarchive_(); return 'تمام ✓';
+}
+
+// ── 2) إدخال زباين دفعة وحدة (من Excel): [{n,p,ar,ad,q}] ──
+function qimport_(p) {
+  return qlock_(() => {
+    const A = qauth_(p, true); qlive_(A.shop);
+    let L = []; try { L = typeof p.rows === 'string' ? JSON.parse(p.rows) : p.rows; } catch (_) {}
+    if (!Array.isArray(L) || !L.length) throw new Error('ما في زباين');
+    if (L.length > 800) throw new Error('بالكثير 800 زبون بالمرة');
+    const X = qcustRows_(), have = new Set(); for (let i = 1; i < X.rows.length; i++) if (X.rows[i][0] === A.shop.s && !X.rows[i][11]) have.add(String(X.rows[i][2]));
+    if (A.shop.opt && A.shop.opt.trial) { A.shop.exp = Date.now() + A.shop.opt.trial * 864e5; delete A.shop.opt.trial; qsaveShop_(A.shop); qsaveOpt_(A.shop); }
+    const now = new Date(), C = [], M = []; let skip = 0;
+    L.forEach(r => { const n = qclip_(r.n, 60); if (!n || have.has(n)) { skip++; return; } have.add(n);
+      const c = 'c' + rnd_(9), q = qnum_(r.q, -500, 500);
+      C.push([A.shop.s, c, n, qclip_(r.p, 20), qclip_(r.ar, 40), qclip_(r.ad, 120), q, Math.max(q, 1), 0, 0, now, '', 0, '']);
+      if (q > 0) M.push([now, A.shop.s, c, 'b', q, 0, 'نعم', 'رصيد افتتاحي', '', '']); });
+    if (C.length) X.sh.getRange(X.sh.getLastRow() + 1, 1, C.length, C[0].length).setValues(C);
+    if (M.length) { const ms = qsh_('قطرة الحركات', QL_HEAD); ms.getRange(ms.getLastRow() + 1, 1, M.length, QL_HEAD.length).setValues(M); }
+    qaudit_(A.shop.s, A.me, 'إدخال زباين من Excel', C.length + ' زبون' + (skip ? ' · ' + skip + ' تكرر أو فاضي' : ''));
+    const st = qstate_(A); st.imp = { added: C.length, skip: skip }; return st;
+  });
+}
+// ── 4) صاحب المحل استلم المصاري من الموزّع ──
+function qsettle_(p) {
+  return qlock_(() => {
+    const A = qauth_(p, true), d = A.shop.drivers.find(x => x.n === String(p.d || '')); if (!d) throw new Error('الموزّع مش موجود');
+    const amt = qnum_(p.amt, 0.01, 100000); qlog_(A.shop.s, '', 's', 0, amt, true, d.n);
+    qaudit_(A.shop.s, A.me, 'استلم مصاري من موزّع', d.n + ' · ' + amt + ' د.أ'); return qstate_(A);
+  });
+}
+// ── 6) الزبون بيسجّل حاله (من QR المحل) وصاحب المحل بيوافق ──
+const QJ_HEAD = ['الوقت', 'المحل', 'الاسم', 'الجوال', 'المنطقة', 'العنوان', 'الحالة', 'الرقم'];
+function qjoins_(s) { const r = qsh_('قطرة طلبات التسجيل', QJ_HEAD).getDataRange().getValues(), o = [];
+  for (let i = 1; i < r.length; i++) if (r[i][1] === s) o.push({ id: String(r[i][7]), t: new Date(r[i][0]).getTime(), n: String(r[i][2]), p: String(r[i][3]), a: String(r[i][4]), ad: String(r[i][5]), st: String(r[i][6]) }); return o; }
+function qjinfo_(p) { const sh = qshopRow_(String(p.s || '')); if (!(sh.opt || {}).join) throw new Error('التسجيل مسكّر بهالمحل'); return { ok: true, n: sh.n, wa: sh.wa }; }
+function qjoin_(p) {
+  return qlock_(() => {
+    const sh = qshopRow_(String(p.s || '')); qlive_(sh); if (!(sh.opt || {}).join) throw new Error('التسجيل مسكّر بهالمحل');
+    const n = qclip_(p.n, 60), ph = qclip_(p.p, 20).replace(/[^0-9+]/g, ''); if (!n || ph.length < 9) throw new Error('اكتب اسمك ورقم جوالك');
+    const J = qjoins_(sh.s); if (J.filter(x => x.st === 'p').length >= 40) throw new Error('في طلبات كثير، جرّب بعدين');
+    if (J.some(x => x.st === 'p' && x.p === ph)) throw new Error('طلبك وصل قبل، المحل رح يتواصل معك');
+    qsh_('قطرة طلبات التسجيل', QJ_HEAD).appendRow([new Date(), sh.s, n, ph, qclip_(p.ar, 40), qclip_(p.ad, 120), 'p', 'j' + rnd_(10)]);
+    return { ok: true, n: sh.n, wa: sh.wa };
+  });
+}
+function qjoinDo_(p) {
+  return qlock_(() => {
+    const A = qauth_(p, true), sh = qsh_('قطرة طلبات التسجيل', QJ_HEAD), r = sh.getDataRange().getValues();
+    for (let i = 1; i < r.length; i++) if (r[i][1] === A.shop.s && String(r[i][7]) === String(p.id)) {
+      if (r[i][6] !== 'p') throw new Error('الطلب انعالج قبل');
+      sh.getRange(i + 1, 7).setValue(p.ok ? 'ok' : 'no');
+      let c = '';
+      if (p.ok) { const X = qcustRows_(); let n = String(r[i][2]); const names = new Set(); for (let j = 1; j < X.rows.length; j++) if (X.rows[j][0] === A.shop.s && !X.rows[j][11]) names.add(String(X.rows[j][2]));
+        if (names.has(n)) n = n + ' (' + String(r[i][3]).slice(-4) + ')';
+        c = 'c' + rnd_(9); X.sh.appendRow([A.shop.s, c, n, String(r[i][3]), String(r[i][4]), String(r[i][5]), 0, 1, 0, 0, new Date(), '', 0, '']);
+        qaudit_(A.shop.s, A.me, 'وافق على تسجيل زبون', n); }
+      const st = qstate_(A); st.c = c; return st;
+    }
+    throw new Error('الطلب مش موجود');
+  });
 }
