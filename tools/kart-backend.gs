@@ -58,6 +58,7 @@ function handle_(p) {
       case 'qd': return qdeliver_(p);
       case 'qundo': return qundo_(p);
       case 'qme': return qme_(p);
+      case 'qname': return { ok: true, n: qshopRow_(String(p.s || '')).n };
       case 'qqual': return qqual_(p);
       case 'rsvp': return rsvp_(p);
       case 'list': return list_(p);

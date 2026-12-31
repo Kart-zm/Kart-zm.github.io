@@ -58,6 +58,24 @@ export default {
       return Response.redirect(`${u.origin}/`, 302);
     }
 
+    // Qatra: معاينة الواتساب باسم المحل (لوحة المحل /qatra/app/ ودفتر الزبون /qatra/c/)
+    const qm = u.pathname.match(/^\/qatra\/(app|c)\/?$/), qs = u.searchParams.get('s');
+    if (qm && qs && /^[a-z0-9]{4,20}$/i.test(qs)) {
+      const r = await fetch(origin + u.pathname + u.search, { headers: { 'user-agent': req.headers.get('user-agent') || '' } });
+      let html = await r.text();
+      try {
+        const j = await (await fetch(GAS, { method: 'POST', headers: { 'content-type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: 'qname', s: qs }), redirect: 'follow' })).json();
+        if (j && j.ok && j.n) {
+          const title = qm[1] === 'c' ? `دفتر كوبونات المي · ${j.n}` : `${j.n} · Qatra`;
+          html = setMeta(html, 'property', 'og:title', title);
+          html = setMeta(html, 'property', 'og:description', qm[1] === 'c' ? 'شوف رصيدك واطلب المي من جوالك 💧' : 'لوحة المحل: الزباين والتوصيل والتقارير');
+          html = html.replace(/<title>[^<]*<\/title>/i, `<title>${esc(title)}</title>`);
+        }
+      } catch (_) {}
+      const h = new Headers(r.headers); h.delete('content-length'); h.delete('content-encoding'); h.delete('etag'); h.set('content-type', 'text/html; charset=utf-8'); h.set('cache-control', 'public, max-age=300');
+      return new Response(html, { status: r.status, headers: h });
+    }
+
     // كل الباقي: من موقع كرت
     const r = await fetch(origin + u.pathname + u.search, { redirect: 'manual', headers: { 'user-agent': req.headers.get('user-agent') || '' } });
     const loc = r.headers.get('location');
