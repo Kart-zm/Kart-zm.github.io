@@ -58,6 +58,7 @@ function handle_(p) {
       case 'qd': return qdeliver_(p);
       case 'qundo': return qundo_(p);
       case 'qme': return qme_(p);
+      case 'qpin': return qpin_(p);
       case 'qname': return { ok: true, n: qshopRow_(String(p.s || '')).n };
       case 'qqual': return qqual_(p);
       case 'rsvp': return rsvp_(p);
@@ -367,7 +368,12 @@ function qshopRow_(s) {
 // مين صاحب الطلب: المحل (o) أو موزّع (d)
 function qauth_(p, ownerOnly) {
   const sh = qshopRow_(String(p.s || ''));
-  if (p.k && p.k === sh.key) return { shop: sh, role: 'o', me: 'صاحب المحل' };
+  if (p.k && p.k === sh.key) {
+    // رقم سري للوحة المحل (إذا صاحب المحل حطه): بدونه الرابط لحاله ما بيفتح
+    const pin = (sh.opt || {}).pin;
+    if (pin && qpinH_(sh.s, p.pin) !== pin) throw new Error('PIN');
+    return { shop: sh, role: 'o', me: 'صاحب المحل' };
+  }
   if (!ownerOnly && p.k) { const d = sh.drivers.find(x => x.k === p.k); if (d) return { shop: sh, role: 'd', me: d.n }; }
   if (p.pass && p.pass === PASS) return { shop: sh, role: 'o', me: 'كرت' };
   if (ownerOnly && p.k && sh.drivers.some(x => x.k === p.k)) throw new Error('هاي لصاحب المحل بس');
@@ -392,7 +398,7 @@ function qstate_(A) {
   const lr = qsh_('قطرة الحركات', QL_HEAD).getDataRange().getValues(), L = [], from = Date.now() - 62 * 864e5;
   for (let i = 1; i < lr.length; i++) { const r = lr[i]; if (r[1] !== sh.s) continue; const t = new Date(r[0]).getTime(); if (t < from) continue;
     L.push({ t: t, c: String(r[2]), k: String(r[3]), q: Number(r[4]) || 0, amt: Number(r[5]) || 0, paid: r[6] !== 'لا', drv: String(r[7] || ''), r: r[8] === '' || r[8] == null ? null : Number(r[8]) }); }
-  const shop = { n: sh.n, wa: sh.wa, book: sh.book, price: sh.price, exp: sh.exp, bt: qbt_(sh), days: (sh.opt || {}).days || {} };
+  const shop = { n: sh.n, wa: sh.wa, book: sh.book, price: sh.price, exp: sh.exp, bt: qbt_(sh), days: (sh.opt || {}).days || {}, pin: !!(sh.opt || {}).pin };
   const qr = qsh_('قطرة الجودة', QQ_HEAD).getDataRange().getValues(), Qa = [];
   for (let i = qr.length - 1; i >= 1 && Qa.length < 30; i--) if (qr[i][1] === sh.s) Qa.push({ t: new Date(qr[i][0]).getTime(), k: String(qr[i][2]), m: String(qr[i][3] || '') });
   return { ok: true, role: A.role, me: A.me, shop: shop, drivers: A.role === 'o' ? sh.drivers : sh.drivers.map(d => ({ n: d.n })), C: C, L: L, Qa: Qa };
@@ -545,4 +551,21 @@ function sget_(p) {
     u = String(sh.getRange(f.getRow(), 2).getValue()); C.put('sl:' + c, u, 21600);
   }
   return { ok: true, u: u };
+}
+
+// الرقم السري للوحة المحل: بصمة (SHA-256 لـ "المحل:الرقم")، مش الرقم نفسه
+function qpinH_(s, pin) {
+  pin = String(pin || '').replace(/\D/g, ''); if (!pin) return '';
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s + ':' + pin, Utilities.Charset.UTF_8).map(b => ('0' + (b & 255).toString(16)).slice(-2)).join('');
+}
+// حط / غيّر / شيل الرقم السري: صاحب المحل (بالرقم القديم إذا في) أو كرت بكلمة السر
+function qpin_(p) {
+  return qlock_(() => {
+    const A = qauth_(p, true), sh = A.shop, np = String(p.np || '').replace(/\D/g, '');
+    if (np && (np.length < 4 || np.length > 8)) throw new Error('الرقم السري لازم يكون من 4 لـ 8 أرقام');
+    sh.opt = sh.opt || {};
+    if (np) sh.opt.pin = qpinH_(sh.s, np); else delete sh.opt.pin;
+    qsaveOpt_(sh);
+    return { ok: true, pin: !!sh.opt.pin };
+  });
 }
