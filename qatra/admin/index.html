@@ -32,10 +32,18 @@ async function load(){try{SH=(await kartCall({a:'qshops',pass:pass()})).shops;dr
 function left(x){if(x.trial)return'<span class="pill warn">'+(x.trial>=28?'الشهر':x.trial+' يوم')+' المجاني ما بلّش</span>';if(!x.exp)return'<span class="pill ok">مفتوح</span>';const d=Math.ceil((x.exp-Date.now())/D);
  return d<=0?'<span class="pill bad">خلص</span>':d<=5?`<span class="pill warn">${d} أيام</span>`:`<span class="pill ok">لحد ${dt(x.exp)}</span>`}
 function draw(){$('#sub').textContent=SH.length+' محل';
- $('#app').innerHTML=`<div class="stats2"><div class="card stat"><span>محلات</span><b>${SH.length}</b></div><div class="card stat"><span>زباين عندهم</span><b>${SH.reduce((a,x)=>a+x.cust,0)}</b></div></div>
+ const now=Date.now(),live=SH.filter(x=>x.trial||!x.exp||x.exp>now),paying=SH.filter(x=>!x.trial&&x.exp>now&&x.t&&x.exp-x.t>40*D),cold=SH.filter(x=>{const o=(x.seen||{}).o;return !o||now-o>7*D});
+ const soon=SH.filter(x=>x.exp&&!x.trial&&x.exp-now<7*D).sort((a,b)=>a.exp-b.exp);
+ $('#app').innerHTML=`<div class="stats2"><div class="card stat"><span>محلات</span><b>${SH.length}</b></div><div class="card stat"><span>شغّالين</span><b>${live.length}</b></div>
+ <div class="card stat"><span>زباين عندهم</span><b>${SH.reduce((a,x)=>a+x.cust,0)}</b></div><div class="card stat"><span>غالونات آخر 30 يوم</span><b>${SH.reduce((a,x)=>a+x.month,0)}</b></div>
+ <div class="card stat"><span>دفعوا (اشتراك أطول من شهر)</span><b>${paying.length}</b></div><div class="card stat"><span>ما فتحوا من أسبوع</span><b style="color:${cold.length?'var(--bad)':'inherit'}">${cold.length}</b></div></div>
+ ${soon.length?`<div class="sec"><h2>⏰ بيخلص اشتراكهم</h2><small>خلال أسبوع أو خلص</small></div><div class="card list">${soon.map(x=>`<div><div class="av">${I('store')}</div><div class="mm"><b>${esc(x.n)}</b><small>${x.exp<now?'خلص من '+dt(x.exp):'بيخلص '+dt(x.exp)}</small></div><a class="btn-s wa" target="_blank" style="background:#25d366;color:#fff" href="${wa(x.wa,renewMsg(x))}">ذكّره</a><button class="btn-s ghost" data-i2="${SH.indexOf(x)}">مدّد</button></div>`).join('')}</div>`:''}
+ ${cold.length?`<div class="sec"><h2>😴 ما فتحوا اللوحة من أسبوع</h2><small>ممكن بحاجة مساعدة</small></div><div class="card list">${cold.map(x=>`<div><div class="av">${I('store')}</div><div class="mm"><b>${esc(x.n)}</b><small>${seenTxt((x.seen||{}).o)} · ${x.cust} زبون</small></div><a class="btn-s ghost" target="_blank" href="${wa(x.wa,'مرحبا 👋 كيف ماشي معك Qatra بمحل '+x.n+'؟ إذا بدك أي مساعدة بالبداية أو نضيفلك الزباين، احكيلي 💧\nفيديو الشرح: https://kart-zm.com/qatra/#videos')}">اسأله</a></div>`).join('')}</div>`:''}
  <div class="sec"><h2>المحلات</h2><a href="/qatra/" target="_blank">صفحة Qatra ←</a></div>
  <div class="card list">${SH.map((x,i)=>`<div class="clk" data-i="${i}"><div class="av">${I('store')}</div><div class="mm"><b>${esc(x.n)}</b><small>${x.cust} زبون · ${x.month} غالون آخر 30 يوم · ${x.drivers.length} موزّع</small></div>${left(x)}</div>`).join('')||`<div class="empty">لسا ما في محلات.<br><button class="btn-s" style="margin-top:10px" onclick="newShop()">${I('plus','width:16px;height:16px')}أضف أول محل</button></div>`}</div>`;
- $$('[data-i]').forEach(r=>r.onclick=()=>openShop(SH[+r.dataset.i]))}
+ $$('[data-i]').forEach(r=>r.onclick=()=>openShop(SH[+r.dataset.i]));$$('[data-i2]').forEach(r=>r.onclick=()=>openShop(SH[+r.dataset.i2]))}
+function renewMsg(x){return `مرحبا 👋\nاشتراك Qatra لمحل ${x.n} ${x.exp<Date.now()?'خلص':'بيخلص '+dt(x.exp)} 💧\nبتحب نجدّده؟ 🙏`}
+function ownerMsgX(){}
 function ownerMsg(x){return `مرحبا 👋\nهاد رابط لوحة Qatra لمحل ${x.n} 💧\nمنه بتضيف الزباين ودفاترهم، وبتضيف الموزّعين، وبتشوف كلشي:\n${own(x)}\n\nالرابط إلك بس، لا تبعته لحدا.\nأول شهر مجاني 🎁`}
 // آخر دخول بكلام بسيط
 function seenTxt(t){if(!t)return 'لسا ما فتح الرابط';const m=Math.round((Date.now()-t)/6e4),d=new Date(t),hm=d.toLocaleTimeString('ar-JO-u-nu-latn',{hour:'numeric',minute:'2-digit'});

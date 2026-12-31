@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="preconnect" href="https://script.google.com"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سجّل بكوبونات المي · Qatra</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Qatra"><meta property="og:title" content="سجّل بكوبونات المي · Qatra"><meta property="og:description" content="سجّل حالك وبيوصلك رابط رصيدك 💧"><meta property="og:image" content="https://kart-zm.com/assets/qatra/icon-512.png">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/qatra/icon-192.png"><link rel="apple-touch-icon" href="/assets/qatra/apple-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/qatra.css?v=3">
+</head><body>
+<div class="bar"><div class="in"><div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2.5C9 7 5.5 10.5 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.5 15 7 12 2.5Z" fill="#fff"/></svg></div><div class="t"><b id="tT">Qatra</b><small>كوبونات المي الإلكترونية</small></div></div></div>
+<main id="app" style="padding-bottom:40px"><div class="load"><div class="spin"></div>لحظة…</div></main>
+<div id="toast"></div>
+<script src="/assets/api.js?v=3"></script>
+<script>
+// صفحة تسجيل زبون جديد بمحل مي (من QR المحل). المحل بيوافق وبيبعتله رابط رصيده
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SID=new URLSearchParams(location.search).get('s')||'';
+const waN=p=>{p=String(p).replace(/\D/g,'');return p.startsWith('00')?p.slice(2):p.startsWith('0')?'962'+p.slice(1):p};
+function fail(m){$('#app').innerHTML=`<div class="load"><b style="color:var(--ink);font-size:17px">${esc(m)}</b><span>إذا المشكلة ضلّت احكي مع المحل.</span></div>`}
+async function start(){if(!SID)return fail('الرابط ناقص');let S;try{S=await kartCall({a:'qjinfo',s:SID})}catch(e){return fail(/مسكّر/.test(e.message)?'التسجيل مسكّر حالياً بهالمحل':'ما قدرنا نوصل، جرّب كمان شوي')}
+ $('#tT').textContent=S.n;document.title=S.n+' · سجّل بكوبونات المي';
+ $('#app').innerHTML=`<div class="card pad" style="text-align:center"><div style="font-size:40px">💧</div><b style="font-size:19px">أهلاً فيك بـ ${esc(S.n)}</b><p style="color:var(--mut);margin:6px 0 0">سجّل معلوماتك، والمحل بيبعتلك رابط كوبونات المي تبعك: بتشوف رصيدك وبتطلب مي بكبسة.</p></div>
+ <div class="card pad" style="margin-top:12px"><label class="field"><span>الاسم</span><input class="inp" id="n" placeholder="مثلاً: أبو أحمد"></label>
+ <label class="field"><span>رقم الجوال</span><input class="inp" id="p" dir="ltr" inputmode="tel" placeholder="079xxxxxxx" style="text-align:right"></label>
+ <div class="g2"><label class="field" style="margin:0"><span>المنطقة</span><input class="inp" id="a" placeholder="طبربور"></label><label class="field" style="margin:0"><span>العنوان</span><input class="inp" id="ad" placeholder="عمارة، طابق…"></label></div></div>
+ <button class="btn" id="ok" style="margin-top:14px">سجّلني</button>
+ <p style="text-align:center;font-size:12px;color:var(--mut);margin-top:12px">معلوماتك بتوصل للمحل بس. <a href="/qatra/privacy/" target="_blank">الخصوصية</a></p>`;
+ $('#ok').onclick=async e=>{const b=e.currentTarget,n=$('#n').value.trim(),p=$('#p').value.trim();if(!n||p.replace(/\D/g,'').length<9){toast('اكتب اسمك ورقم جوالك');return}
+  b.disabled=true;b.textContent='لحظة…';
+  try{const r=await kartCall({a:'qjoin',s:SID,n,p,ar:$('#a').value.trim(),ad:$('#ad').value.trim()});
+   $('#app').innerHTML=`<div class="card pad" style="text-align:center;padding:30px 18px"><div style="font-size:46px">✅</div><b style="font-size:19px">وصل طلبك لـ ${esc(r.n)}</b><p style="color:var(--mut)">أول ما يوافقوا، بيبعتولك رابط كوبونات المي تبعك عالواتساب.</p>${r.wa?`<a class="btn wa" target="_blank" href="https://wa.me/${waN(r.wa)}?text=${encodeURIComponent('مرحبا '+r.n+' 👋 سجّلت حالي بكوبونات المي باسم '+n)}">خبّر المحل عالواتساب</a>`:''}</div>`}
+  catch(err){b.disabled=false;b.textContent='سجّلني';toast(err.message)}}}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99;background:#1b2b3c;color:#fff;padding:10px 16px;border-radius:12px;font:600 14px sans-serif;max-width:90vw;text-align:center';clearTimeout(t._);t._=setTimeout(()=>t.style.cssText='display:none',3200)}
+start();
+</script>
+</body></html>
