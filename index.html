@@ -284,7 +284,7 @@ window.KOFFER={on:0,t:'🎉 عرض بداية 2027',s:'خصم 10% على كل ا
 window.KSTATS={inv:150,rsvp:0,siteBase:386}; // siteBase: زيارات Cloudflare قبل ما يبلّش عدّادنا (390 لحد 31/12/2026)
 </script>
 <script src="assets/api.js?v=0e91be07"></script>
-<script src="assets/home-data.js?v=7232b0b8"></script>
+<script src="assets/home-data.js?v=991beca9"></script>
 <script>
 {
  const $=id=>document.getElementById(id),K=KD;
@@ -292,7 +292,7 @@ window.KSTATS={inv:150,rsvp:0,siteBase:386}; // siteBase: زيارات Cloudflar
  const pick=n=>all.find(x=>x.n===n);
  // التلفونات فوق: عجلة بتلف لحالها وبتنسحب بالإصبع (roll)، والتلفون اللي بالنص بينفتح بكبسة
  {const fan=$('fan'),FL=['Starry Balcony','Castle Dream','Dino Party','Ivory Seal','Galaxy Carriage','Golden Peony','Teddy Cake','Love Bottle','Dream Nursery','Golden Rings','Smiling Baby','Garden Arch Card'].map(pick).filter(Boolean);
-  fan.innerHTML=FL.map(x=>K.phone(x).replace('data-src=','data-fs=')).join('');
+  fan.innerHTML=FL.map(x=>K.phone(x).replace('data-src=','data-fs=')).join('');if(K.eager)K.eager(fan);
   fan.querySelectorAll('.kfr>div').forEach(b=>new ResizeObserver(()=>{const f=b.firstChild;if(f&&f.tagName==='IFRAME')f.style.transform=`scale(${b.clientWidth/400})`}).observe(b));
   const P=[...fan.children],n=P.length,W=()=>Math.min(118,fan.clientWidth*.29);let pos=0,tgt=0,raf=0,last=Date.now();
   const wrap=o=>((o%n)+n*1.5)%n-n/2;
