@@ -18,7 +18,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const SITE='https://kart-zm.com',D=864e5,pass=()=>localStorage.getItem('kart-pass')||'';
 const waN=p=>'962'+String(p||'').replace(/\D/g,'').replace(/^(962|0)/,'');
 const wa=(p,t)=>'https://wa.me/'+(p?waN(p):'')+'?text='+encodeURIComponent(t);
-const own=x=>SITE+'/qatra/app/?s='+x.s+'#k='+x.k;
+const SH='https://kart.kart-zm.workers.dev'; // روابط بتطلع معاينتها باسم المحل
+const own=x=>SH+'/qatra/app/?s='+x.s+'#k='+x.k;
 const dt=t=>new Date(t).toLocaleDateString('ar-JO-u-nu-latn',{day:'numeric',month:'short',year:'numeric'});
 function toast(m,bad){const t=$('#toast');t.innerHTML=I(bad?'alert':'check','width:16px;height:16px')+esc(m);t.style.background=bad?'var(--bad)':'';t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2600)}
 function sheet(title,h){$('#sb').innerHTML=`<div class="shd"><h3>${title}</h3><button class="ib" onclick="close_()">${I('x')}</button></div><div class="sct">${h}</div>`;$('#sheet').classList.add('on')}
