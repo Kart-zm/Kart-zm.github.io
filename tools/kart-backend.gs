@@ -48,6 +48,7 @@ function handle_(p) {
       case 'mimg': return mimg_(p);
       case 'qnew': admin_(p); return qnew_(p);
       case 'qshops': admin_(p); return qshops_();
+      case 'qdelshop': admin_(p); return qdelshop_(p);
       case 'qexp': admin_(p); return qexp_(p);
       case 'kpay': return kpay_(p);
       case 'kpays': admin_(p); return kpays_(p);
@@ -814,5 +815,22 @@ function kpayDel_(p) {
     const sh = qsh_('كرت المدفوعات', KP_HEAD), r = sh.getDataRange().getValues();
     for (let i = r.length - 1; i >= 1; i--) if (String(r[i][1]) === String(p.id)) { try { DriveApp.getFileById(String(r[i][7])).setTrashed(true); } catch (_) {} sh.deleteRow(i + 1); return kpays_(p); }
     throw new Error('الدفعة مش موجودة');
+  });
+}
+
+// شطب محل نهائياً من الإدارة: المحل وزباينه وحركاته وكل إشي إله (بعد ما تكتب اسمه للتأكيد)
+function qdelrows_(name, head, col, s) {
+  const ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName(name); if (!sh) return 0;
+  const r = sh.getDataRange().getValues(); let n = 0, i = r.length - 1;
+  while (i >= 1) { if (r[i][col] !== s) { i--; continue; } let j = i; while (j - 1 >= 1 && r[j - 1][col] === s) j--; sh.deleteRows(j + 1, i - j + 1); n += i - j + 1; i = j - 1; }
+  return n;
+}
+function qdelshop_(p) {
+  return qlock_(() => {
+    const sh = qshopRow_(p.s); if (String(p.name || '').trim() !== sh.n.trim()) throw new Error('اكتب اسم المحل بالزبط للتأكيد');
+    qdelrows_('قطرة الزباين', QC_HEAD, 0, sh.s);
+    ['قطرة الحركات', 'قطرة الحركات - أرشيف', 'قطرة السجل', 'قطرة الجودة', 'قطرة طلبات الدفع', 'قطرة طلبات التسجيل'].forEach(n => qdelrows_(n, null, 1, sh.s));
+    sh.sh.deleteRow(sh.row);
+    return qshops_();
   });
 }
