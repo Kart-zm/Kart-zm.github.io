@@ -76,12 +76,21 @@ function exportLog(){const K={d:'تسليم مي',b:'دفتر جديد',p:'دف�
 /* ── الخادم ── */
 let BUSY=false;
 async function api(a,o={},btn){if(BUSY)return null;BUSY=true;if(btn){btn.disabled=true;btn._h=btn.innerHTML;btn.innerHTML='<span class="spin" style="width:18px;height:18px;border-width:2px;border-color:#fff6;border-top-color:#fff"></span>'}
- try{const r=await kartCall(Object.assign({a,s:SID,k:KEY},o));S=r;return r}
+ try{const r=await kartCall(Object.assign({a,s:SID,k:KEY,pin:PIN()},o));S=r;return r}
  catch(e){toast(e.message==='unknown'?'لازم يتحدّث الخادم':e.message,1);return null}
  finally{BUSY=false;if(btn&&btn.isConnected){btn.disabled=false;btn.innerHTML=btn._h}}}
 async function load(manual){if(!SID||!KEY){fail('الرابط ناقص','افتح الرابط اللي وصلك من كرت مثل ما هو.');return}
- try{S=await kartCall({a:'qget',s:SID,k:KEY});if(manual)toast('تحدّثت البيانات');render()}
- catch(e){if(S&&!manual)return;fail(/الرابط|المحل/.test(e.message)?'الرابط مش صحيح':'ما قدرنا نوصل',e.message==='unknown'?'الخادم لسا مش محدّث.':e.message)}}
+ try{S=await kartCall({a:'qget',s:SID,k:KEY,pin:PIN()});if(manual)toast('تحدّثت البيانات');render()}
+ catch(e){if(e.message==='PIN')return askPin();if(S&&!manual)return;fail(/الرابط|المحل/.test(e.message)?'الرابط مش صحيح':'ما قدرنا نوصل',e.message==='unknown'?'الخادم لسا مش محدّث.':e.message)}}
+// الرقم السري: بينطلب مرة على كل جهاز، وبينحفظ عليه
+const PIN=()=>{try{return localStorage.getItem('qpin-'+SID)||''}catch(_){return ''}};
+function askPin(){const bad=!!PIN();$('#tabs').style.display='none';topbar('Qatra','');
+ $('#app').innerHTML=`<div class="load"><div class="av" style="width:56px;height:56px"><span style="font-size:26px">🔒</span></div><b style="color:var(--ink);font-size:17px">اكتب الرقم السري للمحل</b>
+  ${bad?'<small style="color:var(--bad)">الرقم السري غلط، جرّب كمان مرة</small>':'<small style="color:var(--mut)">بينطلب مرة وحدة على هالجهاز</small>'}
+  <input class="inp" id="pinI" type="password" inputmode="numeric" maxlength="8" autocomplete="off" style="max-width:220px;text-align:center;font-size:22px;letter-spacing:6px">
+  <button class="btn" id="pinB" style="max-width:220px">دخول</button></div>`;
+ const go=()=>{const v=$('#pinI').value.replace(/\D/g,'');if(!v)return;try{localStorage.setItem('qpin-'+SID,v)}catch(_){}load()};
+ $('#pinB').onclick=go;$('#pinI').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('#pinI').focus(),50)}
 function fail(t,m){$('#tabs').style.display='none';topbar('Qatra','');$('#app').innerHTML=`<div class="load"><div class="av" style="width:56px;height:56px;background:var(--bad-s);color:var(--bad)">${I('alert')}</div><b style="color:var(--ink);font-size:17px">${esc(t)}</b><span>${esc(m)}</span><button class="btn-s" onclick="location.reload()">${I('refresh','width:16px;height:16px')}جرّب كمان مرة</button></div>`}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S&&!$('#sheet').classList.contains('on'))load()});
 
@@ -208,6 +217,10 @@ function settings(){const e=S.shop.exp;return `<div class="sec"><h2>المحل</
  <button class="btn" id="ssv" style="margin-top:14px">احفظ</button></div>
  ${daySettings()}
  ${qualSettings()}
+ <div class="sec"><h2>🔒 الرقم السري</h2><small>${S.shop.pin?'مفعّل: اللوحة ما بتفتح إلا بالرقم السري':'حط رقم سري عشان ما حدا يفتح لوحة المحل إذا وصله الرابط'}</small></div><div class="card pad">
+  <label class="field"><span>${S.shop.pin?'رقم سري جديد':'الرقم السري (4 لـ 8 أرقام)'}</span><input class="inp" id="npin" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" style="letter-spacing:4px"></label>
+  <div style="display:flex;gap:8px"><button class="btn" id="spin" style="flex:1">${S.shop.pin?'غيّر الرقم':'فعّل الرقم السري'}</button>${S.shop.pin?'<button class="btn-s ghost" id="xpin" style="color:var(--bad);background:var(--bad-s)">شيله</button>':''}</div>
+  <small style="color:var(--mut);font-size:12px;display:block;margin-top:8px">روابط الموزّعين ما بتحتاج الرقم. إذا نسيته، احكي مع كرت.</small></div>
  <div class="sec"><h2>الموزّعين</h2><small>كل موزّع إله رابط لحاله</small></div><div class="card list">${S.drivers.map(d=>`<div style="flex-wrap:wrap"><div class="av">${I('truck')}</div><div class="mm"><b>${esc(d.n)}</b><small>بيفتح الرابط من جواله وبيخصم منه</small></div>
   <a class="btn-s ghost" target="_blank" href="${wa('',`مرحبا ${d.n} 👋\nهاد رابط التوصيل تبعك بـ ${S.shop.n} 💧\nافتحه من جوالك، ومنه بتعمل سكان لكود الزبون وبتخصم الغالونات:\n${drvLink(d)}\n\nالرابط إلك بس، لا تبعته لحدا.`)}">${I('wa','width:16px;height:16px')}ابعتله</a>
   <button class="btn-s ghost" data-cp="${esc(d.k)}" title="انسخ">${I('copy','width:16px;height:16px')}</button><button class="btn-s ghost" style="color:var(--bad);background:var(--bad-s)" data-x="${esc(d.k)}" title="شيل">${I('trash','width:16px;height:16px')}</button></div>`).join('')}
@@ -218,6 +231,9 @@ function settings(){const e=S.shop.exp;return `<div class="sec"><h2>المحل</
  <div class="note inf" style="margin-top:14px">${I('alert','width:18px;height:18px')}<span>رابط هاي الصفحة إلك بس، لأنه منه بتتحكم بكل الزباين. لا تبعته لحدا.</span></div>`}
 function bindSettings(){$('#ssv').onclick=async e=>{if(await api('qset',{n:$('#sn').value,wa:$('#sw').value,book:+$('#sbk').value||20,price:+$('#spr').value||0,bt:$('#sbt').checked},e.currentTarget)){render();toast('انحفظ')}};
  bindQual();bindDays();
+ $('#spin').onclick=async e=>{const v=$('#npin').value.replace(/\D/g,'');if(v.length<4||v.length>8){toast('الرقم السري لازم يكون من 4 لـ 8 أرقام',1);return}
+  if(await api('qpin',{np:v},e.currentTarget)){try{localStorage.setItem('qpin-'+SID,v)}catch(_){}await load();toast('تفعّل الرقم السري 🔒')}};
+ if($('#xpin'))$('#xpin').onclick=async e=>{if(!confirm('تشيل الرقم السري؟ الرابط رح يفتح بدون رقم.'))return;if(await api('qpin',{np:''},e.currentTarget)){try{localStorage.removeItem('qpin-'+SID)}catch(_){}await load();toast('انشال الرقم السري')}};
  $$('[data-x]').forEach(b=>b.onclick=async()=>{const d=S.drivers.find(x=>x.k===b.dataset.x);if(d&&confirm('تشيل '+d.n+'؟ رابطه رح يوقف.'))if(await api('qset',{delDriver:d.k},b)){render();toast('انشال')}});
  $$('[data-cp]').forEach(b=>b.onclick=()=>copy(drvLink({k:b.dataset.cp})));
  $('#addd').onclick=async e=>{const n=$('#nd').value.trim();if(!n)return toast('اكتب اسم الموزّع',1);if(await api('qset',{addDriver:n},e.currentTarget)){render();toast('انضاف '+n+'، ابعتله رابطه')}}}

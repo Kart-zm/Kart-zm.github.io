@@ -41,8 +41,10 @@ function openShop(x){
  sheet(esc(x.n),`<div class="card pad"><div class="kv"><span>الزباين</span><b>${x.cust}</b></div><div class="kv"><span>غالونات آخر 30 يوم</span><b>${x.month}</b></div><div class="kv"><span>الموزّعين</span><b>${x.drivers.map(d=>esc(d.n)).join('، ')||'—'}</b></div><div class="kv"><span>الاشتراك</span><b>${x.exp?dt(x.exp):'مفتوح'}</b></div><div class="kv"><span>بلّش</span><b>${x.t?dt(x.t):'—'}</b></div></div>
  <div class="sec"><h2>رابط صاحب المحل</h2></div><div class="card pad"><div class="lnkbox" style="margin:0"><code>${esc(own(x))}</code><button class="btn-s ghost" id="cp">${I('copy','width:16px;height:16px')}</button></div>
  <div class="links"><a class="btn wa" target="_blank" href="${wa(x.wa,ownerMsg(x))}">${I('wa','width:18px;height:18px')}ابعته للمحل</a><a class="btn sec2" target="_blank" href="${esc(own(x))}">${I('ext','width:18px;height:18px')}افتح اللوحة</a></div></div>
+ <div class="links" style="margin-top:8px"><button class="btn sec2" id="rpin">🔓 شيل الرقم السري (إذا المحل نساه)</button></div>
  <div class="sec"><h2>تمديد الاشتراك</h2></div><div class="opts">${[[30,'+ شهر'],[365,'+ سنة'],[7,'+ أسبوع'],[-30,'− شهر']].map(([d,t])=>`<button class="opt" data-d="${d}">${t}</button>`).join('')}</div>`);
  $('#cp').onclick=()=>copy(own(x));
+ $('#rpin').onclick=async e=>{const B=e.currentTarget;if(!confirm('تشيل الرقم السري عن '+x.n+'؟'))return;B.disabled=true;try{await kartCall({a:'qpin',pass:pass(),s:x.s,np:''});toast('انشال الرقم السري')}catch(err){toast(err.message==='unknown'?'لازم يتحدّث الخادم':err.message,1)}B.disabled=false};
  $$('[data-d]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{const r=await kartCall({a:'qexp',pass:pass(),s:x.s,days:+b.dataset.d});x.exp=r.exp;toast('صار لحد '+dt(r.exp));draw();openShop(x)}catch(e){toast(e.message,1)}b.disabled=false})}
 function newShop(){sheet('محل مي جديد',`<div class="card pad"><label class="field"><span>اسم المحل</span><input class="inp" id="n" placeholder="مثلاً: مياه الينبوع"></label>
  <label class="field"><span>واتساب المحل</span><input class="inp" id="w" dir="ltr" inputmode="tel" placeholder="079xxxxxxx" style="text-align:right"></label>
