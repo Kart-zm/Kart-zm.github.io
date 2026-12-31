@@ -122,13 +122,24 @@ function home(){const td=S.L.filter(l=>l.k==='d'&&isToday(l.t)),low=S.C.filter(c
   ${S.drivers.length?'':`<div class="note inf" style="margin-top:12px">${I('truck','width:18px;height:18px')}<span>عندك موزّعين؟ ضيفهم من <b>الإعدادات</b> وابعت لكل واحد رابطه.</span></div>`}`;return}
  $('#app').innerHTML=expNote()+`<div class="hero"><div class="k">انسلّم اليوم</div><div class="big">${sum(td,l=>l.q)}<small>غالون · ${td.length} تسليمة</small></div>
   <div class="row3"><div><b>${S.C.length}</b><span>زبون</span></div><div><b>${sum(S.C,c=>Math.max(c.bal,0))}</b><span>كوبون عند الزباين</span></div>${S.shop.bt?`<div><b>${sum(S.C,c=>c.bot||0)}</b><span>قارورة عندهم</span></div>`:`<div><b>${debt}</b><span>د.أ ديون</span></div>`}</div></div>
+ ${payHome()}
  ${qualHome()}
  <div class="sec"><h2>بحاجة لمتابعة</h2><small>${low.length+dc.length?'':'كلشي تمام'}</small></div>
  <div class="card list">${low.map(c=>`<div class="clk" data-c="${c.id}"><span class="dot" style="background:${c.bal<=0?'var(--bad)':'#e39a1b'}"></span><div class="mm"><b>${esc(c.n)}</b><small>${c.bal<0?'عليه '+(-c.bal)+' كوبون':c.bal===0?'خلص رصيده':'ضايله '+c.bal+' كوبون'}${c.a?' · '+esc(c.a):''}</small></div>${c.p?`<a class="btn-s ghost" target="_blank" onclick="event.stopPropagation()" href="${wa(c.p,`مرحبا ${c.n} 👋\nمعك ${S.shop.n} 💧\nرصيد كوبونات المي عندك ${c.bal<=0?'خلص':'ضايل '+c.bal+' بس'}.\nبدك نجددلك الدفتر؟`)}">${I('wa','width:16px;height:16px')}ذكّره</a>`:''}</div>`).join('')}
   ${dc.map(c=>`<div class="clk" data-c="${c.id}"><span class="dot" style="background:var(--bad)"></span><div class="mm"><b>${esc(c.n)}</b><small>عليه ${jd(c.debt)}</small></div><span class="pill bad">دين</span></div>`).join('')}
   ${low.length+dc.length?'':'<div class="empty">ما في إشي بحاجة متابعة</div>'}</div>
  <div class="sec"><h2>آخر الحركات</h2></div><div class="card list tl">${S.L.slice(-8).reverse().map(l=>tlRow(l,true)).join('')||'<div class="empty">لسا ما في حركات</div>'}</div>`;
- $$('#app [data-c]').forEach(r=>r.onclick=()=>r.dataset.c&&openCust(r.dataset.c))}
+ $$('#app [data-c]').forEach(r=>r.onclick=()=>r.dataset.c&&openCust(r.dataset.c));bindPay()}
+/* ── دفعات كليك بتستنى موافقة ── */
+function payHome(){const P=S.P||[];if(!P.length)return '';
+ return `<div class="sec"><h2>💳 دفعات كليك بتستنى موافقتك</h2><small>${P.length}</small></div><div class="card list">${P.map(x=>{const c=cust(x.c)||{n:'زبون'};return `<div class="clk" data-pay="${esc(x.id)}"><span class="dot" style="background:#0b6bcb"></span><div class="mm"><b>${esc(c.n)}</b><small>${x.q} كوبون · ${x.amt} د.أ · ${when(x.t)}</small></div><span class="pill" style="background:#e6f0fb;color:#0b6bcb">شوف الوصل</span></div>`}).join('')}</div>`}
+function bindPay(){$$('#app [data-pay]').forEach(r=>r.onclick=()=>{const x=(S.P||[]).find(p=>p.id===r.dataset.pay);if(!x)return;const c=cust(x.c)||{n:'زبون'};
+ sheet('دفعة كليك',`<div class="card pad"><div class="kv"><span>الزبون</span><b>${esc(c.n)}</b></div><div class="kv"><span>الكوبونات</span><b>${x.q}</b></div><div class="kv"><span>المبلغ</span><b>${x.amt} د.أ</b></div><div class="kv"><span>الوقت</span><b>${when(x.t)}</b></div></div>
+  <div class="sec"><h2>وصل الدفع</h2><small>تأكد إنه المبلغ وصل حسابك بكليك</small></div>
+  <a href="https://drive.google.com/file/d/${encodeURIComponent(x.f)}/view" target="_blank" rel="noopener"><img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(x.f)}&sz=w1000" style="display:block;width:100%;min-height:120px;background:#f2f4f7;border-radius:14px;border:1px solid var(--line)" alt="وصل الدفع"></a>
+  <div class="g2" style="margin-top:14px"><button class="btn" id="pok" style="background:var(--ok)">${I('check')}وافق</button><button class="btn sec2" id="pno" style="color:var(--bad)">رفض</button></div>`);
+ $('#pok').onclick=async e=>{if(await api('qreqok',{id:x.id},e.currentTarget)){close_();render();toast('انضافوا '+x.q+' كوبون لـ '+c.n)}};
+ $('#pno').onclick=async e=>{if(!confirm('ترفض هالدفعة؟'))return;if(await api('qreqno',{id:x.id},e.currentTarget)){close_();render();toast('انرفضت الدفعة')}}})}
 function tlRow(l,who){const c=cust(l.c)||{n:'زبون محذوف'};
  return l.k==='d'?`<div class="d" data-c="${who&&cust(l.c)?l.c:''}"><span class="ti">${I('drop',"width:18px;height:18px")}</span><div class="mm"><b>${who?esc(c.n):'استلم مي'}</b><small>${when(l.t)}${l.drv?' · مع '+esc(l.drv):''}${l.r!=null&&S.shop.bt?' · رجّع '+l.r+' فاضي':''}</small></div><span class="amt"><bdi dir="ltr">−${l.q}</bdi> <small style="color:var(--mut);font-weight:400">غالون</small></span></div>`
  :l.k==='b'?`<div class="b" data-c="${who&&cust(l.c)?l.c:''}"><span class="ti">${I('ticket',"width:18px;height:18px")}</span><div class="mm"><b>${who?esc(c.n):'دفتر جديد'}</b><small>${who?'دفتر جديد · ':''}${when(l.t)}${l.amt?' · '+jd(l.amt)+(l.paid?'':' دين'):''}</small></div><span class="amt"><bdi dir="ltr">+${l.q}</bdi> <small style="color:var(--mut);font-weight:400">كوبون</small></span></div>`
@@ -222,6 +233,12 @@ function settings(){const e=S.shop.exp;return `<div class="sec"><h2>المحل</
  <button class="btn" id="ssv" style="margin-top:14px">احفظ</button></div>
  ${daySettings()}
  ${qualSettings()}
+ <div class="sec"><h2>💳 الدفع بكليك</h2><small>اختياري: الزبون بيشتري كوبونات لحاله وبيرفع الوصل، وإنت بتوافق</small></div><div class="card pad">
+  <label class="tgl"><input type="checkbox" id="cqon" ${S.shop.cliq&&S.shop.cliq.on?'checked':''}><span><b>فعّل الدفع بكليك للزباين</b><small>بيطلع للزبون زر "اشتري كوبونات بكليك" بصفحته</small></span></label>
+  <label class="field"><span>الاسم المستعار (Alias) أو رقم كليك</span><input class="inp" id="cqa" dir="ltr" value="${esc((S.shop.cliq||{}).a||'')}" placeholder="مثلاً: RAYYAN أو 0791234567" style="text-align:right"></label>
+  <label class="field"><span>اسم صاحب الحساب (اختياري)</span><input class="inp" id="cqn" value="${esc((S.shop.cliq||{}).n||'')}" placeholder="مثلاً: محمد أحمد"></label>
+  <small style="color:var(--mut);font-size:12px;display:block;margin-bottom:10px">سعر الدفتر وعدد كوبوناته من إعدادات المحل فوق (${S.shop.book} كوبون · ${S.shop.price} د.أ)</small>
+  <button class="btn" id="cqsv">احفظ</button></div>
  <div class="sec"><h2>🔒 الرقم السري</h2><small>${S.shop.pin?'مفعّل: اللوحة ما بتفتح إلا بالرقم السري':'حط رقم سري عشان ما حدا يفتح لوحة المحل إذا وصله الرابط'}</small></div><div class="card pad">
   <label class="field"><span>${S.shop.pin?'رقم سري جديد':'الرقم السري (4 لـ 8 أرقام)'}</span><input class="inp" id="npin" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" style="letter-spacing:4px"></label>
   <div style="display:flex;gap:8px"><button class="btn" id="spin" style="flex:1">${S.shop.pin?'غيّر الرقم':'فعّل الرقم السري'}</button>${S.shop.pin?'<button class="btn-s ghost" id="xpin" style="color:var(--bad);background:var(--bad-s)">شيله</button>':''}</div>
@@ -236,6 +253,8 @@ function settings(){const e=S.shop.exp;return `<div class="sec"><h2>المحل</
  <div class="note inf" style="margin-top:14px">${I('alert','width:18px;height:18px')}<span>رابط هاي الصفحة إلك بس، لأنه منه بتتحكم بكل الزباين. لا تبعته لحدا.</span></div>`}
 function bindSettings(){$('#ssv').onclick=async e=>{if(await api('qset',{n:$('#sn').value,wa:$('#sw').value,book:+$('#sbk').value||20,price:+$('#spr').value||0,bt:$('#sbt').checked},e.currentTarget)){render();toast('انحفظ')}};
  bindQual();bindDays();
+ $('#cqsv').onclick=async e=>{const c={on:$('#cqon').checked,a:$('#cqa').value.trim(),n:$('#cqn').value.trim()};if(c.on&&!c.a){toast('اكتب الاسم المستعار أو رقم كليك',1);return}
+  if(await api('qset',{cliq:c},e.currentTarget)){render();toast(c.on?'تفعّل الدفع بكليك 💳':'انطفى الدفع بكليك')}};
  $('#spin').onclick=async e=>{const v=$('#npin').value.replace(/\D/g,'');if(v.length<4||v.length>8){toast('الرقم السري لازم يكون من 4 لـ 8 أرقام',1);return}
   if(await api('qpin',{np:v},e.currentTarget)){try{localStorage.setItem('qpin-'+SID,v)}catch(_){}await load();toast('تفعّل الرقم السري 🔒')}};
  if($('#xpin'))$('#xpin').onclick=async e=>{if(!confirm('تشيل الرقم السري؟ الرابط رح يفتح بدون رقم.'))return;if(await api('qpin',{np:''},e.currentTarget)){try{localStorage.removeItem('qpin-'+SID)}catch(_){}await load();toast('انشال الرقم السري')}};
