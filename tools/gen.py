@@ -698,7 +698,7 @@ _AQ=[# key, اسم, وصف, مركز x,y وعرض وطول منطقة الكتا
  ('aq-theatre','Roman Theatre','مدرّج روماني والكاميرا بتطلع لبوابة أثرية فيها كرت',360,697,292,440,'#4a3a22','#8a6424',_GLOW),
  ('aq-ajloun','Ajloun Castle','قلعة على تلّة زيتون والكاميرا بتفوت من بوابتها لباب حجر بقوس',362,730,410,560,'#4a3a22','#8a5a20',_GLOW),
  ('aq-jerash','Jerash Arch','قوس أثري وورق زيتون بيطير والكاميرا بتمشي لكرت بقلب القوس',365,660,340,540,'#4a3a22','#8a6424',_GLOW),
- ('aq-petra','Petra Treasury','ممر السيق بشموع والكاميرا بتطلع على الخزنة',363,770,236,600,'#fff6e6','#ffe2a8','background:radial-gradient(ellipse at 50% 50%,#2a160a66,#2a160a22 60%,transparent 78%);padding:.5em .2em;box-sizing:border-box;text-shadow:0 1px 3px #2a160a,0 0 10px #2a160acc,0 0 22px #2a160a99'),
+ ('aq-petra','Petra Treasury','ممر السيق بشموع والكاميرا بتطلع على الخزنة',363,770,236,600,'#fff6e6','#ffe2a8','background:radial-gradient(ellipse at 50% 50%,#2a160a66,#2a160a22 60%,transparent 78%);padding:.5em .2em;box-sizing:border-box;text-shadow:0 1px 3px #2a160a,0 0 10px #2a160acc,0 0 22px #2a160a99',188),
  ('aq-columns','Column Sunset','أعمدة أثرية مع الغروب وأضواء بتلف وكرت بورق زيتون',362,610,380,520,'#4a3a22','#7a6a30',_GLOW),
  ('aq-lanterns','Lantern Arches','ممر أقواس حجر بالليل بفوانيس والكاميرا بتمشي لكرت',365,640,350,520,'#3e2f1c','#7a5420','text-shadow:0 0 6px #f6ecd8'),
  ('aq-golden','Golden Arches','أقواس على الغروب بتتحوّل لكرت بإطار ذهبي ولمعات',362,625,400,640,'#4a3a22','#8a6424',_GLOW),
