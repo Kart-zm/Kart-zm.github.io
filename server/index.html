@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كرت · كود السيرفر</title><meta name="robots" content="noindex">
+<link rel="icon" href="/brand/favicon-48.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e0c0a;color:#f3ead8;font:16px/1.7 Tajawal,system-ui,sans-serif;padding:18px}
+main{max-width:760px;margin:auto}h1{font-size:24px;margin:0 0 6px}p{color:#cfc3ad;margin:0 0 12px}
+button{width:100%;min-height:56px;border:0;border-radius:16px;font:800 18px inherit;font-family:inherit;cursor:pointer;background:linear-gradient(135deg,#fbe7a6,#e2ad3e 50%,#b07818);color:#1a1206}
+button:disabled{opacity:.6}.ok{background:#1f8a4c;color:#fff}
+ol{color:#cfc3ad;padding-inline-start:20px}ol b{color:#f3ead8}
+textarea{width:100%;height:240px;margin-top:14px;border-radius:12px;border:1px solid #3a3124;background:#17140f;color:#cfc3ad;font:12px/1.5 monospace;direction:ltr;padding:10px}
+small{color:#8a7e6b}
+</style></head><body><main>
+<h1>كود السيرفر (Apps Script)</h1>
+<p id="st">لحظة، عم نجيب آخر نسخة…</p>
+<button id="cp" disabled>📋 انسخ الكود كامل</button>
+<ol>
+ <li>اكبس الزر فوق، والكود كله بينسخ.</li>
+ <li>افتح <b>script.google.com</b> ← مشروع السيرفر، وامسح الكلام القديم كله والصق الجديد.</li>
+ <li>بالسطر 13 غيّر <b>غيّرني</b> لكلمة السر تبعتك (وخلّي العلامات ' زي ما هي).</li>
+ <li><b>Save</b> ← <b>Deploy</b> ← <b>Manage deployments</b> ← ✏️ ← <b>New version</b> ← <b>Deploy</b>.</li>
+</ol>
+<textarea id="tx" readonly></textarea>
+<small id="info"></small>
+</main>
+<script>
+const st=document.getElementById('st'),cp=document.getElementById('cp'),tx=document.getElementById('tx');
+fetch('/tools/kart-backend.gs?v='+Date.now()).then(r=>r.text()).then(t=>{tx.value=t;cp.disabled=false;st.textContent='جاهز ✅ '+t.split('\n').length+' سطر.';
+ document.getElementById('info').textContent='آخر تحديث: '+new Date().toLocaleString('ar-JO-u-nu-latn')}).catch(()=>{st.textContent='ما قدرنا نجيب الكود، حدّث الصفحة.'});
+cp.onclick=async()=>{try{await navigator.clipboard.writeText(tx.value)}catch(_){tx.focus();tx.select();document.execCommand('copy')}cp.textContent='✅ انسخ! روح الصقه بالـ Apps Script';cp.classList.add('ok')};
+</script>
+</body></html>
