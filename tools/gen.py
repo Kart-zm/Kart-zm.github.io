@@ -652,11 +652,12 @@ _wk=json.load(open(f'{ROOT}/tools/wv5-kf.json'))
 _LG='text-shadow:0 0 8px #fffaf0,0 0 2px #fffaf0,0 0 18px #fffaf0cc'
 _DK='text-shadow:0 1px 3px #000,0 0 12px #000c'
 _WV5=[
- ('wv-smoke','Candle Smoke','شمعتين على رخام أبيض بتنطفي وبيطلع دخان ناعم بيختفي على الرخام',(720,1280),140,(360,620,560,760),5.0,'#4a3a22','#8a6424',_LG,'حمزة','جود'),
- ('wv-table','Golden Table','طاولة عرس بشموع وكريستال والكاميرا بتقرّب على كرت على حامل ذهبي',(720,1280),150,(342,686,400,600),4.9,'#4a3a22','#8a6424',_LG,'مراد','لين'),
- ('wv-balloon','Sky Balloon','منطاد أبيض بنقشات ذهبية بين الغيوم الوردية وبيطلع كرت زجاج',(720,1280),156,(362,680,340,590),4.7,'#4a3a22','#8a6424',_LG,'عزّام','رهف'),
- ('wv-dove','Silk Dove','حمامة بيضا بتحمل شريطة حرير ذهبية بسما الغروب',(720,1280),168,(360,420,560,620),5.0,'#4a3a22','#8a6424',_LG,'قصي','ميرا'),
- ('wv-navyenv','Navy Envelope','ظرف ذهبي بختم شمع على مخمل كحلي بينفتح وبيطلع منه كرت بزخرفة ذهبية',(720,1280),186,(367,750,400,440),4.4,'#4a3a22','#8a6424',_LG,'إياد','هالة'),
+ ('wv-sunrose','Sunset Roses','قوس ورد أبيض ووردي على غروب الشمس وورق ورد بينزل بهدوء',(720,1280),30,(360,600,560,560),5.2,'#fff4e6','#ffd3a6','background:#1b120b80;border-radius:28px;padding:.8em .5em;box-sizing:border-box;box-shadow:0 12px 40px #0006;text-shadow:0 1px 4px #0008','عامر','غنى'),
+ ('wv-smoke','Candle Smoke','شمعتين على رخام أبيض بتنطفي وبيطلع دخان ناعم بيختفي على الرخام',(720,1280),140,(360,620,560,760),5.0,'#4a3a22','#8a6424',_LG,'أنور','رؤى'),
+ ('wv-table','Golden Table','طاولة عرس بشموع وكريستال والكاميرا بتقرّب على كرت على حامل ذهبي',(720,1280),150,(342,686,400,600),4.9,'#4a3a22','#8a6424',_LG,'بلال','سوار'),
+ ('wv-balloon','Sky Balloon','منطاد أبيض بنقشات ذهبية بين الغيوم الوردية وبيطلع كرت زجاج',(720,1280),156,(362,680,340,590),4.7,'#4a3a22','#8a6424',_LG,'عزّام','ريناد'),
+ ('wv-dove','Silk Dove','حمامة بيضا بتحمل شريطة حرير ذهبية بسما الغروب',(720,1280),168,(360,420,560,620),5.0,'#4a3a22','#8a6424',_LG,'قصي','لمار'),
+ ('wv-navyenv','Navy Envelope','ظرف ذهبي بختم شمع على مخمل كحلي بينفتح وبيطلع منه كرت بزخرفة ذهبية',(720,1280),186,(367,750,400,440),4.4,'#4a3a22','#8a6424',_LG,'كنان','هالة'),
  ('wv-forestenv','Forest Envelope','ظرف أخضر بختم شمع بين الشموع على طاولة خشب بينفتح على كرت بزخرفة ذهبية',(720,1280),186,(368,750,400,440),4.4,'#4a3a22','#8a6424',_LG,'مجد','دينا'),
  ('wv-chandelier','Chandelier Glow','ثريا كريستال بتلمع وبتنزل منها لمعات ذهبية على خلفية شمبانيا',(1280,720),173,(640,425,760,430),4.2,'#4a3a22','#8a6424',_LG,'مازن','ملك'),
  ('wv-thread','Golden Thread','خيط نور ذهبي بيرسم خاتم وقلوب وبيصير برواز فخم بسما الليل',(1280,720),206,(645,368,500,310),3.4,'#f6ecd0','#f0c878',_DK,'أنس','روان'),
@@ -678,11 +679,11 @@ _WV5=[
  ('wv-irongate','Rose Gates','بوابة حديد مزخرفة بالورد بتنفتح على قصر وحديقة، وبعدين برواز ورد',(720,1280),300,(360,640,440,620),5.0,'#4a3a22','#9a5a5a',_LG,'أوس','تولين'),
  ('wv-butterflies','Golden Butterflies','فراشات ذهبية بتطير بسما غامقة وبترسم برواز ذهبي',(720,1280),288,(360,640,460,680),5.2,'#4a3a22','#8a6424',_LG,'حسام','ملاك'),
  ('wv-staircase','Grand Staircase','درج قصر بإضاءة دافية والكاميرا بتطلع لبرواز ذهبي منقوش',(1280,720),340,(640,365,500,320),3.0,'#4a3a22','#8a6424',_LG,'نبيل','لجين')]
-_NOSND={'wv-pearls','wv-teacup','wv-irongate','wv-butterflies','wv-staircase'}  # فيديوهات بدون صوت
+_NOSND={'wv-sunrose','wv-pearls','wv-teacup','wv-irongate','wv-butterflies','wv-staircase'}  # فيديوهات بدون صوت
 for key,name,desc,(vw,vh),f0,(cx,cy,bw,bh),fs,ink,acc,st,gr,br in _WV5:
     kf=_wk.get(key) or [[f0,cx,cy,.96,.96,0,8],[f0+20,cx,cy,1,1,1,0],[9999,cx,cy,1,1,1,0]]
     _P[key]=dict(occ='w',title='دعوة زفاف',name=name,scheme='light',video=1,vw=vw,vh=vh,
-      pal=dict(bg='#f6f0e8',ink='#3a2e26',soft='#857560',accent=acc if acc!='#f0c878' and acc!='#fff0c4' else '#8a6424',line='#e8dfd2',env='#e9dcc6',env2='#f1e6d3',env3='#e2d3b9',seal='radial-gradient(circle at 40% 35%,#f3d996,#b8893a)'),
+      pal=dict(bg='#f6f0e8',ink='#3a2e26',soft='#857560',accent=acc if acc not in ('#f0c878','#fff0c4','#ffd3a6') else ('#a0584e' if acc=='#ffd3a6' else '#8a6424'),line='#e8dfd2',env='#e9dcc6',env2='#f1e6d3',env3='#e2d3b9',seal='radial-gradient(circle at 40% 35%,#f3d996,#b8893a)'),
       fonts='family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&family=Readex+Pro:wght@300;400;500;600',ft='"Aref Ruqaa",serif',
       search=f'دعوة زفاف إلكترونية فيديو 20 ثانية{"" if key in _NOSND else " بصوت"}: {desc}، وبآخر الفيديو بتطلع أسماء العروسين والتاريخ والساعة والمكان.',
       cfg=dict(type='دعوة زفاف',groom=gr,bride=br,pre='يتشرّفون بدعوتكم لحضور حفل زفاف',date='2027-06-25T20:00',venue='فندق الرويال',address='عمّان',mapQuery='فندق الرويال عمان'),
@@ -971,7 +972,7 @@ body:not(.shown) .mist *{animation-play-state:paused!important}
   s+=`<path d="M${x} ${y0} C ${x-2} ${y0-th*.5}, ${x+3} ${y0-th*.8}, ${x+1} ${ty}" stroke="${col}" stroke-width="${tw}" fill="none" stroke-linecap="round"/>`;
   for(let k=0;k<5;k++){const cx=x+(rnd()-.5)*44,cy=ty+rnd()*th*.45,r=14+rnd()*26;s+=`<ellipse cx="${cx}" cy="${cy}" rx="${r*1.15}" ry="${r}" fill="${col}"/>`}}
   return `<g opacity="${op}" filter="url(#b${blur})">${s}</g>`};
- const nm=String(C.name||'').trim()||'يزن',L=nm.length,fs=Math.max(58,Math.min(112,520/Math.max(L,2.6)));
+ const nm=String(C.name||'').trim()||'جاد',L=nm.length,fs=Math.max(58,Math.min(112,520/Math.max(L,2.6)));
  const dove=`<g class="dove"><g transform="scale(1.35) translate(-24 -14)" filter="url(#ds)"><path class="wing b" d="M24 18 C 18 4, 8 -6, -4 -8 C 2 -2, 6 6, 10 12 C 4 8, -2 8, -8 10 C 0 14, 10 16, 24 18Z" fill="#e4e8dc"/><path d="M6 20 C 14 14, 30 12, 40 14 C 46 12, 50 12, 52 15 C 50 17, 47 18, 44 19 C 38 24, 24 27, 12 25 C 6 26, 0 28, -10 31 C -5 27, 0 23, 6 20Z" fill="#fff"/><circle cx="48.4" cy="14.6" r=".9" fill="#7a7f70"/><path d="M52 15 L56.5 15.9 L52 16.8Z" fill="#d6b27c"/><path class="wing" d="M28 18 C 26 2, 18 -10, 4 -16 C 10 -8, 12 0, 14 6 C 8 2, 2 2, -4 4 C 4 10, 16 14, 28 18Z" fill="#fff"/><path d="M12 7 C 16 9, 20 12, 24 15 M8 3 C 12 5, 16 8, 20 12" stroke="#e1e5d8" stroke-width=".6" fill="none"/></g></g>`;
  const bird=(y,c)=>`<g class="bird ${c}"><path d="M0 ${y} q4 -4 8 0 q4 -4 8 0" stroke="#8a9470" stroke-width="1.2" fill="none" opacity=".7"/></g>`;
  return `<div class="mist" aria-hidden="true"><svg viewBox="0 0 360 600" preserveAspectRatio="xMidYMid slice">
@@ -993,7 +994,7 @@ body:not(.shown) .mist *{animation-play-state:paused!important}
  ${dove}
  <text class="d2" x="180" y="556" text-anchor="middle" font-family="Aref Ruqaa,serif" font-size="16" fill="#6f7b55">اللهم بارك لنا فيما وهبتنا، واجعله من الصالحين</text>
  </svg></div>`};""",
- cfg=dict(type='مباركة مولود',name='يزن',families='ابن عمر وسلمى',pre='أهلاً بالصغير',date='2026-12-20T09:00',mode='birth',cdLabel='عمره',bornLabel='تاريخ الولادة',demo=True,wa=''),
+ cfg=dict(type='مباركة مولود',name='جاد',families='ابن نائل وشام',pre='أهلاً بالصغير',date='2026-12-20T09:00',mode='birth',cdLabel='عمره',bornLabel='تاريخ الولادة',demo=True,wa=''),
  post='window.INVITE.ornament=MIST;')
 
 for k,t in themes.items():
