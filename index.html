@@ -235,6 +235,23 @@ html{background:#fcf1ef}body{background:transparent!important}nav{background:#fc
 .bar .btn:not(.wa){flex:none;min-height:54px;padding:0 22px;border-radius:18px;font-size:16px;box-shadow:0 5px 0 #7a561c,0 14px 28px #231d2b40,inset 0 1px 0 #fff6}
 .bar .wa{width:54px;height:54px;border-radius:50%;box-shadow:0 5px 0 #128c4a,0 12px 24px #231d2b33}
 
+
+/* عالجوال: الأقسام صارت شريط أفقي فوق التصاميم بدل عمود عاليمين، والتصاميم بتاخذ العرض كامل */
+@media(max-width:620px){
+ .gwrap{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}.gwrap>*{min-width:0}
+ .gside{position:sticky!important;top:62px!important;max-height:none!important;overflow:visible!important;flex-direction:column;gap:6px!important;padding:6px 0 8px!important;margin:0 -14px;padding-inline:14px!important;background:linear-gradient(#fdf3f1f5 75%,#fdf3f100);z-index:20!important}
+ .gside .chips{flex-direction:row!important;overflow-x:auto!important;gap:8px!important;scrollbar-width:none;padding:2px 0 4px!important}.gside .chips::-webkit-scrollbar{display:none}
+ .gside .chips button{flex:none!important;width:auto!important;flex-direction:row!important;gap:6px!important;padding:8px 14px!important;font-size:13.5px!important;border-radius:999px!important;white-space:nowrap;box-shadow:0 3px 0 #ecccc6!important}
+ .gside .chips button.on{box-shadow:0 3px 0 #7a5224!important}
+ .gside .chips button i{font-size:11px!important;padding:0 7px;border-radius:99px}
+ .gside .kst{display:flex!important;gap:6px!important;overflow-x:auto;scrollbar-width:none}.gside .kst::-webkit-scrollbar{display:none}
+ .gside .kst div{flex:1 0 auto;display:flex;align-items:baseline;justify-content:center;gap:5px;padding:5px 10px!important;border-radius:99px!important;box-shadow:none!important;white-space:nowrap}
+ .gside .kst b{font-size:14px!important}.gside .kst span{font-size:11px!important;display:inline!important}
+ .gwrap .grid{gap:20px 12px!important}
+ .kst.kst-top{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 6px;padding:0;max-width:none}.kst.kst-top::-webkit-scrollbar{display:none}
+ .kst.kst-top div{flex:1 0 auto;display:flex;align-items:baseline;justify-content:center;gap:5px;padding:6px 10px;border-radius:99px;background:linear-gradient(180deg,#fffafa,#fcf1ef);border:1px solid #f1d9d6;white-space:nowrap}
+ .kst.kst-top b{font-size:14px;color:#9a6a32}.kst.kst-top span{font-size:11px;display:inline}
+}
 /* شريط تحت عالجوال (بدل الأزرار العائمة) */
 .tabs{display:none}
 @media(max-width:700px){
@@ -348,6 +365,8 @@ window.KSTATS={inv:150,rsvp:0,siteBase:386}; // siteBase: زيارات Cloudflar
  const sp=i=>{$('pr').innerHTML=(i?K.plans2:K.plans).map(card).join('');$('seg').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i))};
  $('seg').onclick=e=>{const b=e.target.closest('button');if(b)sp(+b.dataset.p)};sp(0);
  $('wa').href=$('fwa').href=$('twa').href=K.wa();
+ // عالجوال العدّادات بتطلع شريط فوق التصاميم (مش لازقة مع الأقسام)
+ {const k=$('kst'),w=document.querySelector('.gwrap'),side=document.querySelector('.gside'),mq=matchMedia('(max-width:620px)');const mv=()=>{if(mq.matches){if(k.parentElement===side){k.classList.add('kst-top');w.before(k)}}else if(k.parentElement!==side){k.classList.remove('kst-top');side.append(k)}};mv();mq.addEventListener('change',mv)}
  {const T=$('tabs'),secs=['gal','prices'].map(id=>$(id));const act=()=>{let t='top';secs.forEach(s=>{if(s&&s.getBoundingClientRect().top<innerHeight*.45)t=s.id});T.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.t===t))};addEventListener('scroll',act,{passive:true});act();
   T.querySelector('[data-t=top]').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})}}
 }
