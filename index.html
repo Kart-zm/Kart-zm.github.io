@@ -234,6 +234,19 @@ html{background:#fcf1ef}body{background:transparent!important}nav{background:#fc
 .bar{inset:auto auto max(16px,env(safe-area-inset-bottom)) 14px!important;flex-direction:column-reverse;align-items:flex-start;gap:10px;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;width:auto}
 .bar .btn:not(.wa){flex:none;min-height:54px;padding:0 22px;border-radius:18px;font-size:16px;box-shadow:0 5px 0 #7a561c,0 14px 28px #231d2b40,inset 0 1px 0 #fff6}
 .bar .wa{width:54px;height:54px;border-radius:50%;box-shadow:0 5px 0 #128c4a,0 12px 24px #231d2b33}
+
+/* شريط تحت عالجوال (بدل الأزرار العائمة) */
+.tabs{display:none}
+@media(max-width:700px){
+ .bar{display:none!important}
+ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ .tabs{display:flex;position:fixed;z-index:70;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));justify-content:space-around;align-items:flex-end;padding:7px 4px 6px;border-radius:22px;background:#fffdf9f2;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid #eadfcd;box-shadow:0 10px 30px #231d2b2e}
+ .tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:#6f6478;font:700 11px/1.1 Tajawal,sans-serif;text-decoration:none;padding:4px 0;border-radius:14px;-webkit-tap-highlight-color:transparent}
+ .tabs svg{width:23px;height:23px}
+ .tabs a.on{color:#231d2b}.tabs a.on svg{color:#a87a2c}
+ .tabs a.mid{margin-top:-22px}.tabs a.mid svg{width:50px;height:50px;padding:12px;border-radius:50%;background:linear-gradient(135deg,#e7c787,#a87a2c 55%,#e0bd74);color:#fff;box-shadow:0 6px 16px #a87a2c66,0 0 0 4px #fffdf9}
+ .tabs a[data-t=wa] svg{color:#1fa855}
+}
 </style>
 <section class="gal" id="gal">
  <div class="hd"><h2>التصاميم</h2><span id="cnt"></span></div>
@@ -275,6 +288,13 @@ html{background:#fcf1ef}body{background:transparent!important}nav{background:#fc
  <button type="button" class="btn gl" data-kpay data-sec="دعوات" style="margin-top:10px">💳 ادفع بكليك</button>
 </section>
 
+<div class="tabs" id="tabs" role="navigation" aria-label="التنقل">
+ <a href="#" data-t="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a>
+ <a href="#gal" data-t="gal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>التصاميم</span></a>
+ <a href="try/" data-t="try" class="mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L19 8.3l-3.8 3.4 1 5-4.2-2.5L7.8 16.7l1-5L5 8.3l5.1-.7z"/></svg><span>جرّب ببلاش</span></a>
+ <a href="#prices" data-t="prices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>الأسعار</span></a>
+ <a id="twa" target="_blank" rel="noopener" data-t="wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3Z"/><path d="M9 9.5c.3 2 2.5 4.3 5 5l1.3-1.3 2 1"/></svg><span>واتساب</span></a>
+</div>
 <div class="bar"><a class="btn" href="#gal">اختار تصميمك</a><a class="btn wa" id="fwa" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a></div>
 
 <script>
@@ -327,7 +347,9 @@ window.KSTATS={inv:150,rsvp:0,siteBase:386}; // siteBase: زيارات Cloudflar
  const card=([n,p,f,t])=>`<div class="pc${t==1?' top':''}${/التفاعلية/.test(n)?' vipp':''}">${t?`<span class="tg">${t==2?'جديد':'الأكثر طلباً'}</span>`:''}<h3>${n}</h3><div class="p">${p} <small>دينار</small></div><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
  const sp=i=>{$('pr').innerHTML=(i?K.plans2:K.plans).map(card).join('');$('seg').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i))};
  $('seg').onclick=e=>{const b=e.target.closest('button');if(b)sp(+b.dataset.p)};sp(0);
- $('wa').href=$('fwa').href=K.wa();
+ $('wa').href=$('fwa').href=$('twa').href=K.wa();
+ {const T=$('tabs'),secs=['gal','prices'].map(id=>$(id));const act=()=>{let t='top';secs.forEach(s=>{if(s&&s.getBoundingClientRect().top<innerHeight*.45)t=s.id});T.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.t===t))};addEventListener('scroll',act,{passive:true});act();
+  T.querySelector('[data-t=top]').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})}}
 }
 </script>
 <script src="/assets/cur.js?v=4"></script>
