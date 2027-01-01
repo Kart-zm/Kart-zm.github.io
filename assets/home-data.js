@@ -22,7 +22,7 @@ window.KD=(()=>{
  // كل تصميم: d=المجلد، n=الاسم، s=الوصف، h=رابط المعاينة، v=تفاعلي VIP، href=لما تكبس عليه
  const mk=([d,n,s,h='#open',v])=>({d,n,s,src:R+d+'/'+h,href:R+d+'/',v:!!v});
  const designs7=[['r_fawn','Little Gazelle','غزالة بالغابة بتجيب الظرف بتمها · عرس'],['r_kids','Little Angels','ملائكة صغار ماسكين المخطوطة بقصر ونافورة · عرس'],['r_key','Golden Key','مفتاح ذهبي بيفتح القفل · تخرّج'],['r_doors','Palace Doors','بوابة قصر بتنفتح على الورد · عرس'],['r_blush','Blush Doors','باب وردي بفيونكة · استقبال مولودة'],['r_env','Wax Seal','ظرف عنابي بختم شمع · خطوبة'],['r_scroll','Royal Scroll','مخطوطة ملكية بتنفرد · عرس'],['r_relief','Ivory Relief','قوس ورد بارز بيبان مع الضو · دعوة رجالية']];
- const story7=([k,n,s])=>({d:'story',n,s:s.replace(/ · [^·]+$/,''),img:R+'assets/posters/'+k+'.jpg?v=7',href:R+'story/?view=1&d='+k,v:false});
+ const story7=([k,n,s])=>({d:'story',n,s:s.replace(/ · [^·]+$/,''),img:R+'assets/posters/'+k+'.jpg?v='+(k==='r_blush'?8:7),href:R+'story/?view=1&d='+k,v:false});
  const cats=[
   {id:'weddings',e:'💍',t:'أعراس وخطوبات',sub:'كل دعوة بتوصل ضيوفكم بظرف مختوم بينفتح بلمسة.',items:designs.map(mk).concat(designs7.filter(([k,n,s])=>!/تخرّج|مولود/.test(s)).map(([k,n,s])=>({d:'story',n,s:s.replace(/ · [^·]+$/,''),img:R+'assets/posters/'+k+'.jpg?v=7',href:R+'story/?view=1&d='+k,v:false})),designs6.map(([k,n,s])=>({d:'story',n,s,img:R+'assets/posters/'+k+'.jpg?v=7',href:R+'story/?view=1&d='+k,v:false})))},
   {id:'birthdays',e:'🎂',t:'أعياد ميلاد',sub:'من أول شمعة لعيد الميلاد الثلاثين، لكل عمر تصميمه.',items:designs2.map(mk)},
