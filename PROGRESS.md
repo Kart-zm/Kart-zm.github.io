@@ -681,3 +681,4 @@
 - تصميمين: royal-curtain (opening curtain بستارة مسرح) و bismillah-seal (ختم "بسم الله" + glow). بـ gen.py themes.
 - صفحة /planners/ لباقات القاعات (10/110، 25/250، 50/450) ورابطها تحت الأسعار بالرئيسية.
 - "قديش" صارت "كم" بكل الموقع.
+- 6 فيديوهات أعراس (10 ثواني، بصوتها): wv-navyenv، wv-forestenv (مسحنا الكلام المطبوع بلوح ورق نظيف متتبّع مع الكرت، scratchpad nv6/plate.py+geo.py+comp2.py)، wv-table (كتابة بتكبر مع الكاميرا، kf ناعم)، wv-balloon، wv-dove، wv-smoke (360p مكبّر). بأول قسم الأعراس (TOP). أسماء التجربة جديدة، وأسماء royal-curtain/bismillah-seal صارت ماهر ولارا / هاشم ورنيم.
