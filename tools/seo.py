@@ -3,7 +3,7 @@
 import json,os,subprocess,html,datetime,urllib.parse
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));os.chdir(ROOT)
 SITE='https://kart-zm.com';WA='962793300700'
-JS=r"""const fs=require('fs'),vm=require('vm');const ctx={window:{},document:{},IntersectionObserver:function(){},ResizeObserver:function(){}};
+JS=r"""const fs=require('fs'),vm=require('vm');const ctx={window:{},document:{readyState:'complete'},addEventListener(){},innerWidth:1200,IntersectionObserver:function(){},ResizeObserver:function(){}};
 vm.runInNewContext(fs.readFileSync('assets/home-data.js','utf8'),ctx);console.log(JSON.stringify(ctx.window.KD.cats))"""
 CATS={c['id']:c for c in json.loads(subprocess.check_output(['node','-e',JS]))}
 E=html.escape
@@ -30,7 +30,7 @@ P=[
   faq=[('كيف بتوصل الدعوة للضيوف؟','بنعطيكم رابط واحد بتبعتوه عالواتساب أو الانستغرام أو بأي مكان، وكل ضيف بيفتحه من جواله بدون أي تطبيق.'),
        ('بقدر أعرف مين جاي؟','آه، كل ضيف بيأكد حضوره أو اعتذاره بكبسة، وبتوصلكم صفحة خاصة فيها الأسماء وعدد الأشخاص وبتتحدّث لحالها.'),
        ('في دعوة عقد قران أو حنّاء؟','آه، في تصاميم خاصة لعقد القران بآية وكلام، ودعوات حنّاء، ودعوات خطوبة.'),
-       ('قديش بتاخذ الدعوة لتجهز؟','غالباً بنفس اليوم، بعد ما توصلنا الأسماء والتاريخ والقاعة، والتعديلات مجانية.')]),
+       ('كم بدها الدعوة وقت لتجهز؟','غالباً بنفس اليوم، بعد ما توصلنا الأسماء والتاريخ والقاعة، والتعديلات مجانية.')]),
  dict(slug='birthday-invitations',cat='birthdays',kind='دعوة عيد ميلاد',
   title='دعوة عيد ميلاد إلكترونية للأطفال والكبار · كرت',
   desc='دعوة عيد ميلاد إلكترونية بتنبعت عالواتساب: تصاميم ملونة للأطفال وفخمة للكبار، فيديو وحركة، تأكيد حضور وعدّاد لموعد الحفلة. من كرت بالأردن.',

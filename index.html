@@ -252,6 +252,7 @@ html{background:#fcf1ef}body{background:transparent!important}nav{background:#fc
  .kst.kst-top div{flex:1 0 auto;display:flex;align-items:baseline;justify-content:center;gap:5px;padding:6px 10px;border-radius:99px;background:linear-gradient(180deg,#fffafa,#fcf1ef);border:1px solid #f1d9d6;white-space:nowrap}
  .kst.kst-top b{font-size:14px;color:#9a6a32}.kst.kst-top span{font-size:11px;display:inline}
 }
+.plink{display:block;max-width:560px;margin:18px auto 0;text-align:center;padding:14px 16px;border-radius:18px;background:#fff;border:1px dashed #d9bb85;color:#6f5a3a;font-size:15px;text-decoration:none}.plink b{color:#9a6a32}
 /* شريط تحت عالجوال (بدل الأزرار العائمة) */
 .tabs{display:none}
 @media(max-width:700px){
@@ -279,13 +280,14 @@ html{background:#fcf1ef}body{background:transparent!important}nav{background:#fc
  <h2>الأسعار</h2>
  <div class="seg" id="seg"><button class="on" data-p="0">💍 الأعراس</button><button data-p="1">🎉 باقي المناسبات</button></div>
  <div class="pr" id="pr"></div>
+ <a class="plink" href="planners/">🏛️ عندك قاعة أو بتنظّم حفلات؟ <b>باقات الجملة بسعر أقل للدعوة ←</b></a>
 </section>
 
 <style>@media(max-width:520px){nav .btn.s{padding:0 10px;font-size:12.5px;min-height:36px}nav .logo span{display:none}}</style>
 <div class="kpay-strip" style="max-width:560px;margin:22px auto;padding:16px 18px;border-radius:20px;background:#fff;border:1px solid #e9e0d4;text-align:center;box-shadow:0 8px 24px #0000000f;color:#231d2b;font-family:inherit"><b style="font-size:17px">💳 الدفع بكليك</b><p style="margin:6px 0 12px;color:#6b6475;font-size:14.5px;line-height:1.7">حوّل على <b dir="ltr" style="color:#231d2b">KARTZM</b> (زين كاش) وارفع صورة الوصل هون، وبيوصلنا فوراً.</p><button type="button" data-kpay data-sec="دعوات" style="border:0;border-radius:14px;padding:12px 24px;font:800 16px inherit;font-family:inherit;background:linear-gradient(135deg,#1d4ed8,#0b6bcb);color:#fff;cursor:pointer">💳 ادفع بكليك</button></div>
 <section class="sec faq">
  <h2>أسئلة بتتكرر</h2>
- <details><summary>قديش بتاخذ الدعوة لتجهز؟</summary><p>غالباً بنفس اليوم، بعد ما توصلنا الأسماء والتاريخ والقاعة.</p></details>
+ <details><summary>كم بدها الدعوة وقت لتجهز؟</summary><p>غالباً بنفس اليوم، بعد ما توصلنا الأسماء والتاريخ والقاعة.</p></details>
  <details><summary>بقدر أعدّل بعد ما تجهز؟</summary><p>أكيد، التعديلات مجانية لحد ما تصير الدعوة زي ما بدكم.</p></details>
  <details><summary>كيف بتوصلني ردود الضيوف؟</summary><p>كل ضيف بيأكد حضوره من الدعوة بكبسة، وبيوصلكم رابط صفحة خاصة إلكم فيها مين جاي ومين معتذر وعدد الأشخاص، وبتتحدّث لحالها. ما بتحتاجوا تلحقوا رسائل الواتساب.</p></details>
  <details><summary>شو يعني تفاعلية VIP؟</summary><p>دعوات بتتحرك وبيلعب فيها الضيف: بيطرق الباب، بيحك البطاقة، بيطفي الشموع أو بيرمي الطاقية، وبعدين بتنكشف الدعوة.</p></details>
@@ -321,7 +323,7 @@ window.KOFFER={on:0,t:'🎉 عرض بداية 2027',s:'خصم 10% على كل ا
 window.KSTATS={inv:150,rsvp:0,siteBase:386}; // siteBase: زيارات Cloudflare قبل ما يبلّش عدّادنا (390 لحد 31/12/2026)
 </script>
 <script src="assets/api.js?v=0e91be07"></script>
-<script src="assets/home-data.js?v=991beca9"></script>
+<script src="assets/home-data.js?v=5fc94615"></script>
 <script>
 {
  const $=id=>document.getElementById(id),K=KD;

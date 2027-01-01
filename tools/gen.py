@@ -900,6 +900,37 @@ for key,P in _P.items():
       'f-title':P['ft'],'f-body':'"Readex Pro",Tahoma,sans-serif','w-body':'300','btn':pal['accent'],'btn-ink':'#fff','r':'16px','f-num':'"Readex Pro",sans-serif','names':'clamp(48px,14vw,76px)'}),
      extra='main{max-width:520px}header{padding-top:18px}',pre='',cfg=cfg,post='')
 
+# ستارة المسرح الملكية: ستارة مخمل عنابي بتنرفع على قاعة بنجفة، وبعدها دعوة عنابي وذهبي
+themes['royal-curtain']=dict(
+ title='دعوة الستارة الملكية', scheme='dark',
+ search='نموذج دعوة عرس إلكترونية فاخرة تبدأ بستارة مسرح مخمل عنابي بتنرفع عند الضغط على قاعة ذهبية فيها نجفة كريستال، وبعدها أسماء العرسان بالذهبي على خلفية عنابي، مع برنامج الحفل والزي المقترح وتأكيد حضور وتهنئة صوتية.',
+ fonts='family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700',
+ vars=v({'bg':'#1a0a0e','ink':'#f6e9d6','soft':'#c8ab9a','accent':'#d8b25a','foil':'linear-gradient(135deg,#fbe7a6,#d8b25a 45%,#f6d98c 60%,#9a6f22)','card':'#24101599','line':'#4a2a2e',
+  'stage':'radial-gradient(ellipse at 50% 35%,#3a1218,#12060a 72%)','env':'#2a0f15','env2':'#22090f','env3':'#330f18','paper':'#1c0a0f','seal':'radial-gradient(circle at 40% 35%,#f1d58a,#9a6f22)','seal-ink':'#3a1a0a',
+  'f-title':'"Aref Ruqaa",serif','f-body':'Tajawal,Tahoma,sans-serif','w-body':'300','btn':'linear-gradient(135deg,#fbe7a6,#d8b25a 50%,#9a6f22)','btn-ink':'#2a0f06','r':'6px','r-btn':'999px','f-num':'Tajawal,sans-serif','names':'clamp(52px,15vw,80px)'}),
+ extra='body{background:radial-gradient(ellipse at 50% 0,#4a1520,#1a0a0e 55%) fixed}main{max-width:540px}',
+ pre="const ORN=`<svg class=\"orn\" viewBox=\"0 0 240 150\" style=\"width:min(70%,260px)\"><defs><linearGradient id=\"rg\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fbe7a6\"/><stop offset=\"1\" stop-color=\"#9a6f22\"/></linearGradient></defs><g fill=\"none\" stroke=\"url(#rg)\" stroke-width=\"1.2\" stroke-linecap=\"round\"><path d=\"M120 0v30\"/><ellipse cx=\"120\" cy=\"38\" rx=\"22\" ry=\"8\"/><path d=\"M62 62q58 40 116 0M76 80q44 28 88 0M92 98q28 16 56 0\"/><path d=\"M62 62v14M90 70v16M120 72v18M150 70v16M178 62v14M76 80v12M164 80v12M104 92v12M136 92v12\"/><path d=\"M8 140q40-26 80-8M232 140q-40-26-80-8\"/></g><g fill=\"#fff3c8\">${[[62,78],[90,88],[120,92],[150,88],[178,78],[76,94],[164,94],[104,106],[136,106]].map(([x,y])=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"2.6\"/>`).join('')}</g></svg>`;",
+ cfg=dict(type='دعوة زفاف',pre='بكل الحب، يتشرّفون بدعوتكم لمشاركتهم ليلة العمر',groom='سليم',bride='نادين',families='',
+  date='2027-06-25T20:00',venue='قاعة الأوبرا الكبرى',address='عمّان، عبدون',mapQuery='عبدون عمان',curtain=True,
+  program='7:30 استقبال الضيوف\n8:30 الزفة\n9:30 العشاء\n10:30 السهرة\n11:30 قالب الكيك',dressW='فساتين سهرة طويلة بألوان دافئة',dressM='بدلة رسمية داكنة',dressC='#6b1f2a #d8b25a #f5efe6 #1f1f1f',demo=True,wa=''),
+ post='window.INVITE.ornament=ORN;')
+
+# ختم البسملة: ظرف عاجي منقوش بختم "بسم الله" وبيطلع منه نور ذهبي لما ينفتح
+themes['bismillah-seal']=dict(
+ title='دعوة ختم البسملة', scheme='light',
+ search='نموذج دعوة عرس إلكترونية عاجية بظرف أبيض منقوش، مختوم بختم شمع ذهبي مكتوب عليه بسم الله، وبيطلع منه نور ذهبي لما ينفتح، وبعدها آية وأسماء العرسان بخط عربي أنيق وبرنامج الحفل وتأكيد حضور.',
+ fonts='family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Alexandria:wght@300;400;600',
+ vars=v({'bg':'#fbf8f2','ink':'#2a2118','soft':'#857662','accent':'#b08a4a','foil':'linear-gradient(135deg,#8f6a30,#d4b06a 50%,#8f6a30)','card':'#ffffff','line':'#ece2d0',
+  'stage':'radial-gradient(ellipse at 50% 40%,#fffaf0,#efe4d0 75%)','env':'#efe6d6','env2':'#f7f1e6','env3':'#f2ead9','paper':'#fffdf8','seal':'radial-gradient(circle at 40% 35%,#f4e6c0,#c9a45c 55%,#8f6a30)','seal-ink':'#5a3e12','env-line':'#d4b06a',
+  'f-title':'Amiri,serif','f-body':'Alexandria,Tahoma,sans-serif','w-body':'300','btn':'#2a2118','btn-ink':'#fbf8f2','r':'6px','r-btn':'999px','f-num':'Alexandria,sans-serif','names':'clamp(52px,15vw,82px)'}),
+ extra='.e-seal{width:80px!important;height:80px!important}.e-seal span{font:700 16px/1.2 "Aref Ruqaa",serif!important;text-align:center}.e-front,.e-flap,.e-back{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2760%27%20height=%2760%27%20viewBox=%270%200%2060%2060%27%3E%3Cg%20fill=%27none%27%20stroke-linecap=%27round%27%3E%3Cg%20stroke=%27%23ffffff%27%20stroke-width=%271.3%27%20opacity=%27.9%27%3E%3Cpath%20d=%27M30%2014c4%206%204%2012%200%2016-4-4-4-10%200-16zM30%2030c6-4%2012-4%2016%200-4%204-10%204-16%200zM30%2030c-6-4-12-4-16%200%204%204%2010%204%2016%200zM30%2030c4%206%204%2012%200%2016-4-4-4-10%200-16z%27/%3E%3Ccircle%20cx=%2730%27%20cy=%2730%27%20r=%272%27/%3E%3Cpath%20d=%27M0%200c6%202%208%206%208%2010M60%2060c-6-2-8-6-8-10M60%200c-6%202-8%206-8%2010M0%2060c6-2%208-6%208-10%27/%3E%3C/g%3E%3Cg%20stroke=%27%23c9b48c%27%20stroke-width=%27.7%27%20opacity=%27.55%27%20transform=%27translate(.8%20.8)%27%3E%3Cpath%20d=%27M30%2014c4%206%204%2012%200%2016-4-4-4-10%200-16zM30%2030c6-4%2012-4%2016%200-4%204-10%204-16%200zM30%2030c-6-4-12-4-16%200%204%204%2010%204%2016%200zM30%2030c4%206%204%2012%200%2016-4-4-4-10%200-16z%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");background-size:46px 46px}.e-seal::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(circle,#0000 60%,#c9a45c55 61%,#0000 72%)}.e-glow{mix-blend-mode:normal!important;background:radial-gradient(ellipse at 50% 62%,#fffdf2 0,#fff3c4dd 14%,#f6d88a88 30%,#f3d27a00 60%)!important;transition:opacity .6s .2s,transform 1.4s .2s!important}h1 .and{font-family:Alexandria,sans-serif;font-weight:300}',
+ pre="const ORN=`<svg class=\"orn\" viewBox=\"0 0 240 120\" style=\"width:min(64%,240px)\"><g fill=\"none\" stroke=\"#b08a4a\" stroke-width=\"1.1\" stroke-linecap=\"round\"><path d=\"M40 118V70q0-44 80-64 80 20 80 64v48\"/><path d=\"M54 118V74q0-34 66-52 66 18 66 52v44\" stroke-width=\".6\"/></g><text x=\"120\" y=\"82\" text-anchor=\"middle\" font-family=\"Aref Ruqaa,serif\" font-size=\"21\" fill=\"#8f6a30\">بسم الله الرحمن الرحيم</text></svg>`;",
+ cfg=dict(type='دعوة زفاف',pre='بكل الحب والتقدير، يتشرّفون بدعوتكم لحضور حفل زفاف',groom='يوسف',bride='أميرة',families='',
+  date='2027-07-16T19:30',venue='فندق الياسمين، القاعة الكبرى',address='عمّان، الدوار السابع',mapQuery='الدوار السابع عمان',seal='بسم الله',glow=True,
+  quote='«وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً»',quoteBy='سورة الروم',
+  program='7:00 استقبال الضيوف\n7:30 كتب الكتاب\n8:30 العشاء\n9:30 السهرة',demo=True,wa=''),
+ post='window.INVITE.ornament=ORN;')
+
 for k,t in themes.items():
     if k.startswith('birthday'):t['cfg'].setdefault('music','bday')
     if k.startswith('birthday') or k.startswith('baby-'):t['cfg'].setdefault('hideVenue',True);t['cfg'].setdefault('hideRsvp',True)

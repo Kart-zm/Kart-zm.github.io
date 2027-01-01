@@ -120,6 +120,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
   <div class="row"><label>الزي المقترح للسيدات <small>(اختياري)</small><input id="dw" placeholder="فساتين سهرة بألوان هادية"></label><label>للرجال <small>(اختياري)</small><input id="dm" placeholder="بدلة رسمية"></label></div>
   <label>ألوان اللبس المقترحة <small>(اختياري: اكبس على الألوان)</small><input id="dc" dir="ltr" placeholder="#e8d5c4 #9a6a32"></label>
   <div class="dcp" id="dcp"></div>
+  <label>القاعة أو المنظّم الشريك <small>(اختياري: بيطلع "بالتعاون مع…" آخر الدعوة)</small><input id="pt" placeholder="قاعة الأوبرا"></label>
   <label class="ck"><input type="checkbox" id="vo" checked> 🎙️ تهنئة صوتية من الضيوف <small>(بتوصل للزبون بصفحة الردود)</small></label>
   </div>
   <div class="storybox hide">
@@ -172,7 +173,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 </div>
 </div>
 <script src="../assets/api.js?v=0e91be07"></script>
-<script src="../assets/link.js?v=7c7f7a9e"></script>
+<script src="../assets/link.js?v=a1f47f5d"></script>
 <script>
 const {DESIGNS,GROUPS,OCC,pack,unpack,phone,invite,sendPage,who,copy}=KART;
 const $=id=>document.getElementById(id);
@@ -234,7 +235,7 @@ const data=()=>{const s=single(),o={k:$('k').value.trim(),p:$('p').value.trim(),
  if(s)o.n=$('n').value.trim()||'—';else{o.g=$('g').value.trim()||'—';o.b=$('b').value.trim()||'—'}
  if(EN.includes($('s').value)&&$('en').value.trim())o.en=$('en').value.trim().slice(0,60);
  if(LNS.includes($('s').value)){const ln=$('ln').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6).join('\n');if(ln)o.ln=ln}
- {const pg=$('pg').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,10).join('\n');if(pg)o.pg=pg;for(const k of['dw','dm'])if($(k).value.trim())o[k]=$(k).value.trim().slice(0,120);const dc=($('dc').value.match(/#[0-9a-f]{3,8}/gi)||[]).slice(0,6).join(' ');if(dc)o.dc=dc;if(!birth()&&$('vo').checked)o.vo=1}
+ {const pg=$('pg').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,10).join('\n');if(pg)o.pg=pg;for(const k of['dw','dm','pt'])if($(k).value.trim())o[k]=$(k).value.trim().slice(0,120);const dc=($('dc').value.match(/#[0-9a-f]{3,8}/gi)||[]).slice(0,6).join(' ');if(dc)o.dc=dc;if(!birth()&&$('vo').checked)o.vo=1}
  if(['birthday-gold','lab/candles','lab/gift'].includes($('s').value))o.y=$('y').value.replace(/\D/g,'').slice(0,3);
  const p=plan();o.l=p;if(p===2&&+$('x').value&&+$('x').value!==80)o.x=+$('x').value;if(ST.e)o.e=ST.e;if(ST.og)o.og=ST.og;if(p>=2&&ST.ph)o.ph=ST.ph;if(p>=2&&ST.mu)o.mu=ST.mu;else if(p>=2&&$('s').value.startsWith('birthday'))o.mu='0';
  if($('s').value==='lab/story')for(const k of['sa','sb','sc','sd']){const v=$(k).value.trim();if(v)o[k]=v}
@@ -245,7 +246,7 @@ const data=()=>{const s=single(),o={k:$('k').value.trim(),p:$('p').value.trim(),
  return o};
 const fill=(s,o)=>{drawSel(gOf(s),s);const occ=Object.keys(OCC).find(k=>OCC[k][1]===o.k&&!!OCC[k][4]===!!o.n)||DESIGNS.find(d=>d[0]===s)[2];$('occ').value=occ;
  const [d,t]=(o.d||'').split('T');$('dt').value=d||'';$('tm').value=t||'';
- for(const[id,k]of[['sa','sa'],['sb','sb'],['sc','sc'],['sd','sd'],['k','k'],['p','p'],['g','g'],['b','b'],['n','n'],['f2','f'],['v','v'],['a','a'],['m','m'],['q','q'],['r','r'],['c','c'],['y','y'],['pg','pg'],['dw','dw'],['dm','dm'],['dc','dc']])$(id).value=o[k]||'';$('vo').checked=!!o.vo;
+ for(const[id,k]of[['sa','sa'],['sb','sb'],['sc','sc'],['sd','sd'],['k','k'],['p','p'],['g','g'],['b','b'],['n','n'],['f2','f'],['v','v'],['a','a'],['m','m'],['q','q'],['r','r'],['c','c'],['y','y'],['pg','pg'],['dw','dw'],['dm','dm'],['dc','dc'],['pt','pt']])$(id).value=o[k]||'';$('vo').checked=!!o.vo;
  $('w').value=o.w?('0'+o.w.replace(/^962/,'')):'';
  $('pl').value=o.l>=4?'4':'3';$('x').value=o.x||80;ST.e=o.e||'';ST.og=o.og||'';ogSig=o.og?sigOf(s,o):'';ST.ph=o.ph||'';ST.mu=o.mu||'';$('opn').value=o.op||'';$('en').value=o.en||'';$('ln').value=o.ln||'';$('shv').checked=!o.hv;$('shr').checked=!o.hr;$('shq').checked=!o.nq;ST.pv=o.pv||0;$('pvc').value=o.pv?'1':'';$('mu').value=!ST.mu||ST.mu==='0'?'':['box','bday','hb'].includes(ST.mu)?ST.mu:/^yt:/.test(ST.mu)?'yt':'file';if(/^yt:/.test(ST.mu)){const[a,b]=ST.mu.slice(3).split('@');$('muY').value='https://youtu.be/'+a+(b?'?t='+b:'')}if(ST.mu==='0')ST.mu='';showPh();showMu();planUI();layout()};
 
