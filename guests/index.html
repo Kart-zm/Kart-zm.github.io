@@ -80,6 +80,10 @@ const q=new URLSearchParams(location.search),K=q.get('k'),S=q.get('s'),I=q.get('
   <p class="empty" style="text-align:start;padding:0 0 10px">المعازيم بيرفعوا صورهم من الدعوة نفسها، من يوم الحفلة. اضغط على أي صورة لتفتحها بحجمها الكامل وتحفظها.</p>
   <div class="grid" id="al"></div>
  </div>
+ <div class="card ${o.vo?'':'hide'}"><h2>🎙️ التهاني الصوتية<span class="sp"></span><span id="vc" style="color:var(--mute);font-size:13px"></span></h2>
+  <p class="empty" style="text-align:start;padding:0 0 10px">رسائل صوت سجّلها المعازيم من الدعوة. إنتو بس بتقدروا تسمعوها.</p>
+  <div id="vl"></div>
+ </div>
  <p class="foot">صُنعت بـ <a href="../">كرت</a> · رابط الدعوة: <a href="${esc(invite(S,I))}" target="_blank">افتحها</a></p>`;
  let rows=[],f='all';
  const fmt=t=>new Intl.DateTimeFormat('ar-JO-u-nu-latn',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(new Date(t));
@@ -97,6 +101,11 @@ const q=new URLSearchParams(location.search),K=q.get('k'),S=q.get('s'),I=q.get('
  const load=async()=>{$('ref').textContent='…';
   try{rows=(await kartCall({a:'list',e:o.e,k:K})).rows.map(r=>({...r,m:String(r.m||'').replace(/\s*#T:\w+/,'').trim()}));draw()}catch(e){$('list').innerHTML=`<p class="empty">ما قدرنا نجيب الردود: ${esc(e.message)}</p>`}
   if(o.l>=3)kartCall({a:'album',e:o.e}).then(r=>{$('ac').textContent=r.ids.length?r.ids.length+' صورة':'';$('al').innerHTML=r.ids.length?r.ids.map(id=>`<a href="${esc(kartImg(id,2400))}" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(kartImg(id,500))}" alt=""></a>`).join(''):'<p class="empty" style="grid-column:1/-1">لسا ما في صور</p>'}).catch(()=>{});
+  if(o.vo)kartCall({a:'vwishes',e:o.e,k:K}).then(r=>{const V=$('vl'),have=new Set([...V.querySelectorAll('[data-v]')].map(x=>x.dataset.v));$('vc').textContent=r.rows.length?r.rows.length+' رسالة':'';
+   if(!r.rows.length){V.innerHTML='<p class="empty">لسا ما وصلت تهاني صوتية</p>';return}if(!have.size)V.innerHTML='';
+   r.rows.slice().reverse().forEach(x=>{if(have.has(x.id))return;V.insertAdjacentHTML('afterbegin',`<div class="r vr" data-v="${esc(x.id)}"><div class="n"><b>${esc(x.n)}</b><small>${fmt(x.t)}</small></div><button class="b vp">▶ اسمع</button></div>`)});
+   V.querySelectorAll('.vp').forEach(b=>b.onclick=async()=>{const row=b.closest('[data-v]');b.textContent='…';b.disabled=true;try{const g=await kartCall({a:'vget',e:o.e,k:K,id:row.dataset.v});const u=URL.createObjectURL(new Blob([Uint8Array.from(atob(g.data),c=>c.charCodeAt(0))],{type:g.mime}));
+    const au=document.createElement('audio');au.controls=true;au.src=u;au.style.cssText='width:100%;margin-top:6px';row.after(au);au.play().catch(()=>{});const dl=document.createElement('a');dl.className='b';dl.textContent='⬇ حفظ';dl.href=u;dl.download='تهنئة-'+row.querySelector('b').textContent+(g.mime.includes('mp4')?'.m4a':'.webm');b.replaceWith(dl)}catch(e){b.textContent='▶ اسمع';b.disabled=false;alert(e.message)}})}).catch(()=>{});
   $('ref').textContent='↻ حدّث'};
  $('qs').oninput=draw;
  document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));draw()};

@@ -84,6 +84,9 @@ function handle_(p) {
       case 'ins': return checkins_(p);
       case 'wish': return wish_(p);
       case 'wishes': return wishes_(p);
+      case 'vwish': return vwish_(p);
+      case 'vwishes': return vwishes_(p);
+      case 'vget': return vget_(p);
       default: return { ok: false, err: 'unknown' };
     }
   } catch (err) { return { ok: false, err: String(err.message || err) }; }
@@ -833,4 +836,30 @@ function qdelshop_(p) {
     sh.sh.deleteRow(sh.row);
     return qshops_();
   });
+}
+
+// التهاني الصوتية: الضيف بيسجّل رسالة صوت (لحد دقيقة) من الدعوة، وبتوصل للعرسان بس بصفحة الردود (بمفتاحهم)
+const VW_HEAD = ['الوقت', 'المناسبة', 'الاسم', 'الملف'];
+function vwish_(p) {
+  const ev = event_(p.e), n = String(p.n || '').trim().replace(/\s+/g, ' ').slice(0, 60); if (!n) throw new Error('اكتب اسمك');
+  if (!p.data) throw new Error('ما في تسجيل');
+  const C = CacheService.getScriptCache(), k = 'vw:' + p.e; if (Number(C.get(k) || 0) >= 60) throw new Error('جرّب بعد شوي'); C.put(k, String(Number(C.get(k) || 0) + 1), 3600);
+  const bytes = Utilities.base64Decode(p.data); if (bytes.length > 3 * 1024 * 1024) throw new Error('التسجيل طويل');
+  const mime = /^audio\/(mp4|webm|ogg|mpeg|aac|x-m4a)/.test(String(p.mime || '')) ? String(p.mime).split(';')[0] : 'audio/webm';
+  const f = ev.folder.createFile(Utilities.newBlob(bytes, mime, 'voice-' + Date.now() + '-' + n)); f.setDescription('voice');
+  sheet_('التهاني الصوتية', VW_HEAD).appendRow([new Date(), p.e, n.replace(/^[=+\-@]/, "'$&"), f.getId()]);
+  return { ok: true };
+}
+function vauth_(p) { const ev = event_(p.e); if (!p.k || p.k !== ev.key) throw new Error('المفتاح غلط'); return ev; }
+function vwishes_(p) {
+  vauth_(p);
+  const r = sheet_('التهاني الصوتية', VW_HEAD).getDataRange().getValues(), out = [];
+  for (let i = r.length - 1; i >= 1; i--) if (r[i][1] === p.e) out.push({ t: new Date(r[i][0]).getTime(), n: String(r[i][2]).replace(/^'/, ''), id: String(r[i][3]) });
+  return { ok: true, rows: out };
+}
+function vget_(p) {
+  vauth_(p);
+  const r = sheet_('التهاني الصوتية', VW_HEAD).getDataRange().getValues();
+  for (let i = 1; i < r.length; i++) if (r[i][1] === p.e && String(r[i][3]) === String(p.id)) { const b = DriveApp.getFileById(String(p.id)).getBlob(); return { ok: true, mime: b.getContentType(), data: Utilities.base64Encode(b.getBytes()) }; }
+  throw new Error('مش موجود');
 }
