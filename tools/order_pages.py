@@ -4,7 +4,7 @@
 import json,os,re,subprocess,html
 from PIL import Image,ImageDraw,ImageFilter
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));os.chdir(ROOT)
-JS=r"""const fs=require('fs'),vm=require('vm');const ctx={window:{},document:{},IntersectionObserver:function(){},ResizeObserver:function(){}};
+JS=r"""const fs=require('fs'),vm=require('vm');const ctx={window:{},document:{readyState:'complete'},addEventListener(){},innerWidth:1200,IntersectionObserver:function(){},ResizeObserver:function(){}};
 let src=fs.readFileSync('assets/home-data.js','utf8');const H=vm.runInNewContext(src.replace(/^\s*(const|var|let)\s+(\w+)\s*=/m,'$2='),ctx)||ctx;
 const g=Object.values(ctx).find(v=>v&&v.cats)||H;const out=[];
 g.cats.forEach(c=>c.items.forEach(x=>{const did=x.d==='story'?'story:'+new URLSearchParams(x.href.split('?')[1]).get('d'):x.d;out.push({did,n:x.n,c:c.t,img:x.img||'',href:x.href||'',src:x.src||''})}));
