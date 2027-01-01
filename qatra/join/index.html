@@ -21,7 +21,7 @@ function fail(m){$('#app').innerHTML=`<div class="load"><b style="color:var(--in
 async function start(){if(!SID)return fail('الرابط ناقص');let S;try{S=await kartCall({a:'qjinfo',s:SID})}catch(e){return fail(/مسكّر/.test(e.message)?'التسجيل مسكّر حالياً بهالمحل':'ما قدرنا نوصل، جرّب كمان شوي')}
  $('#tT').textContent=S.n;document.title=S.n+' · سجّل بكوبونات المي';
  $('#app').innerHTML=`<div class="card pad" style="text-align:center"><div style="font-size:40px">💧</div><b style="font-size:19px">أهلاً فيك بـ ${esc(S.n)}</b><p style="color:var(--mut);margin:6px 0 0">سجّل معلوماتك، والمحل بيبعتلك رابط كوبونات المي تبعك: بتشوف رصيدك وبتطلب مي بكبسة.</p></div>
- <div class="card pad" style="margin-top:12px"><label class="field"><span>الاسم</span><input class="inp" id="n" placeholder="مثلاً: أبو أحمد"></label>
+ <div class="card pad" style="margin-top:12px"><label class="field"><span>الاسم</span><input class="inp" id="n" placeholder="مثلاً: محمد العلي"></label>
  <label class="field"><span>رقم الجوال</span><input class="inp" id="p" dir="ltr" inputmode="tel" placeholder="079xxxxxxx" style="text-align:right"></label>
  <div class="g2"><label class="field" style="margin:0"><span>المنطقة</span><input class="inp" id="a" placeholder="طبربور"></label><label class="field" style="margin:0"><span>العنوان</span><input class="inp" id="ad" placeholder="عمارة، طابق…"></label></div></div>
  <button class="btn" id="ok" style="margin-top:14px">سجّلني</button>

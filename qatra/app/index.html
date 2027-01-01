@@ -172,7 +172,7 @@ function bindCash(){$$('[data-st]').forEach(b=>b.onclick=async()=>{const v=promp
 function importForm(){let rows=[];
  sheet('زباين من Excel',`<div class="card pad"><b>الطريقة:</b><ol style="margin:6px 0 0;padding-inline-start:18px;color:var(--mut);font-size:14px;line-height:1.8">
   <li>بالـ Excel رتّب الأعمدة هيك: <b>الاسم · الجوال · المنطقة · العنوان · الرصيد</b> (بس الاسم ضروري)</li><li>حدّد الصفوف وانسخها (Copy)</li><li>الصقها هون تحت (Paste)</li></ol>
-  <textarea class="inp" id="ipt" rows="7" style="margin-top:10px;font-size:13px" placeholder="أبو أحمد	0791234567	طبربور	عمارة 5	12"></textarea>
+  <textarea class="inp" id="ipt" rows="7" style="margin-top:10px;font-size:13px" placeholder="محمد العلي	0791234567	طبربور	عمارة 5	12"></textarea>
   <label class="btn sec2" style="margin-top:8px">📄 أو اختار ملف CSV<input type="file" id="ipf" accept=".csv,text/csv,text/plain" hidden></label><div id="ipv" style="margin-top:10px"></div></div>
   <button class="btn" id="ipok" style="margin-top:14px" disabled>أضف الزباين</button>`);
  const parse=t=>{const L=t.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(x=>x.split(x.includes('\t')?'\t':/[,؛;]/).map(y=>y.trim().replace(/^"|"$/g,'')));
@@ -259,7 +259,7 @@ function payForm(c){sheet('تسجيل دفعة',`<div class="card pad"><div clas
  $('#ok').onclick=async e=>{const a=+$('#am').value;if(!(a>0))return toast('اكتب المبلغ',1);if(await api('qpay',{c:c.id,amt:a},e.currentTarget)){render();if(S.role==='o')openCust(c.id);else close_();toast('انسجلت الدفعة')}}}
 function addCust(e){e=e&&e.id?e:null;
  sheet(e?'تعديل الزبون':'زبون جديد',`<div class="card pad">
- <label class="field"><span>الاسم</span><input class="inp" id="n" value="${esc(e?.n||'')}" placeholder="مثلاً: أبو أحمد"></label>
+ <label class="field"><span>الاسم</span><input class="inp" id="n" value="${esc(e?.n||'')}" placeholder="مثلاً: محمد العلي"></label>
  <label class="field"><span>رقم الجوال</span><input class="inp" id="p" dir="ltr" inputmode="tel" value="${esc(e?.p||'')}" placeholder="079xxxxxxx" style="text-align:right"></label>
  <div class="g2"><label class="field" style="margin:0"><span>المنطقة</span><input class="inp" id="a" value="${esc(e?.a||'')}" placeholder="طبربور"></label><label class="field" style="margin:0"><span>العنوان</span><input class="inp" id="ad" value="${esc(e?.ad||'')}" placeholder="عمارة، طابق…"></label></div>
  <div class="field" style="margin:14px 0 0"><span>🚚 أيام التوزيع</span>${dayChips(dset(e?.dy),'data-cd')}<small id="cdh" style="color:var(--mut);font-size:12.5px;display:block;margin-top:6px"></small></div>

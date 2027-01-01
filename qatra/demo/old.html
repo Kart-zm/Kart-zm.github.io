@@ -276,7 +276,7 @@ function payForm(c){sheet('تسجيل دفعة',`<div class="card pad"><div clas
  $('#ok').onclick=()=>{const a=+$('#am').value;if(!(a>0))return toast('اكتب المبلغ');c.debt=Math.max(0,(+c.debt||0)-a);S.L.push({t:Date.now(),c:c.id,k:'p',amt:a});save();render();openCust(c.id);toast('انسجلت الدفعة')}}
 function addCust(e){e=e&&e.id?e:null;
  sheet(e?'تعديل الزبون':'زبون جديد',`<div class="card pad">
- <label class="field"><span>الاسم</span><input class="inp" id="n" value="${esc(e?.n||'')}" placeholder="مثلاً: أبو أحمد"></label>
+ <label class="field"><span>الاسم</span><input class="inp" id="n" value="${esc(e?.n||'')}" placeholder="مثلاً: محمد العلي"></label>
  <label class="field"><span>رقم الجوال</span><input class="inp" id="p" dir="ltr" inputmode="tel" value="${esc(e?.p||'')}" placeholder="079xxxxxxx" style="text-align:right"></label>
  <div class="g2"><label class="field" style="margin:0"><span>المنطقة</span><input class="inp" id="a" value="${esc(e?.a||'')}" placeholder="طبربور"></label><label class="field" style="margin:0"><span>العنوان</span><input class="inp" id="ad" value="${esc(e?.ad||'')}" placeholder="عمارة، طابق…"></label></div></div>
  ${e?'':`<div class="sec"><h2>أول دفتر</h2></div><div class="card pad"><div class="field"><span>عدد الكوبونات</span>${sizeOpts(S.shop.book)}</div>

@@ -70,7 +70,7 @@ const KEY='kart-send-'+(S||'')+'-'+(I||'').slice(-24);
 const store=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(_){return{}}})();
 const save=()=>localStorage.setItem(KEY,JSON.stringify(store));
 
-// "أبو أحمد - 0791234567" أو "أبو أحمد 0791234567" أو اسم بس
+// "محمد العلي - 0791234567" أو "محمد العلي 0791234567" أو اسم بس
 const parse=t=>t.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/(\+?[\d٠-٩][\d٠-٩\s-]{7,}[\d٠-٩])/);let p='',n=l;
  if(m){p=phone(m[1].replace(/[٠-٩]/g,d=>d.charCodeAt(0)-0x660));n=l.replace(m[1],'')}
  n=n.replace(/[-–—:،,|\t]+/g,' ').replace(/\s+/g,' ').trim();return{n,p}}).filter(g=>g.n);
@@ -92,11 +92,11 @@ const parse=t=>t.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l
    <li>وبتقدر تحطها بجروبات الأقارب والأصحاب، أو على الستوري.</li>
   </ul>
  </div>
- ${PL<2?`<div class="card"><h2><i>2</i>دعوة باسم الشخص</h2><p class="h">بتطلع على الظرف <b>"إلى: أبو أحمد"</b>. هاي الميزة موجودة بالباقة <b>المميزة</b> وفوق. إذا بدك إياها، اطلب الترقية من كرت.</p></div>`:''}
+ ${PL<2?`<div class="card"><h2><i>2</i>دعوة باسم الشخص</h2><p class="h">بتطلع على الظرف <b>"إلى: محمد العلي"</b>. هاي الميزة موجودة بالباقة <b>المميزة</b> وفوق. إذا بدك إياها، اطلب الترقية من كرت.</p></div>`:''}
  <details class="card${PL<2?' hide':''}" id="pers"><summary><h2><i>2</i>دعوة باسم الشخص <small>(${CAP<Infinity?'حتى '+CAP+' اسم':'اختياري: لكبار الضيوف'})</small></h2></summary>
-  <p class="h">بتكتب الاسم، فبيطلع على الظرف <b>"إلى: أبو أحمد"</b>. كل اسم بسطر، وإذا حطيت رقمه جنبه، الزر بيفتح محادثته مباشرة.<br>مثال: <b>أبو أحمد - 0791234567</b></p>
+  <p class="h">بتكتب الاسم، فبيطلع على الظرف <b>"إلى: محمد العلي"</b>. كل اسم بسطر، وإذا حطيت رقمه جنبه، الزر بيفتح محادثته مباشرة.<br>مثال: <b>محمد العلي - 0791234567</b></p>
   <button class="b o s hide" id="pick" style="margin-bottom:8px">📇 اختار من جهات الاتصال</button>
-  <textarea id="names" placeholder="أبو أحمد - 0791234567&#10;خالتو سعاد&#10;شباب الجامعة"></textarea>
+  <textarea id="names" placeholder="محمد العلي - 0791234567&#10;خالتو سعاد&#10;شباب الجامعة"></textarea>
   <div class="stat" style="margin-top:12px"><span id="cnt"></span></div>
   <div class="bar"><i id="bar"></i></div>
   <div id="list"></div>

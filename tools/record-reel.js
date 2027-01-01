@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();
 const ctx=await b.newContext({viewport:{width:1080,height:1920},recordVideo:{dir:'tools/vid',size:{width:1080,height:1920}}});
 const p=await ctx.newPage();
-await p.addInitScript(()=>{document.addEventListener('DOMContentLoaded',()=>{document.documentElement.style.zoom='2'})});await p.goto('http://localhost:8765/noir/?to='+encodeURIComponent('أبو أحمد'));
+await p.addInitScript(()=>{document.addEventListener('DOMContentLoaded',()=>{document.documentElement.style.zoom='2'})});await p.goto('http://localhost:8765/noir/?to='+encodeURIComponent('محمد العلي'));
 await p.waitForLoadState('networkidle');await p.evaluate(()=>document.fonts.ready);
 await p.waitForTimeout(2200);
 await p.click('#env');
