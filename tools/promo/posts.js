@@ -6,7 +6,7 @@ const LIST=[['01-intro','intro'],['02-how-1','how1'],['03-how-2','how2'],['04-ho
 (async()=>{
  const br=await chromium.launch(),ctx=await br.newContext({viewport:{width:1080,height:1350},deviceScaleFactor:1});
  await ctx.route('https://script.google.com/**',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({ok:true,ids:[],rows:[
-  {n:'أبو أحمد',s:'yes',c:4,t:Date.now()-3e6,m:'🎵 على دلعونا'},{n:'ريم وسامي',s:'yes',c:2,t:Date.now()-5e6,m:'🎵 عمرو دياب'},
+  {n:'محمد العلي',s:'yes',c:4,t:Date.now()-3e6,m:'🎵 على دلعونا'},{n:'ريم وسامي',s:'yes',c:2,t:Date.now()-5e6,m:'🎵 عمرو دياب'},
   {n:'خالة سلمى',s:'yes',c:3,t:Date.now()-8e6},{n:'محمد العلي',s:'no',c:0,t:Date.now()-9e6},{n:'دار أبو خالد',s:'yes',c:5,t:Date.now()-12e6,m:'🎵 دبكة'},
   {n:'لينا',s:'yes',c:1,t:Date.now()-15e6},{n:'سيف',s:'no',c:0,t:Date.now()-2e7}]})}));
  const p0=await ctx.newPage();await p0.goto(B+'guests/');

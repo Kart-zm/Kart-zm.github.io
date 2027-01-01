@@ -96,5 +96,5 @@ if(q.get('dark'))document.body.classList.add('dark');
 document.getElementById('app').innerHTML=(L[P]||L.intro)();
 const fit=()=>document.querySelectorAll('iframe').forEach(f=>{const k=f.parentNode.clientWidth/400;f.style.transform=`scale(${k})`;f.style.height=f.parentNode.clientHeight/k+'px'});fit();
 window.ready=()=>Promise.all([...document.querySelectorAll('iframe')].map(f=>new Promise(r=>{if(f.contentDocument&&f.contentDocument.readyState==='complete')r();else f.addEventListener('load',r)})));
-window.scrollFrames=()=>document.querySelectorAll('iframe[data-scroll]').forEach(f=>{const d=f.contentDocument,el=d&&d.getElementById(f.dataset.scroll);if(el){const s=d.getElementById('song');if(s)s.value='على دلعونا 🎶';const nm=d.getElementById('nm');if(nm)nm.value='أبو أحمد';f.contentWindow.scrollTo(0,el.getBoundingClientRect().top+f.contentWindow.scrollY-120)}});
+window.scrollFrames=()=>document.querySelectorAll('iframe[data-scroll]').forEach(f=>{const d=f.contentDocument,el=d&&d.getElementById(f.dataset.scroll);if(el){const s=d.getElementById('song');if(s)s.value='على دلعونا 🎶';const nm=d.getElementById('nm');if(nm)nm.value='محمد العلي';f.contentWindow.scrollTo(0,el.getBoundingClientRect().top+f.contentWindow.scrollY-120)}});
 </script></body></html>
