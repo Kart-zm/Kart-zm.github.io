@@ -65,7 +65,6 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 #svS a{color:var(--gold)}
 .mlist{display:grid;gap:8px;margin-top:10px;max-height:420px;overflow:auto}.mlist button{display:flex;justify-content:space-between;gap:10px;text-align:start;width:100%;padding:11px 13px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff08;color:inherit;font:inherit;cursor:pointer}.mlist button.on{border-color:#d8b56a}.mlist .mi{display:flex;gap:6px}.mlist .mi .mo{flex:1;min-width:0}.mlist button.mx{width:46px;flex:none;justify-content:center;padding:0;font-size:18px}.mlist button.mx:disabled{opacity:.4}.mlist b{font-weight:600}.mlist small{opacity:.65;white-space:nowrap}
 .ck{display:flex;align-items:center;gap:8px;cursor:pointer}.ck input{width:auto;margin:0}
-.dcp{display:flex;flex-wrap:wrap;gap:7px;margin:-4px 0 10px}.dcp button{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0003;cursor:pointer}.dcp button.on{box-shadow:0 0 0 2px #b08a4a}
 </style>
 </head>
 <body>
@@ -117,9 +116,6 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
   <label>مصدرها <small>(اختياري)</small><input id="r"></label>
   <div class="xbox">
   <label>برنامج الحفل <small>(اختياري: كل فقرة بسطر، الوقت أول السطر)</small><textarea id="pg" rows="4" placeholder="7:00 استقبال الضيوف&#10;8:00 كتب الكتاب&#10;9:00 العشاء&#10;10:00 السهرة"></textarea></label>
-  <div class="row"><label>الزي المقترح للسيدات <small>(اختياري)</small><input id="dw" placeholder="فساتين سهرة بألوان هادية"></label><label>للرجال <small>(اختياري)</small><input id="dm" placeholder="بدلة رسمية"></label></div>
-  <label>ألوان اللبس المقترحة <small>(اختياري: اكبس على الألوان)</small><input id="dc" dir="ltr" placeholder="#e8d5c4 #9a6a32"></label>
-  <div class="dcp" id="dcp"></div>
   <label>القاعة أو المنظّم الشريك <small>(اختياري: بيطلع "بالتعاون مع…" آخر الدعوة)</small><input id="pt" placeholder="قاعة الأوبرا"></label>
   <label class="ck"><input type="checkbox" id="vo" checked> 🎙️ تهنئة صوتية من الضيوف <small>(بتوصل للزبون بصفحة الردود)</small></label>
   </div>
@@ -235,7 +231,7 @@ const data=()=>{const s=single(),o={k:$('k').value.trim(),p:$('p').value.trim(),
  if(s)o.n=$('n').value.trim()||'—';else{o.g=$('g').value.trim()||'—';o.b=$('b').value.trim()||'—'}
  if(EN.includes($('s').value)&&$('en').value.trim())o.en=$('en').value.trim().slice(0,60);
  if(LNS.includes($('s').value)){const ln=$('ln').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6).join('\n');if(ln)o.ln=ln}
- {const pg=$('pg').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,10).join('\n');if(pg)o.pg=pg;for(const k of['dw','dm','pt'])if($(k).value.trim())o[k]=$(k).value.trim().slice(0,120);const dc=($('dc').value.match(/#[0-9a-f]{3,8}/gi)||[]).slice(0,6).join(' ');if(dc)o.dc=dc;if(!birth()&&$('vo').checked)o.vo=1}
+ {const pg=$('pg').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,10).join('\n');if(pg)o.pg=pg;for(const k of['pt'])if($(k).value.trim())o[k]=$(k).value.trim().slice(0,120);if(!birth()&&$('vo').checked)o.vo=1}
  if(['birthday-gold','lab/candles','lab/gift'].includes($('s').value))o.y=$('y').value.replace(/\D/g,'').slice(0,3);
  const p=plan();o.l=p;if(p===2&&+$('x').value&&+$('x').value!==80)o.x=+$('x').value;if(ST.e)o.e=ST.e;if(ST.og)o.og=ST.og;if(p>=2&&ST.ph)o.ph=ST.ph;if(p>=2&&ST.mu)o.mu=ST.mu;else if(p>=2&&$('s').value.startsWith('birthday'))o.mu='0';
  if($('s').value==='lab/story')for(const k of['sa','sb','sc','sd']){const v=$(k).value.trim();if(v)o[k]=v}
@@ -246,13 +242,10 @@ const data=()=>{const s=single(),o={k:$('k').value.trim(),p:$('p').value.trim(),
  return o};
 const fill=(s,o)=>{drawSel(gOf(s),s);const occ=Object.keys(OCC).find(k=>OCC[k][1]===o.k&&!!OCC[k][4]===!!o.n)||DESIGNS.find(d=>d[0]===s)[2];$('occ').value=occ;
  const [d,t]=(o.d||'').split('T');$('dt').value=d||'';$('tm').value=t||'';
- for(const[id,k]of[['sa','sa'],['sb','sb'],['sc','sc'],['sd','sd'],['k','k'],['p','p'],['g','g'],['b','b'],['n','n'],['f2','f'],['v','v'],['a','a'],['m','m'],['q','q'],['r','r'],['c','c'],['y','y'],['pg','pg'],['dw','dw'],['dm','dm'],['dc','dc'],['pt','pt']])$(id).value=o[k]||'';$('vo').checked=!!o.vo;
+ for(const[id,k]of[['sa','sa'],['sb','sb'],['sc','sc'],['sd','sd'],['k','k'],['p','p'],['g','g'],['b','b'],['n','n'],['f2','f'],['v','v'],['a','a'],['m','m'],['q','q'],['r','r'],['c','c'],['y','y'],['pg','pg'],['pt','pt']])$(id).value=o[k]||'';$('vo').checked=!!o.vo;
  $('w').value=o.w?('0'+o.w.replace(/^962/,'')):'';
  $('pl').value=o.l>=4?'4':'3';$('x').value=o.x||80;ST.e=o.e||'';ST.og=o.og||'';ogSig=o.og?sigOf(s,o):'';ST.ph=o.ph||'';ST.mu=o.mu||'';$('opn').value=o.op||'';$('en').value=o.en||'';$('ln').value=o.ln||'';$('shv').checked=!o.hv;$('shr').checked=!o.hr;$('shq').checked=!o.nq;ST.pv=o.pv||0;$('pvc').value=o.pv?'1':'';$('mu').value=!ST.mu||ST.mu==='0'?'':['box','bday','hb'].includes(ST.mu)?ST.mu:/^yt:/.test(ST.mu)?'yt':'file';if(/^yt:/.test(ST.mu)){const[a,b]=ST.mu.slice(3).split('@');$('muY').value='https://youtu.be/'+a+(b?'?t='+b:'')}if(ST.mu==='0')ST.mu='';showPh();showMu();planUI();layout()};
 
-{const P=['#f5efe6','#e8d5c4','#d9b99b','#c9a86a','#9a6a32','#f4d6d6','#d8a7b1','#8e3b46','#6b1f2a','#dfe7dc','#9caf88','#56684a','#d6e1ec','#8aa4bf','#24344d','#1f1f1f','#ffffff','#b8b8b8'],D=document.getElementById('dcp'),I=document.getElementById('dc');
- const draw=()=>{const on=(I.value.match(/#[0-9a-f]{3,8}/gi)||[]).map(x=>x.toLowerCase());D.innerHTML=P.map(c=>`<button type="button" data-c="${c}" style="background:${c}" class="${on.includes(c)?'on':''}" title="${c}"></button>`).join('')};
- D.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;let on=(I.value.match(/#[0-9a-f]{3,8}/gi)||[]).map(x=>x.toLowerCase());const c=b.dataset.c;on=on.includes(c)?on.filter(x=>x!==c):on.concat(c).slice(-6);I.value=on.join(' ');draw();I.dispatchEvent(new Event('input',{bubbles:true}))};I.addEventListener('input',draw);draw()}
 let t,last='';
 const upd=()=>{clearTimeout(t);t=setTimeout(async()=>{const s=$('s').value,o=data(),i=await pack(o),L=invite(s,i),S=sendPage(s,i);
  $('link').textContent=L;$('op').href=L;$('slink').textContent=S;

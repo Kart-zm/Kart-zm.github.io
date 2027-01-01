@@ -106,7 +106,7 @@ def page(p):
 for p in P:page(p)
 # sitemap: الصفحات العامة بس (صفحات التصاميم نفسها بتنبعت للضيوف وعنوانها واحد، فما بتنحط)
 today=datetime.date.today().isoformat()
-U=[('/',1.0),('/wedding-invitations/',.9),('/birthday-invitations/',.8),('/baby-announcement/',.8),('/graduation-invitations/',.7),('/menu/',.9),('/business/',.8),('/qatra/',.8),('/try/',.6)]
+U=[('/',1.0),('/wedding-invitations/',.9),('/birthday-invitations/',.8),('/baby-announcement/',.8),('/graduation-invitations/',.7),('/menu/',.9),('/business/',.8),('/qatra/',.8),('/try/',.6),('/planners/',.6)]
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>\n' for u,pr in U)+'</urlset>\n')
 open('robots.txt','w').write(f"""User-agent: *
 Allow: /

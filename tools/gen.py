@@ -903,7 +903,7 @@ for key,P in _P.items():
 # ستارة المسرح الملكية: ستارة مخمل عنابي بتنرفع على قاعة بنجفة، وبعدها دعوة عنابي وذهبي
 themes['royal-curtain']=dict(
  title='دعوة الستارة الملكية', scheme='dark',
- search='نموذج دعوة عرس إلكترونية فاخرة تبدأ بستارة مسرح مخمل عنابي بتنرفع عند الضغط على قاعة ذهبية فيها نجفة كريستال، وبعدها أسماء العرسان بالذهبي على خلفية عنابي، مع برنامج الحفل والزي المقترح وتأكيد حضور وتهنئة صوتية.',
+ search='نموذج دعوة عرس إلكترونية فاخرة تبدأ بستارة مسرح مخمل عنابي بتنرفع عند الضغط على قاعة ذهبية فيها نجفة كريستال، وبعدها أسماء العرسان بالذهبي على خلفية عنابي، مع برنامج الحفل وتأكيد حضور وتهنئة صوتية.',
  fonts='family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700',
  vars=v({'bg':'#1a0a0e','ink':'#f6e9d6','soft':'#c8ab9a','accent':'#d8b25a','foil':'linear-gradient(135deg,#fbe7a6,#d8b25a 45%,#f6d98c 60%,#9a6f22)','card':'#24101599','line':'#4a2a2e',
   'stage':'radial-gradient(ellipse at 50% 35%,#3a1218,#12060a 72%)','env':'#2a0f15','env2':'#22090f','env3':'#330f18','paper':'#1c0a0f','seal':'radial-gradient(circle at 40% 35%,#f1d58a,#9a6f22)','seal-ink':'#3a1a0a',
@@ -912,7 +912,7 @@ themes['royal-curtain']=dict(
  pre="const ORN=`<svg class=\"orn\" viewBox=\"0 0 240 150\" style=\"width:min(70%,260px)\"><defs><linearGradient id=\"rg\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fbe7a6\"/><stop offset=\"1\" stop-color=\"#9a6f22\"/></linearGradient></defs><g fill=\"none\" stroke=\"url(#rg)\" stroke-width=\"1.2\" stroke-linecap=\"round\"><path d=\"M120 0v30\"/><ellipse cx=\"120\" cy=\"38\" rx=\"22\" ry=\"8\"/><path d=\"M62 62q58 40 116 0M76 80q44 28 88 0M92 98q28 16 56 0\"/><path d=\"M62 62v14M90 70v16M120 72v18M150 70v16M178 62v14M76 80v12M164 80v12M104 92v12M136 92v12\"/><path d=\"M8 140q40-26 80-8M232 140q-40-26-80-8\"/></g><g fill=\"#fff3c8\">${[[62,78],[90,88],[120,92],[150,88],[178,78],[76,94],[164,94],[104,106],[136,106]].map(([x,y])=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"2.6\"/>`).join('')}</g></svg>`;",
  cfg=dict(type='دعوة زفاف',pre='بكل الحب، يتشرّفون بدعوتكم لمشاركتهم ليلة العمر',groom='سليم',bride='نادين',families='',
   date='2027-06-25T20:00',venue='قاعة الأوبرا الكبرى',address='عمّان، عبدون',mapQuery='عبدون عمان',curtain=True,
-  program='7:30 استقبال الضيوف\n8:30 الزفة\n9:30 العشاء\n10:30 السهرة\n11:30 قالب الكيك',dressW='فساتين سهرة طويلة بألوان دافئة',dressM='بدلة رسمية داكنة',dressC='#6b1f2a #d8b25a #f5efe6 #1f1f1f',demo=True,wa=''),
+  program='7:30 استقبال الضيوف\n8:30 الزفة\n9:30 العشاء\n10:30 السهرة\n11:30 قالب الكيك',demo=True,wa=''),
  post='window.INVITE.ornament=ORN;')
 
 # ختم البسملة: ظرف عاجي منقوش بختم "بسم الله" وبيطلع منه نور ذهبي لما ينفتح

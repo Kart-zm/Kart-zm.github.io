@@ -315,9 +315,6 @@ body.pmode{overflow:hidden;height:100dvh}
 .prog li i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--bg,#fff);border:1px solid color-mix(in srgb,var(--accent,#b08a4a) 45%,transparent);color:var(--accent,#b08a4a);font-style:normal}
 .prog li i svg{width:21px;height:21px}
 .prog li b{display:block;font-size:17px;letter-spacing:.3px}.prog li span{color:var(--soft);font-size:15px}
-/* الزي المقترح */
-.dress p{margin:8px 0 0;color:var(--soft);font-size:15.5px;line-height:1.7}.dress p b{display:block;color:inherit;font-size:16px;color:var(--ink,inherit)}
-.dress .dcol{display:flex;justify-content:center;gap:10px;margin:16px 0 4px}.dress .dcol span{width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #fff,0 0 0 4px color-mix(in srgb,var(--accent,#b08a4a) 40%,transparent),0 4px 10px #0002}
 /* التهنئة الصوتية */
 .voice input{width:100%;margin-top:10px}
 .vrec{display:flex;align-items:center;gap:14px;margin:14px auto 6px;max-width:340px;text-align:start}

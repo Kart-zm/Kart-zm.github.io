@@ -1,7 +1,7 @@
 /* كرت — محرّك الدعوة. كل صفحة دعوة بتعرّف window.INVITE وبعدين بتحمّل هاد الملف */
 {
  /* معلومات الزبون بتيجي من الرابط (?i=...) وبتغطي على المعلومات التجريبية */
- const KEYS={ms:'msg',k:'type',p:'pre',g:'groom',b:'bride',n:'name',f:'families',d:'date',v:'venue',a:'address',m:'map',q:'quote',r:'quoteBy',w:'wa',c:'cdLabel',y:'age',l:'plan',e:'event',ph:'photo',mu:'music',md:'mode',pv:'preview',op:'opening',en:'en',hv:'hideVenue',hr:'hideRsvp',nq:'noQr',ln:'lines',pg:'program',dw:'dressW',dm:'dressM',dc:'dressC',vo:'voice',pt:'partner'};
+ const KEYS={ms:'msg',k:'type',p:'pre',g:'groom',b:'bride',n:'name',f:'families',d:'date',v:'venue',a:'address',m:'map',q:'quote',r:'quoteBy',w:'wa',c:'cdLabel',y:'age',l:'plan',e:'event',ph:'photo',mu:'music',md:'mode',pv:'preview',op:'opening',en:'en',hv:'hideVenue',hr:'hideRsvp',nq:'noQr',ln:'lines',pg:'program',vo:'voice',pt:'partner'};
  const fromB64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
  const unpack=async s=>{let u=fromB64(s.slice(1));if(s[0]==='z')u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());return JSON.parse(new TextDecoder().decode(u))};
  const run=C=>{
@@ -27,7 +27,6 @@
  const PROG=String(C.program||'').split('\n').map(l=>l.trim()).filter(Boolean).slice(0,10).map(l=>{const m=l.match(/^(\d{1,2}(?:[:.]\d{2})?\s*(?:ص|م|صباحاً|مساءً|am|pm|AM|PM)?)\s*[-–:·]?\s*(.+)$/);return m?[m[1].replace('.',':'),m[2]]:['',l]});
  const PI={ring:'<circle cx="12" cy="14" r="6"/><path d="M9 5l3 3 3-3"/>',food:'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 2-2 6 0 8v10"/>',music:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',cake:'<path d="M4 21h16v-8H4zM4 17c2 1 4 1 6 0s4-1 6 0 3 1 4 0M12 13V9M12 6v.5"/>',door:'<path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18M14 12h.01"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',moon:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',star:'<path d="M12 3l2.6 6 6.4.6-4.9 4.2 1.5 6.2L12 16.8 6.4 20l1.5-6.2L3 9.6 9.4 9z"/>'};
  const picon=x=>{const k=/قران|كتب الكتاب|خطوب|دبل|خاتم|شبكة/.test(x)?'ring':/عشاء|غداء|بوفيه|ضيافة|أكل/.test(x)?'food':/زفة|سهرة|رقص|دبكة|أغاني|فرقة|dj|DJ/.test(x)?'music':/كيك|قالب|جاتو/.test(x)?'cake':/استقبال|وصول|دخول/.test(x)?'door':/صور|تصوير/.test(x)?'cam':/ختام|وداع|نهاية/.test(x)?'moon':'star';return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${PI[k]}</svg>`};
- const DCOL=String(C.dressC||'').split(/[\s,،]+/).filter(c=>/^#[0-9a-f]{3,8}$/i.test(c)).slice(0,6),DRS=!!(C.dressW||C.dressM||DCOL.length);
  const VOICE=!!(C.voice&&C.event&&!PV&&window.kartCall&&KART_API&&window.MediaRecorder);
  const NV=!!C.hideVenue,NR=!!C.hideRsvp&&!B;
  const map=C.map||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.mapQuery||C.address||''));
@@ -112,7 +111,6 @@
    <a class="btn" href="${esc(map)}" target="_blank" rel="noopener">افتح الموقع على الخريطة</a>
   </section>`}
   ${PROG.length?`<section class="prog rv"><h2 class="foil">برنامج ${B?'المناسبة':'الحفل'}</h2><ol>${PROG.map(([t,x])=>`<li><i>${picon(x)}</i><div><b dir="auto">${esc(t)}</b><span>${esc(x)}</span></div></li>`).join('')}</ol></section>`:''}
-  ${DRS?`<section class="dress rv"><h2 class="foil">الزي المقترح</h2>${C.dressW?`<p><b>للسيدات</b>${esc(C.dressW)}</p>`:''}${C.dressM?`<p><b>للرجال</b>${esc(C.dressM)}</p>`:''}${DCOL.length?`<div class="dcol">${DCOL.map(c=>`<span style="--c:${c}"></span>`).join('')}</div><p class="a">ألوان مقترحة لهاي الليلة</p>`:''}</section>`:''}
   ${B?`<section class="rv">
    <h2 class="foil">${esc(C.congratsTitle||'شاركونا الفرحة')}</h2>
    <form id="f">
