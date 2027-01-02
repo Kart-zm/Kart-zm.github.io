@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اختار تصميم دعوتك · كرت</title>
+<meta name="description" content="اسحب وشوف تصاميم دعوات كرت، واكبس على اللي بيعجبك.">
+<meta property="og:title" content="اختار تصميم دعوتك 💌">
+<meta property="og:description" content="اسحب لفوق وشوف التصاميم، واكبس «بدي هاد» على اللي بيعجبك">
+<meta property="og:image" content="https://kart-zm.com/wv-sunrose/og.jpg">
+<meta name="theme-color" content="#140f0b">
+<link rel="icon" href="/brand/favicon-48.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#140f0b;color:#f6ecdc;font:500 15px/1.5 Tajawal,sans-serif;overscroll-behavior:none}
+a{color:inherit;text-decoration:none}
+.top{position:fixed;top:0;inset-inline:0;z-index:10;padding:max(10px,env(safe-area-inset-top)) 10px 8px;background:linear-gradient(#140f0bf2 60%,#140f0b00);display:flex;flex-direction:column;gap:8px;align-items:center}
+.brand{display:flex;align-items:center;gap:8px;font:700 22px "Aref Ruqaa",serif}.brand img{width:30px;height:30px;border-radius:50%}
+.brand span{background:linear-gradient(135deg,#fbe7a6,#e2ad3e 50%,#b07818);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%;padding:0 4px}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid #ffffff2a;background:#ffffff10;color:#f6ecdc;border-radius:999px;padding:6px 13px;font:700 13.5px Tajawal;cursor:pointer}
+.chips button.on{background:linear-gradient(135deg,#fbe7a6,#e2ad3e 50%,#b07818);color:#1a1206;border-color:transparent}
+.feed{height:100svh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}.feed::-webkit-scrollbar{display:none}
+.sl{height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:96px 16px max(18px,env(safe-area-inset-bottom));position:relative;overflow:hidden}
+.sl .bgb{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(36px) brightness(.45);transform:scale(1.1);z-index:0}
+.ph{position:relative;z-index:1;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;width:100%}
+.ph .fr{height:100%;max-height:64svh;aspect-ratio:360/760;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 20px 50px #000a,0 0 0 6px #1d1712,0 0 0 7px #c9a24f55}
+.ph img,.ph video{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.info{position:relative;z-index:1;text-align:center;margin:14px 0 10px}
+.info small{color:#d8c09a;font-size:13px}.info b{display:block;font:700 26px/1.3 "Aref Ruqaa",serif;margin:2px 0}.info p{margin:0;color:#cdbfae;font-size:14px;max-width:340px}
+.btns{position:relative;z-index:1;display:flex;gap:10px;width:100%;max-width:420px}
+.btns a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border-radius:16px;font:800 16px Tajawal}
+.ok{background:#25d366;color:#fff;box-shadow:0 8px 20px #25d36640}.tr{background:#ffffff14;border:1px solid #ffffff33;color:#f6ecdc}
+.num{position:absolute;z-index:2;top:104px;right:14px;background:#000a;border:1px solid #ffffff33;border-radius:999px;padding:2px 10px;font-size:12px}
+.hint{position:fixed;z-index:9;top:46%;left:50%;transform:translateX(-50%);background:#000b;border-radius:999px;padding:7px 14px;font-size:13px;pointer-events:none;animation:hb 1.4s ease-in-out infinite;transition:opacity .4s}
+@keyframes hb{50%{transform:translate(-50%,-8px)}}
+.end{justify-content:center;text-align:center;gap:14px}.end b{font:700 30px "Aref Ruqaa",serif}.end a{display:inline-flex;min-height:50px;padding:0 24px;border-radius:16px;align-items:center;font:800 16px Tajawal}
+</style></head><body>
+<div class="top"><a class="brand" href="/"><img src="/brand/logo.png" alt=""><span>كرت</span></a><div class="chips" id="chips"></div></div>
+<div class="feed" id="feed"></div>
+<div class="hint" id="hint">اسحب لفوق ⬆️ وشوف التصاميم</div>
+<script src="../assets/home-data.js?v=819011f2"></script>
+<script>
+const K=window.KD,$=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const R='../',WA='962793300700';
+const did=x=>x.d==='story'?'story:'+new URLSearchParams(x.href.split('?')[1]).get('d'):x.d;
+const oid=x=>did(x).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const img=x=>x.img||(R+x.d+'/pv.jpg?v=6');
+const vid=x=>!x.img&&x.vid?(R+x.d+'/pv.mp4?v=4'):'';
+const CATS=K.cats.map(c=>({id:c.id,t:c.t,e:c.e}));
+const q=new URLSearchParams(location.search);let C=q.get('c')||'weddings';if(!CATS.some(c=>c.id===C))C='weddings';
+$('chips').innerHTML=CATS.map(c=>`<button data-c="${c.id}">${c.e} ${esc(c.t)}</button>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(!v)return;if(e.isIntersecting){if(!v.src)v.src=v.dataset.v;v.muted=true;v.play().catch(()=>{})}else v.pause()}),{threshold:.6});
+const lazy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const s=e.target;s.querySelectorAll('[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});s.querySelectorAll('video[data-poster]').forEach(v=>{v.poster=v.dataset.poster;v.removeAttribute('data-poster')});const b=s.querySelector('.bgb');if(b&&b.dataset.bg){b.style.backgroundImage=`url(${b.dataset.bg})`;delete b.dataset.bg}lazy.unobserve(s)}}),{rootMargin:'120% 0px'});
+const show=c=>{C=c;document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
+ const cat=K.cats.find(z=>z.id===c),L=cat.items,t=cat.t;
+ $('feed').innerHTML=L.map((x,i)=>{const msg=`مرحبا 🌸 بدي هاد التصميم: ${x.n} (${t})\nhttps://kart-zm.com/o/${oid(x)}/`;
+  const tryU=x.d&&x.d!=='reveal'?`${R}try/?d=${encodeURIComponent(did(x))}`:'';
+  return `<section class="sl"><i class="bgb" data-bg="${esc(img(x))}"></i><span class="num">${i+1} / ${L.length}</span>
+   <div class="ph"><div class="fr">${vid(x)?`<video data-v="${esc(vid(x))}" data-poster="${esc(img(x))}" muted loop playsinline preload="none"></video>`:`<img data-src="${esc(img(x))}" alt="${esc(x.n)}">`}</div></div>
+   <div class="info"><small>${cat.e} ${esc(t)}</small><b>${esc(x.n)}</b><p>${esc(String(x.s||'').replace(/<br>/g,' · ').replace(/^فيديو[^·]*·\s*/,''))}</p></div>
+   <div class="btns"><a class="ok" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">✅ بدي هاد</a>${tryU?`<a class="tr" href="${tryU}">✨ جرّبه باسمك</a>`:''}</div></section>`}).join('')+
+  `<section class="sl end"><b>ما لقيت اللي ببالك؟</b><p>احكيلنا شو بتحب (فخم، ناعم، فيديو، بطاقة…) ومنقترحلك 🤍</p><a class="ok" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('مرحبا 🌸 بدي تساعدوني أختار تصميم ('+t+')')}">💬 ساعدني أختار</a></section>`;
+ $('feed').scrollTop=0;
+ document.querySelectorAll('.sl').forEach(s=>{lazy.observe(s);io.observe(s)});
+ history.replaceState(null,'','?c='+c)};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.c)};
+$('feed').addEventListener('scroll',()=>{$('hint').style.opacity=0},{once:true,passive:true});setTimeout(()=>$('hint').style.opacity=0,4000);
+show(C);
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3378d0f63f22458c93b6e294b2dc0340"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
