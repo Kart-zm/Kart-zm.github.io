@@ -176,7 +176,17 @@
   // فيديو طولي على الجوال: الفيديو بطول الشاشة، والتاريخ والأزرار شفافين فوق آخره
   const OVL=!!(PST.video&&PST.h>PST.w&&innerWidth<=600);
   if(OVL){document.body.classList.add('povl');ps.style.position='relative';ps.appendChild(bar)}
-  const open=k=>{sh.classList.add('on');const t={r:R,w:WS,a:AL}[k];requestAnimationFrame(()=>{const c=sh.querySelector('.psh-in');c.scrollTop=t?t.offsetTop-12:0})};
+  /* خلفية لوح التفاصيل من البطاقة نفسها: صورة مصغّرة كثير (بتطلع ضبابية) وفوقها لون الصفحة شفاف، عشان الكتابة تضل واضحة */
+  let tinted=false;const tint=()=>{if(tinted)return;try{const src=ps.querySelector('video,canvas,img');if(!src)return;const c=document.createElement('canvas');c.width=18;c.height=32;const x=c.getContext('2d');x.drawImage(src,0,0,18,32);
+   const d=x.getImageData(0,0,18,32).data;let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const n=d.length/4;r/=n;g/=n;b/=n;if(r+g+b<3)return;
+   const L=(r*.3+g*.59+b*.11)/255,inn=sh.querySelector('.psh-in'),img=`url(${c.toDataURL('image/jpeg',.8)}) center/cover no-repeat`;
+   if(L<.5){/* بطاقة غامقة: لوح غامق بلونها وكتابة فاتحة */
+    inn.style.background=`linear-gradient(rgba(12,9,7,.42),rgba(12,9,7,.58)),${img}`;
+    Object.entries({'--ink':'#fbf6ee','--soft':'#e6dccd','--line':'#ffffff30','--card':'rgba(255,255,255,.1)','--btn':'#fbf6ee','--btn-ink':'#1a140e'}).forEach(([k,v])=>inn.style.setProperty(k,v));inn.classList.add('pdark')}
+   else{const bg=getComputedStyle(document.body).backgroundColor.match(/\d+/g)||[246,240,232],ov=`rgba(${bg[0]},${bg[1]},${bg[2]},.6)`;
+    inn.style.background=`linear-gradient(${ov},rgba(${bg[0]},${bg[1]},${bg[2]},.72)),${img}`;inn.style.setProperty('--card','rgba(255,255,255,.62)')}
+   inn.classList.add('ptint');tinted=true}catch(_){}};
+  const open=k=>{tint();sh.classList.add('on');const t={r:R,w:WS,a:AL}[k];requestAnimationFrame(()=>{const c=sh.querySelector('.psh-in');c.scrollTop=t?t.offsetTop-12:0})};
   bar.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)open(b.dataset.go)});
   sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('.psh-x'))sh.classList.remove('on')});
   const pbn=()=>{const c=bar.querySelector('.pbtn');if(c)c.dataset.n=[...c.children].filter(e=>!e.hidden).length};pbn();
