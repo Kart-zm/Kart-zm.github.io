@@ -34,8 +34,8 @@ window.KD=(()=>{
  // خلط ترتيب التصاميم بكل قسم: كل نوع (كلاسيك، فيديو، ستوري…) بيتوزّع على طول القائمة عشان الزبون يشوف التنويع من أول نظرة. الترتيب ثابت (مش عشوائي كل مرة)
  const rnd=(n=>()=>(n=(n*16807)%2147483647)/2147483647);
  const kind=x=>x.d==='story'?'s'+((x.img.match(/posters\/([a-z]+)_/)||[])[1]||''):x.vid?((x.d.match(/^([a-z]+)[-_]/)||['','v'])[1]):'c';
- const TOP=['wv-sunrose','royal-curtain','bismillah-seal','wv-navyenv','wv-forestenv','wv-table','wv-balloon','wv-dove','wv-smoke','lab/lantern']; // هدول بيضلّوا أول قسمهم وما بينخلطوا
- cats.forEach((c,ci)=>{const top=c.items.filter(x=>TOP.includes(x.d)),r=rnd(7919+ci*101),G={};c.items.filter(x=>!TOP.includes(x.d)).forEach(x=>(G[kind(x)]=G[kind(x)]||[]).push(x));
+ const TOP=['wv-sunrose','my-card','royal-curtain','bismillah-seal','wv-navyenv','wv-forestenv','wv-table','wv-balloon','wv-dove','wv-smoke','lab/lantern']; // هدول بيضلّوا أول قسمهم وما بينخلطوا
+ cats.forEach((c,ci)=>{const top=TOP.map(k=>c.items.find(x=>x.d===k)).filter(Boolean),r=rnd(7919+ci*101),G={};c.items.filter(x=>!TOP.includes(x.d)).forEach(x=>(G[kind(x)]=G[kind(x)]||[]).push(x));
   const sc=[];Object.values(G).forEach(g=>{for(let i=g.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[g[i],g[j]]=[g[j],g[i]]}const o=r();g.forEach((x,i)=>sc.push([(i+o)/g.length,x]))});
   c.items=top.concat(sc.sort((a,b)=>a[0]-b[0]).map(z=>z[1]))});
  const wa=(t='مرحبا، بدي أطلب دعوة من كرت')=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
