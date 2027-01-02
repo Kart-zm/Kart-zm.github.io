@@ -55,9 +55,9 @@ input[type=search]{width:100%;background:#0e0d0a;border:1px solid var(--line);co
 <body>
 <div class="wrap" id="app"><p class="err">…</p></div>
 <script src="../assets/api.js?v=0e91be07"></script>
-<script src="../assets/link.js?v=dfb64bcc"></script>
+<script src="../assets/link.js?v=af5d54ca"></script>
 <script>
-const {DESIGNS,unpack,invite,who,esc,copy}=KART;
+const {DESIGNS,unpack,invite,who,esc,copy,phone}=KART;
 const $=id=>document.getElementById(id);
 const q=new URLSearchParams(location.search),K=q.get('k'),S=q.get('s'),I=q.get('i');
 (async()=>{
@@ -71,6 +71,12 @@ const q=new URLSearchParams(location.search),K=q.get('k'),S=q.get('s'),I=q.get('
   <div class="tabs"><button class="on" data-f="all">الكل</button><button data-f="yes">جايين</button><button data-f="no">معتذرين</button></div>
   <div id="list"><p class="empty">عم نجيب الردود…</p></div>
   <div class="btns" style="margin-top:12px"><a class="b g" id="wa" target="_blank" rel="noopener">ابعث القائمة على واتساب</a><button class="b" id="cp">انسخ القائمة</button><button class="b" id="xl">⬇ ملف Excel</button></div>
+ </div>
+ <div class="card" id="nrC"><h2>⏰ ما ردّوا لحد هلأ<span class="sp"></span><span id="nrN" style="color:var(--mute);font-size:13px"></span></h2>
+  <p class="empty" style="text-align:start;padding:0 0 10px" id="nrH">قائمة المعازيم اللي ما أكّدوا ولا اعتذروا، وجنب كل واحد زر واتساب برسالة تذكير لطيفة.</p>
+  <div id="nrL"></div>
+  <details style="margin-top:10px"><summary style="cursor:pointer;color:var(--mute);font-size:14px">✏️ قائمة المعازيم <small>(نفس اللي بصفحة الإرسال، كل اسم بسطر وجنبه رقمه)</small></summary>
+   <textarea id="nrT" rows="6" style="width:100%;margin-top:8px;border-radius:12px;padding:10px;font:inherit;font-size:15px" placeholder="محمد العلي - 0791234567&#10;سارة خالد - 0781234567"></textarea></details>
  </div>
  <div class="card"><h2>🎟️ يوم الحفلة: مسح التذاكر عالباب</h2>
   <p class="empty" style="text-align:start;padding:0 0 10px">كل ضيف بيأكّد حضوره بتطلعله تذكرة فيها رمز QR. افتح صفحة الباب على تلفون اللي واقف عالباب، وبيمسح التذاكر بالكاميرا وبتعرف مين وصل.</p>
@@ -87,7 +93,7 @@ const q=new URLSearchParams(location.search),K=q.get('k'),S=q.get('s'),I=q.get('
  <p class="foot">صُنعت بـ <a href="../">كرت</a> · رابط الدعوة: <a href="${esc(invite(S,I))}" target="_blank">افتحها</a></p>`;
  let rows=[],f='all';
  const fmt=t=>new Intl.DateTimeFormat('ar-JO-u-nu-latn',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(new Date(t));
- const draw=()=>{
+ let draw=()=>{
   // آخر رد لكل اسم هو المعتمد
   const m=new Map();for(const r of rows.slice().sort((a,b)=>a.t-b.t)){const key=String(r.n).trim().replace(/\s+/g,' ');m.set(key,{...r,n:key,ch:m.has(key)})}
   const all=[...m.values()].sort((a,b)=>b.t-a.t),Y=all.filter(r=>r.s==='yes'),N=all.filter(r=>r.s==='no');
@@ -107,6 +113,21 @@ const q=new URLSearchParams(location.search),K=q.get('k'),S=q.get('s'),I=q.get('
    V.querySelectorAll('.vp').forEach(b=>b.onclick=async()=>{const row=b.closest('[data-v]');b.textContent='…';b.disabled=true;try{const g=await kartCall({a:'vget',e:o.e,k:K,id:row.dataset.v});const u=URL.createObjectURL(new Blob([Uint8Array.from(atob(g.data),c=>c.charCodeAt(0))],{type:g.mime}));
     const au=document.createElement('audio');au.controls=true;au.src=u;au.style.cssText='width:100%;margin-top:6px';row.after(au);au.play().catch(()=>{});const dl=document.createElement('a');dl.className='b';dl.textContent='⬇ حفظ';dl.href=u;dl.download='تهنئة-'+row.querySelector('b').textContent+(g.mime.includes('mp4')?'.m4a':'.webm');b.replaceWith(dl)}catch(e){b.textContent='▶ اسمع';b.disabled=false;alert(e.message)}})}).catch(()=>{});
   $('ref').textContent='↻ حدّث'};
+ // المعازيم اللي ما ردّوا: القائمة من صفحة الإرسال (نفس الجهاز) أو بتنكتب هون
+ const SK='kart-send-'+(S||'')+'-'+(I||'').slice(-24);let SST={};try{SST=JSON.parse(localStorage.getItem(SK))||{}}catch(_){}
+ const norm=s=>String(s||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
+ const parseG=t=>t.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/(\+?[\d٠-٩][\d٠-٩\s-]{7,}[\d٠-٩])/);let p='',n=l;if(m){p=phone(m[1].replace(/[٠-٩]/g,d=>d.charCodeAt(0)-0x660));n=l.replace(m[1],'')}n=n.replace(/[-–—:،,|\t]+/g,' ').replace(/\s+/g,' ').trim();return{n,p}}).filter(g=>g.n);
+ let SB='';KART.short(invite(S,I)).then(u=>{if(u&&u.includes('/s/')){SB=u;drawNR()}}).catch(()=>{});
+ const lnk=n=>SB?SB+'?to='+encodeURIComponent(n):invite(S,I,n);
+ const when=new Date(o.d),dayTxt=isNaN(when)?'':new Intl.DateTimeFormat('ar-JO-u-nu-latn',{weekday:'long',day:'numeric',month:'long'}).format(when);
+ const remMsg=g=>`أهلاً ${g.n} 🌸\nتذكير لطيف بـ${o.k||'دعوتنا'} ${W}${dayTxt?' يوم '+dayTxt:''}.\nيسعدنا تأكيد حضورك أو اعتذارك من الرابط بكبسة:\n${lnk(g.n)}\nشكراً إلك 🤍`;
+ $('nrT').value=SST.names||'';
+ const drawNR=()=>{const G=parseG($('nrT').value);const got=new Set(rows.map(r=>norm(r.n)));const L=G.filter(g=>!got.has(norm(g.n)));
+  $('nrN').textContent=G.length?`${L.length} من ${G.length}`:'';
+  if(!G.length){$('nrL').innerHTML='<p class="empty">حط قائمة المعازيم تحت (أو اكتبها بصفحة الإرسال من نفس الموبايل)، وبتطلعلك هون أسماء اللي ما ردّوا.</p>';return}
+  $('nrL').innerHTML=L.length?L.map(g=>`<div class="r"><div class="n"><b>${esc(g.n)}</b>${g.p?`<small dir="ltr">+${esc(g.p)}</small>`:''}</div><a class="b g" target="_blank" rel="noopener" href="https://wa.me/${g.p}?text=${encodeURIComponent(remMsg(g))}">ذكّره</a></div>`).join(''):'<p class="empty">كل المعازيم ردّوا 🎉</p>'};
+ let nrt;$('nrT').oninput=()=>{clearTimeout(nrt);nrt=setTimeout(()=>{try{const st=JSON.parse(localStorage.getItem(SK))||{};st.names=$('nrT').value;localStorage.setItem(SK,JSON.stringify(st))}catch(_){}drawNR()},300)};
+ const draw0=draw;draw=()=>{draw0();drawNR()};
  $('qs').oninput=draw;
  document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));draw()};
  $('ref').onclick=load;load();setInterval(load,60000);
