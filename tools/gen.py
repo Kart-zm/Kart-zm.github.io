@@ -939,6 +939,19 @@ themes['bismillah-seal']=dict(
   program='7:00 استقبال الضيوف\n7:30 كتب الكتاب\n8:30 العشاء\n9:30 السهرة',demo=True,wa=''),
  post='window.INVITE.ornament=ORN;')
 
+# كرتك المطبوع صار إلكتروني: صورة كرت الزبون بتطلع من ظرف مختوم، وتحتها الموعد والموقع وتأكيد الحضور
+themes['my-card']=dict(
+ title='كرتك صار إلكتروني', scheme='light',
+ search='حوّل كرت العرس المطبوع لدعوة إلكترونية: صورة كرتك بتطلع من ظرف مختوم بالشمع، وتحتها عدّاد للموعد والموقع على الخريطة وتأكيد الحضور.',
+ fonts='family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Readex+Pro:wght@300;400;500',
+ vars=v({'bg':'#f6f1e8','ink':'#3f3222','soft':'#8a7a62','accent':'#a8824a','foil':'linear-gradient(135deg,#8f6a30,#d4b06a 50%,#8f6a30)','card':'#fffdf8','line':'#e7dcc8',
+  'stage':'radial-gradient(ellipse at 50% 40%,#fbf7ef,#e9dfcc 75%)','env':'#e9dfcc','env2':'#f3ecdf','env3':'#eee5d4','paper':'#fffdf8','seal':'radial-gradient(circle at 40% 35%,#c23b3b,#7a1d1d)','seal-ink':'#f6d9a8','env-line':'#c9a86a',
+  'f-title':'"Aref Ruqaa",serif','f-body':'"Readex Pro",Tahoma,sans-serif','w-body':'300','btn':'#3f3222','btn-ink':'#fffdf8','r':'10px','r-btn':'999px','f-num':'"Readex Pro",sans-serif','names':'clamp(48px,14vw,72px)'}),
+ extra='header .pre,header h1,header .fam{display:none}header .photo{width:min(94%,460px)!important;aspect-ratio:auto!important;border-radius:10px!important;padding:0!important;background:none!important;box-shadow:0 18px 50px #3f322240,0 2px 6px #0002!important;margin:10px auto 22px!important}header .photo img{height:auto!important;object-fit:contain!important;border-radius:10px!important}',
+ pre='',
+ cfg=dict(type='دعوة زفاف',groom='يحيى',bride='جمانة',pre='بدعوتكم لحضور حفل زفاف',date='2027-07-15T20:00',venue='فندق اللاند مارك',address='عمّان',mapQuery='فندق اللاند مارك عمان',photo='card.jpg',demo=True,wa=''),
+ post='')
+
 for k,t in themes.items():
     if k.startswith('birthday'):t['cfg'].setdefault('music','bday')
     if k.startswith('birthday') or k.startswith('baby-'):t['cfg'].setdefault('hideVenue',True);t['cfg'].setdefault('hideRsvp',True)

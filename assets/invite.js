@@ -89,7 +89,7 @@
  ${C.preview?`<div class="pvw">معاينة فقط · <b>كرت</b><small id="pvh"></small></div><div class="pvm" aria-hidden="true"></div>`:''}
  <main id="inv">
   <header>
-   ${C.poster?posterHTML():C.photo&&window.kartImg?`<div class="photo rv"><img src="${esc(kartImg(C.photo))}" alt="" referrerpolicy="no-referrer"></div>`:C.ornament?`<div class="rv">${C.ornament}</div>`:''}
+   ${C.poster?posterHTML():C.photo&&(window.kartImg||/^(\.|\/|https?:|[\w-]+\.(jpe?g|png|webp)$)/.test(C.photo))?`<div class="photo rv"><img src="${esc(/^(\.|\/|https?:|[\w-]+\.(jpe?g|png|webp)$)/.test(C.photo)?C.photo:kartImg(C.photo))}" alt="" referrerpolicy="no-referrer"></div>`:C.ornament?`<div class="rv">${C.ornament}</div>`:''}
    ${PH.includes('pre')?'':`<p class="pre rv">${esc(C.pre||'يتشرّفون بدعوتكم لحضور حفل الزفاف')}</p>`}
    <h1 class="rv${PH.includes('h1')?' vh':''}">${single?`<span class="foil">${esc(C.name)}</span>`:`<span class="foil">${esc(C.groom)}</span><span class="and">و</span><span class="foil">${esc(C.bride)}</span>`}</h1>
    ${C.families&&!INCARD?`<p class="fam rv">${esc(C.families)}</p>`:''}
