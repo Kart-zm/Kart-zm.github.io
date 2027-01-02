@@ -345,3 +345,8 @@ body.pmode{overflow:hidden;height:100dvh}
 .env.open .e-glow{opacity:1;transform:scale(1.15);animation:eglow 2.4s .3s ease-out forwards}@keyframes eglow{0%{opacity:0}35%{opacity:1}100%{opacity:.35}}
 
 .ptn{margin-bottom:6px;font-size:15px}.ptn b{font-weight:700}
+
+/* لوح التفاصيل بلون البطاقة: البطاقات الداخلية شفافة شوي عشان يبين اللون */
+.psh-in.ptint .cd div,.psh-in.ptint input,.psh-in.ptint textarea,.psh-in.ptint .opts label,.psh-in.ptint .cnt{background-color:var(--card)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.psh-in.pdark,.psh-in.pdark h2,.psh-in.pdark p,.psh-in.pdark label,.psh-in.pdark .cd b,.psh-in.pdark .cd small,.psh-in.pdark input,.psh-in.pdark textarea,.psh-in.pdark .day{color:var(--ink)}.psh-in.pdark input::placeholder,.psh-in.pdark textarea::placeholder{color:#e6dccd99}
+.psh-in.pdark .foil{background:none;-webkit-text-fill-color:currentColor;color:#f3d9a0}
